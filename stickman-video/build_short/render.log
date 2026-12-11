@@ -1,0 +1,21 @@
+total length: 91.5s
+  intro    start    0.0s  dur   7.5s
+  bedroom  start    7.5s  dur  14.0s
+  kitchen  start   21.5s  dur   8.9s
+  busstop  start   30.5s  dur  11.9s
+  parkour  start   42.3s  dur  12.3s
+  office   start   54.6s  dur  12.9s
+  park     start   67.5s  dur  16.6s
+  outro    start   84.1s  dur   7.4s
+audio done
+frame 0/2745  0s
+frame 300/2745  12s
+frame 600/2745  23s
+frame 900/2745  36s
+frame 1200/2745  47s
+frame 1500/2745  59s
+frame 1800/2745  70s
+frame 2100/2745  81s
+frame 2400/2745  93s
+frame 2700/2745  104s
+done -> /home/user/BTH-MUSiC-AI/stickman-video/output/kan_monday_shorts_9x16.mp4

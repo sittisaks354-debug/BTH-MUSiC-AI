@@ -44,3 +44,18 @@ python3 make_video.py             # เรนเดอร์วิดีโอ�
 python3 make_short.py --preview   # ภาพนิ่งตัวอย่าง → build_short/
 python3 make_short.py             # เรนเดอร์ → output/kan_monday_shorts_9x16.mp4
 ```
+
+---
+
+# เวอร์ชัน 2: แนวตั้ง 9:16 ความเร็ว 1.5x
+
+**ไฟล์:** `output/kan_monday_vertical_9x16.mp4` (1080x1920, 2:03 นาที) สร้างด้วย `python3 make_video_v2.py`
+
+ทีมงาน (skill ฟรีใน `.claude/skills/`):
+| Skill | หน้าที่ |
+|---|---|
+| `stickman-scriptwriter` | นักเขียนบท: ฉากเปิดดึงคนดู, บทพูดตัวละคร, มุกแบบกฎสามครั้ง, ปิดท้ายด้วยคำถาม |
+| `thai-voice-actor` | นักพากย์: 5 เสียง (ผู้บรรยาย/ก้าน/ฟ้า/ต้น/แมว) ปรับ pitch ด้วย rubberband + EQ + compressor |
+| `video-director` | ผู้กำกับ: กล้องซูม/punch-in/สั่น, ทรานสิชันแฟลช, effect ย้อนเวลา, ความเร็ว 1.5x |
+| `stickman-designer` | นักออกแบบ: สไตล์ภาพ, ซับแบบไดนามิกไฮไลต์คำ, ป้ายชื่อผู้พูด, แถบความคืบหน้า |
+| `idea-generator` | คลังไอเดียตอนต่อไป |
