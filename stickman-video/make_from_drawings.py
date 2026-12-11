@@ -14,6 +14,7 @@ JSON ต่อสไลด์:
   cam     : [z0, z1, [fx0, fy0], [fx1, fy1]]  ซูมเริ่ม/จบ + จุดโฟกัส (0-1 ของจอ)  ไม่ใส่ = ซูมเข้าช้าๆ
   trans   : "push" | "flash" | "cut"
   shake   : [เริ่ม, จบ, แรง]
+  margin  : ขอบรอบภาพ (พิกเซล) 0 = เต็มจอ (เหมาะกับภาพ 9:16 จาก AI)
   lines   : [{"spk": "NARR|HERO|MON|KID|GIRL", "say": "ข้อความพากย์", "text": "ข้อความในลูกโป่ง (\\n ขึ้นบรรทัด)",
               "style": "round|shout|wobble|box_dark|box_light", "pos": [x, y], "tail": [x, y], "size": 50}]   (pos/tail = 0-1 ของจอ)
   fx      : [{"t": 0.1, "text": "ตูม!!", "pos": [0.5, 0.8], "size": 140, "rot": -8}]   ตัวหนังสือเอฟเฟกต์เสียง
@@ -72,7 +73,7 @@ def slides_from_project(pj, root):
             lines.append((L.get("spk", "NARR"), L["say"], ov if L.get("text") else None))
         fx = [(f.get("t", 0.0), (lambda f=f: M.sfx(f["text"], f["pos"][0] * W, f["pos"][1] * H, f.get("size", 120), f.get("rot", 0))))
               for f in S.get("fx", [])]
-        d = dict(name=S.get("name", f"s{i:02d}"), art=(lambda p=path, c=S.get("crop"): frame_art(p, c)),
+        d = dict(name=S.get("name", f"s{i:02d}"), art=(lambda p=path, c=S.get("crop"), mg=S.get("margin", 50): frame_art(p, c, mg)),
                  cam=(cam[0], cam[1], (cam[2][0] * W, cam[2][1] * H), (cam[3][0] * W, cam[3][1] * H)),
                  trans=S.get("trans", "push" if i else "cut"), sfx=[tuple(x) for x in S.get("sfx", [[0.0, "swish"]] if i else [])],
                  fx=fx, lines=lines)
