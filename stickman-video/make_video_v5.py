@@ -1567,7 +1567,7 @@ def sc_outro(ctx, t, S):
     text(ctx, "พับ", 360, 140, 100, u, -0.05, 1, (255, 255, 255), (40, 80, 190), 12)
     text(ctx, "นักบินกระดาษ", 360, 230, 60, u, -0.05, 1, (255, 214, 10), (40, 40, 80), 9)
     qa = seg(t, A["o1"] + 0.2, A["o1"] + 0.5)
-    if qa > 0:
+    if qa > 0.01:
         ctx.save(); ctx.translate(360, 410); ctx.scale(back_out(qa), back_out(qa))
         rrect(ctx, -300, -70, 600, 140, 30); ctx.set_source_rgba(1, 1, 1, 0.95); ctx.fill()
         poly(ctx, [(-40, 66), (0, 66), (-60, 110)]); ctx.fill(); ctx.restore()
@@ -1576,8 +1576,8 @@ def sc_outro(ctx, t, S):
     for k, e in enumerate(("✈️", "🦢", "🐸", "⭐", "🌸")):
         ue = back_out(seg(t, A["o1"] + 0.8 + k * 0.15, A["o1"] + 1.1 + k * 0.15))
         if ue > 0: emoji(ctx, e, 120 + k * 120, 560 + math.sin(t * 3 + k) * 8, 70 * ue)
-    if t > A["o2"]:
-        b = back_out(seg(t, A["o2"] + 0.4, A["o2"] + 0.7))
+    b = back_out(seg(t, A["o2"] + 0.4, A["o2"] + 0.7))
+    if b > 0.01:
         ctx.save(); ctx.translate(360, 1300); ctx.scale(b, b); rrect(ctx, -170, -40, 340, 80, 40)
         ctx.set_source_rgb(0.92, 0.2, 0.25); ctx.fill(); ctx.restore()
         text(ctx, "กดติดตาม", 340, 1300, 40, b, 0, 1, (255, 255, 255), (150, 20, 30), 0)
