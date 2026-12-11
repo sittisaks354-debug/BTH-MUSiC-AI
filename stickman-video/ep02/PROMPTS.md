@@ -17,11 +17,11 @@
 | `02_title.png` | - | WIDE SHOT of a city skyline at night in pouring rain, lightning in the sky, empty space in the middle |
 | `03_busstop.png` | - | WIDE SHOT of PIM sitting alone at an empty bus stop at night in the rain, a single street lamp |
 | `04_lamp.png` | - | CLOSE-UP of a flickering street lamp in the rain, sparks, dark sky behind |
-| `05_wings.png` | - | LOW ANGLE SHOT of a huge shadow of giant wings spreading over tall buildings at night, rain |
+| `05_wings.png` | - | WIDE SHOT of a giant black crow silhouette with spread wings flying over city rooftops at night, heavy rain, full moon behind |
 | `06_land.png` | - | WIDE SHOT, CROW landing on a wet city street, cracking the asphalt, splashing water, cars around |
 | `07_scared.png` | - | CLOSE-UP of PIM terrified with tears, teddy bear falling from her hands, rain |
-| `08_talon.png` | - | HIGH ANGLE SHOT of giant black talons reaching down toward a small crying girl on a wet street |
-| `09_block.png` | - | EXTREME CLOSE-UP of a katana blade blocking a giant black talon, bright sparks, rain splashing |
+| `08_talon.png` | - | CLOSE-UP of a giant black bird claw with long sharp talons reaching toward the camera, rain, dark night |
+| `09_block.png` | - | CLOSE-UP of a katana sword clashing against a huge black bird claw, bright sparks flying, rain, no people |
 | `10_back.png` | - | SHOT FROM BEHIND, RAIN standing in front of a small girl, holding a katana, long coat flowing in the rain, monster ahead |
 | `11_lookup.png` | - | CLOSE-UP of PIM looking up in wonder, raindrops, light on her face |
 | `12_roar.png` | - | EXTREME CLOSE-UP of CROW screeching at the camera, skull beak open, glowing eyes, rain |
@@ -38,8 +38,8 @@
 | `23_final.png` | - | IMPACT SHOT of a giant glowing sword slash cutting across the whole monster, blinding white light, rain exploding outward |
 | `24_dissolve.png` | - | WIDE SHOT, the giant monster crow dissolving into thousands of black feathers floating in the rain, city street |
 | `25_repatch.png` | - | CLOSE-UP, RAIN tying the black eyepatch back over his left eye, calm face, rain stopping |
-| `26_mom.png` | - | MEDIUM SHOT, MOM running and hugging PIM tightly on a wet street, both crying with relief |
+| `26_mom.png` | - | MEDIUM SHOT of a mother with long hair kneeling and hugging her little daughter with twin pigtails, both crying, rainy street |
 | `27_gone.png` | - | MEDIUM SHOT of an empty wet bench at a bus stop with a single black feather lying on it, nobody there |
 | `28_rooftop.png` | - | WIDE SHOT, RAIN standing on the edge of a tall rooftop looking over the city at night, coat blowing, light rain |
-| `29_eyes.png` | - | EXTREME CLOSE-UP of EYES in total darkness, many glowing eyes opening at once, creepy |
+| `29_eyes.png` | - | CLOSE-UP of a shadow monster made of black smoke with dozens of glowing eyes all over its body, horror, total darkness |
 | `30_next.png` | - | VERY WIDE SHOT of a dark rainy city skyline at night with a huge full moon, empty space in the middle |
