@@ -14,6 +14,7 @@ JSON ต่อสไลด์:
   cam     : [z0, z1, [fx0, fy0], [fx1, fy1]]  ซูมเริ่ม/จบ + จุดโฟกัส (0-1 ของจอ)  ไม่ใส่ = ซูมเข้าช้าๆ
   trans   : "push" | "flash" | "cut"
   shake   : [เริ่ม, จบ, แรง]
+  clean   : false = ไม่ปรับแสง (ใช้กับภาพจาก AI/ดิจิทัล), true = เกลี่ยแสงภาพถ่ายกระดาษ
   margin  : ขอบรอบภาพ (พิกเซล) 0 = เต็มจอ (เหมาะกับภาพ 9:16 จาก AI)
   lines   : [{"spk": "NARR|HERO|MON|KID|GIRL", "say": "ข้อความพากย์", "text": "ข้อความในลูกโป่ง (\\n ขึ้นบรรทัด)",
               "style": "round|shout|wobble|box_dark|box_light", "pos": [x, y], "tail": [x, y], "size": 50}]   (pos/tail = 0-1 ของจอ)
@@ -40,9 +41,9 @@ def clean(img):
     return g.filter(ImageFilter.UnsharpMask(2, 80, 2))
 
 
-def frame_art(path, crop=None, margin=50):
+def frame_art(path, crop=None, margin=50, do_clean=True):
     """วางช่องภาพลงเฟรม 9:16: พื้นหลังเบลอจากภาพเดียวกัน + กรอบดำ"""
-    src = clean(Image.open(path))
+    src = clean(Image.open(path)) if do_clean else ImageOps.exif_transpose(Image.open(path)).convert("L")
     if crop: src = src.crop(tuple(int(v) for v in crop))
     sw, sh = src.size
     cover = max(AW / sw, AH / sh)
@@ -73,7 +74,7 @@ def slides_from_project(pj, root):
             lines.append((L.get("spk", "NARR"), L["say"], ov if L.get("text") else None))
         fx = [(f.get("t", 0.0), (lambda f=f: M.sfx(f["text"], f["pos"][0] * W, f["pos"][1] * H, f.get("size", 120), f.get("rot", 0))))
               for f in S.get("fx", [])]
-        d = dict(name=S.get("name", f"s{i:02d}"), art=(lambda p=path, c=S.get("crop"), mg=S.get("margin", 50): frame_art(p, c, mg)),
+        d = dict(name=S.get("name", f"s{i:02d}"), art=(lambda p=path, c=S.get("crop"), mg=S.get("margin", 50), cl=S.get("clean", True): frame_art(p, c, mg, cl)),
                  cam=(cam[0], cam[1], (cam[2][0] * W, cam[2][1] * H), (cam[3][0] * W, cam[3][1] * H)),
                  trans=S.get("trans", "push" if i else "cut"), sfx=[tuple(x) for x in S.get("sfx", [[0.0, "swish"]] if i else [])],
                  fx=fx, lines=lines)

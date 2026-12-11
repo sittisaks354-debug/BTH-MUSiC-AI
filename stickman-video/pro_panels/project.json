@@ -4,7 +4,7 @@
   {
    "name": "ruins",
    "image": "01_ruins.png",
-   "margin": 0,
+   "margin": 36,
    "cam": [
     1.12,
     1.0,
@@ -41,12 +41,13 @@
      0,
      "sting"
     ]
-   ]
+   ],
+   "clean": false
   },
   {
    "name": "beast",
    "image": "02_beast.png",
-   "margin": 0,
+   "margin": 36,
    "cam": [
     1.0,
     1.12,
@@ -99,12 +100,13 @@
     0,
     2.5,
     7
-   ]
+   ],
+   "clean": false
   },
   {
    "name": "kid",
    "image": "03_kid.png",
-   "margin": 0,
+   "margin": 36,
    "cam": [
     1.0,
     1.1,
@@ -125,10 +127,14 @@
      "text": "ช่วยด้วย...!",
      "style": "wobble",
      "pos": [
-      0.3,
-      0.5
+      0.68,
+      0.2
      ],
-     "size": 50
+     "size": 50,
+     "tail": [
+      0.42,
+      0.4
+     ]
     }
    ],
    "fx": [],
@@ -137,12 +143,13 @@
      0,
      "swish"
     ]
-   ]
+   ],
+   "clean": false
   },
   {
    "name": "arrival",
    "image": "04_arrival.png",
-   "margin": 0,
+   "margin": 36,
    "cam": [
     1.12,
     1.0,
@@ -184,8 +191,8 @@
      "t": 0.95,
      "text": "ตึก...",
      "pos": [
-      0.75,
-      0.78
+      0.8,
+      0.68
      ],
      "size": 70,
      "rot": 8
@@ -208,12 +215,13 @@
      1.55,
      "step"
     ]
-   ]
+   ],
+   "clean": false
   },
   {
    "name": "face",
    "image": "05_face.png",
-   "margin": 0,
+   "margin": 36,
    "cam": [
     1.0,
     1.1,
@@ -246,12 +254,13 @@
      0,
      "sting2"
     ]
-   ]
+   ],
+   "clean": false
   },
   {
    "name": "lunge",
    "image": "06_lunge.png",
-   "margin": 0,
+   "margin": 36,
    "cam": [
     1.14,
     1.0,
@@ -304,12 +313,13 @@
     0,
     0.6,
     12
-   ]
+   ],
+   "clean": false
   },
   {
    "name": "punch",
    "image": "07_punch.png",
-   "margin": 0,
+   "margin": 36,
    "cam": [
     1.2,
     1.0,
@@ -347,12 +357,13 @@
     1.0,
     22
    ],
-   "hold": 1.8
+   "hold": 1.8,
+   "clean": false
   },
   {
    "name": "after",
    "image": "08_after.png",
-   "margin": 0,
+   "margin": 36,
    "cam": [
     1.0,
     1.08,
@@ -390,12 +401,13 @@
      "wind"
     ]
    ],
-   "hold": 3.0
+   "hold": 3.0,
+   "clean": false
   },
   {
    "name": "smile",
    "image": "09_smile.png",
-   "margin": 0,
+   "margin": 36,
    "cam": [
     1.06,
     1.0,
@@ -429,12 +441,13 @@
      "swish"
     ]
    ],
-   "hold": 2.6
+   "hold": 2.6,
+   "clean": false
   },
   {
    "name": "cta",
    "image": "10_cta.png",
-   "margin": 0,
+   "margin": 36,
    "cam": [
     1.0,
     1.08,
@@ -489,7 +502,8 @@
      0,
      "sting"
     ]
-   ]
+   ],
+   "clean": false
   }
  ]
 }

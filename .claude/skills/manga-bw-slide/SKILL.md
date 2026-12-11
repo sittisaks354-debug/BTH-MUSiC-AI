@@ -70,3 +70,9 @@ python3 make_from_drawings.py --images pages/*.jpg --out my.mp4    # 1 ภาพ
 python3 make_from_drawings.py drawings/example_project.json        # ตัดเป็นช่องๆ + บทพากย์ + ลูกโป่ง + เอฟเฟกต์
 ```
 ระบบปรับภาพถ่ายให้ขาวดำคมชัด (เกลี่ยแสง + ยืดคอนทราสต์) แล้ววางในเฟรม 9:16 พื้นหลังเบลอ + กรอบดำ
+
+## 7) ภาพระดับมืออาชีพด้วย AI ฟรี (แนะนำ) — `stickman-video/make_ai_panels.py`
+ต้องใช้ environment ที่อนุญาตเว็บ `image.pollinations.ai` (มีแล้ว: environment "bth-music-ai")
+1. เขียนช็อตใน `pro_panels/PROMPTS.md`: **ขึ้นต้นด้วยประเภทช็อต + แอ็กชัน** (WIDE SHOT / CLOSE-UP / IMPACT SHOT ...) และใช้คำบรรยายตัวละครแบบสั้น ถ้ายาวเกินไปจะกลบฉาก
+2. `python3 make_ai_panels.py` (ถ้าภาพไหนไม่สวย: `SEED=7 python3 make_ai_panels.py 05`)
+3. `python3 make_from_drawings.py pro_panels/project.json` → `output/pro_manga_9x16.mp4`

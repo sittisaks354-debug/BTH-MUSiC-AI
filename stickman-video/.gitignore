@@ -8,5 +8,3 @@ build_v4/
 drawings/*.jpg
 drawings/*.png
 output/from_drawing_*.mp4
-pro_panels/*.png
-pro_panels/*.jpg
