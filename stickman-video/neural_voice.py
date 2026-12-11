@@ -24,15 +24,15 @@ CAST = {
 
 def tts(text, voice, pitch, rate, out):
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-    cmd = [sys.executable, "-m", "edge_tts", "--voice", voice, "--pitch=" + pitch, "--rate=" + rate, "--text", text, "--write-media", out]
+    cmd = [sys.executable, "-m", "edge_tts", "--voice", voice, "--pitch=" + pitch, "--rate=" + rate, "--text", text, "--write-media", out + ".part"]
     if proxy: cmd[3:3] = ["--proxy", proxy]
-    for att in range(5):
+    for att in range(10):
         try:
             subprocess.run(cmd, check=True, capture_output=True, timeout=60)
-            if os.path.getsize(out) > 1000: return
+            if os.path.getsize(out + ".part") > 1000: os.replace(out + ".part", out); return
         except Exception:
             pass
-        time.sleep(2 * (att + 1))
+        time.sleep(4 * (att + 1))
     raise RuntimeError("edge-tts failed: " + text)
 
 
