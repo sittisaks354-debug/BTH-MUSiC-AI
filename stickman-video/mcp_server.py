@@ -11,7 +11,7 @@ except ImportError:
     from mcp.server.fastmcp import FastMCP                  # mcp 1.x
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPTS = {"v3": "make_video_v3.py", "v2": "make_video_v2.py", "short": "make_short.py", "v1": "make_video.py"}
+SCRIPTS = {"v5": "make_video_v5.py", "v3": "make_video_v3.py", "v2": "make_video_v2.py", "short": "make_short.py", "v1": "make_video.py"}
 mcp = FastMCP("stickman-studio")
 
 
@@ -27,7 +27,7 @@ def list_versions() -> dict:
 
 
 @mcp.tool()
-def get_script(version: str = "v3") -> str:
+def get_script(version: str = "v5") -> str:
     """Return the voice-over script (SCENES block) of a version so it can be reviewed or rewritten."""
     src = open(os.path.join(HERE, SCRIPTS[version]), encoding="utf-8").read()
     a = src.index("SCENES = ["); b = src.index("\n]\n", a) + 3
@@ -35,15 +35,15 @@ def get_script(version: str = "v3") -> str:
 
 
 @mcp.tool()
-def render_preview(version: str = "v3") -> list[str]:
+def render_preview(version: str = "v5") -> list[str]:
     """Render still preview frames (one per voice line) and return their file paths."""
     _run([SCRIPTS[version], "--preview"], 900)
-    build = {"v3": "build_v3", "v2": "build_v2", "short": "build_short", "v1": "build"}[version]
+    build = {"v5": "build_v5", "v3": "build_v3", "v2": "build_v2", "short": "build_short", "v1": "build"}[version]
     return sorted(glob.glob(os.path.join(HERE, build, "prev_*.png")))
 
 
 @mcp.tool()
-def render_video(version: str = "v3") -> str:
+def render_video(version: str = "v5") -> str:
     """Render the full video with voice, music and SFX (takes a few minutes). Returns the log tail."""
     return _run([SCRIPTS[version]], 3600)
 
