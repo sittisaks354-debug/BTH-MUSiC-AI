@@ -150,3 +150,7 @@ claude mcp add ffmpeg-mcp -- uvx --from git+https://github.com/video-creator/ffm
 - ทีม: สกิล `.claude/skills/manga-bw-slide` (นักเขียน + ผู้กำกับ + นักพากย์ + คนคิดไอเดีย) ใช้ร่วมกับ `thai-voice-actor`, `video-director`
 - ฟรีทั้งหมด: Pillow + numpy + ffmpeg + Google Translate TTS, เพลง/เอฟเฟกต์สังเคราะห์เอง
 - รัน: `python3 make_manga.py` (ดูภาพตัวอย่างทุกสไลด์: `PREVIEW=1 python3 make_manga.py`)
+
+### v2 — สไตล์อนิเมะลงหมึกละเอียด (`make_manga_v2.py`)
+- ผลลัพธ์: `output/manga_anime_v2_9x16.mp4` — บทและเสียงเดิม วาดใหม่ทั้งหมด: เส้นแรเงา (hatching/cross-hatching), น้ำหมึกเทา, เศษหิน/ฝุ่นลอย, สัดส่วนแบบโชเน็น, เลย์เอาต์ช่องเล็กซ้าย + ตัวละครใหญ่ทะลุกรอบ
+- รัน: `python3 make_manga_v2.py` (พรีวิว: `PREVIEW=1 python3 make_manga_v2.py`)

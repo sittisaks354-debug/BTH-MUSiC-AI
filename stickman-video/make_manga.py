@@ -16,6 +16,7 @@ W, H, FPS, SR = 1080, 1920, 30, 44100
 F = 2.3                       # supersampling ของภาพวาด
 AK = 1.15                     # ความละเอียดภาพ/หน้าจอ (เผื่อซูม Ken Burns)
 AW, AH = int(W * AK), int(H * AK)
+OUT_NAME, PREFIX = "manga_slide_9x16.mp4", ""
 SPEED = 1.5                   # ความเร็วเสียงพากย์/จังหวะ
 LEAD, GAP, TAIL, TR = 0.28, 0.12, 0.50, 0.22
 FONT_B = "/usr/share/fonts/truetype/tlwg/Waree-Bold.ttf"      # ไทย+ละติน (มี ! ? ... ตัวเลข)
@@ -777,7 +778,7 @@ def main():
     for sl in tl:
         sl["art"] = sl["S"]["art"]()
         if preview:
-            render(sl, sl["D"] - 0.05).save(os.path.join(BUILD, f"prev_{tl.index(sl):02d}_{sl['S']['name']}.png"))
+            render(sl, sl["D"] - 0.05).save(os.path.join(BUILD, f"{PREFIX}prev_{tl.index(sl):02d}_{sl['S']['name']}.png"))
     if preview: return
     # ---- audio
     n = int((total + 0.5) * SR); vo = np.zeros(n); fxa = np.zeros(n)
@@ -795,11 +796,11 @@ def main():
     mix = (vo + fxa * 0.9 + bgm * 0.55 * duck) * fade
     mix = np.tanh(mix * 1.1) * 0.92
     st = np.stack([mix, mix], 1)
-    wavp = os.path.join(BUILD, "mix.wav")
+    wavp = os.path.join(BUILD, PREFIX + "mix.wav")
     with wave.open(wavp, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes())
     # ---- video
-    out = os.path.join(OUT, "manga_slide_9x16.mp4")
+    out = os.path.join(OUT, OUT_NAME)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{W}x{H}", "-r", str(FPS),
                            "-i", "-", "-i", wavp, "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
                            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
