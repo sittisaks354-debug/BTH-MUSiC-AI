@@ -28,7 +28,22 @@ import make_manga as M
 import make_manga_ink as I          # เสียงเอฟเฟกต์/ดนตรีโทนจริงจัง + ฟอนต์ตัวตรง
 
 W, H, AW, AH = M.W, M.H, M.AW, M.AH
-M.VOICE.update({"HERO": (0.80, M.SPEED, "shifted"), "GIRL": (1.12, M.SPEED, "preserved")})
+M.VOICE.update({"HERO": (0.80, M.SPEED, "shifted"), "GIRL": (1.12, M.SPEED, "preserved"),
+                "YAI": (0.97, 1.4, "preserved"), "SOLDIER": (0.74, M.SPEED, "shifted", "acrusher=bits=12:mix=0.2,highpass=f=300"),
+                "HOOD": (0.66, 1.35, "shifted", "aecho=0.8:0.6:80|140:0.3|0.2")})
+
+
+def heroic(dur, start):
+    """ดนตรีช่วงชัยชนะ: คอร์ดเมเจอร์ค่อยๆ ดังขึ้นหลังฉากสำคัญ"""
+    n = int(dur * M.SR); t = np.arange(n) / M.SR; out = np.zeros(n)
+    prog = [(261.6, 329.6, 392.0), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (196.0, 246.9, 293.7)]
+    for i in range(int((dur - start) / 2.4) + 1):
+        s0 = int((start + i * 2.4) * M.SR)
+        if s0 >= n: break
+        m = min(int(2.6 * M.SR), n - s0); tt = np.arange(m) / M.SR
+        ch = prog[i % 4]
+        out[s0:s0 + m] += 0.045 * sum(np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt) for f in ch) * np.minimum(1, tt / 0.4) * np.exp(-tt / 2.2)
+    return out
 
 
 def clean(img):
@@ -100,8 +115,9 @@ def main():
         pj = {"slides": [{"image": os.path.abspath(f), "hold": a.sec, "cam": [1.0, 1.1, [0.5, 0.35], [0.5, 0.6]]} for f in files]}
         root = "/"; out_name = a.out or "from_drawings_9x16.mp4"
     M.SLIDES = slides_from_project(pj, root)
-    for S in M.SLIDES:                      # สไลด์ไม่มีบทพูด: ยืดเวลาด้วย TAIL
-        if not S["lines"] and S.get("hold"): S["lines"] = []; S["_hold"] = S["hold"]
+    for S in M.SLIDES:                      # ค้างภาพอย่างน้อย hold วินาที
+        if S.get("hold"): S["_hold"] = S["hold"]
+    lift = pj.get("music_lift")
     M.OUT_NAME, M.PREFIX = os.path.basename(out_name), "draw_"
     _build = M.build
     def build_hold():
@@ -112,6 +128,11 @@ def main():
             if hold: sl["D"] = max(sl["D"], hold)
             if M.CUT: sl["D"] = max(M.CUT, math.ceil(sl["D"] / M.CUT - 1e-6) * M.CUT)
             sl["start"] = t; t += sl["D"]
+        if lift:
+            t0 = next((sl["start"] for sl in tl if sl["S"]["name"] == lift), None)
+            if t0 is not None:
+                base = M.music
+                M.music = lambda dur, base=base, t0=t0: base(dur) * np.where(np.arange(int(dur * M.SR)) / M.SR < t0, 1.0, 0.6) + heroic(dur, t0)
         return tl, t
     M.build = build_hold
     M.main()

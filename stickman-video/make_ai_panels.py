@@ -10,7 +10,7 @@ import os, re, sys, time, io, urllib.parse, urllib.request
 from PIL import Image, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DIR = os.path.join(HERE, "pro_panels")
+DIR = os.path.abspath(os.environ.get("PANELS", os.path.join(HERE, "pro_panels")))   # PANELS=โฟลเดอร์อื่นได้
 W, H = 768, 1344           # 9:16
 
 
@@ -29,15 +29,15 @@ def parse():
 def fetch(prompt, path, seed):
     q = urllib.parse.quote(prompt[:1800])
     url = f"https://image.pollinations.ai/prompt/{q}?width={W}&height={H}&nologo=true&seed={seed}&model=flux"
-    for att in range(5):
+    for att in range(8):
         try:
             data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "manga-video-tool"}), timeout=240).read()
             im = Image.open(io.BytesIO(data)).convert("L")
             im = im.crop((0, 0, im.width, int(im.height * 0.965)))             # ตัดลายน้ำด้านล่าง
             im = ImageOps.autocontrast(im, cutoff=(0.5, 0.5))
-            im.save(path); return
+            im.save(path); time.sleep(16); return             # บริการฟรี: ~1 ภาพ / 15 วิ
         except Exception as e:
-            print("  retry", att + 1, e, flush=True); time.sleep(5 * (att + 1))
+            print("  retry", att + 1, e, flush=True); time.sleep(20 * (att + 1))
     raise RuntimeError("failed: " + path)
 
 
