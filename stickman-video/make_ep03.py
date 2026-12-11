@@ -2,7 +2,7 @@
 """มังงะขาวดำแบบสไลด์ 9:16 — "นักล่าตาเดียว" (ทำใหม่ทั้งหมด, ประหยัดโควต้า)
 
 หลักการ: ภาพไม่เพี้ยน + ไม่เปลืองโควต้า
-  - ภาพใหม่แค่ 20 ภาพ (24 ช็อต) — หน้าตัวละครใช้ภาพพอร์ตเทรตที่ผ่านแล้วซ้ำ (REUSE) แทนการสุ่มหน้าใหม่ทุกช็อต
+  - ภาพใหม่แค่ 19 ภาพ (24 ช็อต) — หน้าตัวละครใช้ภาพพอร์ตเทรตที่ผ่านแล้วซ้ำ (REUSE) แทนการสุ่มหน้าใหม่ทุกช็อต
   - ช็อตแอ็กชันเลี่ยงหน้าคน: ด้านหลัง / เงา / มือ / ดาบ / มอนสเตอร์ไม่มีหน้าชัด
   - ทุกช็อตมีคำพูดหรือคำบรรยาย -> ดูแล้วเข้าใจเรื่อง
 
@@ -46,9 +46,9 @@ SHOTS = [
     ("07_face", "EXTREME CLOSE-UP of the face of SHADOW, black smoke, glowing white eyes, wide grin with sharp teeth",
      "slam", [T("MON", "เด็กหลงทาง... อร่อยที่สุด", "เด็กหลงทาง...\nอร่อยที่สุด", TOP, style="shout")], [], [(0, "roar")], "flash", [0, 1.0, 10]),
     ("08_scared", None, "slam", [T("GIRL", "อย่า... อย่าเข้ามานะ!", "อย่า...\nอย่าเข้ามานะ!", TOP_R, style="wobble")], [], [(0, "sting2")], "push", [0, 0.6, 6], "04_pim"),
-    ("09_claw", "a long black shadow claw hand with sharp fingers reaching down toward the camera, rain, dark night",
+    ("09_claw", "CLOSE-UP of a black smoky monster claw with five long sharp black talons reaching toward the camera, rain, no humans, no girl",
      "down", [N("มือปีศาจยื่นลงมาหาพิม")], [FX("ฟุ่บ!", (0.3, 0.75), 120, -10)], [(0, "whoosh")], "flash", None),
-    ("10_block", "CLOSE-UP of a katana blade blocking a black shadow claw, bright sparks flying, rain, no people",
+    ("10_block", "object only: a single katana sword blade diagonally across the frame with bright sparks exploding around it, black background, rain streaks, no person, no character, no face",
      "slam", [N("แต่ดาบเล่มหนึ่ง... รับไว้ได้ทัน!", "แต่ดาบเล่มหนึ่ง...\nรับไว้ได้ทัน!")], [FX("เคร้ง!!", (0.5, 0.78), 160, -6)], [(0, "impact")], "flash", [0, 0.8, 14]),
     ("11_back", "SHOT FROM BEHIND of RAIN standing in the rain holding a katana, long coat, a small girl behind his legs",
      "out", [T("RAIN", "หลับตาไว้นะ หนู", "หลับตาไว้นะ หนู", TOP_R)], [], [(0, "wind")], "push", None),
@@ -61,12 +61,11 @@ SHOTS = [
      "in", [T("RAIN", "ตาข้างนี้... มองเห็นจุดตายของปีศาจ", "ตาข้างนี้...\nมองเห็นจุดตายของปีศาจ", TOP)], [], [(0, "sparkle")], "flash", None),
     ("16_lunge", "WIDE SHOT of SHADOW lunging forward with long claws, black smoke trailing, rain, speed lines",
      "slam", [T("MON", "ตายซะ!!", "ตายซะ!!!", TOP, style="shout", size=58)], [FX("ซู่ววว!!", (0.4, 0.8), 120, -8)], [(0, "whoosh")], "flash", [0, 0.8, 10]),
-    ("17_slash", "a black silhouette of a swordsman mid-slash, a bright white diagonal sword streak across the whole image, rain splashing",
+    ("17_slash", "abstract effect only: one huge bright white diagonal slash streak with radial speed lines on a black background, rain drops, no person, no character, no face",
      "slam", [N("ฟันเดียว...", pos=TOP)], [FX("ฉัวะ!!", (0.5, 0.78), 170, -6, 0.05)], [(0, "swish"), (0.1, "boom")], "flash", [0, 1.0, 18]),
-    ("18_dissolve", "a shadow monster split in half by a glowing white line, dissolving into black smoke, rain",
+    ("18_dissolve", "black smoke and ash scattering and fading into the rain over a dark empty street, no humans",
      "out", [N("...ปีศาจก็สลายเป็นควัน", pos=TOP)], [], [(0, "wind"), (0, "sparkle")], "flash", None),
-    ("19_sheathe", "CLOSE-UP of hands sliding a katana back into its sheath, rain drops",
-     "in", [], [FX("แกร๊ก", (0.65, 0.3), 90, 8, 0.6)], [(0.6, "impact")], "push", None),
+    ("19_sheathe", None, "out", [N("เรนเก็บดาบเข้าฝัก", pos=TOP)], [FX("แกร๊ก", (0.65, 0.4), 90, 8, 0.6)], [(0.6, "impact")], "push", None, "11_back"),
     ("20_mom", "MEDIUM SHOT of a young mother with long hair kneeling and hugging PIM tightly, both crying with relief, rainy street",
      "in", [T("MOM", "พิม! แม่ขอโทษนะลูก แม่มาช้า", "พิม! แม่ขอโทษนะลูก\nแม่มาช้า", TOP_L)], [], [], "push", None),
     ("21_empty", "WIDE SHOT of an empty bus stop at night after the rain, wet bench, nobody there, puddles",

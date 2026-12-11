@@ -18,15 +18,14 @@
 | `05_lamp.png` | - | CLOSE-UP of a street lamp flickering in the rain, sparks, darkness around |
 | `06_far.png` | - | WIDE SHOT of SHADOW standing at the far end of a dark rainy street, very tall, glowing eyes in the dark |
 | `07_face.png` | - | EXTREME CLOSE-UP of the face of SHADOW, black smoke, glowing white eyes, wide grin with sharp teeth |
-| `09_claw.png` | - | a long black shadow claw hand with sharp fingers reaching down toward the camera, rain, dark night |
-| `10_block.png` | - | CLOSE-UP of a katana blade blocking a black shadow claw, bright sparks flying, rain, no people |
+| `09_claw.png` | - | CLOSE-UP of a black smoky monster claw with five long sharp black talons reaching toward the camera, rain, no humans, no girl |
+| `10_block.png` | - | object only: a single katana sword blade diagonally across the frame with bright sparks exploding around it, black background, rain streaks, no person, no character, no face |
 | `11_back.png` | - | SHOT FROM BEHIND of RAIN standing in the rain holding a katana, long coat, a small girl behind his legs |
 | `13_rain.png` | - | MEDIUM CLOSE-UP portrait of RAIN with a calm serious face, katana on his shoulder, rain |
 | `15_eye.png` | - | EXTREME CLOSE-UP of one human eye with a scar, the eye glowing bright white with a magic circle pattern inside |
 | `16_lunge.png` | - | WIDE SHOT of SHADOW lunging forward with long claws, black smoke trailing, rain, speed lines |
-| `17_slash.png` | - | a black silhouette of a swordsman mid-slash, a bright white diagonal sword streak across the whole image, rain splashing |
-| `18_dissolve.png` | - | a shadow monster split in half by a glowing white line, dissolving into black smoke, rain |
-| `19_sheathe.png` | - | CLOSE-UP of hands sliding a katana back into its sheath, rain drops |
+| `17_slash.png` | - | abstract effect only: one huge bright white diagonal slash streak with radial speed lines on a black background, rain drops, no person, no character, no face |
+| `18_dissolve.png` | - | black smoke and ash scattering and fading into the rain over a dark empty street, no humans |
 | `20_mom.png` | - | MEDIUM SHOT of a young mother with long hair kneeling and hugging PIM tightly, both crying with relief, rainy street |
 | `21_empty.png` | - | WIDE SHOT of an empty bus stop at night after the rain, wet bench, nobody there, puddles |
 | `22_roof.png` | - | SHOT FROM BEHIND of RAIN standing on the edge of a tall rooftop looking over the city at night, coat blowing |

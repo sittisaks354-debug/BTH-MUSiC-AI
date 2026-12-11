@@ -828,30 +828,42 @@
   },
   {
    "name": "19_sheathe",
-   "image": "19_sheathe.png",
+   "image": "11_back.png",
    "clean": false,
    "margin": 30,
    "cam": [
+    1.12,
     1.0,
-    1.1,
-    [
-     0.5,
-     0.5
-    ],
     [
      0.5,
      0.45
+    ],
+    [
+     0.5,
+     0.5
     ]
    ],
    "trans": "push",
-   "lines": [],
+   "lines": [
+    {
+     "spk": "NARR",
+     "say": "เรนเก็บดาบเข้าฝัก",
+     "text": "เรนเก็บดาบเข้าฝัก",
+     "style": "box_dark",
+     "pos": [
+      0.5,
+      0.13
+     ],
+     "size": 48
+    }
+   ],
    "fx": [
     {
      "t": 0.6,
      "text": "แกร๊ก",
      "pos": [
       0.65,
-      0.3
+      0.4
      ],
      "size": 90,
      "rot": 8
