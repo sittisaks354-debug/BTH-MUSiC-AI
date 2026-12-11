@@ -16,7 +16,8 @@ W, H, FPS, SR = 1080, 1920, 30, 44100
 F = 2.3                       # supersampling ของภาพวาด
 AK = 1.15                     # ความละเอียดภาพ/หน้าจอ (เผื่อซูม Ken Burns)
 AW, AH = int(W * AK), int(H * AK)
-SPEED = 1.5                   # ความเร็วเสียงพากย์/จังหวะ
+SPEED = 1.0                   # ความเร็วเสียงพากย์ (ปกติ)
+CUT = 1.5                     # ความเร็ววิดีโอ: ตัดภาพทุก 1.5 วินาที (None = ไม่บังคับ)
 LEAD, GAP, TAIL, TR = 0.28, 0.12, 0.50, 0.22
 OUT_NAME, PREFIX = "manga_slide_9x16.mp4", ""
 FONT_B = "/usr/share/fonts/truetype/tlwg/Waree-Bold.ttf"      # ไทย+ละติน (มี ! ? ... ตัวเลข)
@@ -615,7 +616,7 @@ VOICE = {   # pitch, tempo, formant
     "NARR": (0.80, SPEED, "shifted"),
     "KAI": (0.92, SPEED, "shifted"),
     "MINT": (1.10, SPEED, "preserved"),
-    "CAT": (1.70, 1.3, "preserved"),
+    "CAT": (1.70, 1.0, "preserved"),
 }
 
 
@@ -729,6 +730,7 @@ def build():
             L.append(dict(spk=spk, a=lt, z=lt + d, clip=clip, ov=ov() if ov else None))
             lt += d + GAP
         D = max(lt - GAP + TAIL, 1.6)
+        if CUT: D = max(CUT, math.ceil((lt - GAP + 0.25) / CUT - 1e-6) * CUT)
         fx = [(ft, f()) for ft, f in S.get("fx", [])]
         print(f"  slide {S['name']:6s} {D:5.2f}s", flush=True)
         tl.append(dict(S=S, start=t, D=D, L=L, fx=fx)); t += D
@@ -755,6 +757,10 @@ def paste_ov(fr, ov, t0, t):
 def render(sl, lt):
     S = sl["S"]; art = sl["art"]; D = sl["D"]
     z0, z1, f0, f1 = S["cam"]; u = ease(lt / D)
+    if CUT and D > CUT * 1.01:                       # ตัดช็อตทุก CUT วินาที: สลับมุม กว้าง / ซูมเข้า / ถอยออก
+        sg = int(lt // CUT); u = ease((lt - sg * CUT) / CUT)
+        if sg % 3 == 1: z0, z1, f0 = max(z0, z1) * 1.22, max(z0, z1) * 1.3, f1
+        elif sg % 3 == 2: z0, z1, f1 = 1.12, 1.0, f0
     z = z0 + (z1 - z0) * u; fx = f0[0] + (f1[0] - f0[0]) * u; fy = f0[1] + (f1[1] - f0[1]) * u
     if "shake" in S:
         a, b, amp = S["shake"]

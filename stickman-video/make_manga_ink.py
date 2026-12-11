@@ -690,7 +690,7 @@ SLIDES = [
 M.VOICE.update({
     "NARR": (0.80, M.SPEED, "shifted"),
     "RAM": (0.78, M.SPEED, "shifted"),
-    "MON": (0.58, 1.35, "shifted", "aecho=0.8:0.7:60|110:0.35|0.25,acrusher=bits=10:mix=0.25,volume=1.4"),
+    "MON": (0.58, 1.0, "shifted", "aecho=0.8:0.7:60|110:0.35|0.25,acrusher=bits=10:mix=0.25,volume=1.4"),
     "KID": (1.28, M.SPEED, "preserved"),
 })
 

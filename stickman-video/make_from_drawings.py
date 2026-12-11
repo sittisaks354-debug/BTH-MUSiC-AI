@@ -21,7 +21,7 @@ JSON ต่อสไลด์:
   fx      : [{"t": 0.1, "text": "ตูม!!", "pos": [0.5, 0.8], "size": 140, "rot": -8}]   ตัวหนังสือเอฟเฟกต์เสียง
   sfx     : [[เวลา, "impact|whoosh|swish|thud|sting|sting2|rumble|sparkle|boom|roar|step|wind"]]
 """
-import os, sys, json, glob, argparse
+import os, sys, json, glob, argparse, math
 import numpy as np
 from PIL import Image, ImageOps, ImageFilter, ImageDraw, ImageChops
 import make_manga as M
@@ -110,6 +110,7 @@ def main():
         for sl in tl:
             hold = sl["S"].get("_hold")
             if hold: sl["D"] = max(sl["D"], hold)
+            if M.CUT: sl["D"] = max(M.CUT, math.ceil(sl["D"] / M.CUT - 1e-6) * M.CUT)
             sl["start"] = t; t += sl["D"]
         return tl, t
     M.build = build_hold
