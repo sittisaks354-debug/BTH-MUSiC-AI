@@ -11,7 +11,7 @@ from make_episode import CAM, N, T, FX, TOP, TOP_L, TOP_R, BOT
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(HERE, "ep02")
 SPEEDUP = 1.5          # ความเร็ววิดีโอทั้งคลิป
-HOLD = 3.6             # ความยาวขั้นต่ำต่อช็อต (ก่อนเร่ง) -> หลังเร่ง ~2.4 วิ
+HOLD = 4.0             # ความยาวขั้นต่ำต่อช็อต (ก่อนเร่ง) -> หลังเร่ง ~2.7 วิ
 
 STYLE = ("black and white manga panel, professional ink line art, bold outlines, cross-hatching, screentone, gray ink wash, "
          "dramatic shonen manga, rainy night, monochrome, no text, no speech bubbles, no watermark")

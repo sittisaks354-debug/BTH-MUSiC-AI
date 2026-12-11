@@ -44,7 +44,7 @@
      "sting"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "02_title",
@@ -99,7 +99,7 @@
      "sting2"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "03_busstop",
@@ -139,7 +139,7 @@
      "wind"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "04_lamp",
@@ -190,7 +190,7 @@
      "creak"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "05_wings",
@@ -230,7 +230,7 @@
      "whoosh"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "06_land",
@@ -285,7 +285,7 @@
      "roar"
     ]
    ],
-   "hold": 3.6,
+   "hold": 4.0,
    "shake": [
     0,
     1.4,
@@ -330,7 +330,7 @@
      "sting2"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "08_talon",
@@ -369,7 +369,7 @@
      "whoosh"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "09_block",
@@ -408,7 +408,7 @@
      "impact"
     ]
    ],
-   "hold": 3.6,
+   "hold": 4.0,
    "shake": [
     0,
     0.8,
@@ -453,7 +453,7 @@
      "wind"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "11_lookup",
@@ -488,7 +488,7 @@
    ],
    "fx": [],
    "sfx": [],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "12_roar",
@@ -539,7 +539,7 @@
      "roar"
     ]
    ],
-   "hold": 3.6,
+   "hold": 4.0,
    "shake": [
     0,
     2.0,
@@ -584,7 +584,7 @@
      "sting"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "14_feathers",
@@ -635,7 +635,7 @@
      "whoosh"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "15_dodge",
@@ -674,7 +674,7 @@
      "whoosh"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "16_slash",
@@ -717,7 +717,7 @@
      "swish"
     ]
    ],
-   "hold": 3.6,
+   "hold": 4.0,
    "shake": [
     0,
     0.6,
@@ -761,7 +761,7 @@
      "rumble"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "18_cut",
@@ -814,7 +814,7 @@
      "boom"
     ]
    ],
-   "hold": 3.6,
+   "hold": 4.0,
    "shake": [
     0.4,
     1.4,
@@ -859,7 +859,7 @@
      "sparkle"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "20_leap",
@@ -898,7 +898,7 @@
      "whoosh"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "21_flail",
@@ -938,7 +938,7 @@
      "roar"
     ]
    ],
-   "hold": 3.6,
+   "hold": 4.0,
    "shake": [
     0,
     2.0,
@@ -983,7 +983,7 @@
      "sting2"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "23_final",
@@ -1022,7 +1022,7 @@
      "boom"
     ]
    ],
-   "hold": 3.6,
+   "hold": 4.0,
    "shake": [
     0,
     1.2,
@@ -1071,7 +1071,7 @@
      "sparkle"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "25_repatch",
@@ -1099,7 +1099,7 @@
      "swish"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "26_mom",
@@ -1139,7 +1139,7 @@
      "swish"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "27_gone",
@@ -1179,7 +1179,7 @@
      "wind"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "28_rooftop",
@@ -1219,7 +1219,7 @@
      "wind"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "29_eyes",
@@ -1259,7 +1259,7 @@
      "sting"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   },
   {
    "name": "30_next",
@@ -1321,7 +1321,7 @@
      "sting"
     ]
    ],
-   "hold": 3.6
+   "hold": 4.0
   }
  ]
 }
