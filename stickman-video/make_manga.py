@@ -662,6 +662,8 @@ def voice(spk, text):
 def env(n, att=0.005, dec=0.3):
     t = np.arange(n) / SR; return np.minimum(1, t / max(att, 1e-4)) * np.exp(-t / dec)
 def lp(x, k): return np.convolve(x, np.ones(k) / k, mode="same")
+VO_GAIN, FX_GAIN, MUSIC_GAIN = 1.0, 0.9, 0.55   # ระดับเสียงในมิกซ์ (ปรับต่อตอนได้)
+FX_PEAK, FX_DUCK = 1.0, 0.0                       # เพดานความดังต่อเสียงเอฟเฟกต์ / หลบเสียงพูด
 def SFX(name, rng=np.random.default_rng(7)):
     if name == "whoosh":
         n = int(0.55 * SR); t = np.arange(n) / SR; x = lp(rng.standard_normal(n), 6) * np.sin(np.pi * t / t[-1]) ** 2
@@ -797,12 +799,13 @@ def main():
             p = SFX("pop"); s1 = int((sl["start"] + l["a"] - 0.05) * SR) if l["ov"] else -1
             if s1 >= 0: fxa[s1:s1 + len(p)] += p
         for ft, name in sl["S"].get("sfx", []):
-            x = SFX(name); s0 = int((sl["start"] + ft) * SR); fxa[s0:s0 + len(x)] += x[: n - s0]
+            x = SFX(name); x = x * min(1.0, FX_PEAK / (np.abs(x).max() + 1e-9)); s0 = int((sl["start"] + ft) * SR); fxa[s0:s0 + len(x)] += x[: n - s0]
     bgm = music(total + 0.5)
     act = lp((np.abs(vo) > 0.01).astype(float), int(0.25 * SR))
     duck = 1 - 0.55 * np.clip(act * 3, 0, 1)
+    fx_duck = 1 - FX_DUCK * np.clip(act * 3, 0, 1)        # เสียงเอฟเฟกต์หลบให้เสียงพากย์
     fade = np.minimum(1, (n - np.arange(n)) / (0.8 * SR))
-    mix = (vo + fxa * 0.9 + bgm * 0.55 * duck) * fade
+    mix = (vo * VO_GAIN + fxa * FX_GAIN * fx_duck + bgm * MUSIC_GAIN * duck) * fade
     mix = np.tanh(mix * 1.1) * 0.92
     st = np.stack([mix, mix], 1)
     wavp = os.path.join(BUILD, PREFIX + "mix.wav")
