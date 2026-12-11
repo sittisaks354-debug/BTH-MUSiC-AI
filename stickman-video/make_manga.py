@@ -16,9 +16,9 @@ W, H, FPS, SR = 1080, 1920, 30, 44100
 F = 2.3                       # supersampling ของภาพวาด
 AK = 1.15                     # ความละเอียดภาพ/หน้าจอ (เผื่อซูม Ken Burns)
 AW, AH = int(W * AK), int(H * AK)
-OUT_NAME, PREFIX = "manga_slide_9x16.mp4", ""
 SPEED = 1.5                   # ความเร็วเสียงพากย์/จังหวะ
 LEAD, GAP, TAIL, TR = 0.28, 0.12, 0.50, 0.22
+OUT_NAME, PREFIX = "manga_slide_9x16.mp4", ""
 FONT_B = "/usr/share/fonts/truetype/tlwg/Waree-Bold.ttf"      # ไทย+ละติน (มี ! ? ... ตัวเลข)
 FONT_C = "/usr/share/fonts/truetype/tlwg/Purisa-Bold.ttf"     # ลายมือการ์ตูน สำหรับลูกโป่งคำพูด
 
@@ -638,11 +638,12 @@ def read_wav(p):
 
 
 def voice(spk, text):
-    pitch, tempo, formant = VOICE[spk]
+    pitch, tempo, formant = VOICE[spk][:3]; extra = VOICE[spk][3] if len(VOICE[spk]) > 3 else ""
     h = hashlib.md5(text.encode()).hexdigest()[:12]
     raw = os.path.join(BUILD, f"raw_{h}.mp3")
     if not os.path.exists(raw): google_tts(text, raw)
-    wav = os.path.join(BUILD, f"v_{spk}_{h}_{pitch}_{tempo}.wav")
+    xh = hashlib.md5(extra.encode()).hexdigest()[:6]
+    wav = os.path.join(BUILD, f"v_{spk}_{h}_{pitch}_{tempo}_{xh}.wav")
     if not os.path.exists(wav):
         chain = ("highpass=f=75,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
                  "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
@@ -650,6 +651,7 @@ def voice(spk, text):
                  "equalizer=f=300:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,bass=g=2:f=160,"
                  "acompressor=threshold=-20dB:ratio=3.5:attack=4:release=70")
         if spk == "NARR": chain += ",aecho=0.8:0.6:40|70:0.18|0.1"
+        if extra: chain += "," + extra
         run(["ffmpeg", "-y", "-i", raw, "-af", chain, "-ac", "1", "-ar", str(SR), wav])
     a = read_wav(wav)
     return a * (10 ** (-18 / 20) / (np.sqrt(np.mean(a ** 2)) + 1e-9))
@@ -720,6 +722,7 @@ def music(dur):
 def build():
     tl, t = [], 0.0
     for S in SLIDES:
+        if "lines" not in S: S["lines"] = []
         lt = LEAD; L = []
         for spk, say, ov in S["lines"]:
             clip = voice(spk, say); d = len(clip) / SR

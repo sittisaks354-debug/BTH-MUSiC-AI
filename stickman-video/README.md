@@ -154,3 +154,10 @@ claude mcp add ffmpeg-mcp -- uvx --from git+https://github.com/video-creator/ffm
 ### v2 — สไตล์อนิเมะลงหมึกละเอียด (`make_manga_v2.py`)
 - ผลลัพธ์: `output/manga_anime_v2_9x16.mp4` — บทและเสียงเดิม วาดใหม่ทั้งหมด: เส้นแรเงา (hatching/cross-hatching), น้ำหมึกเทา, เศษหิน/ฝุ่นลอย, สัดส่วนแบบโชเน็น, เลย์เอาต์ช่องเล็กซ้าย + ตัวละครใหญ่ทะลุกรอบ
 - รัน: `python3 make_manga_v2.py` (พรีวิว: `PREVIEW=1 python3 make_manga_v2.py`)
+
+## มังงะลายเส้นวาดมือ "คนผ่านทาง ตอนที่ 1" (`make_manga_ink.py`)
+- ผลลัพธ์: `output/manga_ink_9x16.mp4` (~24 วิ, เสียงพากย์ 1.5x) — เส้นพู่กัน แรเงาเส้นไขว้ น้ำหมึกเทา ลายกระดาษ ตัวละครใหม่ทั้งหมด
+
+## วิดีโอจากภาพวาดจริง (`make_from_drawings.py`)
+- ใส่หน้ามังงะที่วาดเอง → ตัดช่อง + กล้องเคลื่อนไหว + ลูกโป่ง + เสียงพากย์ + เพลง/เอฟเฟกต์
+- ตัวอย่างโปรเจกต์: `drawings/example_project.json` (วางรูปหน้ามังงะชื่อ `drawings/example_page.jpg` แล้วรัน)

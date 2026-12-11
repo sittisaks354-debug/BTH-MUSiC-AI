@@ -1,0 +1,22 @@
+{
+  "out": "from_drawing_demo_9x16.mp4",
+  "slides": [
+    {"name": "page", "image": "example_page.jpg", "cam": [1.0, 1.06, [0.5, 0.5], [0.5, 0.45]], "sfx": [[0.0, "wind"], [0.0, "sting"]],
+     "lines": [{"spk": "NARR", "say": "ฝุ่นควันยังไม่ทันจาง...", "text": "ฝุ่นควันยังไม่ทันจาง...", "style": "box_dark", "pos": [0.5, 0.1], "size": 50}]},
+    {"name": "sky", "image": "example_page.jpg", "crop": [40, 40, 450, 470], "trans": "push", "cam": [1.0, 1.12, [0.5, 0.5], [0.45, 0.4]],
+     "fx": [{"t": 0.1, "text": "ปะ...ระ...", "pos": [0.78, 0.28], "size": 80, "rot": 10}],
+     "lines": [{"spk": "NARR", "say": "เศษหินร่วงหล่นลงมาเงียบๆ", "text": "เศษหินร่วงหล่นลงมา\nเงียบๆ", "style": "box_light", "pos": [0.5, 0.82], "size": 46}]},
+    {"name": "beast", "image": "example_page.jpg", "crop": [40, 470, 455, 810], "trans": "flash", "shake": [0.0, 0.6, 10],
+     "cam": [1.0, 1.15, [0.5, 0.5], [0.42, 0.45]], "sfx": [[0.0, "roar"], [0.0, "impact"]],
+     "fx": [{"t": 0.1, "text": "กร๊าวว!!", "pos": [0.5, 0.8], "size": 130, "rot": -8}],
+     "lines": [{"spk": "MON", "say": "เป็นไปไม่ได้... ข้าแพ้งั้นรึ!?", "text": "เป็นไปไม่ได้...\nข้าแพ้งั้นรึ!?", "style": "shout", "pos": [0.5, 0.16], "tail": [0.42, 0.33], "size": 50}]},
+    {"name": "field", "image": "example_page.jpg", "crop": [40, 810, 460, 1320], "trans": "push", "cam": [1.0, 1.1, [0.5, 0.4], [0.4, 0.65]],
+     "sfx": [[0.0, "thud"]],
+     "lines": [{"spk": "NARR", "say": "สนามรบ... เงียบลงในพริบตา", "text": "สนามรบ...\nเงียบลงในพริบตา", "style": "box_dark", "pos": [0.5, 0.12], "size": 48}]},
+    {"name": "hero", "hold": 3.0, "image": "example_page.jpg", "crop": [380, 20, 945, 1440], "trans": "flash", "cam": [1.0, 1.1, [0.5, 0.75], [0.5, 0.35]],
+     "sfx": [[0.0, "sting2"], [0.2, "wind"]],
+     "lines": [{"spk": "HERO", "say": "จบแล้วสินะ", "text": "...จบแล้วสินะ", "style": "round", "pos": [0.28, 0.12], "tail": [0.42, 0.24], "size": 52}]},
+    {"name": "face", "image": "example_page.jpg", "crop": [380, 120, 720, 470], "trans": "push", "cam": [1.0, 1.12, [0.5, 0.5], [0.52, 0.45]],
+     "lines": [{"spk": "NARR", "say": "ตอนต่อไป... กดติดตามไว้เลย!", "text": "ตอนต่อไป...\nกดติดตามไว้เลย!", "style": "box_light", "pos": [0.5, 0.8], "size": 50}]}
+  ]
+}

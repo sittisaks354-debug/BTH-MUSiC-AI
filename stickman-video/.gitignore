@@ -5,3 +5,6 @@ __pycache__/
 build_v5/
 build_manga/
 build_v4/
+drawings/*.jpg
+drawings/*.png
+output/from_drawing_*.mp4
