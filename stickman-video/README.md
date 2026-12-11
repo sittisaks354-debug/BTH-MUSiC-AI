@@ -143,3 +143,10 @@ TTS=edge python3 make_video_v5.py                # (ทางเลือก) �
 claude mcp add ffmpeg-mcp -- uvx --from git+https://github.com/video-creator/ffmpeg-mcp@c2a9ab70fc82cc0b27dd31280968217f63036265 ffmpeg-mcp
 ```
 ข้อควรระวัง: บน macOS ถ้าเครื่องยังไม่มี ffmpeg เซิร์ฟเวอร์นี้จะโหลดไบนารี ffmpeg จาก gitee มาเอง แนะนำให้ติดตั้ง ffmpeg ผ่าน `brew install ffmpeg` ก่อน
+
+## มังงะขาวดำแบบสไลด์ 9:16 — "ฮีโร่ประจำซอย ตอนที่ 1" (`make_manga.py`)
+- ผลลัพธ์: `output/manga_slide_9x16.mp4` (1080x1920, 30fps, ~41 วิ, เสียงพากย์ 1.5x)
+- สไตล์: มังงะขาวดำ — สกรีนโทนจุด, เส้นโฟกัส/เส้นสปีด, ลูกโป่งคำพูดเด้ง (ซับในตัว), ตัวหนังสือเอฟเฟกต์เสียง, ทรานสิชันเลื่อนหน้า/แฟลช, กล้อง Ken Burns
+- ทีม: สกิล `.claude/skills/manga-bw-slide` (นักเขียน + ผู้กำกับ + นักพากย์ + คนคิดไอเดีย) ใช้ร่วมกับ `thai-voice-actor`, `video-director`
+- ฟรีทั้งหมด: Pillow + numpy + ffmpeg + Google Translate TTS, เพลง/เอฟเฟกต์สังเคราะห์เอง
+- รัน: `python3 make_manga.py` (ดูภาพตัวอย่างทุกสไลด์: `PREVIEW=1 python3 make_manga.py`)
