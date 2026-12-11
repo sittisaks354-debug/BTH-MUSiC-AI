@@ -93,6 +93,20 @@ SHOTS = [
      [FX("ตอนต่อไป...", (0.5, 0.22), 100, 0, 0)], [(0, "sting")], "flash", None),
 ]
 
+# บรรยายเสริมให้ดูแล้วเข้าใจเรื่อง (ช็อตแอ็กชันที่เดิมไม่มีคำพูด) — ใช้ภาพเดิม ไม่ต้องสร้างภาพใหม่
+CLARITY = {
+    "08_talon": [N("กรงเล็บยักษ์พุ่งลงมาหาเด็กน้อย", pos=TOP)],
+    "09_block": [N("แต่ดาบเล่มหนึ่ง... รับไว้ได้ทัน!", "แต่ดาบเล่มหนึ่ง...\nรับไว้ได้ทัน!", pos=TOP)],
+    "11_lookup": [T("RAIN", "พี่ชื่อเรน... นักล่าปีศาจ", "พี่ชื่อเรน...\nนักล่าปีศาจ", BOT)],
+    "15_dodge": [N("เรนหลบขนนกได้ทุกเส้น", pos=TOP)],
+    "16_slash": [N("แล้วฟันมันขาดกลางอากาศ!", pos=TOP)],
+    "17_car": [T("MON", "งั้นรับนี่ไป!!", "งั้นรับนี่ไป!!", TOP, style="shout")],
+    "18_cut": [N("รถทั้งคัน... ถูกผ่าเป็นสองท่อน!", "รถทั้งคัน...\nถูกผ่าเป็นสองท่อน!", pos=[0.5, 0.42])],
+    "20_leap": [N("เรนกระโดดขึ้นไปบนหลังปีศาจ", pos=[0.5, 0.42])],
+    "23_final": [T("RAIN", "ฟันจันทรา!!", "ฟันจันทรา!!", TOP, style="shout", size=60)],
+    "25_repatch": [N("เขาปิดตาข้างนั้นไว้ดังเดิม", pos=TOP)],
+}
+
 
 def write():
     os.makedirs(DIR, exist_ok=True)
@@ -102,6 +116,7 @@ def write():
     open(os.path.join(DIR, "PROMPTS.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
     slides = []
     for f, p, cam, lines, fx, sfx, trans, shake in SHOTS:
+        lines = lines + CLARITY.get(f, [])
         s = dict(name=f, image=f + ".png", clean=False, margin=30, cam=CAM[cam], trans=trans, lines=lines, fx=fx,
                  sfx=[list(x) for x in sfx], hold=HOLD)
         if shake: s["shake"] = shake
@@ -114,13 +129,16 @@ def write():
 def render():
     import make_manga as M, neural_voice, make_from_drawings as D
     neural_voice.install()
-    M.CUT = None                       # ไม่บังคับตัดทุก 1.5 วิ (เร่งทั้งคลิปแทน)
+    M.CUT = None
     M.LEAD, M.GAP, M.TAIL, M.TR = 0.35, 0.3, 0.7, 0.3
+    # มิกซ์เสียง: เสียงพากย์เด่นสุด, เอฟเฟกต์เบาลง (เดิม 0.9 -> 0.3, เพดาน 0.35) + เพดาน + หลบตอนมีคนพูด
+    M.VO_GAIN, M.FX_GAIN, M.MUSIC_GAIN = 1.15, 0.3, 0.32
+    M.FX_PEAK, M.FX_DUCK = 0.35, 0.7
     sys.argv = [sys.argv[0], os.path.join(DIR, "project.json")]
     D.main()
     src = os.path.join(M.OUT, "ep02_edit_1x.mp4"); dst = os.path.join(M.OUT, "ep02_final_9x16.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src,
-                    "-filter_complex", f"[0:v]setpts=PTS/{SPEEDUP},fps=30[v];[0:a]atempo={SPEEDUP}[a]", "-map", "[v]", "-map", "[a]",
+                    "-filter_complex", f"[0:v]setpts=PTS/{SPEEDUP},fps=30[v];[0:a]atempo={SPEEDUP},loudnorm=I=-15:TP=-1.5:LRA=9[a]", "-map", "[v]", "-map", "[a]",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", dst], check=True)
     os.remove(src)
