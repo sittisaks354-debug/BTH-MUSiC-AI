@@ -109,4 +109,25 @@ export function clock(ctx: Ctx, x: number, y: number, ang: number) {
   line(ctx, [[x, y], [x + 32 * Math.sin(ang / 12), y - 32 * Math.cos(ang / 12)]], 9);
 }
 
-export const ease = {lerp};
+/** ฝุ่นฟุ้งตอนกระทบพื้น (u = วินาทีหลังกระทบ) */
+export function dust(ctx: Ctx, u: number, n = 7, spread = 1) {
+  if (u < 0 || u > 0.7) return;
+  const k = u / 0.7;
+  ctx.globalAlpha = 0.85 * (1 - k);
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI + (i / (n - 1)) * Math.PI, r = (40 + 150 * Math.sqrt(k)) * spread;
+    const x = Math.cos(a) * r * 1.4, y = Math.sin(a) * r * 0.35 - 10, rr = (22 + 30 * k) * (0.7 + 0.3 * Math.sin(i * 2.1));
+    fs(ctx, new PB().arc(x, y, rr).z(), '#eef0f5', 4, INK, 0.5);
+  }
+  ctx.globalAlpha = 1;
+}
+
+/** ใบไม้ฉากหน้า (จะถูกเบลอให้ดูมีระยะชัดลึก) */
+export function leaves(ctx: Ctx, n = 5) {
+  for (let k = 0; k < n; k++) {
+    ctx.save(); ctx.rotate(-1.1 + k * 0.42 + Math.sin(T() * 1.3 + k) * 0.03);
+    const p = new PB().m(0, 0).c(-60, -150, 40, -300, 0, -420).c(90, -280, 70, -140, 0, 0).z();
+    fs(ctx, p, k % 2 ? '#2f7d3a' : '#3f9a48', 0); ctx.restore();
+  }
+}
+

@@ -36,6 +36,7 @@ export class Stick extends Node {
   public bob = createSignal(1);           // 1 = หายใจขึ้นลง, 0 = นิ่ง
   public typing = createSignal(0);        // 1 = มือรัวคีย์บอร์ด
   public nod = createSignal(0);           // หัวพยัก
+  public gesture = createSignal(1);       // ขยับแขนตามเสียงพูด
   public talkFn: () => number;
   public extra: ((ctx: CanvasRenderingContext2D, hl: [number, number], hr: [number, number]) => void) | null = null;
 
@@ -101,6 +102,10 @@ export class Stick extends Node {
     const bobT = this.typing() ? Math.sin(t * 40) * 6 : 0;
     const arm = (side: number, key: string): [number, number] => {
       let a1 = g(key + '1'), a2 = g(key + '2');
+      if (talk > 0.05 && !this.typing() && this.gesture()) {         // ขยับแขนประกอบคำพูด
+        const w = talk * this.gesture() * Math.sin(t * 7 + (side < 0 ? 0 : 1.7));
+        a1 += side > 0 ? -w * 14 : w * 6; a2 += side > 0 ? -w * 10 : w * 4;
+      }
       if (this.typing()) { a1 += side < 0 ? bobT : -bobT; a2 += side < 0 ? -bobT : bobT; }
       const s0: [number, number] = side < 0 ? [-44, -318] : [44, -318];
       const ev = vec(a1, 78), e: [number, number] = [s0[0] + ev[0], s0[1] + ev[1]];
