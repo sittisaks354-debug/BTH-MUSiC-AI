@@ -6,7 +6,7 @@ import {
   useTime,
 } from '@revideo/core';
 import tl from '../timeline.json';
-import {C, INK, PB, Paint, T, clamp, fs, lerp, seg} from '../lib/ink';
+import {C, INK, PB, Paint, T, TOD, clamp, fs, lerp, seg} from '../lib/ink';
 import {bang, clock, cup, desk, dust, flyingPaper, leaves, monitor, papers, popLines, speedLines, sweat, swirl} from '../lib/props';
 import {Stick} from '../lib/stick';
 
@@ -163,7 +163,9 @@ function* scRush({world, screen, S, tod}: Ctx, timelapse = false): ThreadGenerat
   world.add([w, deskP]);
   if (timelapse) {
     screen.add(P(c => speedLines(c, 0.25)));
-    tod(0); yield* delay(0.4, tod(1, D - 0.9, easeInOutCubic));
+    tod(0);
+    yield* all(delay(0.4, tod(1, D - 0.9, easeInOutCubic)),
+      delay(0.3, chain(bgShow('desk_sunset', (D - 0.8) * 0.45), bgShow('desk_night', (D - 0.8) * 0.45))));
   } else {
     tod(0.15);
     // หัวพยักตอนรับคำสั่ง + เสียงพิมพ์รัว
@@ -268,6 +270,10 @@ function* scOutro({world, tod}: Ctx): ThreadGenerator {
   );
 }
 
+let bgShow: (name: string, d?: number) => ThreadGenerator = function* () {};
+const SHOT_BG: Record<string, string> = {order: 'office_day', rush: 'desk_day', timelapse: 'desk_day', done: 'office_night', more: 'office_night',
+  collapse: 'office_night', resign: 'office_night', outro: 'office_day'};
+
 const SCENES: Record<string, (c: Ctx) => ThreadGenerator> = {
   order: scOrder, rush: c => scRush(c), timelapse: c => scRush(c, true), done: scDone, more: scMore,
   collapse: scCollapse, resign: scResign, outro: scOutro,
@@ -276,19 +282,27 @@ const SCENES: Record<string, (c: Ctx) => ThreadGenerator> = {
 // ---------------------------------------------------------------- ประกอบทั้งเรื่อง
 export default makeScene2D('office', function* (view) {
   const camZ = createSignal(1), camX = createSignal(540), camY = createSignal(1056), camR = createSignal(0);
-  const tod = createSignal(0);                 // 0 = กลางวัน -> 1 = กลางคืน
+  const tod = TOD;                             // 0 = กลางวัน -> 1 = กลางคืน
   const flash = createSignal(0), impact = createSignal(0);
   const world = new Node({});
-  const bgDay = new Img({src: '/bg/day.jpg', position: [540, 960], width: 1300, height: 2310});
-  const bgNight = new Img({src: '/bg/night.jpg', position: [540, 960], width: 1300, height: 2310,
-    opacity: () => { const u = clamp((tod() - 0.35) / 0.55); return u * u * (3 - 2 * u); }});
-  const bgSun = new Rect({position: [540, 960], width: 1300, height: 2310, fill: '#ff8c3c',
-    opacity: () => (tod() > 0.15 && tod() < 0.85 ? Math.sin(((tod() - 0.15) / 0.7) * Math.PI) * 0.35 * 0.5 : 0)});
+  // ฉากหลัง AI หลายมุม: เลือกต่อช็อต + ครอสเฟด
+  const BG_NAMES = ['office_day', 'office_night', 'desk_day', 'desk_sunset', 'desk_night'];
+  const bgs: Record<string, Img> = {};
+  for (const n of BG_NAMES) bgs[n] = new Img({src: `/bg/ai/${n}.jpg`, position: [540, 960], width: 1300, height: 2310, opacity: 0});
+  bgShow = function* (name: string, d = 0) {
+    const tw: ThreadGenerator[] = [];
+    for (const n of BG_NAMES) {
+      const v = n === name ? 1 : 0;
+      if (d <= 0) bgs[n].opacity(v); else if (n === name) { bgs[n].moveToTop(); bgs[n].opacity(0); tw.push(bgs[n].opacity(1, d, easeInOutCubic)); }
+    }
+    yield* all(...tw);
+    if (d > 0) for (const n of BG_NAMES) if (n !== name) bgs[n].opacity(0);
+  };
   // ชั้นภาพแบบ parallax: ฉากหลังขยับ 55% ของกล้อง, ตัวละคร 100%, ใบไม้ฉากหน้า 135% (เบลอ)
   const layer = (f: number, kids: Node[], props: any = {}) => new Node({y: 96, scale: () => 1 + (camZ() - 1) * f, rotation: () => camR(), ...props, children: [
     new Node({position: () => [-(540 + (camX() - 540) * f), -(1056 + (camY() - 1056) * f)], children: kids})]});
   const fgOn = createSignal(0);
-  view.add(layer(0.55, [bgDay, bgNight, bgSun]));
+  view.add(layer(0.55, BG_NAMES.map(n => bgs[n])));
   view.add(layer(1, [world]));
   view.add(layer(1.35, [
     P(c => leaves(c, 5), {position: [-40, 2000], scale: 1.6}),
@@ -335,6 +349,7 @@ export default makeScene2D('office', function* (view) {
   function* shots(): ThreadGenerator {
     for (const [i, S] of SHOTS.entries()) {
       cur = S;
+      tasks0.push(bgShow(SHOT_BG[S.name], 0));
       fgOn(['order', 'done', 'more'].includes(S.name) ? 1 : 0);
       if (i === 0) tasks0.push(title.scale(1, 0.35, easeOutBack));
       if (S.name === 'outro') tasks0.push(title.scale(0, 0.25));

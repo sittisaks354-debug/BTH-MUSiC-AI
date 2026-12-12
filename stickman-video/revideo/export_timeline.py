@@ -20,6 +20,12 @@ for nm in ("day", "night"):
     im = im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width - W) // 2 + W, (im.height - H) // 2 + H))
     ImageEnhance.Color(im.filter(ImageFilter.GaussianBlur(7))).enhance(1.25).save(dst, quality=92)
 
+# ฉาก AI หลายมุม (make_ai_scenes.py)
+os.makedirs(os.path.join(PUB, "bg", "ai"), exist_ok=True)
+AI = os.path.join(ROOT, "office_bg", "ai")
+for f in os.listdir(AI) if os.path.isdir(AI) else []:
+    if f.endswith(".jpg") and not f.endswith("_raw.jpg"): shutil.copy(os.path.join(AI, f), os.path.join(PUB, "bg", "ai", f))
+
 total = O.build(); O.SHOTS[-1]["end"] = total
 wav = O.mix_audio(O.SHOTS, total); shutil.copy(wav, os.path.join(PUB, "mix.wav"))
 tl = dict(total=total, speed=O.SPEEDUP, shots=[dict(name=S["name"], start=S["start"], D=S["D"], lines=[

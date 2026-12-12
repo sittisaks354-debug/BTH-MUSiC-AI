@@ -1,7 +1,7 @@
 // ตัวละครสติกแมนแบบมีโครง (rig) — ท่าทางเป็น signal จึง tween ได้ลื่นด้วย easing ของ Revideo
 import {createSignal, SimpleSignal, all, easeInOutCubic, TimingFunction, ThreadGenerator} from '@revideo/core';
 import {Node, NodeProps} from '@revideo/2d';
-import {C, INK, PB, T, clamp, dot, fs, limb, line, vec} from './ink';
+import {C, INK, PB, T, TOD, clamp, dot, fs, limb, line, vec} from './ink';
 
 export type Pose = {la: [number, number]; ra: [number, number]; ll: [number, number]; rl: [number, number]; lean?: number};
 export const POSES: Record<string, Pose> = {
@@ -128,7 +128,8 @@ export class Stick extends Node {
     fs(ctx, torso, shirt, 7);
     ctx.save(); torso.trace(ctx, 0); ctx.clip();
     ctx.fillStyle = 'rgba(0,0,30,0.22)'; ctx.fillRect(18, -360, 80, 220);
-    ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(-70, -360, 14, 220);
+    const night = TOD();                                          // แสงขอบตามฉาก: กลางวันอุ่น / กลางคืนฟ้า
+    ctx.fillStyle = night > 0.5 ? 'rgba(150,195,255,0.45)' : 'rgba(255,236,190,0.40)'; ctx.fillRect(-70, -360, 16, 220);
     ctx.restore();
     if (!work) {
       fs(ctx, new PB().m(-24, -340).l(0, -280).l(24, -340).z(), C.white, 4);
@@ -151,6 +152,8 @@ export class Stick extends Node {
     ctx.beginPath(); ctx.arc(0, 0, 90, 0, Math.PI * 2); ctx.fillStyle = '#ccd6eb'; ctx.fill();
     ctx.beginPath(); ctx.arc(-16, -14, 86, 0, Math.PI * 2); ctx.fillStyle = C.white; ctx.fill();
     ctx.beginPath(); ctx.arc(-40, -42, 18, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fill();
+    ctx.lineWidth = 10; ctx.strokeStyle = TOD() > 0.5 ? 'rgba(150,195,255,0.6)' : 'rgba(255,225,170,0.55)';
+    ctx.beginPath(); ctx.arc(0, 0, 80, Math.PI * 0.75, Math.PI * 1.25); ctx.stroke();
     ctx.restore();
     fs(ctx, head, null, 10);
     if (work) {

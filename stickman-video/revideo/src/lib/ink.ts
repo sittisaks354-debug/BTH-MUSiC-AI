@@ -3,6 +3,7 @@ import {createSignal, Vector2} from '@revideo/core';
 import {Node, NodeProps} from '@revideo/2d';
 
 export const T = createSignal(0);            // นาฬิกากลาง (วินาที) — อัปเดตทุกเฟรมจากฉาก
+export const TOD = createSignal(0);          // 0 กลางวัน -> 1 กลางคืน (ใช้กับแสงขอบตัวละคร/โทนสี)
 export const BOIL_FPS = 8;                    // เส้นสั่นเปลี่ยน 8 ครั้ง/วินาที
 
 export const INK = '#1c1c24';
