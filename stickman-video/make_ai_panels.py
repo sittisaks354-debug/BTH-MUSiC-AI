@@ -32,9 +32,9 @@ def fetch(prompt, path, seed):
     for att in range(8):
         try:
             data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "manga-video-tool"}), timeout=240).read()
-            im = Image.open(io.BytesIO(data)).convert("L")
+            im = Image.open(io.BytesIO(data)).convert("RGB" if os.environ.get("COLOR") else "L")   # COLOR=1 = ภาพสี
             im = im.crop((0, 0, im.width, int(im.height * 0.965)))             # ตัดลายน้ำด้านล่าง
-            im = ImageOps.autocontrast(im, cutoff=(0.5, 0.5))
+            if not os.environ.get("COLOR"): im = ImageOps.autocontrast(im, cutoff=(0.5, 0.5))
             im.save(path); time.sleep(16); return             # บริการฟรี: ~1 ภาพ / 15 วิ
         except Exception as e:
             print("  retry", att + 1, e, flush=True); time.sleep(20 * (att + 1))
