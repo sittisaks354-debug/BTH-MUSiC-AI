@@ -1,5 +1,7 @@
 """Python -> Revideo: สร้างเสียงพากย์/มิกซ์ (ระบบเดิม) แล้วส่งจังหวะเวลาเป็น JSON ให้ Revideo วาดภาพ
-ใช้:  python3 revideo/export_timeline.py            (เรื่องออฟฟิศตอนแรก)
+ใช้:  python3 revideo/export_timeline.py [ไฟล์ตอน.py ที่มี SHOTS] [ชื่อ]
+      ไม่ใส่อะไร = ตอน "office" (SHOTS ใน make_office_v3.py)
+ผลลัพธ์: src/timelines/<ชื่อ>.json + public/<ชื่อ>_mix.wav
 """
 import json, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -8,7 +10,13 @@ import make_office_v3 as O
 from PIL import Image, ImageEnhance, ImageFilter
 
 PUB = os.path.join(HERE, "public"); os.makedirs(os.path.join(PUB, "bg"), exist_ok=True)
-O.BUILD = os.path.join(ROOT, "build_office_revideo"); os.makedirs(O.BUILD, exist_ok=True)
+import importlib.util
+EP = sys.argv[1] if len(sys.argv) > 1 else None
+NAME = sys.argv[2] if len(sys.argv) > 2 else ("office" if not EP else os.path.splitext(os.path.basename(EP))[0])
+if EP:                                                    # ตอนใหม่: ใช้ SHOTS จากไฟล์ตอน
+    spec = importlib.util.spec_from_file_location("ep", os.path.abspath(EP)); ep = importlib.util.module_from_spec(spec); spec.loader.exec_module(ep)
+    O.SHOTS = ep.SHOTS
+O.BUILD = os.path.join(ROOT, "build_revideo_" + NAME); os.makedirs(O.BUILD, exist_ok=True)
 
 # ฉากหลัง AI: ตัดลายน้ำ + ครอปเต็มจอ + เบลอ + เร่งสี (ทำครั้งเดียว Revideo แค่ผสม)
 for nm in ("day", "night"):
@@ -27,9 +35,15 @@ for f in os.listdir(AI) if os.path.isdir(AI) else []:
     if f.endswith(".jpg") and not f.endswith("_raw.jpg"): shutil.copy(os.path.join(AI, f), os.path.join(PUB, "bg", "ai", f))
 
 total = O.build(); O.SHOTS[-1]["end"] = total
-wav = O.mix_audio(O.SHOTS, total); shutil.copy(wav, os.path.join(PUB, "mix.wav"))
+def _ct(v, S):                                            # เวลาเสียงเอฟเฟกต์แบบอิงบทพูด "a0" / "b1+0.2"
+    if isinstance(v, str):
+        k, off = (v.split("+") + ["0"])[:2]; L = S["L"][int(k[1])]; return (L["a"] if k[0] == "a" else L["b"]) + float(off)
+    return v
+for S in O.SHOTS: S["sfx"] = [(_ct(t, S), n) for t, n in S["sfx"]]
+wav = O.mix_audio(O.SHOTS, total); shutil.copy(wav, os.path.join(PUB, NAME + "_mix.wav"))
 tl = dict(total=total, speed=O.SPEEDUP, shots=[dict(name=S["name"], start=S["start"], D=S["D"], lines=[
     dict(spk=L["spk"], a=L["a"], b=L["b"], txt=L["txt"], pos=L["pos"], tail=L["tail"], env=[round(float(e), 2) for e in L["env"]])
     for L in S["L"]]) for S in O.SHOTS])
-json.dump(tl, open(os.path.join(HERE, "src", "timeline.json"), "w"), ensure_ascii=False)
-print(f"timeline {total:.1f}s -> src/timeline.json + public/mix.wav")
+os.makedirs(os.path.join(HERE, "src", "timelines"), exist_ok=True)
+json.dump(tl, open(os.path.join(HERE, "src", "timelines", NAME + ".json"), "w"), ensure_ascii=False)
+print(f"timeline {total:.1f}s -> src/timelines/{NAME}.json + public/{NAME}_mix.wav")

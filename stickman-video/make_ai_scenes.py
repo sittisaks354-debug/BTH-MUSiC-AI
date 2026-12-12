@@ -18,6 +18,7 @@ SCENES = {
     "desk_day":    (DESK + ", bright daytime, sunny blue sky", 33),
     "desk_sunset": (DESK + ", golden sunset, orange sky, long warm shadows", 33),
     "desk_night":  (DESK + ", late night, dark sky with city lights, cool blue light", 33),
+    "meeting_sunset": ("empty corporate meeting room, long conference table with chairs, whiteboard, projector screen, glass wall, plants, golden sunset light through windows, orange sky", 45),
     "meeting_day": ("empty corporate meeting room, long conference table with chairs, whiteboard, projector screen, glass wall, plants, bright daylight", 45),
 }
 
