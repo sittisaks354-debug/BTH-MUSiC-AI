@@ -13,3 +13,5 @@ comic_office/
 output/comic_office_*.mp4
 drawings/office_ref/
 output/office_ref_*.mp4
+build_ref/
+output/ref_comic_*.mp4

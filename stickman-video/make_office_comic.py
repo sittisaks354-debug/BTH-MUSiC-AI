@@ -632,7 +632,7 @@ def music(dur):
             for ff in (a, c):
                 k2 = (round(ff, 1), 0.25)
                 if k2 not in notes: notes[k2] = ks(ff, 0.25, 0.12)
-                s1 = int((b * beat + beat * 0.5) * SR); y = notes[k2][: n - s1]; out[s1:s1 + len(y)] += y
+                s1 = int((b * beat + beat * 0.5) * SR); y = notes[k2][: max(0, n - s1)]; out[s1:s1 + len(y)] += y
         b += 1
     return out
 
