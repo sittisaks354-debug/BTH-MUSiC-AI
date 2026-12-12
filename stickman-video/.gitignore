@@ -8,3 +8,4 @@ build_v4/
 drawings/*.jpg
 drawings/*.png
 output/from_drawing_*.mp4
+build_office/
