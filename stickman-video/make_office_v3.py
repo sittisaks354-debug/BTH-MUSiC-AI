@@ -19,6 +19,7 @@ import make_manga_ink  # noqa: F401  (เพิ่มเสียง SFX: boom/w
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, "build_office_v3"); os.makedirs(BUILD, exist_ok=True)
+OUT_NAME = "office_rush_v3_9x16.mp4"
 OUT = os.path.join(HERE, "output")
 W, H, FPS, SR = 1080, 1920, 30, M.SR
 SPEEDUP = 1.5
@@ -716,7 +717,7 @@ def frame(ctx, T, tl):
     ctx.restore()
     for L in S["L"]:                                                   # ลูกโป่งคำพูด (screen space)
         if not L["txt"] or t < L["a"] - 0.12: continue
-        if S["name"] == "timelapse":
+        if S["name"] == "timelapse" or L["tail"] is None:      # ไม่มีหาง = กล่องคำบรรยาย
             s = bubble_surf(L["txt"], 64, "box"); blit(ctx, s, L["pos"][0], L["pos"][1], back_out(seg(t, L["a"] - 0.12, L["a"] + 0.1))); continue
         s = bubble_surf(L["txt"], 56, "speech", L["tail"])
         blit(ctx, s, L["pos"][0], L["pos"][1], back_out(seg(t, L["a"] - 0.12, L["a"] + 0.1)))
@@ -771,7 +772,7 @@ def mix_audio(tl, total):
         for ft, name in S["sfx"]:
             x = M.SFX(name); x = x * min(1.0, 0.35 / (np.abs(x).max() + 1e-9))
             s0 = int((S["start"] + ft) * SR); fx[s0:s0 + len(x)] += x[: n - s0]
-        if S["name"] in ("rush", "timelapse"):
+        if S["name"] in ("rush", "timelapse") or S.get("typing"):
             x = typing(S["D"]) * 0.5; s0 = int(S["start"] * SR); fx[s0:s0 + len(x)] += x[: n - s0]
         if S["name"] == "more":
             x = M.SFX("thud"); x = x * 0.4 / (np.abs(x).max() + 1e-9); s0 = int((S["start"] + 1.75) * SR); fx[s0:s0 + len(x)] += x[: n - s0]
@@ -815,7 +816,12 @@ def main():
         for S in tl:
             for k, u in enumerate((0.1, 0.35, 0.6, 0.9)):
                 T0 = S["start"] + S["D"] * u; frame(ctx, T0, tl); surf.flush(); b = np.frombuffer(post(surf, tl, T0), np.uint8).reshape(H, W, 4)[..., :3][..., ::-1]; Image.fromarray(b.copy()).save(os.path.join(BUILD, f"prev_{S['name']}_{k}.png"))
-        print("previews ->", BUILD); return
+        files = [os.path.join(BUILD, f"prev_{S['name']}_{k}.png") for S in tl for k in range(4)]
+        th = [Image.open(f).resize((216, 384)) for f in files]; cols = 8; rows = (len(th) + cols - 1) // cols
+        sheet = Image.new("RGB", (cols * 220, rows * 388), "white")
+        for i, im in enumerate(th): sheet.paste(im, ((i % cols) * 220 + 2, (i // cols) * 388 + 2))
+        sheet.save(os.path.join(BUILD, "contact_sheet.png"))
+        print("previews ->", BUILD, "| contact sheet ->", os.path.join(BUILD, "contact_sheet.png")); return
     wav = mix_audio(tl, total)
     raw = os.path.join(BUILD, "video_1x.mp4")
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -826,12 +832,26 @@ def main():
         frame(ctx, i / FPS, tl); surf.flush(); p.stdin.write(post(surf, tl, i / FPS))
         if i % 150 == 0: print(f"  frame {i}/{nf}", flush=True)
     p.stdin.close(); p.wait()
-    dst = os.path.join(OUT, "office_rush_v3_9x16.mp4")
+    dst = os.path.join(OUT, OUT_NAME)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-filter_complex",
                     f"[0:v]setpts=PTS/{SPEEDUP},fps=30[v];[0:a]atempo={SPEEDUP},loudnorm=I=-15:TP=-1.5:LRA=9[a]",
                     "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "25", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", dst], check=True)
     print("final ->", dst)
+
+
+def run(out_name, build_name=None, **episode):
+    """ใช้จากไฟล์ตอนใหม่: from make_office_v3 import *  แล้ว run("ep02.mp4", SHOTS=..., SCENES=..., SHOTCAM=..., IMPACT=...)"""
+    global BUILD, OUT_NAME
+    OUT_NAME = out_name
+    BUILD = os.path.join(HERE, build_name or "build_" + os.path.splitext(out_name)[0]); os.makedirs(BUILD, exist_ok=True)
+    g = globals()
+    for k, v in episode.items():
+        if k == "SCENES": g["SCENES"] = {**g["SCENES"], **v}
+        elif k == "SHOTCAM": g["SHOTCAM"] = {**g["SHOTCAM"], **v}
+        elif k == "IMPACT": g["IMPACT"] = {**g["IMPACT"], **v}
+        else: g[k] = v
+    main()
 
 
 if __name__ == "__main__":
