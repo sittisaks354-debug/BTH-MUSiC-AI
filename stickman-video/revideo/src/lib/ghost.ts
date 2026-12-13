@@ -13,9 +13,12 @@ export class Ghost extends Node {
   public armR: SimpleSignal<number> = createSignal(-20);
   public talkFn: () => number;
   public extra: ((ctx: CanvasRenderingContext2D, hl: [number, number], hr: [number, number]) => void) | null = null;
+  public dress = '#eef3fb';               // สีชุด (แยกผีแต่ละแผนก)
+  public acc = '';                        // เครื่องประดับ: 'glasses' | 'tie' | 'bun'
 
-  public constructor(props: NodeProps & {talkFn?: () => number; expr0?: string; hair0?: number}) {
+  public constructor(props: NodeProps & {talkFn?: () => number; expr0?: string; hair0?: number; dress?: string; acc?: string}) {
     super(props);
+    if (props.dress) this.dress = props.dress; this.acc = props.acc ?? '';
     this.talkFn = props.talkFn ?? (() => 0);
     this.expr(props.expr0 ?? 'calm'); this.hair(props.hair0 ?? 0);
   }
@@ -49,7 +52,8 @@ export class Ghost extends Node {
     }
     dress.c(96, -120, 80, -240, 58, -340).c(30, -356, -30, -356, -58, -340).z();
     c.globalAlpha *= 0.96;
-    fs(c, dress, '#eef3fb', 7);
+    fs(c, dress, this.dress, 7);
+    if (this.acc === 'tie') { fs(c, new PB().m(-10, -336).l(10, -336).l(16, -230).l(0, -206).l(-16, -230).z(), '#5a1a2a', 4); }
     c.fillStyle = 'rgba(120,150,200,0.22)'; c.fillRect(20, -340, 60, 300);
     // แขนผอมขาวซีด
     const sh: Record<string, [number, number]> = {L: [-56, -318], R: [56, -318]};
@@ -76,6 +80,11 @@ export class Ghost extends Node {
     c.beginPath(); c.ellipse(-12, 4, 20, 14, 0, 0, Math.PI * 2); c.fill();
     c.beginPath(); c.ellipse(42, 4, 20, 14, 0, 0, Math.PI * 2); c.fill();
     face(c, this.expr(), talk, t);
+    if (this.acc === 'glasses') {
+      c.lineWidth = 6; c.strokeStyle = '#141418';
+      c.beginPath(); c.arc(-12, 0, 26, 0, Math.PI * 2); c.moveTo(68, 0); c.arc(42, 0, 26, 0, Math.PI * 2); c.moveTo(14, -2); c.lineTo(16, -2); c.stroke();
+    }
+    if (this.acc === 'bun') fs(c, new PB().arc(0, -104, 34).z(), '#14141c', 4);
     // ผมหน้าม้า + ม่านผมปิดหน้า (hv)
     fs(c, new PB().m(-86, -10).c(-90, -80, -40, -100, 0, -96).c(40, -100, 90, -80, 86, -10).c(60, -50, -60, -50, -86, -10).z(), '#14141c', 4);
     if (hv > 0.01) {
