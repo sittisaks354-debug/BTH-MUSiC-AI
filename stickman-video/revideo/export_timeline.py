@@ -16,6 +16,8 @@ NAME = sys.argv[2] if len(sys.argv) > 2 else ("office" if not EP else os.path.sp
 if EP:                                                    # ตอนใหม่: ใช้ SHOTS จากไฟล์ตอน
     spec = importlib.util.spec_from_file_location("ep", os.path.abspath(EP)); ep = importlib.util.module_from_spec(spec); spec.loader.exec_module(ep)
     O.SHOTS = ep.SHOTS
+    O.SPEEDUP = getattr(ep, "SPEED", O.SPEEDUP)          # ตอนยาวเร่งน้อยลงได้ (เช่น SPEED = 1.15)
+    if hasattr(ep, "setup"): ep.setup(O)                  # เสียงตัวละคร/SFX/เพลงเฉพาะตอน
 O.BUILD = os.path.join(ROOT, "build_revideo_" + NAME); os.makedirs(O.BUILD, exist_ok=True)
 
 # ฉากหลัง AI: ตัดลายน้ำ + ครอปเต็มจอ + เบลอ + เร่งสี (ทำครั้งเดียว Revideo แค่ผสม)
@@ -37,7 +39,7 @@ for f in os.listdir(AI) if os.path.isdir(AI) else []:
 total = O.build(); O.SHOTS[-1]["end"] = total
 def _ct(v, S):                                            # เวลาเสียงเอฟเฟกต์แบบอิงบทพูด "a0" / "b1+0.2"
     if isinstance(v, str):
-        k, off = (v.split("+") + ["0"])[:2]; L = S["L"][int(k[1])]; return (L["a"] if k[0] == "a" else L["b"]) + float(off)
+        k, off = v[:2], float(v[2:] or 0); L = S["L"][int(k[1])]; return (L["a"] if k[0] == "a" else L["b"]) + off   # รองรับ "+x" และ "-x"
     return v
 for S in O.SHOTS: S["sfx"] = [(_ct(t, S), n) for t, n in S["sfx"]]
 wav = O.mix_audio(O.SHOTS, total); shutil.copy(wav, os.path.join(PUB, NAME + "_mix.wav"))

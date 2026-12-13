@@ -104,6 +104,7 @@ export type EpisodeCfg = {
   SCENES: Record<string, (c: Ctx) => ThreadGenerator>; SHOTCAM: Record<string, Key[]>;
   IMPACT?: Record<string, number[]>; SHOUT?: Record<string, number[]>; SHOT_BG: Record<string, string>;
   FG?: string[]; BOX?: string[]; BG_EXTRA?: string[];
+  ONE_BUBBLE?: boolean;      // ลูกโป่งเก่าหายเมื่อประโยคถัดไปเริ่ม (ตอนยาว/บทสนทนาหลายประโยค)
 };
 
 export function makeEpisode(cfg: EpisodeCfg) {
@@ -190,6 +191,8 @@ export function makeEpisode(cfg: EpisodeCfg) {
           if (!L.txt) continue;
           const bb = bubble(L, BOX.includes(S.name) || L.tail === null, (SHOUT[S.name] ?? []).includes(S.lines.indexOf(L))); screen.add(bb);
           tasks.push(delay(Math.max(0, L.a - 0.12), bb.scale(1, 0.24, easeOutBack)));
+          const nx = S.lines.slice(S.lines.indexOf(L) + 1).find(M => M.txt);
+          if (cfg.ONE_BUBBLE && nx) tasks.push(delay(Math.max(0, nx.a - 0.2), bb.scale(0, 0.14)));
         }
         for (const it of IMPACT[S.name] ?? []) tasks.push(delay(it, chain((function* () { impact(1); })(), until(S.start + it + 0.07), (function* () { impact(0); })())));
         if (i > 0) { flash(1); tasks.push(flash(0, 0.12)); }
