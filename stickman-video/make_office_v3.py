@@ -544,7 +544,7 @@ def build():
             env = np.clip(env / (np.percentile(env, 90) + 1e-6), 0, 1.2)
             S["L"].append(dict(spk=spk, a=a, b=a + len(clip) / SR, clip=clip, txt=txt, pos=pos, tail=tail, env=env))
             a += len(clip) / SR + GAP
-        S["D"] = max(S["min"], a - GAP + TAIL)
+        S["D"] = max(S["min"], a - GAP + TAIL) + S.get("hold", 0)   # hold = เวลานิ่งท้ายช็อต (เช่น นับถอยหลังให้คนดูคิด)
         if S["name"] == "resign": S["D"] += 1.4               # ค้างมุกท้าย
         S["start"] = t; t += S["D"]
     return t
