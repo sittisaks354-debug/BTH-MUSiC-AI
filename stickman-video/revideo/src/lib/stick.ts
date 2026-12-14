@@ -22,14 +22,14 @@ export const POSES: Record<string, Pose> = {
 const KEYS = ['la', 'ra', 'll', 'rl'] as const;
 
 export interface StickProps extends NodeProps {
-  who?: 'work' | 'boss';
+  who?: 'work' | 'boss' | 'guard';
   pose0?: string;
   expr0?: string;
   talkFn?: () => number;
 }
 
 export class Stick extends Node {
-  public who: 'work' | 'boss';
+  public who: 'work' | 'boss' | 'guard';
   public j: Record<string, SimpleSignal<number>> = {};
   public lean = createSignal(0);
   public expr = createSignal('normal');
@@ -77,8 +77,9 @@ export class Stick extends Node {
   private paint(ctx: CanvasRenderingContext2D) {
     const t = T(), talk = clamp(this.talkFn());
     const g = (k: string) => this.j[k]();
-    const work = this.who === 'work';
-    const shirt = work ? C.green : C.blue, shirtD = work ? C.greenD : C.blueD, pants = work ? C.pantsW : C.pantsB;
+    const guard = this.who === 'guard', work = this.who !== 'boss';           // ยาม = เสื้อแขนสั้นแบบพนักงาน สีเทาฟ้า + หมวก
+    const shirt = guard ? '#7f93ad' : work ? C.green : C.blue, shirtD = guard ? '#5b6b82' : work ? C.greenD : C.blueD;
+    const pants = guard ? '#2a3140' : work ? C.pantsW : C.pantsB;
     const br = Math.sin(t * 2 * Math.PI * 0.6) * 3 * this.bob();
     const rotDeg = this.rotation();
     // เงาตกพื้น (เฉพาะตอนยืน)
@@ -156,7 +157,11 @@ export class Stick extends Node {
     ctx.beginPath(); ctx.arc(0, 0, 80, Math.PI * 0.75, Math.PI * 1.25); ctx.stroke();
     ctx.restore();
     fs(ctx, head, null, 10);
-    if (work) {
+    if (guard) {
+      fs(ctx, new PB().m(-88, -30).c(-80, -120, 80, -120, 88, -30).z(), '#2f3a55', 6);            // หมวกยาม
+      fs(ctx, new PB().m(-20, -30).l(120, -30).l(110, -10).l(-20, -14).z(), '#1d2436', 5);         // ปีกหมวก
+      fs(ctx, new PB().arc(0, -70, 12).z(), '#ffd41a', 3);
+    } else if (work) {
       const hair = new PB().m(-84, -6);
       for (const [x, y] of [[-86, -34], [-96, -58], [-64, -60], [-62, -92], [-30, -78], [-14, -112], [10, -82], [38, -108], [46, -74],
         [82, -80], [74, -44], [90, -24], [84, -6]]) hair.l(x, y);
@@ -164,6 +169,7 @@ export class Stick extends Node {
       fs(ctx, hair, INK, 4);
     }
     face(ctx, this.expr(), talk, t);
+    if (guard) fs(ctx, new PB().m(-6, 22).c(4, 12, 30, 12, 40, 22).c(30, 30, 4, 30, -6, 22).z(), INK, 0);   // หนวด
     ctx.restore();
   }
 }

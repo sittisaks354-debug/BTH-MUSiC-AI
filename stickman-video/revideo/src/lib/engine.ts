@@ -34,9 +34,9 @@ export const talk = (spk: string) => () => {                    // ลิปซ�
 };
 export function* until(t: number): ThreadGenerator { while (useTime() < t - 1e-4) yield; }
 export function* shake(node: Node, dur: number, amp: number): ThreadGenerator {
-  const t0 = useTime();
-  while (useTime() - t0 < dur) { const u = (useTime() - t0) / dur; node.y(Math.sin((useTime() - t0) * 90) * amp * (1 - u)); yield; }
-  node.y(0);
+  const t0 = useTime(), y0 = node.y();                      // สั่นรอบตำแหน่งเดิม (ไม่ดีดกลับไป y=0)
+  while (useTime() - t0 < dur) { const u = (useTime() - t0) / dur; node.y(y0 + Math.sin((useTime() - t0) * 90) * amp * (1 - u)); yield; }
+  node.y(y0);
 }
 export const P = (painter: (c: CanvasRenderingContext2D) => void, props: any = {}) => new Paint({painter, ...props});
 
