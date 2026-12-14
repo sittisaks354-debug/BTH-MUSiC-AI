@@ -80,7 +80,7 @@ const gauge = (v: () => number) => new Node({position: [540, 820], scale: 0, chi
   new Txt({x: -280 + 560 * (0.05 / 0.12), y: 76, text: 'ขีดจำกัดขับรถ 0.05%', fontFamily: FONT, fontWeight: 700, fontSize: 24, fill: '#141418'})]});
 /** โดนัทในมือ (n กล่อง) */
 const donuts = (n: () => number) => (c: CanvasRenderingContext2D, hl: [number, number], hr: [number, number]) => {
-  const x = (hl[0] + hr[0]) / 2, y = Math.max(hl[1], hr[1]) + 10;
+  const x = hr[0] + 40, y = hr[1] + 30;
   for (let i = 0; i < Math.round(n()); i++) {
     fs(c, new PB().rect(x - 80, y - 60 - i * 64, 160, 60), '#ffe2ef', 5);
     for (let k = -1; k <= 1; k++) { fs(c, new PB().arc(x + k * 46, y - 30 - i * 64, 20), '#c96a2b', 3); fs(c, new PB().arc(x + k * 46, y - 30 - i * 64, 7), '#ffe2ef', 2); }
@@ -136,13 +136,13 @@ function* nHook({world, screen, S, tod}: Ctx): ThreadGenerator {
   yield* all(
     delay(L0.a + 0.2, all(w.toPose('cheer', 0.25, easeOutBack), say(w, 'grin'))),
     delay(L0.a + 1.2, pop(cl)),
-    delay(L1.a, all(cl.scale(0, 0.2), w.toPose('type', 0.3), say(w, 'determined'))),
+    delay(L1.a, all(cl.scale(0, 0.2), w.toPose('reach', 0.3), say(w, 'determined'))),
   );
 }
 function* nH16({world, screen, S, tod}: Ctx): ThreadGenerator {
   tod(1);
   const [, L1, L2] = [0, 1, 2].map(i => S0(S, i));
-  const w = W(300, 1640, 'type', 'happy');
+  const w = W(300, 1640, 'reach', 'happy');
   const d = DOC(1400, 1640, 'stand', 'calm');
   const c7 = card('ผู้ใหญ่ควรนอน\n7-9 ชม./คืน', [540, 820], 440, 180, '#2a5bd7', '#ffffff', 42, 3);
   const tag = card('หมอ', [0, 0], 110, 54, '#ffffff', '#2a9d8f', 30, 0);
@@ -162,11 +162,11 @@ function* nH18({world, screen, S, tod}: Ctx): ThreadGenerator {
   tod(1);
   const [, L1, L2] = [0, 1, 2].map(i => S0(S, i));
   const bags = createSignal(0.4);
-  const w = W(300, 1640, 'type', 'tired');
+  const w = W(300, 1640, 'reach', 'tired');
   const d = DOC(830, 1640, 'stand', 'calm');
   const g = gauge(() => 0.05);
   const typo = card('ชื่อ: ต้ลนน', [680, 1000], 300, 90, '#141418', '#e8f4ff', 40, 0);
-  world.add([deskSet(3), w, d, eyeBags(300, 1.5, () => bags()), g, typo]);
+  world.add([deskSet(3), w, d, g, typo]);
   const ht = hourTag(screen, 18);
   yield* all(
     pop(ht),
@@ -185,7 +185,7 @@ function* nH24({world, screen, S, tod}: Ctx): ThreadGenerator {
   const key = P(c => {
     fs(c, new PB().arc(0, 0, 26), '#ffd41a', 5); fs(c, new PB().rect(20, -8, 70, 16), '#ffd41a', 4); fs(c, new PB().rect(70, 6, 12, 18), '#ffd41a', 3);
   }, {position: [430, 1250], scale: 0});
-  world.add([w, d, eyeBags(300, 1.5, () => 0.6), g, key]);
+  world.add([w, d, g, key]);
   const ht = hourTag(screen, 24);
   yield* all(
     pop(ht),
@@ -200,11 +200,11 @@ function* nHungry({world, screen, S, tod}: Ctx): ThreadGenerator {
   tod(1);
   const [L0, L1, L2] = [0, 1, 2].map(i => S0(S, i));
   const nd = createSignal(1);
-  const w = W(300, 1640, 'type', 'tired');
+  const w = W(300, 1640, 'reach', 'tired');
   w.extra = donuts(() => nd());
   const d = DOC(860, 1640, 'stand', 'calm', 1.4);
   const b = brain(560, 760, 1, 'shock');
-  const hrm = new Node({position: [560, 1100], scale: 0, children: [
+  const hrm = new Node({position: [560, 1000], scale: 0, children: [
     card('ฮอร์โมนหิว ▲', [-150, 0], 270, 80, '#e8262f', '#ffffff', 34, -4),
     card('ฮอร์โมนอิ่ม ▼', [150, 20], 270, 80, '#2a5bd7', '#ffffff', 34, 4)]});
   hrm.children().forEach(k => k.scale(1));
@@ -213,7 +213,7 @@ function* nHungry({world, screen, S, tod}: Ctx): ThreadGenerator {
     delay(L0.a - 0.3, pop(b.n)),
     delay(L0.a, shake(b.n, 1.0, 8)),
     delay(L1.a, all(b.n.scale(0.7, 0.3), b.n.position([760, 700], 0.3), d.toPose('point', 0.25))),
-    delay(L1.a + 0.6, pop(hrm)),
+    delay(L1.a + 0.6, pop(hrm, 1.6)),
     delay(L2.a - 0.2, hrm.scale(0, 0.2)),
     delay(L2.a, chain(nd(2, 0.15), nd(3, 0.15))),
     delay(L2.a, all(say(w, 'deadpan'), (function* () { b.expr('happy'); })())),
@@ -222,10 +222,10 @@ function* nHungry({world, screen, S, tod}: Ctx): ThreadGenerator {
 function* nMicro({world, screen, S, tod}: Ctx): ThreadGenerator {
   tod(1);
   const [, L1, L2] = [0, 1, 2].map(i => S0(S, i));
-  const w = W(300, 1640, 'type', 'tired');
+  const w = W(300, 1640, 'reach', 'tired');
   const d = DOC(830, 1640, 'stand', 'calm');
   const z = zzz(420, 960);
-  world.add([deskSet(5), w, d, eyeBags(300, 1.5, () => 0.8), z]);
+  world.add([deskSet(5), w, d, z]);
   const blk = dark(screen);
   const ht = hourTag(screen, 30);
   const lab = bigText('3 วินาทีที่หายไป...', 70, '#ffffff', '#141418', 9, {position: [540, 960], scale: 0});
@@ -289,7 +289,7 @@ function* nH48({world, screen, S, tod}: Ctx): ThreadGenerator {
   const w = W(280, 1640, 'stand', 'dizzy');
   const d = DOC(870, 1640, 'stand', 'calm', 1.4);
   const cb = coffeeBuddy(560, 1240);
-  world.add([P(c => desk(c, 560, 1240, 420)), cb, w, d, eyeBags(280, 1.5, () => 1)]);
+  world.add([P(c => desk(c, 560, 1240, 420)), cb, w, d]);
   const ht = hourTag(screen, 48);
   yield* all(
     pop(ht),
