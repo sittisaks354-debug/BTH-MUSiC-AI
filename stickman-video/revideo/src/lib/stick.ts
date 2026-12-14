@@ -23,6 +23,9 @@ const KEYS = ['la', 'ra', 'll', 'rl'] as const;
 
 export interface StickProps extends NodeProps {
   who?: 'work' | 'boss' | 'guard';
+  shirt?: string;                         // สีเสื้อ (เพื่อนร่วมงานคนอื่น)
+  hair?: 'spiky' | 'long' | 'bob' | 'bald' | 'curly';
+  glasses?: boolean;
   pose0?: string;
   expr0?: string;
   talkFn?: () => number;
@@ -30,6 +33,9 @@ export interface StickProps extends NodeProps {
 
 export class Stick extends Node {
   public who: 'work' | 'boss' | 'guard';
+  public shirtCol: string | null = null;
+  public hairStyle = 'spiky';
+  public glasses = false;
   public j: Record<string, SimpleSignal<number>> = {};
   public lean = createSignal(0);
   public expr = createSignal('normal');
@@ -43,6 +49,7 @@ export class Stick extends Node {
   public constructor(props: StickProps) {
     super(props);
     this.who = props.who ?? 'work';
+    this.shirtCol = props.shirt ?? null; this.hairStyle = props.hair ?? 'spiky'; this.glasses = props.glasses ?? false;
     this.talkFn = props.talkFn ?? (() => 0);
     for (const k of KEYS) { this.j[k + '1'] = createSignal(0); this.j[k + '2'] = createSignal(0); }
     this.setPose(props.pose0 ?? 'stand');
@@ -78,7 +85,8 @@ export class Stick extends Node {
     const t = T(), talk = clamp(this.talkFn());
     const g = (k: string) => this.j[k]();
     const guard = this.who === 'guard', work = this.who !== 'boss';           // ยาม = เสื้อแขนสั้นแบบพนักงาน สีเทาฟ้า + หมวก
-    const shirt = guard ? '#7f93ad' : work ? C.green : C.blue, shirtD = guard ? '#5b6b82' : work ? C.greenD : C.blueD;
+    let shirt = guard ? '#7f93ad' : work ? C.green : C.blue, shirtD = guard ? '#5b6b82' : work ? C.greenD : C.blueD;
+    if (this.shirtCol) { shirt = this.shirtCol; shirtD = 'rgba(0,0,30,0.35)'; }
     const pants = guard ? '#2a3140' : work ? C.pantsW : C.pantsB;
     const br = Math.sin(t * 2 * Math.PI * 0.6) * 3 * this.bob();
     const rotDeg = this.rotation();
@@ -161,6 +169,18 @@ export class Stick extends Node {
       fs(ctx, new PB().m(-88, -30).c(-80, -120, 80, -120, 88, -30).z(), '#2f3a55', 6);            // หมวกยาม
       fs(ctx, new PB().m(-20, -30).l(120, -30).l(110, -10).l(-20, -14).z(), '#1d2436', 5);         // ปีกหมวก
       fs(ctx, new PB().arc(0, -70, 12).z(), '#ffd41a', 3);
+    } else if (work && this.hairStyle === 'long') {                 // ผมยาวตรง (หญิง)
+      fs(ctx, new PB().m(-86, 10).c(-104, -120, 104, -120, 86, 10).l(100, 120).c(84, 132, 70, 128, 62, 116).l(70, -20)
+        .c(40, -64, -40, -64, -70, -20).l(-62, 116).c(-70, 128, -84, 132, -100, 120).z(), INK, 4);
+      fs(ctx, new PB().m(-74, -24).c(-40, -46, 40, -46, 74, -24).c(60, -100, -60, -100, -74, -24).z(), INK, 0);
+    } else if (work && this.hairStyle === 'bob') {                  // ผมบ๊อบ
+      fs(ctx, new PB().m(-90, 30).c(-110, -124, 110, -124, 90, 30).l(66, 34).l(72, -24).c(40, -58, -40, -58, -72, -24).l(-66, 34).z(), INK, 4);
+    } else if (work && this.hairStyle === 'bald') {                 // หัวล้าน + ผมข้าง
+      fs(ctx, new PB().m(-86, -4).c(-90, -36, -80, -50, -68, -56).l(-60, -20).z(), INK, 3);
+      fs(ctx, new PB().m(86, -4).c(90, -36, 80, -50, 68, -56).l(60, -20).z(), INK, 3);
+    } else if (work && this.hairStyle === 'curly') {                // ผมหยิก
+      for (const [x, y, r] of [[-70, -40, 26], [-50, -72, 28], [-16, -90, 30], [20, -90, 30], [52, -72, 28], [72, -40, 26]] as const)
+        fs(ctx, new PB().arc(x, y, r).z(), INK, 3);
     } else if (work) {
       const hair = new PB().m(-84, -6);
       for (const [x, y] of [[-86, -34], [-96, -58], [-64, -60], [-62, -92], [-30, -78], [-14, -112], [10, -82], [38, -108], [46, -74],
@@ -169,6 +189,10 @@ export class Stick extends Node {
       fs(ctx, hair, INK, 4);
     }
     face(ctx, this.expr(), talk, t);
+    if (this.glasses) {
+      for (const x of [-30, 30]) fs(ctx, new PB().arc(x, -4, 24).z(), 'rgba(200,230,255,0.25)', 6);
+      line(ctx, [[-6, -4], [6, -4]], 6);
+    }
     if (guard) fs(ctx, new PB().m(-6, 22).c(4, 12, 30, 12, 40, 22).c(30, 30, 4, 30, -6, 22).z(), INK, 0);   // หนวด
     ctx.restore();
   }
