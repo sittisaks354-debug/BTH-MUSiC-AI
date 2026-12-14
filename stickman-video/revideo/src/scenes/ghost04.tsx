@@ -388,7 +388,7 @@ function* kEnd({world, S, tod}: Ctx): ThreadGenerator {
   const [L0, L1] = [S0(S, 0), S0(S, 1)];
   const w = W(260, 1640, 'stand', 'deadpan', 1.4); w.extra = incenseIn(() => 48); w.setPose('reach');
   const g = G(560, 1660, 'happy', 0, 1.15); const a = ACC(780, 1660, 'grin', 1.0); const h = HR(980, 1660, 'happy', 1.0);
-  const contract = card('สัญญาจ้าง ฝ่ายผี\nระยะเวลา: 100 ปี\nค่าจ้าง: ธูปครึ่งดอก/วัน', [600, 900], 520, 220, '#141418', '#fffae1', 36, -3);
+  const contract = card('สัญญาจ้าง ฝ่ายผี\nระยะเวลา: 100 ปี\nค่าจ้าง: ธูปครึ่งดอก/วัน', [470, 880], 480, 210, '#141418', '#fffae1', 34, -3);
   world.add([g, a, h, w, contract]);
   yield* all(
     delay(L0.a, all(g.arms(160, 20, 0.3), a.arms(150, 150, 0.3), h.arms(150, 150, 0.3))),
