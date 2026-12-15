@@ -284,7 +284,7 @@ function* rOutro({world, tod}: Ctx): ThreadGenerator {
   const h = mkHost(); h.position([780, 1720]); h.scale([-1.05, 1.05]);
   const t1 = bigText('คุณตอบถูก\nกี่ข้อ?', 96, '#ffdc3c', '#141418', 10, {position: [540, 560], scale: 0});
   const t2 = bigText('พิมพ์คะแนน + แท็กเพื่อน!', 62, '#ffffff', '#141418', 9, {position: [540, 860], scale: 0});
-  const t3 = bigText('ต้น: 1 คะแนน (ครั้งแรก!) 🎉', 48, '#ff9b9b', '#141418', 8, {position: [300, 1000], scale: 0, rotation: -4});
+  const t3 = bigText('ต้น: 1 คะแนน (ครั้งแรก!) 🎉', 48, '#ff9b9b', '#141418', 8, {position: [540, 1000], scale: 0, rotation: -3});
   world.add([rays('c'), dim, w, p, h, t1, t2, t3, confetti(540, 560, 0.15)]);
   yield* all(
     delay(0.1, pop(t1)), delay(0.8, pop(t2)), delay(1.6, pop(t3)),
