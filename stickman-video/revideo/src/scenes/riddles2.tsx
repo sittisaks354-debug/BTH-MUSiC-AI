@@ -160,7 +160,7 @@ function stage(world: Node, screen: Node, n: number | null, mood: Mood = 'q', ta
   const sp = plate(PX, 'พลอย', n ? scoreBefore(n, 'PLOY') : 0, '#b03a72');
   world.add(h);
   if (n && tag) {
-    const tag = new Node({position: [900, 300], rotation: 6, children: [
+    const tag = new Node({position: [975, 222], rotation: 6, scale: 0.72, children: [
       new Rect({width: 210, height: 100, radius: 18, fill: '#141418', stroke: '#ffd41a', lineWidth: 6}),
       new Txt({text: `ข้อ ${n}/10`, fontFamily: FONT, fontWeight: 700, fontSize: 46, fill: '#ffd41a'})]});
     screen.add(tag);
@@ -179,8 +179,8 @@ function countdown(screen: Node, t0: number): {node: Node; run: ThreadGenerator}
     c.strokeStyle = urgent() ? '#ff3b3b' : '#ffd41a'; c.lineWidth = 20; c.lineCap = 'round';
     c.beginPath(); c.arc(0, 0, 104, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k())); c.stroke();
   });
-  const sub = new Txt({y: 186, text: 'คิดทันไหม? ⏳', fontFamily: FONT, fontWeight: 700, fontSize: 50, fill: '#ffffff', stroke: '#141418', lineWidth: 12, strokeFirst: true});
-  const node = new Node({position: [540, 830], scale: () => {
+  const sub = new Txt({y: -178, text: 'คิดทันไหม? ⏳', fontFamily: FONT, fontWeight: 700, fontSize: 50, fill: '#ffffff', stroke: '#141418', lineWidth: 12, strokeFirst: true});
+  const node = new Node({position: [540, 815], scale: () => {
     const v = sec(), fr = v > 0 && v < 5 ? v - Math.floor(v) : 1;
     return base() * (1 + (urgent() ? 0.3 : 0.2) * Math.exp(-fr * 7));
   }, children: [ring, txt, sub]});
