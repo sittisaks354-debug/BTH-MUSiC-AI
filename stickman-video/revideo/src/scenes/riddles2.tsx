@@ -95,7 +95,7 @@ function qCard(screen: Node, L: any, n: number, cdT: number): ThreadGenerator {
   return all(
     delay(Math.max(0, L.a - 0.3), node.scale(1, 0.3, easeOutBack)),
     ...words.map((w, i) => delay(L.a + i * step, w.scale(1, 0.22, easeOutBack))),
-    delay(cdT - 0.25, all(node.position([540, 440], 0.35, easeOutCubic), node.scale(0.82, 0.35, easeOutCubic))),
+    delay(cdT - 0.25, all(node.position([540, 395], 0.35, easeOutCubic), node.scale(0.7, 0.35, easeOutCubic))),
   );
 }
 /** ตราประทับ ✘ ผิด! / ✔ ถูก! กระแทกกลางจอ */
