@@ -103,6 +103,7 @@ export type EpisodeCfg = {
   name: string; timeline: any; title: string; ep: string;
   SCENES: Record<string, (c: Ctx) => ThreadGenerator>; SHOTCAM: Record<string, Key[]>;
   IMPACT?: Record<string, number[]>; SHOUT?: Record<string, number[]>; SHOT_BG: Record<string, string>;
+  NO_BUBBLE?: string[];                                   // ช็อตที่ไม่ต้องมีลูกโป่งคำพูด (ฉากวาดข้อความเอง)
   FG?: string[]; BOX?: string[]; BG_EXTRA?: string[];
   ONE_BUBBLE?: boolean;      // ลูกโป่งเก่าหายเมื่อประโยคถัดไปเริ่ม (ตอนยาว/บทสนทนาหลายประโยค)
 };
@@ -188,7 +189,7 @@ export function makeEpisode(cfg: EpisodeCfg) {
         world.add(content); shotScreen.add(screen);
         const tasks: ThreadGenerator[] = [...tasks0.splice(0), SCENES[S.name]({world: content, screen, S, tod}), camera(S), until(S.start + S.D)];
         for (const L of S.lines) {
-          if (!L.txt) continue;
+          if (!L.txt || (cfg.NO_BUBBLE ?? []).includes(S.name)) continue;
           const bb = bubble(L, BOX.includes(S.name) || L.tail === null, (SHOUT[S.name] ?? []).includes(S.lines.indexOf(L))); screen.add(bb);
           tasks.push(delay(Math.max(0, L.a - 0.12), bb.scale(1, 0.24, easeOutBack)));
           const nx = S.lines.slice(S.lines.indexOf(L) + 1).find(M => M.txt);
