@@ -1,4 +1,4 @@
-// ปัญหาเชาว์ ภาค 2 v2 (ไอคอนเฉลย, อีโมจิรีแอค, ขอบแดงนับถอยหลัง, ป้ายคะแนนเด้ง) — ต่อยอดจาก v2 (พลังสูง) — ตัวละคร/เกมโชว์เดิม + เอฟเฟกต์สไตล์ Remotion:
+// ปัญหาเชาว์ ภาค 2 v3 (สตูดิโอเกมโชว์ + คนดู + 60fps) ← v2 (ไอคอนเฉลย, อีโมจิรีแอค, ขอบแดงนับถอยหลัง, ป้ายคะแนนเด้ง) — ต่อยอดจาก v2 (พลังสูง) — ตัวละคร/เกมโชว์เดิม + เอฟเฟกต์สไตล์ Remotion:
 // แสงหมุนเวที, คำถามเด้งทีละคำ, นับถอยหลังเต้น, ตราประทับ ผิด/ถูก, การ์ดเฉลยพลิก, พลุกระดาษ
 // บท/เสียง: episodes/riddles3.py  ->  python3 make_revideo_episode.py riddles3 episodes/riddles3.py
 import {Layout, Node, Rect, Txt} from '@revideo/2d';
@@ -43,22 +43,78 @@ const scoreBefore = (n: number, who: string) => {
 // ---------------------------------------------------------------- เอฟเฟกต์ใหม่ (สไตล์ Remotion)
 type Mood = 'q' | 'a' | 'c';
 const MOOD: Record<Mood, [string, string]> = {
-  q: ['rgba(130,70,255,0.50)', 'rgba(30,10,80,0.40)'],     // ม่วง = ช่วงถาม/คิด
-  a: ['rgba(255,196,40,0.45)', 'rgba(110,50,0,0.32)'],     // ทอง = เฉลย
-  c: ['rgba(255,60,130,0.50)', 'rgba(80,0,40,0.40)'],      // ชมพูแดง = ชวนคอมเมนต์
+  q: ['rgba(130,70,255,0.28)', 'rgba(30,10,80,0.22)'],     // ม่วง = ช่วงถาม/คิด
+  a: ['rgba(255,196,40,0.26)', 'rgba(110,50,0,0.18)'],     // ทอง = เฉลย
+  c: ['rgba(255,60,130,0.28)', 'rgba(80,0,40,0.22)'],      // ชมพูแดง = ชวนคอมเมนต์
 };
 /** ไฟเวทีเกมโชว์: โทนสีตามอารมณ์ + ลำแสงหมุน + โบเก้ลอยขึ้น (อยู่หลังตัวละคร) */
 const rays = (m: Mood) => P(c => {
   const t = lt(), [c1, c2] = MOOD[m];
   const g = c.createRadialGradient(540, 760, 60, 540, 760, 1500);
   g.addColorStop(0, c1); g.addColorStop(1, c2); c.fillStyle = g; c.fillRect(-500, -500, 2100, 3000);
-  c.save(); c.translate(540, 760); c.rotate(t * 0.35); c.fillStyle = 'rgba(255,255,255,0.09)';
+  c.save(); c.translate(540, 760); c.rotate(t * 0.35); c.fillStyle = 'rgba(255,255,255,0.06)';
   for (let i = 0; i < 16; i++) { c.rotate((Math.PI * 2) / 16); c.beginPath(); c.moveTo(0, 0); c.lineTo(-140, -1900); c.lineTo(140, -1900); c.closePath(); c.fill(); }
   c.restore();
   c.fillStyle = 'rgba(255,255,255,0.13)';
   for (let i = 0; i < 16; i++) {
     const x = (i * 271) % 1080, y = 2100 - ((((i * 433) % 2100) + t * (50 + (i % 4) * 30)) % 2100);
     c.beginPath(); c.arc(x, y, 10 + (i % 5) * 8, 0, Math.PI * 2); c.fill();
+  }
+});
+/** v3: สตูดิโอเกมโชว์วาดเอง — ฉากหลังมืด, จอ LED ใหญ่ลาย "?", ขอบหลอดไฟวิ่ง, พื้นเงาสะท้อน (ทับรูปพื้นหลังเดิม) */
+const LED: Record<Mood, [string, string]> = {q: ['#2a1470', '#7a4dff'], a: ['#5a3500', '#ffb428'], c: ['#5a0828', '#ff3d7f']};
+const studio = (m: Mood) => P(c => {
+  const t = lt(), [d, hi] = LED[m];
+  const g = c.createLinearGradient(0, -400, 0, 2400); g.addColorStop(0, '#07060f'); g.addColorStop(0.55, '#141026'); g.addColorStop(1, '#05040a');
+  c.fillStyle = g; c.fillRect(-500, -500, 2100, 3000);
+  // จอ LED
+  const X0 = 90, Y0 = 250, W = 900, H = 780;
+  const lg = c.createLinearGradient(X0, Y0, X0 + W, Y0 + H); lg.addColorStop(0, d); lg.addColorStop(0.5, hi); lg.addColorStop(1, d);
+  c.fillStyle = lg; c.globalAlpha = 0.55; c.fillRect(X0, Y0, W, H); c.globalAlpha = 1;
+  c.fillStyle = 'rgba(255,255,255,0.10)'; c.font = '700 120px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    const k = (i * 4 + j + Math.floor(t * 2)) % 5; if (k === 0) continue;
+    c.fillText('?', X0 + 112 + i * 225, Y0 + 100 + j * 195 + Math.sin(t * 2 + i + j) * 8);
+  }
+  c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 2;                        // ลายพิกเซล LED
+  for (let x = X0; x <= X0 + W; x += 18) { c.beginPath(); c.moveTo(x, Y0); c.lineTo(x, Y0 + H); c.stroke(); }
+  for (let y = Y0; y <= Y0 + H; y += 18) { c.beginPath(); c.moveTo(X0, y); c.lineTo(X0 + W, y); c.stroke(); }
+  // หลอดไฟรอบจอ (วิ่งไล่)
+  c.lineWidth = 14; c.strokeStyle = '#2b2440'; c.strokeRect(X0 - 22, Y0 - 22, W + 44, H + 44);
+  const per = 2 * (W + 44) + 2 * (H + 44), step = 46;
+  for (let u = 0, k = 0; u < per; u += step, k++) {
+    let x: number, y: number, q = u;
+    if (q < W + 44) { x = X0 - 22 + q; y = Y0 - 22; } else if ((q -= W + 44) < H + 44) { x = X0 + W + 22; y = Y0 - 22 + q; }
+    else if ((q -= H + 44) < W + 44) { x = X0 + W + 22 - q; y = Y0 + H + 22; } else { q -= W + 44; x = X0 - 22; y = Y0 + H + 22 - q; }
+    const on = (k + Math.floor(t * 8)) % 3 === 0;
+    c.fillStyle = on ? '#fff3b0' : '#8a6a2a';
+    if (on) { c.shadowColor = '#ffd84d'; c.shadowBlur = 22; }
+    c.beginPath(); c.arc(x, y, on ? 10 : 8, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0;
+  }
+  // พื้นเวทีเงา
+  const fg = c.createLinearGradient(0, 1240, 0, 2000); fg.addColorStop(0, '#2a2140'); fg.addColorStop(1, '#0b0814');
+  c.fillStyle = fg; c.fillRect(-500, 1240, 2100, 1300);
+  c.strokeStyle = 'rgba(255,255,255,0.07)'; c.lineWidth = 3;
+  for (let i = -8; i <= 8; i++) { c.beginPath(); c.moveTo(540 + i * 40, 1240); c.lineTo(540 + i * 260, 2100); c.stroke(); }
+  const sp = c.createRadialGradient(540, 1700, 20, 540, 1700, 700); sp.addColorStop(0, 'rgba(255,255,255,0.16)'); sp.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = sp; c.fillRect(-160, 1240, 1400, 900);
+});
+/** v3: แถวคนดูเงาดำด้านหน้า โยกตามเพลง, cheer() = ยกมือเฮ */
+const audience = (cheer: () => number) => P(c => {
+  const t = lt();
+  for (let i = 0; i < 12; i++) {
+    const x = -40 + i * 102 + (i % 2) * 20, by = 1830 + (i % 3) * 22;
+    const bob = Math.sin(t * 2 * Math.PI * (132 / 60) / 2 + i) * 6 - cheer() * (12 + (i % 4) * 6);
+    c.fillStyle = '#05040b';
+    c.beginPath(); c.ellipse(x, by + 80 + bob * 0.3, 70, 90, 0, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(x, by + bob, 44, 0, Math.PI * 2); c.fill();
+    const up = cheer();
+    if (up > 0.02) {
+      c.strokeStyle = '#05040b'; c.lineWidth = 20; c.lineCap = 'round';
+      for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(x + sd * 40, by + 60); c.lineTo(x + sd * (55 + 10 * Math.sin(t * 12 + i)), by + 60 - 130 * up); c.stroke(); }
+    }
+    c.strokeStyle = 'rgba(160,140,255,0.35)'; c.lineWidth = 4;               // ไฟขอบ
+    c.beginPath(); c.arc(x, by + bob, 44, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
   }
 });
 /** พลุกระดาษระเบิดจากจุด (x,y) ที่เวลา t0 ของช็อต */
@@ -135,8 +191,9 @@ function* flashOn(screen: Node, a = 0.6): ThreadGenerator {
 }
 
 // ---------------------------------------------------------------- ฉากเกมโชว์
-type Set = {w: Stick; p: Stick; h: Stick; bz: Record<string, ReturnType<typeof createSignal<number>>>; sw: Txt; sp: Txt};
+type Set = {w: Stick; p: Stick; h: Stick; bz: Record<string, ReturnType<typeof createSignal<number>>>; sw: Txt; sp: Txt; cheer: ReturnType<typeof createSignal<number>>};
 function stage(world: Node, screen: Node, n: number | null, mood: Mood = 'q', tag = true): Set {
+  world.add(studio(mood));
   world.add(rays(mood));
   const w = mkWork(), p = mkPloy(), h = mkHost();
   const bzW = createSignal(0), bzP = createSignal(0);
@@ -148,6 +205,9 @@ function stage(world: Node, screen: Node, n: number | null, mood: Mood = 'q', ta
     }
     fs(c, new PB().rect(60, 1330, 520, 330), '#c9302c', 8);
     fs(c, new PB().rect(60, 1330, 520, 34), '#ffd41a', 6);
+    const pg = c.createLinearGradient(60, 1364, 580, 1660); pg.addColorStop(0, 'rgba(255,255,255,0.22)'); pg.addColorStop(0.35, 'rgba(255,255,255,0)'); pg.addColorStop(1, 'rgba(0,0,0,0.25)');
+    c.fillStyle = pg; c.fillRect(64, 1366, 512, 290);
+    c.fillStyle = 'rgba(255,255,255,0.85)'; c.font = '700 44px sans-serif'; c.textAlign = 'center'; c.fillText('★  QUIZ  ★', 320, 1620);
     for (const [x, k] of [[WX, bzW()], [PX, bzP()]] as const) {
       fs(c, new PB().rect(x - 46, 1300, 92, 34), '#3a3f50', 5);
       fs(c, new PB().m(x - 36, 1302).c(x - 36, 1250, x + 36, 1250, x + 36, 1302).z(), k > 0.5 ? '#ff3b3b' : '#9b1c1c', 5);
@@ -161,14 +221,17 @@ function stage(world: Node, screen: Node, n: number | null, mood: Mood = 'q', ta
   world.add([w, p, pod]);
   const sw = plate(WX, 'ต้น', n ? scoreBefore(n, 'WORK') : 0, '#2f7d3a');
   const sp = plate(PX, 'พลอย', n ? scoreBefore(n, 'PLOY') : 0, '#b03a72');
+  world.add(P(c => { c.fillStyle = 'rgba(0,0,0,0.35)'; c.beginPath(); c.ellipse(HX, 1655, 150, 26, 0, 0, Math.PI * 2); c.fill(); }));
   world.add(h);
+  const cheer = createSignal(0);
+  world.add(audience(() => cheer()));
   if (n && tag) {
     const tag = new Node({position: [975, 222], rotation: 6, scale: 0.72, children: [
       new Rect({width: 210, height: 100, radius: 18, fill: '#141418', stroke: '#ffd41a', lineWidth: 6}),
       new Txt({text: `ข้อ ${n}/10`, fontFamily: FONT, fontWeight: 700, fontSize: 46, fill: '#ffd41a'})]});
     screen.add(tag);
   }
-  return {w, p, h, bz: {WORK: bzW, PLOY: bzP}, sw, sp};
+  return {w, p, h, bz: {WORK: bzW, PLOY: bzP}, sw, sp, cheer};
 }
 /** ป้ายนับถอยหลังวงกลม: เต้นทุกวินาที, 2 วิสุดท้ายเป็นสีแดง, หมดเวลา = จอกะพริบ */
 function countdown(screen: Node, t0: number): {node: Node; run: ThreadGenerator} {
@@ -221,6 +284,7 @@ function* rHook({world, screen, S, tod}: Ctx): ThreadGenerator {
   screen.add(confetti(540, 760, L0.a + 0.3));
   yield* all(
     delay(L0.a + 0.2, flashOn(screen, 0.55)),
+    delay(L0.a + 0.2, chain(s.cheer(1, 0.2), waitFor(1.2), s.cheer(0, 0.4))),
     delay(L0.a + 0.2, all(pop(big), s.h.toPose('cheer', 0.25), loop(3, () => chain(big.scale(1.06, 0.2), big.scale(1, 0.2))))),
     delay(L1.a - 0.2, big.scale(0, 0.2)),
     delay(L1.a, all(s.w.toPose('proud', 0.25), say(s.w, 'grin'), s.bz.WORK(1, 0.1))),
@@ -271,6 +335,7 @@ const aScene = (n: number) => function* ({world, screen, S, tod}: Ctx): ThreadGe
   }
   const right = Object.values(R.res).some(v => v);
   tasks.push(delay(HL.a, stamp(screen, right)));
+  if (right) tasks.push(delay(HL.a + 0.1, chain(s.cheer(1, 0.2, easeOutBack), waitFor(1.6), s.cheer(0, 0.4))));
   tasks.push(delay(HL.a + 0.05, shake(world, 0.4, 16)));
   tasks.push(delay(HL.a + 0.65, flipCard(screen, R.ans, R.icon)));
   screen.add(confetti(540, 620, HL.a + 0.95));
@@ -280,13 +345,14 @@ const aScene = (n: number) => function* ({world, screen, S, tod}: Ctx): ThreadGe
 };
 function* rCliff({world, screen, S, tod}: Ctx): ThreadGenerator {
   tod(0);
-  const [L0, L1] = [0, 1].map(i => S.lines[i]);
+  const L0 = S.lines[0], LP = S.lines.length > 2 ? S.lines[1] : null, L1 = S.lines[S.lines.length - 1];
   const s = stage(world, screen, 10, 'c');
   screen.add(confetti(540, 820, L1.a + 0.6));
   const big = bigText('💬 พิมพ์คำตอบ\nในคอมเมนต์!', 84, '#ffffff', '#141418', 11, {position: [540, 820], scale: 0, rotation: -3});
   screen.add(big);
   yield* all(
     delay(Math.max(0, L0.a - 0.25), all(s.bz.WORK(1, 0.08), s.w.toPose('hold_up', 0.15, easeOutBack), say(s.w, 'angry'))),
+    LP ? delay(Math.max(0, LP.a - 0.2), all(s.bz.PLOY(1, 0.08), s.p.toPose('arms_crossed', 0.2), say(s.p, 'deadpan'), s.w.toPose('shock', 0.2, easeOutBack), say(s.w, 'shock'))) : waitFor(0),
     delay(L1.a, all(s.h.toPose('point', 0.25), say(s.h, 'grin'), s.w.toPose('facepalm', 0.3), say(s.w, 'deadpan'))),
     delay(L1.a + 0.6, all(pop(big), loop(4, () => chain(big.scale(1.06, 0.2), big.scale(1, 0.2))))),
   );
@@ -299,7 +365,7 @@ function* rOutro({world, tod}: Ctx): ThreadGenerator {
   const h = mkHost(); h.position([780, 1720]); h.scale([-1.05, 1.05]);
   const t1 = bigText('คุณตอบถูก\nกี่ข้อ?', 96, '#ffdc3c', '#141418', 10, {position: [540, 560], scale: 0});
   const t2 = bigText('พิมพ์คะแนน + แท็กเพื่อน!', 62, '#ffffff', '#141418', 9, {position: [540, 860], scale: 0});
-  const t3 = bigText('ต้น: 1 คะแนน (ครั้งแรก!) 🎉', 48, '#ff9b9b', '#141418', 8, {position: [540, 1000], scale: 0, rotation: -3});
+  const t3 = bigText('ได้เกิน 1 ข้อ = ชนะต้นแล้ว! 🎉', 48, '#ff9b9b', '#141418', 8, {position: [540, 1000], scale: 0, rotation: -3});
   world.add([rays('c'), dim, w, p, h, t1, t2, t3, confetti(540, 560, 0.15)]);
   yield* all(
     delay(0.1, pop(t1)), delay(0.8, pop(t2)), delay(1.6, pop(t3)),

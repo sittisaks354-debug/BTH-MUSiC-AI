@@ -21,7 +21,7 @@ sp = json.load(open(os.path.join(RV, "src", "timelines", name + ".json")))["spee
 OUTN = {"office": "office_rush_revideo_9x16.mp4"}.get(name, f"{name}_revideo_9x16.mp4")
 dst = os.path.join(HERE, "output", OUTN)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(RV, "out", name + ".mp4"), "-i", os.path.join(RV, "public", name + "_mix.wav"),
-                "-filter_complex", f"[0:v]noise=alls={3 if HQ else 5}:allf=t,setpts=PTS/{sp},fps=30[v];[1:a]atempo={sp},loudnorm=I=-15:TP=-1.5:LRA=9"
+                "-filter_complex", f"[0:v]noise=alls={3 if HQ else 5}:allf=t,setpts=PTS/{sp},fps={60 if HQ else 30}[v];[1:a]atempo={sp},loudnorm=I=-15:TP=-1.5:LRA=9"
                 + (",aresample=48000,pan=stereo|c0=c0|c1=c0[a]" if HQ else "[a]"),
                 "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow"]
                + (["-crf", "17", "-maxrate", "10M", "-bufsize", "20M", "-profile:v", "high", "-tune", "animation"] if HQ else ["-crf", "24", "-maxrate", "6M", "-bufsize", "12M"])
