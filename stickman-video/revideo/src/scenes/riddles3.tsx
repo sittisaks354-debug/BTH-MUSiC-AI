@@ -31,9 +31,9 @@ const RES: Record<number, {ans: string; icon?: string; res: Record<string, boole
   4: {ans: 'หัวล้าน', icon: '👨‍🦲', res: {WORK: false}},
   5: {ans: 'แผนที่', icon: '🗺️', res: {WORK: false, PLOY: true}},
   6: {ans: 'อายุ', icon: '🎂', res: {WORK: false}},
-  7: {ans: '1 วัน', icon: '📅', res: {WORK: false}},
+  7: {ans: '1 วัน', icon: '🥳', res: {WORK: false}},
   8: {ans: '5 นาที', icon: '⏱️', res: {WORK: true}},
-  9: {ans: 'ความมืด', icon: '🌑', res: {PLOY: true}},
+  9: {ans: 'ความมืด', icon: '🙈', res: {PLOY: true}},
 };
 const scoreBefore = (n: number, who: string) => {
   let s = 0; for (let i = 1; i < n; i++) if (RES[i]?.res[who]) s++; return s;
@@ -119,13 +119,13 @@ function* flipCard(screen: Node, ans: string, icon?: string): ThreadGenerator {
         new Txt({text: ans, fontFamily: FONT, fontWeight: 700, fontSize: ans.length > 10 ? 70 : 104, fill: '#141418', lineHeight: (ans.length > 10 ? 70 : 104) * 1.25}),
       ]})]});
   screen.add([back, front]);
-  const ic = icon ? new Txt({text: icon, fontFamily: FONT, fontSize: 150, position: [800, 470], rotation: 12, scale: 0}) : null;
+  const ic = icon ? new Txt({text: icon, fontFamily: FONT, fontSize: 190, position: [190, 600], rotation: -10, scale: 0}) : null;
   if (ic) screen.add(ic);
   yield* back.scale([1, 1], 0.14, easeOutCubic);
   yield* back.scale([0, 1], 0.13, easeInCubic);
   back.remove();
   yield* all(front.scale([1, 1], 0.28, easeOutBack), ic ? delay(0.12, ic.scale(1, 0.3, easeOutBack)) : waitFor(0));
-  if (ic) yield* all(loop(2, () => chain(front.scale(1.06, 0.18), front.scale(1, 0.18))), loop(2, () => chain(ic.rotation(-8, 0.18), ic.rotation(12, 0.18))));
+  if (ic) yield* all(loop(2, () => chain(front.scale(1.06, 0.18), front.scale(1, 0.18))), loop(2, () => chain(ic.rotation(6, 0.18), ic.rotation(-10, 0.18))));
   else yield* loop(2, () => chain(front.scale(1.06, 0.18), front.scale(1, 0.18)));
 }
 /** หน้าจอกะพริบขาวสั้นๆ */
@@ -189,8 +189,8 @@ function countdown(screen: Node, t0: number): {node: Node; run: ThreadGenerator}
   }, children: [ring, txt, sub]});
   const vig = P(c => {
     const v = sec(); if (v < 3 || v > 5.3) return;
-    const a = 0.55 * Math.exp(-(v - Math.floor(v)) * 4);
-    const g = c.createRadialGradient(540, 960, 420, 540, 960, 1150);
+    const a = 0.85 * (0.35 + 0.65 * Math.exp(-(v - Math.floor(v)) * 3));
+    const g = c.createRadialGradient(540, 960, 300, 540, 960, 1050);
     g.addColorStop(0, 'rgba(255,0,40,0)'); g.addColorStop(1, `rgba(255,0,40,${a})`);
     c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
   });
