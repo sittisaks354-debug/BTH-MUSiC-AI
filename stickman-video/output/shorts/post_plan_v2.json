@@ -1,5 +1,5 @@
 {
- "note": "v2 plan approved by user 15 Dec 22:xx ('แก้แผนงานใหม่เริ่มตั้งแต่วันนี้เลย' after the 3-4 posts/day proposal). Old post_plan.json items ep4_*/s4* still pending are listed in from_v1 (use their metadata from post_plan.json channels block). UPDATE 16 Dec: Buffer allows only 1 YouTube post per day on this plan -> YouTube items moved to one per day at 12:00 (18-25 Dec; YouTube reschedules err_ep1 24 Dec, err_salary 25 Dec). of_full FB/TT missed 16 Dec 12:00 -> moved to 20 Dec 22:00.",
+ "note": "v2 plan approved by user 15 Dec 22:xx ('แก้แผนงานใหม่เริ่มตั้งแต่วันนี้เลย' after the 3-4 posts/day proposal). Old post_plan.json items ep4_*/s4* still pending are listed in from_v1 (use their metadata from post_plan.json channels block). UPDATE 16 Dec: Buffer allows only 1 YouTube post per day on this plan -> YouTube items moved to one per day at 12:00 (18-25 Dec; YouTube reschedules err_ep1 24 Dec, err_salary 25 Dec). of_full FB/TT missed 16 Dec 12:00 -> moved to 20 Dec 22:00. UPDATE 16 Dec (user: 'ทำตามที่แนะนำเลย'): riddles3 v3 full -> FB/TT 19 Dec 12:00 (s_rd3 moved to 21 Dec 12:00); 10 riddle shorts r3q1-10 -> YouTube 1/day 12:00 26 Dec-4 Jan.",
  "already_scheduled": [
   "rd_fb/rd_tt 16 Dec 07:00",
   "plus all v1 items s2,s3,ep2,ep3"
@@ -272,7 +272,7 @@
    "channel": "facebook",
    "channelId": "6b1d1a235ead0a865da6cc6d",
    "asset": "6b2160b0ae3159147c6b940a",
-   "dueAt": "2026-12-19T12:00:00+07:00",
+   "dueAt": "2026-12-21T12:00:00+07:00",
    "text": "ห้องมืด มีเทียน ตะเกียง เตาแก๊ส ไม้ขีด 1 ก้าน... จุดอะไรก่อน? 🔥 ข้อละ 5 วินาที!\nตอบทันไหม? 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
    "metadata": {
     "facebook": {
@@ -285,7 +285,7 @@
    "channel": "tiktok",
    "channelId": "6b1d1a935ead0a865da6cf53",
    "asset": "6b2160b0ae3159147c6b940a",
-   "dueAt": "2026-12-19T12:00:00+07:00",
+   "dueAt": "2026-12-21T12:00:00+07:00",
    "text": "ห้องมืด มีไม้ขีด 1 ก้าน จุดอะไรก่อน? 🔥 #ปัญหาเชาว์ #เกมลับสมอง #fyp #foryou",
    "metadata": {
     "tiktok": {
@@ -374,6 +374,212 @@
     "youtube": {
      "type": "short",
      "title": "ไม่นอน 24 ชม. = สมองเหมือนเมาเหล้า?! #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3_full_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b22c4c786068fc8f83081b8",
+   "dueAt": "2026-12-19T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ภาค 2 มาแล้ว! 🧠⏱️ 10 ข้อใหม่ คิดได้ข้อละ 5 วินาที\nตอบได้เกิน 1 ข้อ = ฉลาดกว่าต้นแล้ว 😂 ข้อ 10 ไม่เฉลยนะ!\n\nตอบถูกกี่ข้อ? พิมพ์คะแนน + คำตอบข้อ 10 ในคอมเมนต์ แล้วแท็กเพื่อนมาแข่งกัน 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "r3_full_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b22c4c786068fc8f83081b8",
+   "dueAt": "2026-12-19T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ภาค 2 🧠 10 ข้อใหม่ ข้อละ 5 วิ ตอบได้กี่ข้อ? ข้อ 10 ไม่เฉลย ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q1_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4d686068fc8f83081cd",
+   "dueAt": "2026-12-26T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 1 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 1: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q2_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4d603301673a32ea490",
+   "dueAt": "2026-12-27T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 2 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 2: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q3_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4d703301673a32ea491",
+   "dueAt": "2026-12-28T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 3 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 3: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q4_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4d7e2e7b85fa9f2a6b4",
+   "dueAt": "2026-12-29T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 4 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 4: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q5_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4d7fec18a0efecc7323",
+   "dueAt": "2026-12-30T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 5 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 5: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q6_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4f884bbfdd0c1247af3",
+   "dueAt": "2026-12-31T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 6 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 6: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q7_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4f986068fc8f8308213",
+   "dueAt": "2027-01-01T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 7 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 7: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q8_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4f9d96aecbee06f7822",
+   "dueAt": "2027-01-02T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 8 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 8: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q9_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4f986068fc8f8308216",
+   "dueAt": "2027-01-03T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 9 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 9: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q10_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4fad96aecbee06f7823",
+   "dueAt": "2027-01-04T12:00:00+07:00",
+   "text": "ข้อนี้ไม่เฉลย! 💊 ยา 3 เม็ด กินทุก 30 นาที กินหมดในกี่นาที? พิมพ์คำตอบในคอมเมนต์ 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ข้อสุดท้าย ยากสุด! ไม่เฉลย ตอบในคอมเมนต์ 🧠 #shorts",
      "categoryId": "23",
      "madeForKids": false,
      "privacy": "public",
