@@ -390,9 +390,11 @@
    "text": "ปัญหาเชาว์ ภาค 2 มาแล้ว! 🧠⏱️ 10 ข้อใหม่ คิดได้ข้อละ 5 วินาที\nตอบได้เกิน 1 ข้อ = ฉลาดกว่าต้นแล้ว 😂 ข้อ 10 ไม่เฉลยนะ!\n\nตอบถูกกี่ข้อ? พิมพ์คะแนน + คำตอบข้อ 10 ในคอมเมนต์ แล้วแท็กเพื่อนมาแข่งกัน 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
    "metadata": {
     "facebook": {
-     "type": "reel"
+     "type": "reel",
+     "firstComment": "เฉลยข้อ 10: 60 นาที 💊 (กินเม็ดแรกทันที แล้วนาทีที่ 30 กับ 60) ใครตอบถูกบ้าง? 👇"
     }
-   }
+   },
+   "firstComment_fallback": "If Buffer refuses firstComment (paid feature), create the post without it and tell the user to comment the answer by hand."
   },
   {
    "id": "r3_full_tt",
