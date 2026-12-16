@@ -1,5 +1,5 @@
 {
- "note": "v2 plan approved by user 15 Dec 22:xx ('แก้แผนงานใหม่เริ่มตั้งแต่วันนี้เลย' after the 3-4 posts/day proposal). Old post_plan.json items ep4_*/s4* still pending are listed in from_v1 (use their metadata from post_plan.json channels block).",
+ "note": "v2 plan approved by user 15 Dec 22:xx ('แก้แผนงานใหม่เริ่มตั้งแต่วันนี้เลย' after the 3-4 posts/day proposal). Old post_plan.json items ep4_*/s4* still pending are listed in from_v1 (use their metadata from post_plan.json channels block). UPDATE 16 Dec: Buffer allows only 1 YouTube post per day on this plan -> YouTube items moved to one per day at 12:00 (18-25 Dec). of_full FB/TT missed 16 Dec 12:00 -> moved to 20 Dec 22:00.",
  "already_scheduled": [
   "rd_fb/rd_tt 16 Dec 07:00",
   "plus all v1 items s2,s3,ep2,ep3"
@@ -10,7 +10,7 @@
    "channel": "facebook",
    "channelId": "6b1d1a235ead0a865da6cc6d",
    "asset": "6b215fb90dd2838363497a7d",
-   "dueAt": "2026-12-16T12:00:00+07:00",
+   "dueAt": "2026-12-20T22:00:00+07:00",
    "text": "คนแบบนี้... มีทุกออฟฟิศ! 😂\nสายอุ่นปลาร้า, สาย \"รับทราบครับ\", สายหูทิพย์ได้ยินเสียงขนม, หัวหน้าสาย \"ไม่รีบนะ\", สายแอร์ 18 องศา...\nแล้วคนสุดท้าย... ที่ไม่มีใครรู้ว่าอยู่แผนกไหน 👻 ดูให้จบ!\n\nออฟฟิศคุณมีแบบไหนบ้าง? แท็กเพื่อนที่เป็นแบบนี้มาเลย 👇\n\n#มนุษย์เงินเดือน #ชีวิตออฟฟิศ #คนทำงาน #ตลก #การ์ตูน #สติกแมน",
    "metadata": {
     "facebook": {
@@ -23,7 +23,7 @@
    "channel": "tiktok",
    "channelId": "6b1d1a935ead0a865da6cf53",
    "asset": "6b215fb90dd2838363497a7d",
-   "dueAt": "2026-12-16T12:00:00+07:00",
+   "dueAt": "2026-12-20T22:00:00+07:00",
    "text": "คนแบบนี้มีทุกออฟฟิศ! 😂 ออฟฟิศคุณมีแบบไหน? แท็กเพื่อนเลย 👇 #มนุษย์เงินเดือน #ชีวิตออฟฟิศ #ตลก #การ์ตูน #fyp #foryou",
    "metadata": {
     "tiktok": {
@@ -36,7 +36,7 @@
    "channel": "youtube",
    "channelId": "6b1d1a385ead0a865da6cd02",
    "asset": "6b2153c91ccb3bb782a3a266",
-   "dueAt": "2026-12-16T22:00:00+07:00",
+   "dueAt": "2026-12-18T12:00:00+07:00",
    "text": "ปัญหาเชาว์ 10 ข้อ คิดได้ข้อละ 5 วินาที! 🧠⏱️ ข้อ 10 ยากสุด ไม่เฉลยในคลิป\nตอบถูกกี่ข้อ? พิมพ์คะแนน + คำตอบข้อ 10 ในคอมเมนต์ 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
    "metadata": {
     "youtube": {
@@ -132,7 +132,7 @@
    "channel": "youtube",
    "channelId": "6b1d1a385ead0a865da6cd02",
    "asset": "6b215fb90dd2838363497a7d",
-   "dueAt": "2026-12-17T22:00:00+07:00",
+   "dueAt": "2026-12-19T12:00:00+07:00",
    "text": "คนแบบนี้... มีทุกออฟฟิศ! 😂 สายอุ่นปลาร้า หัวหน้าสาย \"ไม่รีบนะ\" สายแอร์ 18 องศา... แล้วคนสุดท้ายคือใคร? 👻\nออฟฟิศคุณมีแบบไหน? คอมเมนต์เลย 👇\n\n#มนุษย์เงินเดือน #ชีวิตออฟฟิศ #การ์ตูนตลก #shorts",
    "metadata": {
     "youtube": {
@@ -202,7 +202,7 @@
    "channel": "youtube",
    "channelId": "6b1d1a385ead0a865da6cd02",
    "asset": "6b215fc9b672a6793516050f",
-   "dueAt": "2026-12-18T12:00:00+07:00",
+   "dueAt": "2026-12-20T12:00:00+07:00",
    "text": "ไม่นอน 3 วัน ร่างกายจะเป็นยังไง? 😵 24 ชม. = สมองเหมือนเมาเหล้า, อดนอนแล้วหิวของหวาน + วิธีนอนให้ดีขึ้น ✅\n(เพื่อความรู้ ไม่ใช่คำแนะนำทางการแพทย์)\n\n#การนอน #สุขภาพ #ความรู้ #shorts",
    "metadata": {
     "youtube": {
@@ -350,7 +350,7 @@
    "channel": "youtube",
    "channelId": "6b1d1a385ead0a865da6cd02",
    "asset": "6b215fce20664b3477363c10",
-   "dueAt": "2026-12-20T12:00:00+07:00",
+   "dueAt": "2026-12-22T12:00:00+07:00",
    "text": "คนแบบนี้มีทุกออฟฟิศ! สายอุ่นปลาร้า สาย \"รับทราบครับ\" สายหูทิพย์ได้ยินเสียงขนม 😂 #มนุษย์เงินเดือน #ชีวิตออฟฟิศ #shorts",
    "metadata": {
     "youtube": {
@@ -368,7 +368,7 @@
    "channel": "youtube",
    "channelId": "6b1d1a385ead0a865da6cd02",
    "asset": "6b216026472179448a1e8940",
-   "dueAt": "2026-12-20T22:00:00+07:00",
+   "dueAt": "2026-12-23T12:00:00+07:00",
    "text": "ไม่นอน 24 ชม. สมองเหมือนคนเมาเหล้า?! 🍺🧠 #การนอน #สุขภาพ #ความรู้ #shorts",
    "metadata": {
     "youtube": {
@@ -403,7 +403,7 @@
    "id": "ep4_yt",
    "channel": "youtube",
    "asset": "6b1fc96460025f47440db379",
-   "dueAt": "2026-12-19T12:00:00+07:00",
+   "dueAt": "2026-12-21T12:00:00+07:00",
    "title": "ออฟฟิศผีสิง EP.4 | ทำงานสองกะ... คนกลางวัน ผีกลางคืน 👻",
    "text": "หัวหน้าให้ทำสองกะ กลางวันฝ่ายคน กลางคืนฝ่ายผี 👻 ง่วงจนต้องให้พี่ศรีเข้าประชุมออนไลน์แทน \"ฟิลเตอร์วันจันทร์ครับ\" 😂 แล้วขอลาออกจากฝ่ายผี... ต้องแจ้งล่วงหน้ากี่ปี?\nดูให้จบ ตอนท้ายหักมุม!\n\n#ออฟฟิศผีสิง #เรื่องผี #มนุษย์เงินเดือน #การ์ตูนตลก #shorts",
    "channelId": "6b1d1a385ead0a865da6cd02"
