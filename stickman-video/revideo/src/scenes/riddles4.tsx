@@ -140,7 +140,7 @@ function qCard(screen: Node, L: any, n: number, cdT: number): ThreadGenerator {
         stroke: '#141418', lineWidth: 14, strokeFirst: true, lineHeight: size * 1.32, scale: 0});
       words.push(t); return t;
     })}));
-  const head = new Txt({text: n === 10 ? 'ข้อ 10/10 · ยากสุด!' : `ข้อ ${n}/10`, fontFamily: FONT, fontWeight: 700, fontSize: 46,
+  const head = new Txt({text: n === 10 ? 'ข้อ 10/10 · ข้อตัดสิน!' : `ข้อ ${n}/10`, fontFamily: FONT, fontWeight: 700, fontSize: 46,
     fill: n === 10 ? '#ff6b8a' : '#ffd41a'});
   const card = new Rect({layout: true, direction: 'column', alignItems: 'center', gap: 4, padding: [26, 46, 34, 46], radius: 44,
     fill: 'rgba(18,12,40,0.78)', stroke: '#ffd41a', lineWidth: 6, shadowColor: 'rgba(0,0,0,0.4)', shadowOffset: [0, 14],
