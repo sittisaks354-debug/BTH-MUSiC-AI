@@ -1,5 +1,5 @@
 {
- "note": "v2 plan approved by user 15 Dec 22:xx ('แก้แผนงานใหม่เริ่มตั้งแต่วันนี้เลย' after the 3-4 posts/day proposal). Old post_plan.json items ep4_*/s4* still pending are listed in from_v1 (use their metadata from post_plan.json channels block). UPDATE 16 Dec: Buffer allows only 1 YouTube post per day on this plan -> YouTube items moved to one per day at 12:00 (18-25 Dec). of_full FB/TT missed 16 Dec 12:00 -> moved to 20 Dec 22:00.",
+ "note": "v2 plan approved by user 15 Dec 22:xx ('แก้แผนงานใหม่เริ่มตั้งแต่วันนี้เลย' after the 3-4 posts/day proposal). Old post_plan.json items ep4_*/s4* still pending are listed in from_v1 (use their metadata from post_plan.json channels block). UPDATE 16 Dec: Buffer allows only 1 YouTube post per day on this plan -> YouTube items moved to one per day at 12:00 (18-25 Dec; YouTube reschedules err_ep1 24 Dec, err_salary 25 Dec). of_full FB/TT missed 16 Dec 12:00 -> moved to 20 Dec 22:00.",
  "already_scheduled": [
   "rd_fb/rd_tt 16 Dec 07:00",
   "plus all v1 items s2,s3,ep2,ep3"
@@ -445,12 +445,12 @@
   {
    "id": "err_ep1_yt",
    "post_id": "6b1e6ee82efac0defc0c6e36",
-   "dueAt": "2026-12-18T22:00:00+07:00"
+   "dueAt": "2026-12-24T12:00:00+07:00"
   },
   {
    "id": "err_salary_yt",
    "post_id": "6b1d2620e4127730e1565cd8",
-   "dueAt": "2026-12-19T22:00:00+07:00"
+   "dueAt": "2026-12-25T12:00:00+07:00"
   },
   {
    "id": "err_mic_fb",
