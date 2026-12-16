@@ -1,4 +1,4 @@
-// ปัญหาเชาว์ 10 ข้อ v2 (พลังสูง) — ตัวละคร/เกมโชว์เดิม + เอฟเฟกต์สไตล์ Remotion:
+// ปัญหาเชาว์ ภาค 2 v2 (ไอคอนเฉลย, อีโมจิรีแอค, ขอบแดงนับถอยหลัง, ป้ายคะแนนเด้ง) — ต่อยอดจาก v2 (พลังสูง) — ตัวละคร/เกมโชว์เดิม + เอฟเฟกต์สไตล์ Remotion:
 // แสงหมุนเวที, คำถามเด้งทีละคำ, นับถอยหลังเต้น, ตราประทับ ผิด/ถูก, การ์ดเฉลยพลิก, พลุกระดาษ
 // บท/เสียง: episodes/riddles3.py  ->  python3 make_revideo_episode.py riddles3 episodes/riddles3.py
 import {Layout, Node, Rect, Txt} from '@revideo/2d';
@@ -24,16 +24,16 @@ const run = (f: () => void) => (function* () { f(); })();
 const pop = (n: Node, s = 1, d = 0.35) => n.scale(s, d, easeOutBack);
 
 // ---------------------------------------------------------------- คะแนน (ต้นได้คะแนนแรกข้อ 8)
-const RES: Record<number, {ans: string; res: Record<string, boolean>}> = {
-  1: {ans: 'โต๊ะ', res: {WORK: false}},
-  2: {ans: 'ดินสอ', res: {WORK: false}},
-  3: {ans: 'ไม่มีควัน!', res: {PLOY: false}},
-  4: {ans: 'หัวล้าน', res: {WORK: false}},
-  5: {ans: 'แผนที่', res: {WORK: false, PLOY: true}},
-  6: {ans: 'อายุ', res: {WORK: false}},
-  7: {ans: '1 วัน', res: {WORK: false}},
-  8: {ans: '5 นาที', res: {WORK: true}},
-  9: {ans: 'ความมืด', res: {PLOY: true}},
+const RES: Record<number, {ans: string; icon?: string; res: Record<string, boolean>}> = {
+  1: {ans: 'โต๊ะ', icon: '🪑', res: {WORK: false}},
+  2: {ans: 'ดินสอ', icon: '✏️', res: {WORK: false}},
+  3: {ans: 'ไม่มีควัน!', icon: '🚆', res: {PLOY: false}},
+  4: {ans: 'หัวล้าน', icon: '👨‍🦲', res: {WORK: false}},
+  5: {ans: 'แผนที่', icon: '🗺️', res: {WORK: false, PLOY: true}},
+  6: {ans: 'อายุ', icon: '🎂', res: {WORK: false}},
+  7: {ans: '1 วัน', icon: '📅', res: {WORK: false}},
+  8: {ans: '5 นาที', icon: '⏱️', res: {WORK: true}},
+  9: {ans: 'ความมืด', icon: '🌑', res: {PLOY: true}},
 };
 const scoreBefore = (n: number, who: string) => {
   let s = 0; for (let i = 1; i < n; i++) if (RES[i]?.res[who]) s++; return s;
@@ -109,7 +109,7 @@ function* stamp(screen: Node, ok: boolean): ThreadGenerator {
   n.remove();
 }
 /** การ์ดเฉลยพลิก: ด้านหลัง "?" สีม่วง -> พลิกเป็นคำตอบสีทอง */
-function* flipCard(screen: Node, ans: string): ThreadGenerator {
+function* flipCard(screen: Node, ans: string, icon?: string): ThreadGenerator {
   const back = new Rect({position: [540, 620], width: 560, height: 300, radius: 40, fill: '#5b3fd6', stroke: INK, lineWidth: 9, scale: [0, 1],
     children: [new Txt({text: '?', fontFamily: FONT, fontWeight: 700, fontSize: 200, fill: '#ffffff'})]});
   const front = new Node({position: [540, 620], scale: [0, 1], children: [
@@ -119,11 +119,14 @@ function* flipCard(screen: Node, ans: string): ThreadGenerator {
         new Txt({text: ans, fontFamily: FONT, fontWeight: 700, fontSize: ans.length > 10 ? 70 : 104, fill: '#141418', lineHeight: (ans.length > 10 ? 70 : 104) * 1.25}),
       ]})]});
   screen.add([back, front]);
+  const ic = icon ? new Txt({text: icon, fontFamily: FONT, fontSize: 150, position: [800, 470], rotation: 12, scale: 0}) : null;
+  if (ic) screen.add(ic);
   yield* back.scale([1, 1], 0.14, easeOutCubic);
   yield* back.scale([0, 1], 0.13, easeInCubic);
   back.remove();
-  yield* front.scale([1, 1], 0.28, easeOutBack);
-  yield* loop(2, () => chain(front.scale(1.06, 0.18), front.scale(1, 0.18)));
+  yield* all(front.scale([1, 1], 0.28, easeOutBack), ic ? delay(0.12, ic.scale(1, 0.3, easeOutBack)) : waitFor(0));
+  if (ic) yield* all(loop(2, () => chain(front.scale(1.06, 0.18), front.scale(1, 0.18))), loop(2, () => chain(ic.rotation(-8, 0.18), ic.rotation(12, 0.18))));
+  else yield* loop(2, () => chain(front.scale(1.06, 0.18), front.scale(1, 0.18)));
 }
 /** หน้าจอกะพริบขาวสั้นๆ */
 function* flashOn(screen: Node, a = 0.6): ThreadGenerator {
@@ -184,6 +187,14 @@ function countdown(screen: Node, t0: number): {node: Node; run: ThreadGenerator}
     const v = sec(), fr = v > 0 && v < 5 ? v - Math.floor(v) : 1;
     return base() * (1 + (urgent() ? 0.3 : 0.2) * Math.exp(-fr * 7));
   }, children: [ring, txt, sub]});
+  const vig = P(c => {
+    const v = sec(); if (v < 3 || v > 5.3) return;
+    const a = 0.55 * Math.exp(-(v - Math.floor(v)) * 4);
+    const g = c.createRadialGradient(540, 960, 420, 540, 960, 1150);
+    g.addColorStop(0, 'rgba(255,0,40,0)'); g.addColorStop(1, `rgba(255,0,40,${a})`);
+    c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
+  });
+  screen.add(vig);
   screen.add(node);
   const total = 5 * SPEED_TICK;
   const runner = (function* (): ThreadGenerator {
@@ -252,12 +263,16 @@ const aScene = (n: number) => function* ({world, screen, S, tod}: Ctx): ThreadGe
     world.add(mark);
     tasks.push(delay(HL.a, all(pop(mark), say(st, ok ? 'happy' : 'shock'), st.toPose(ok ? 'cheer' : 'shock', 0.2, easeOutBack), s.bz[spk](0, 0.2))));
     if (ok) tasks.push(delay(HL.a + 0.3, run(() => { const t = spk === 'WORK' ? s.sw : s.sp; t.text(`${spk === 'WORK' ? 'ต้น' : 'พลอย'}  ${scoreBefore(n, spk) + 1}`); })));
+    if (ok) { const pl = (spk === 'WORK' ? s.sw : s.sp).parent() as Node; tasks.push(delay(HL.a + 0.3, chain(pl.scale(1.35, 0.15, easeOutBack), pl.scale(1, 0.25)))); }
+    const re = new Txt({text: ok ? '⭐' : '💦', fontFamily: FONT, fontSize: 90, position: [x + 105, 1060], scale: 0});
+    world.add(re);
+    tasks.push(delay(HL.a + 0.15, all(re.scale(1, 0.25, easeOutBack), re.position.y(985, 1.4, easeOutCubic), delay(1.0, re.scale(0, 0.3)))));
     if (!ok && spk === 'WORK') tasks.push(delay(HL.a + 0.2, shake(st, 0.5, 10)));
   }
   const right = Object.values(R.res).some(v => v);
   tasks.push(delay(HL.a, stamp(screen, right)));
   tasks.push(delay(HL.a + 0.05, shake(world, 0.4, 16)));
-  tasks.push(delay(HL.a + 0.65, flipCard(screen, R.ans)));
+  tasks.push(delay(HL.a + 0.65, flipCard(screen, R.ans, R.icon)));
   screen.add(confetti(540, 620, HL.a + 0.95));
   if (R.res.WORK) { screen.add(confetti(WX, 900, HL.a + 0.2)); screen.add(confetti(PX, 700, HL.a + 0.5)); tasks.push(delay(HL.a + 0.1, flashOn(screen, 0.5))); }
   tasks.push(delay(HL.a, all(s.h.toPose(Object.values(R.res).some(v => v) ? 'cheer' : 'point', 0.25), say(s.h, 'grin'))));
