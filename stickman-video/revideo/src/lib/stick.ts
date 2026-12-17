@@ -217,6 +217,34 @@ export function face(ctx: CanvasRenderingContext2D, expr: string, talk: number, 
     for (const p of [L, R]) { fs(ctx, new PB().arc(p[0], p[1] - 4, 17).z(), C.white, 5); dot(ctx, p[0] + 2, p[1] - 2, 5, 6); }
     line(ctx, [[L[0] - 14, L[1] - 40], [L[0] + 10, L[1] - 46]]); line(ctx, [[R[0] - 10, R[1] - 46], [R[0] + 14, R[1] - 40]]);
   }
+  if (expr === 'rage') {                     // โมโหสุดขีด: ตาโปนเส้นเลือดแดง + ปากอ้าฟันแหลม + สัญลักษณ์เส้นเลือดปูด
+    for (const p of [L, R]) {
+      fs(ctx, new PB().arc(p[0], p[1] - 6, 27).z(), C.white, 6);
+      for (let k = 0; k < 6; k++) {
+        const a = k * 1.05 + 0.3, r0 = 26, r1 = 12;
+        line(ctx, [[p[0] + Math.cos(a) * r0, p[1] - 6 + Math.sin(a) * r0], [p[0] + Math.cos(a + 0.25) * r1, p[1] - 6 + Math.sin(a + 0.25) * r1]], 2.5, '#e0403c');
+      }
+      dot(ctx, p[0] + 2, p[1] - 6, 6, 6);
+    }
+    line(ctx, [[L[0] - 26, L[1] - 50], [L[0] + 16, L[1] - 30]], 11); line(ctx, [[R[0] + 26, R[1] - 50], [R[0] - 16, R[1] - 30]], 11);
+    const mx = 16, my = 44, sh = 1 + 0.15 * clamp(talk);
+    ctx.save(); ctx.translate(mx, my); ctx.scale(1, sh);
+    const mouth = new PB().m(-46, -16).c(-20, -24, 24, -24, 50, -16).c(56, 10, 30, 40, 2, 40).c(-28, 40, -54, 12, -46, -16).z();
+    fs(ctx, mouth, C.mouth, 6);
+    ctx.beginPath(); ctx.ellipse(2, 26, 22, 10, 0, 0, Math.PI * 2); ctx.fillStyle = C.tongue; ctx.fill();
+    const teeth = (y: number, dir: number) => {
+      const p = new PB().m(-40, y);
+      for (let i = 0; i < 7; i++) { const x = -40 + i * 13; p.l(x + 6.5, y + dir * 13).l(x + 13, y); }
+      fs(ctx, p.z(), C.white, 3);
+    };
+    teeth(-16, 1); teeth(34, -1);
+    ctx.restore();
+    ctx.save(); ctx.translate(58, -58); ctx.rotate(0.3);
+    for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]] as const)
+      line(ctx, [[sx * 6, sy * 18], [sx * 6, sy * 6], [sx * 18, sy * 6]], 5, '#e0403c');
+    ctx.restore();
+    return;
+  }
   if (expr === 'happy') for (const p of [L, R]) line(ctx, [[p[0] - 12, p[1] + 4], [p[0], p[1] - 9], [p[0] + 12, p[1] + 4]], 7);
   if (expr === 'calm') for (const p of [L, R]) line(ctx, [[p[0] - 12, p[1] - 2], [p[0], p[1] + 6], [p[0] + 12, p[1] - 2]], 6);
   if (expr === 'dizzy') for (const p of [L, R]) {
