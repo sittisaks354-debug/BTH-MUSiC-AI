@@ -1,13 +1,13 @@
 // คลิปสั้นแนว "คู่หูคุยกันบนม้านั่ง" (มุกเล่นคำ เออ จริงด้วย): พื้นขาว ลายเส้นเรียบ ตัดช็อตเร็ว ซูมหน้าคนพูด หน้าโมโหสุดขีด
 // แต่ละช็อต = 1 ประโยค; CUTS[i] กำหนดมุมกล้อง/สีหน้า/ท่า ของช็อตนั้น
 import {Layout, Node, Rect, Txt, makeScene2D} from '@revideo/2d';
-import {ThreadGenerator, all, createSignal, easeOutBack, useTime} from '@revideo/core';
+import {ThreadGenerator, all, createSignal, delay, easeOutBack, useTime} from '@revideo/core';
 import {INK, PB, T, fs, line} from './ink';
 import {FONT, P, Shot} from './engine';
 import {Pose, Stick} from './stick';
 
 export type Cam = 'W' | 'T' | 'P' | 'TT' | 'PP';            // W = สองคน, T/P = ซูมหน้า, TT/PP = ซูมแน่น (โมโห)
-export type Cut = {cam: Cam; t?: string; p?: string; tp?: string; pp?: string; shake?: number; fx?: string};
+export type Cut = {cam: Cam; t?: string; p?: string; tp?: string; pp?: string; shake?: number; fx?: string; tag?: string; pExit?: boolean};
 
 const SIT: Pose = {la: [30, 40], ra: [-20, -30], ll: [90, -90], rl: [84, -84]};
 export const DUO_POSES: Record<string, Pose> = {
@@ -55,7 +55,8 @@ export function makeDuo(name: string, tl: any, CUTS: Cut[], opts: {tShirt?: stri
     const z = createSignal(1), cx = createSignal(540), cy = createSignal(1150), sx = createSignal(0), sy = createSignal(0);
     const ton = new Stick({who: 'work', shirt: opts.tShirt, position: [TX, FY], scale: [1, 1], talkFn: talk('WORK')});
     const ploy = new Stick({who: 'work', shirt: opts.pShirt ?? '#f28bb3', hair: 'long', position: [PX, FY], scale: [-1, 1], talkFn: talk('PLOY')});
-    ton.setPose(SIT); ploy.setPose(SIT); ton.rotation(1.5); ploy.rotation(1.5);   // เอียงนิดเดียว = ปิดเงาพื้นของท่ายืน ton.bob(0.4); ploy.bob(0.4);
+    ton.setPose(SIT); ploy.setPose(SIT); ton.bob(0.4); ploy.bob(0.4);
+    ton.rotation(1.5); ploy.rotation(1.5);                  // เอียงนิดเดียว = ปิดเงาพื้นของท่ายืน
     const world = new Node({children: [P(scenery), ton, ploy]});
     view.add(new Node({position: () => [-540 + sx(), -960 + sy()], children: [
       new Node({position: [540, 960], scale: z, children: [new Node({position: () => [-cx(), -cy()], children: [world]})]}),
@@ -63,6 +64,9 @@ export function makeDuo(name: string, tl: any, CUTS: Cut[], opts: {tShirt?: stri
     const sub = new Layout({layout: true, direction: 'column', alignItems: 'center', position: [0, 470], width: 1000});
     view.add(sub);
     const fx = new Node({}); view.add(fx);
+    const tagTxt = new Txt({text: '', fontFamily: FONT, fontWeight: 700, fontSize: 50, fill: '#141418'});
+    const tag = new Rect({layout: true, padding: [14, 34], radius: 40, fill: '#ffd41a', stroke: '#141418', lineWidth: 6, position: [0, -800], scale: 0, children: [tagTxt]});
+    view.add(tag); let tagNow = '';
     view.add(new Rect({x: () => -540 + (1080 * T()) / TOTAL / 2, y: -954, width: () => (1080 * T()) / TOTAL, height: 12, fill: '#ffd41a'}));
 
     let done = false;
@@ -85,6 +89,14 @@ export function makeDuo(name: string, tl: any, CUTS: Cut[], opts: {tShirt?: stri
           stroke: '#141418', lineWidth: 18, strokeFirst: true, lineHeight: 96}));
         sub.scale(0.85);
         const tasks: ThreadGenerator[] = [sub.scale(1, 0.12, easeOutBack), z(zz * 1.04, S.D)];
+        if ((C.tag ?? '') !== tagNow) {                         // ป้ายหัวข้อ (เปลี่ยนเรื่อง = เด้งใหม่)
+          tagNow = C.tag ?? ''; tagTxt.text(tagNow); tag.scale(0);
+          if (tagNow) tasks.push(tag.scale(1, 0.25, easeOutBack));
+        }
+        if (C.pExit) {                                          // พลอยลุกเดินหนีออกจากจอ
+          ploy.rotation(0); ploy.setPose('stand'); ploy.y(FY - 88);
+          tasks.push(delay(Math.max(0, (S.lines[0]?.b ?? 0) - 0.2), ploy.position.x(1500, 0.7)));
+        }
         if (C.shake) tasks.push(shake(C.shake, Math.min(S.D, 0.9)));
         if (C.fx) {
           const t = new Txt({text: C.fx, fontFamily: FONT, fontWeight: 700, fontSize: 150, fill: '#e0403c', stroke: '#141418', lineWidth: 16,
