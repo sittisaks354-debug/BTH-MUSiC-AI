@@ -588,6 +588,294 @@
      "isAiGenerated": true
     }
    }
+  },
+  {
+   "id": "r4_full_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238bf1a1932889a0355c86",
+   "dueAt": "2026-12-21T22:00:00+07:00",
+   "text": "ปัญหาเชาว์ ภาค 3: ต้น vs พลอย แซวกันเดือด! 🔥 ใครแพ้ เลี้ยงหมูกระทะ 🥓\n10 ข้อใหม่ ข้อละ 5 วินาที จบเสมอ 2:2 ข้อ 10 คุณตัดสิน!\n\nตอบถูกกี่ข้อ? พิมพ์คะแนน + คำตอบข้อ 10 ในคอมเมนต์ แล้วแท็กเพื่อนมาแข่งกัน 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel",
+     "firstComment": "เฉลยข้อ 10: 11 วินาที ⏰ (ตี 6 ครั้งมี 5 ช่วง ช่วงละ 1 วิ → ตี 12 ครั้งมี 11 ช่วง) ใครตอบถูกบ้าง? 👇"
+    }
+   },
+   "firstComment_fallback": "If Buffer refuses firstComment (paid feature), create the post without it and tell the user to comment the answer by hand."
+  },
+  {
+   "id": "r4_full_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238bf1a1932889a0355c86",
+   "dueAt": "2026-12-21T22:00:00+07:00",
+   "text": "ปัญหาเชาว์ ภาค 3 ต้น vs พลอย แซวกันเดือด 🔥 แพ้เลี้ยงหมูกระทะ! เสมอ 2:2 ข้อ 10 คุณตัดสิน ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q3_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238bf20b879de6f1804da8",
+   "dueAt": "2026-12-22T12:00:00+07:00",
+   "text": "แอปเปิ้ล 3 ลูก หยิบไป 2 คุณมีกี่ลูก? 🍎 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q3_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238bf20b879de6f1804da8",
+   "dueAt": "2026-12-22T12:00:00+07:00",
+   "text": "แอปเปิ้ล 3 ลูก หยิบไป 2 คุณมีกี่ลูก? 🍎 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q8_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238c1c161fdbf878362e0e",
+   "dueAt": "2026-12-22T22:00:00+07:00",
+   "text": "เช้า 4 ขา กลางวัน 2 ขา เย็น 3 ขา คืออะไร? 🚶 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q8_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238c1c161fdbf878362e0e",
+   "dueAt": "2026-12-22T22:00:00+07:00",
+   "text": "เช้า 4 ขา กลางวัน 2 ขา เย็น 3 ขา คืออะไร? 🚶 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q1_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238bf1a4a1a0822c6863a9",
+   "dueAt": "2026-12-23T12:00:00+07:00",
+   "text": "มีตา แต่มองไม่เห็น คืออะไร? 👀 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q1_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238bf1a4a1a0822c6863a9",
+   "dueAt": "2026-12-23T12:00:00+07:00",
+   "text": "มีตา แต่มองไม่เห็น คืออะไร? 👀 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q5_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238bf333370e5eb9cddd21",
+   "dueAt": "2026-12-23T22:00:00+07:00",
+   "text": "ทำยังไง ไข่ตกพื้นคอนกรีตแล้วไม่แตก? 🥚 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q5_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238bf333370e5eb9cddd21",
+   "dueAt": "2026-12-23T22:00:00+07:00",
+   "text": "ทำยังไง ไข่ตกพื้นคอนกรีตแล้วไม่แตก? 🥚 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q2_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238bf23cbe995058305d76",
+   "dueAt": "2026-12-24T12:00:00+07:00",
+   "text": "มีรูเต็มตัว แต่ยังเก็บน้ำได้? 💧 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q2_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238bf23cbe995058305d76",
+   "dueAt": "2026-12-24T12:00:00+07:00",
+   "text": "มีรูเต็มตัว แต่ยังเก็บน้ำได้? 💧 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q4_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238bf2161fdbf878362ddd",
+   "dueAt": "2026-12-24T22:00:00+07:00",
+   "text": "แมว 100 ตัว จับหนู 100 ตัว ใช้กี่นาที? 🐱 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q4_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238bf2161fdbf878362ddd",
+   "dueAt": "2026-12-24T22:00:00+07:00",
+   "text": "แมว 100 ตัว จับหนู 100 ตัว ใช้กี่นาที? 🐱 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q6_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238c1c161fdbf878362e0c",
+   "dueAt": "2026-12-25T12:00:00+07:00",
+   "text": "อะไรเป็นของเรา แต่คนอื่นใช้มากกว่า? 🤔 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q6_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238c1c161fdbf878362e0c",
+   "dueAt": "2026-12-25T12:00:00+07:00",
+   "text": "อะไรเป็นของเรา แต่คนอื่นใช้มากกว่า? 🤔 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q7_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238c1ca4a1a0822c6863d6",
+   "dueAt": "2026-12-25T22:00:00+07:00",
+   "text": "อะไรเอ่ย ยิ่งร้อน ยิ่งสั้น? 🔥 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q7_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238c1ca4a1a0822c6863d6",
+   "dueAt": "2026-12-25T22:00:00+07:00",
+   "text": "อะไรเอ่ย ยิ่งร้อน ยิ่งสั้น? 🔥 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q9_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238c1ca3b84fb78d721da1",
+   "dueAt": "2026-12-26T12:00:00+07:00",
+   "text": "อะไรพูดได้ทุกภาษา โดยไม่เคยเรียน? 🗣️ ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q9_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238c1ca3b84fb78d721da1",
+   "dueAt": "2026-12-26T12:00:00+07:00",
+   "text": "อะไรพูดได้ทุกภาษา โดยไม่เคยเรียน? 🗣️ ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q10_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238c1d33370e5eb9cddd4e",
+   "dueAt": "2026-12-27T12:00:00+07:00",
+   "text": "ข้อตัดสิน! นาฬิกาตี 6 ครั้ง ใช้ 5 วินาที ตี 12 ครั้งใช้กี่วินาที? ⏰ ข้อละ 5 วินาที!\nตอบในคอมเมนต์เลย ใครแพ้เลี้ยงหมูกระทะ! 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q10_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238c1d33370e5eb9cddd4e",
+   "dueAt": "2026-12-27T12:00:00+07:00",
+   "text": "ข้อตัดสิน! นาฬิกาตี 6 ครั้ง ใช้ 5 วินาที ตี 12 ครั้งใช้กี่วินาที? ⏰ ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
   }
  ],
  "from_v1": [
