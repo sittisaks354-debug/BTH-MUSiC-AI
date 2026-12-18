@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stickman-studio": {
+      "command": "python3",
+      "args": ["stickman-video/mcp_server.py"]
+    }
+  }
+}
