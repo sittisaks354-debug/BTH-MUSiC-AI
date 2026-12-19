@@ -16,5 +16,28 @@
   "6b1fc0a4b16071c04eabf95c",
   "6b252711860507697de68c84"
  ],
- "items": []
+ "items": [
+  {
+   "id": "df3_fb",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b26b2ce3bc763acbf476379",
+   "dueAt": "2026-12-22T20:00:00+07:00",
+   "post": "6b26b39e8853afb10bd233f9"
+  },
+  {
+   "id": "df3_tt",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b26b2ce3bc763acbf476379",
+   "dueAt": "2026-12-22T20:00:00+07:00",
+   "post": "6b26b3a1cdca2b4c2a249a63"
+  },
+  {
+   "id": "df3_yt",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b26b2ce3bc763acbf476379",
+   "dueAt": "2026-12-22T12:00:00+07:00",
+   "post": "6b26b3a6c7a6e541bdd5adb0"
+  }
+ ],
+ "cliffhanger": "duo_full3 ends with 'อะไรเอ่ย ยิ่งเอาออก ยิ่งใหญ่?' -> answer (หลุม) must be revealed at the start of the NEXT new long clip"
 }
