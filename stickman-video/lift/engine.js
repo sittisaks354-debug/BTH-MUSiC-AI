@@ -1,0 +1,372 @@
+// "ถ้า... ใครจะรอด?" — ฉากลิฟต์แบบตัดขวาง สไตล์หนังโทนมืด (ใช้ทั้งรูปตัวอย่างและวิดีโอ)
+// drawFrame(ctx, S) โดย S = สถานะของเฟรม (ดู defaultState)
+const W = 1080, H = 1920;
+const F = '"DejaVu Sans","Noto Sans Thai"';
+const INK = '#0c0a14', HEAD = '#f4efe8';
+const CAST = {
+  WORK: {name: 'ต้น', tag: 'สายตื่นตูม', shirt: '#3f8f6a', hair: 'spiky', x: 250},
+  PLOY: {name: 'พลอย', tag: 'สายใจเย็น', shirt: '#c9587a', hair: 'bob', x: 445},
+  BOSS: {name: 'พี่บอส', tag: 'มั่นใจเกินร้อย', shirt: '#2d3f66', hair: 'slick', x: 650, big: 1.08},
+  MINT: {name: 'น้องมิ้น', tag: 'เด็กฝึกงาน', shirt: '#e8b33a', hair: 'pony', x: 850},
+};
+const ORDER = ['WORK', 'PLOY', 'BOSS', 'MINT'];
+
+let _seed = 7;
+function rnd() { _seed = (_seed * 16807) % 2147483647; return _seed / 2147483647; }
+function hash(n) { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); }
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = u => { u = cl(u); return 1 - Math.pow(1 - u, 3); };
+const back = u => { u = cl(u); const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+
+function L(x, pts, w, col) { x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.strokeStyle = col; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.stroke(); }
+function O(x, cx, cy, r, fill, ink, w) { x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); if (fill) { x.fillStyle = fill; x.fill(); } if (ink) { x.strokeStyle = ink; x.lineWidth = w; x.stroke(); } }
+
+// ---------- ฉากหลัง: ช่องลิฟต์ + ตู้ลิฟต์ตัดขวาง ----------
+const CAB = {x0: 80, x1: 1000, y0: 560, y1: 1450, bx0: 200, bx1: 880, by0: 650, by1: 1330};
+function shaft(x, S) {
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0b1020'); g.addColorStop(.5, '#141a2e'); g.addColorStop(1, '#07080f');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // ผนังคอนกรีต: แถบแนวนอน + คราบ
+  x.globalAlpha = .35;
+  for (let y = (S.shaftY || 0) % 240 - 240; y < H; y += 240) { x.fillStyle = '#1d2338'; x.fillRect(0, y, W, 6); }
+  x.globalAlpha = 1;
+  // รางลิฟต์สองข้าง
+  [[34, 54], [1026, 1046]].forEach(([a, b]) => {
+    const rg = x.createLinearGradient(a, 0, b, 0); rg.addColorStop(0, '#2b3146'); rg.addColorStop(.5, '#59627d'); rg.addColorStop(1, '#2b3146');
+    x.fillStyle = rg; x.fillRect(a, 0, b - a, H);
+    for (let y = (S.shaftY || 0) % 160 - 160; y < H; y += 160) { x.fillStyle = '#11131c'; x.fillRect(a - 6, y, b - a + 12, 14); }
+  });
+}
+function cabin(x, S) {
+  const c = CAB, dy = S.cabY || 0;
+  x.save(); x.translate(0, dy);
+  // สลิง
+  for (let i = 0; i < 4; i++) {
+    const cx = 470 + i * 46;
+    const rg = x.createLinearGradient(cx - 5, 0, cx + 5, 0); rg.addColorStop(0, '#3c4257'); rg.addColorStop(.5, '#aab3c8'); rg.addColorStop(1, '#3c4257');
+    x.fillStyle = rg; x.fillRect(cx - 5, -dy - 20, 10, c.y0 - 40 + dy + 20);
+  }
+  // หัวตู้ (เครื่องยึดสลิง)
+  x.fillStyle = '#2a2f42'; x.fillRect(420, c.y0 - 60, 240, 60); x.fillStyle = '#3d4460'; x.fillRect(420, c.y0 - 60, 240, 10);
+  // จอบอกชั้น
+  x.fillStyle = '#05060a'; x.beginPath(); x.roundRect(450, c.y0 - 130, 180, 62, 10); x.fill();
+  x.strokeStyle = '#3d4460'; x.lineWidth = 4; x.stroke();
+  x.font = `800 46px ${F}`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = S.mode === 'red' ? '#ff3b30' : '#ff6a3d'; x.shadowColor = '#ff3b30'; x.shadowBlur = 18;
+  x.fillText(S.floor || '17', 540, c.y0 - 97); x.shadowBlur = 0;
+  // กรอบตู้
+  x.fillStyle = '#1a1e2c'; x.fillRect(c.x0 - 22, c.y0 - 22, c.x1 - c.x0 + 44, c.y1 - c.y0 + 44);
+  // เพดาน
+  poly(x, [[c.x0, c.y0], [c.x1, c.y0], [c.bx1, c.by0], [c.bx0, c.by0]], '#2b2f3e');
+  // ผนังหลัง: สเตนเลสขัด
+  const bw = x.createLinearGradient(c.bx0, 0, c.bx1, 0);
+  bw.addColorStop(0, '#6c7386'); bw.addColorStop(.3, '#a9b0c0'); bw.addColorStop(.55, '#7d8496'); bw.addColorStop(.8, '#b4bac8'); bw.addColorStop(1, '#666d80');
+  x.fillStyle = bw; x.fillRect(c.bx0, c.by0, c.bx1 - c.bx0, c.by1 - c.by0);
+  x.globalAlpha = .12; for (let i = 0; i < 90; i++) { x.fillStyle = i % 2 ? '#fff' : '#000'; x.fillRect(c.bx0 + hash(i) * (c.bx1 - c.bx0), c.by0, 1.5, c.by1 - c.by0); } x.globalAlpha = 1;
+  [c.bx0 + 227, c.bx0 + 453].forEach(px => { x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(px, c.by0, 3, c.by1 - c.by0); });
+  // ราวจับ
+  x.fillStyle = '#d9dde6'; x.fillRect(c.bx0 + 20, 1040, c.bx1 - c.bx0 - 40, 12); x.fillStyle = 'rgba(0,0,0,.3)'; x.fillRect(c.bx0 + 20, 1052, c.bx1 - c.bx0 - 40, 6);
+  // ผนังซ้าย (ประตูลิฟต์) / ขวา (แผงปุ่ม)
+  poly(x, [[c.x0, c.y0], [c.bx0, c.by0], [c.bx0, c.by1], [c.x0, c.y1]], '#4e5568');
+  poly(x, [[c.x0 + 58, c.y0 + 46], [c.bx0 - 2, c.by0 + 4], [c.bx0 - 2, c.by1 - 4], [c.x0 + 58, c.y1 - 46]], '#8a91a3');
+  L(x, [[c.x0 + 88, c.y0 + 70], [c.x0 + 88, c.y1 - 70]], 3, '#2b2f3e');   // ร่องกลางประตู
+  if (S.doorOpen) {
+    const k = ease(S.doorOpen);
+    x.save(); x.globalAlpha = k;
+    const lg = x.createLinearGradient(c.x0, 0, c.bx0, 0); lg.addColorStop(0, '#fff6d8'); lg.addColorStop(1, 'rgba(255,240,200,.2)');
+    poly(x, [[c.x0 + 58, c.y0 + 46 + 40 * (1 - k)], [c.bx0 - 2, c.by0 + 4], [c.bx0 - 2, c.by1 - 4], [c.x0 + 58, c.y1 - 46]], lg);
+    x.restore();
+  }
+  poly(x, [[c.x1, c.y0], [c.bx1, c.by0], [c.bx1, c.by1], [c.x1, c.y1]], '#4e5568');
+  // แผงปุ่ม
+  poly(x, [[935, 860], [960, 850], [960, 1130], [935, 1120]], '#22263a');
+  for (let i = 0; i < 8; i++) { const on = S.alarmBtn && i === 7 && (S.T * 3 % 1 < .5); O(x, 947, 880 + i * 30, 7, i === 7 ? (on ? '#ff3b30' : '#a0262a') : '#c9ccd6'); }
+  // พื้น
+  const fg = x.createLinearGradient(0, c.by1, 0, c.y1); fg.addColorStop(0, '#3a3140'); fg.addColorStop(1, '#241d2a');
+  poly(x, [[c.bx0, c.by1], [c.bx1, c.by1], [c.x1, c.y1], [c.x0, c.y1]], fg);
+  // ไฟเพดาน
+  const lit = S.light;
+  x.fillStyle = lit > .5 ? '#fdf7e6' : '#3a3a44'; x.fillRect(380, c.y0 + 30, 320, 22);
+  x.restore();
+}
+function poly(x, pts, fill) { x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = fill; x.fill(); }
+
+// แสงในตู้: ปกติ = ขาวนวล, dark = ไฟสำรองสีส้มแดง, red = ไฟเตือนกะพริบ
+function lighting(x, S, pass) {
+  const c = CAB, dy = S.cabY || 0;
+  x.save(); x.translate(0, dy);
+  x.beginPath(); x.rect(c.x0, c.y0, c.x1 - c.x0, c.y1 - c.y0); x.clip();
+  if (S.light > .5) {
+    if (pass === 'pre') { x.restore(); return; }
+    const g = x.createRadialGradient(540, c.y0 + 40, 40, 540, c.y0 + 300, 900);
+    g.addColorStop(0, 'rgba(255,246,220,.35)'); g.addColorStop(1, 'rgba(255,246,220,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  } else {
+    const fl = S.mode === 'red' ? (.55 + .45 * Math.sign(Math.sin(S.T * 7))) : 1;
+    x.fillStyle = `rgba(10,6,24,${(pass === 'pre' ? .62 : .22) - .1 * (1 - fl)})`; x.fillRect(0, 0, W, H);
+    if (pass === 'pre') { x.restore(); return; }
+    const g = x.createRadialGradient(950, c.y0 + 40, 10, 900, c.y0 + 200, 900);
+    g.addColorStop(0, `rgba(255,70,50,${.5 * fl})`); g.addColorStop(1, 'rgba(255,70,50,0)');
+    x.globalCompositeOperation = 'screen'; x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+    if (S.torch) {   // ไฟฉายมือถือ
+      const tx = S.torch[0], ty = S.torch[1];
+      const tg = x.createRadialGradient(tx, ty, 10, tx, ty - 120, 520);
+      tg.addColorStop(0, 'rgba(220,235,255,.55)'); tg.addColorStop(1, 'rgba(220,235,255,0)');
+      x.globalCompositeOperation = 'screen'; x.fillStyle = tg; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+    }
+  }
+  x.restore();
+}
+
+// ---------- ตัวละคร ----------
+// pose: stand | panic | pry | jump | phone | sit | sitout | faint | point | breath | cheer | think
+function character(x, who, st, T) {
+  const C = Object.assign({}, CAST[who], {who}, st.out ? {shirt: '#5d5d66'} : {}), s = C.big || 1;
+  let cx = st.x != null ? st.x : C.x, fy = 1410 + (st.dy || 0);
+  const pose = st.pose || 'stand', ex = st.expr || 'normal', talk = st.talk || 0;
+  x.save();
+  x.globalAlpha = st.alpha == null ? 1 : st.alpha;
+  if (st.out) x.globalAlpha *= .85;
+  const bob = Math.sin(T * 2.2 + cx) * 3 + talk * 6;
+  if (pose === 'faint') { drawFaint(x, C, cx, fy, ex, T); x.restore(); return; }
+  if (pose === 'sit' || pose === 'sitout') { drawSit(x, C, cx, fy, ex, talk, T, pose); x.restore(); return; }
+  let lift = 0; if (pose === 'jump') lift = Math.abs(Math.sin(T * 6)) * 70;
+  const shakeX = (pose === 'panic' || pose === 'breath') ? Math.sin(T * 40) * 3 : 0;
+  x.translate(cx + shakeX, fy - lift); x.scale(s, s);
+  const w = 8, legH = 150, bodyH = 210, top = -legH - bodyH + bob * .3, hy = top - 62;
+  // ขา
+  const sp = pose === 'jump' ? 30 : 0;
+  L(x, [[-26, -legH], [-34 - sp, -legH / 2], [-40 - sp, 0]], w * 1.7, INK);
+  L(x, [[26, -legH], [34 + sp, -legH / 2], [40 + sp, 0]], w * 1.7, INK);
+  x.fillStyle = INK; x.beginPath(); x.ellipse(-46 - sp, 0, 22, 9, 0, 0, 7); x.ellipse(46 + sp, 0, 22, 9, 0, 0, 7); x.fill();
+  // แขน (ไหล่ y = top+40)
+  const sh = top + 40, wave = Math.sin(T * 9);
+  const arms = {
+    stand: [[[-56, sh], [-74, sh + 90], [-66, sh + 175]], [[56, sh], [74, sh + 90], [66, sh + 175]]],
+    panic: [[[-56, sh], [-120, sh - 40], [-130 + wave * 10, sh - 140]], [[56, sh], [120, sh - 40], [130 - wave * 10, sh - 140]]],
+    pry: [[[-56, sh], [-100, sh + 30], [-140, sh + 10]], [[56, sh], [-20, sh + 60], [-120, sh + 50]]],
+    jump: [[[-56, sh], [-110, sh - 60], [-100, sh - 150]], [[56, sh], [110, sh - 60], [100, sh - 150]]],
+    phone: [[[-56, sh], [-74, sh + 90], [-66, sh + 175]], [[56, sh], [96, sh + 70], [40, sh - 10]]],
+    point: [[[-56, sh], [-74, sh + 90], [-66, sh + 175]], [[56, sh], [130, sh - 10], [200, sh - 40]]],
+    breath: [[[-56, sh], [-60, sh + 60], [-14, sh - 30]], [[56, sh], [60, sh + 60], [14, sh - 30]]],
+    cheer: [[[-56, sh], [-100, sh - 70], [-90 + wave * 6, sh - 170]], [[56, sh], [100, sh - 70], [90 - wave * 6, sh - 170]]],
+    think: [[[-56, sh], [-74, sh + 90], [-66, sh + 175]], [[56, sh], [80, sh + 70], [26, sh - 20]]],
+  }[pose] || null;
+  const A = arms || [[[-56, sh], [-74, sh + 90], [-66, sh + 175]], [[56, sh], [74, sh + 90], [66, sh + 175]]];
+  L(x, A[0], w * 1.6, INK); L(x, A[1], w * 1.6, INK);
+  O(x, A[0][2][0], A[0][2][1], 15, HEAD, INK, w * .7);
+  // ตัว
+  x.beginPath(); x.roundRect(-62, top, 124, bodyH, 42); x.fillStyle = C.shirt; x.fill(); x.strokeStyle = INK; x.lineWidth = w; x.stroke();
+  x.fillStyle = 'rgba(0,0,0,.22)'; x.beginPath(); x.roundRect(14, top + 8, 44, bodyH - 16, 24); x.fill();
+  if (who === 'BOSS') { poly(x, [[0, top + 6], [-12, top + 30], [0, top + 120], [12, top + 30]], '#b8323a'); x.fillStyle = '#f4efe8'; poly(x, [[-30, top + 2], [0, top + 22], [30, top + 2]], '#f4efe8'); }
+  if (who === 'MINT') { x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 5; x.beginPath(); x.roundRect(-34, top + 110, 68, 40, 12); x.stroke(); }
+  // มือข้างขวา (ทับตัว) + โทรศัพท์
+  O(x, A[1][2][0], A[1][2][1], 15, HEAD, INK, w * .7);
+  if (pose === 'phone') {
+    x.save(); x.translate(A[1][2][0] - 4, A[1][2][1] - 30); x.rotate(-.15);
+    x.fillStyle = '#111'; x.beginPath(); x.roundRect(-20, -34, 40, 70, 8); x.fill();
+    x.fillStyle = st.phoneGlow ? '#9fd1ff' : '#2a3550'; x.fillRect(-15, -28, 30, 56); x.restore();
+  }
+  // หัว
+  drawHead(x, who, 0, hy, ex, talk, T, w);
+  x.restore();
+}
+function drawHead(x, who, hx, hy, ex, talk, T, w) {
+  const r = 60;
+  // ผมด้านหลัง
+  if (who === 'PLOY') { x.fillStyle = INK; x.beginPath(); x.moveTo(hx - 70, hy + 60); x.quadraticCurveTo(hx - 84, hy - 76, hx, hy - 80); x.quadraticCurveTo(hx + 84, hy - 76, hx + 70, hy + 60); x.lineTo(hx + 46, hy + 62); x.lineTo(hx - 46, hy + 62); x.fill(); }
+  if (who === 'MINT') { x.fillStyle = INK; x.beginPath(); x.ellipse(hx + 52, hy - 58, 24, 40, .7, 0, 7); x.fill(); O(x, hx + 30, hy - 52, 10, '#e8b33a'); }
+  O(x, hx, hy, r, HEAD, INK, w);
+  x.fillStyle = INK;
+  if (who === 'WORK') { x.beginPath(); x.moveTo(hx - 58, hy - 14); [[-46, -80], [-26, -46], [-12, -92], [6, -50], [24, -94], [36, -50], [56, -78], [60, -10]].forEach(([a, b]) => x.lineTo(hx + a, hy + b)); x.quadraticCurveTo(hx, hy - 44, hx - 58, hy - 14); x.fill(); }
+  if (who === 'PLOY') { x.beginPath(); x.moveTo(hx - 60, hy - 4); x.quadraticCurveTo(hx - 54, hy - 66, hx, hy - 66); x.quadraticCurveTo(hx + 54, hy - 66, hx + 60, hy - 4); x.quadraticCurveTo(hx + 10, hy - 40, hx - 60, hy - 4); x.fill(); }
+  if (who === 'BOSS') {
+    x.beginPath(); x.moveTo(hx - 60, hy - 6); x.quadraticCurveTo(hx - 58, hy - 66, hx + 4, hy - 64); x.quadraticCurveTo(hx + 62, hy - 60, hx + 60, hy - 8); x.quadraticCurveTo(hx + 30, hy - 46, hx - 10, hy - 40); x.quadraticCurveTo(hx - 40, hy - 36, hx - 60, hy - 6); x.fill();
+    x.fillStyle = 'rgba(200,200,210,.8)'; x.fillRect(hx - 58, hy - 22, 8, 16); x.fillRect(hx + 50, hy - 22, 8, 16);
+  }
+  if (who === 'MINT') { x.beginPath(); x.moveTo(hx - 60, hy - 8); x.quadraticCurveTo(hx - 50, hy - 68, hx + 6, hy - 64); x.quadraticCurveTo(hx + 58, hy - 58, hx + 60, hy - 6); x.quadraticCurveTo(hx - 8, hy - 50, hx - 60, hy - 8); x.fill(); }
+  face(x, who, hx, hy, ex, talk, T);
+  if (who === 'BOSS') { x.strokeStyle = INK; x.lineWidth = 5; x.beginPath(); x.arc(hx - 22, hy - 2, 17, 0, 7); x.moveTo(hx + 39, hy - 2); x.arc(hx + 22, hy - 2, 17, 0, 7); x.moveTo(hx - 5, hy - 2); x.lineTo(hx + 5, hy - 2); x.stroke(); }
+}
+function face(x, who, hx, hy, ex, talk, T) {
+  const blink = (T * 0.6 + hash(hx) * 3) % 3.2 < 0.12;
+  const eyeY = hy - 2, ey = (dx, f) => f(hx + dx, eyeY);
+  x.fillStyle = INK; x.strokeStyle = INK; x.lineWidth = 6; x.lineCap = 'round';
+  const dot = (cx, cy, r = 7) => { x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); };
+  const big = (cx, cy) => { O(x, cx, cy, 16, '#fff', INK, 4); dot(cx, cy + 2, 6); };
+  const arc = (cx, cy, up) => { x.beginPath(); x.arc(cx, cy + (up ? 6 : -4), 10, up ? Math.PI * 1.1 : .1 * Math.PI, up ? Math.PI * 1.9 : .9 * Math.PI); x.stroke(); };
+  if (blink && !['shock', 'scared', 'dizzy', 'out'].includes(ex)) { L(x, [[hx - 32, eyeY], [hx - 14, eyeY]], 6, INK); L(x, [[hx + 14, eyeY], [hx + 32, eyeY]], 6, INK); }
+  else if (ex === 'shock' || ex === 'scared') { big(hx - 22, eyeY); big(hx + 22, eyeY); }
+  else if (ex === 'happy' || ex === 'grin' || ex === 'calm') { if (ex === 'calm') { L(x, [[hx - 32, eyeY + 2], [hx - 14, eyeY + 2]], 6, INK); L(x, [[hx + 14, eyeY + 2], [hx + 32, eyeY + 2]], 6, INK); } else { arc(hx - 22, eyeY, true); arc(hx + 22, eyeY, true); } }
+  else if (ex === 'dizzy' || ex === 'out') { [[-22, 0], [22, 0]].forEach(([d]) => { L(x, [[hx + d - 9, eyeY - 9], [hx + d + 9, eyeY + 9]], 5, INK); L(x, [[hx + d + 9, eyeY - 9], [hx + d - 9, eyeY + 9]], 5, INK); }); }
+  else if (ex === 'smug') { L(x, [[hx - 32, eyeY], [hx - 12, eyeY - 2]], 6, INK); L(x, [[hx + 12, eyeY - 2], [hx + 32, eyeY]], 6, INK); dot(hx - 20, eyeY + 6, 5); dot(hx + 22, eyeY + 6, 5); }
+  else { dot(hx - 22, eyeY); dot(hx + 22, eyeY); }
+  // คิ้ว
+  if (ex === 'angry' || ex === 'determined') { L(x, [[hx - 36, eyeY - 26], [hx - 12, eyeY - 16]], 6, INK); L(x, [[hx + 36, eyeY - 26], [hx + 12, eyeY - 16]], 6, INK); }
+  if (ex === 'scared' || ex === 'sad') { L(x, [[hx - 34, eyeY - 18], [hx - 12, eyeY - 26]], 5, INK); L(x, [[hx + 34, eyeY - 18], [hx + 12, eyeY - 26]], 5, INK); }
+  // ปาก
+  const my = hy + 30, o = cl(talk) * 16;
+  if (ex === 'shock' || ex === 'scared') { x.beginPath(); x.ellipse(hx, my + 2, 12, 10 + o * .6, 0, 0, 7); x.fillStyle = '#5a1018'; x.fill(); x.lineWidth = 4; x.stroke(); }
+  else if (ex === 'happy' || ex === 'grin') { x.beginPath(); x.moveTo(hx - 24, my - 6); x.quadraticCurveTo(hx, my + 22 + o, hx + 24, my - 6); x.closePath(); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 4; x.stroke(); }
+  else if (ex === 'sad' || ex === 'out') { x.beginPath(); x.arc(hx, my + 14, 14, 1.15 * Math.PI, 1.85 * Math.PI); x.lineWidth = 5; x.stroke(); }
+  else if (o > 2) { x.beginPath(); x.ellipse(hx, my, 13, 4 + o * .6, 0, 0, 7); x.fillStyle = '#5a1018'; x.fill(); x.lineWidth = 4; x.stroke(); }
+  else if (ex === 'smug') { L(x, [[hx - 14, my], [hx + 16, my - 6]], 5, INK); }
+  else if (ex === 'breath') { x.beginPath(); x.ellipse(hx, my, 18, 12, 0, 0, 7); x.fillStyle = '#e88'; x.fill(); }
+  else { L(x, [[hx - 12, my], [hx + 12, my]], 5, INK); }
+  if (ex === 'breath') { O(x, hx - 40, hy + 20, 14, 'rgba(120,170,255,.6)'); O(x, hx + 40, hy + 20, 14, 'rgba(120,170,255,.6)'); }
+}
+function drawSit(x, C, cx, fy, ex, talk, T, pose) {
+  const who = C.who, w = 8;
+  x.translate(cx, fy);
+  // นั่งกอดเข่า
+  L(x, [[-20, -80], [40, -150], [60, -10]], w * 1.7, INK); L(x, [[20, -80], [70, -140], [90, -8]], w * 1.7, INK);
+  x.beginPath(); x.roundRect(-56, -260, 112, 190, 40); x.fillStyle = C.shirt; x.fill(); x.strokeStyle = INK; x.lineWidth = w; x.stroke();
+  L(x, [[30, -230], [70, -170], [70, -150]], w * 1.6, INK); O(x, 70, -150, 14, HEAD, INK, w * .7);
+  if (pose === 'sitout') { x.font = `800 40px ${F}`; x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText('🍿', 110, -190); }
+  drawHead(x, who, 0, -318, ex, talk, T, w);
+  if (ex === 'dizzy') for (let i = 0; i < 3; i++) { const a = T * 3 + i * 2.1; x.font = `700 34px ${F}`; x.fillStyle = '#ffd34a'; x.textAlign = 'center'; x.fillText('★', Math.cos(a) * 70, -420 + Math.sin(a) * 16); }
+}
+function drawFaint(x, C, cx, fy, ex, T) {
+  const who = C.who, w = 8;
+  x.translate(cx, fy - 20);
+  x.beginPath(); x.roundRect(-110, -55, 200, 100, 40); x.fillStyle = C.shirt; x.fill(); x.strokeStyle = INK; x.lineWidth = w; x.stroke();
+  L(x, [[90, -10], [170, -20], [230, 0]], w * 1.7, INK);
+  drawHead(x, who, -160, -20, 'dizzy', 0, T, w);
+  for (let i = 0; i < 3; i++) { const a = T * 3 + i * 2.1; x.font = `700 34px ${F}`; x.fillStyle = '#ffd34a'; x.fillText('★', -170 + Math.cos(a) * 70, -110 + Math.sin(a) * 18); }
+}
+
+// ---------- ตัวหนังสือ ----------
+function txt(x, t, cx, cy, size, fill, opt = {}) {
+  x.save(); x.font = `${opt.weight || 800} ${size}px ${F}`; x.textAlign = opt.align || 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+  if (opt.stroke) { x.lineWidth = opt.sw || size * .16; x.strokeStyle = opt.stroke; x.strokeText(t, cx, cy); }
+  if (opt.glow) { x.shadowColor = opt.glow; x.shadowBlur = 30; }
+  x.fillStyle = fill; x.fillText(t, cx, cy); x.restore();
+}
+function fit(x, t, size, maxW) { x.font = `800 ${size}px ${F}`; const w = x.measureText(t).width; return w > maxW ? Math.floor(size * maxW / w) : size; }
+function nameTags(x, S) {
+  if ((S.zoom || 1) > 1.05) return;
+  ORDER.forEach(k => {
+    const st = S.ch[k] || {}; if (st.hide) return;
+    const C = CAST[k], cx = st.x != null ? st.x : C.x;
+    const y = 1478 + (S.cabY || 0);
+    x.save(); x.globalAlpha = st.out ? .55 : 1;
+    x.font = `800 34px ${F}`; const w = x.measureText(C.name).width + 34;
+    x.fillStyle = st.out ? '#555' : C.shirt; x.beginPath(); x.roundRect(cx - w / 2, y - 24, w, 48, 24); x.fill();
+    txt(x, C.name, cx, y + 1, 34, '#fff');
+    x.restore();
+  });
+}
+function stamp(x, S) {
+  if (!S.stamp) return;
+  const st = S.ch[S.stamp.who] || {}, cx = st.x != null ? st.x : CAST[S.stamp.who].x, k = back(S.stamp.k * 1.6);
+  const win = S.stamp.win;
+  x.save(); x.translate(cx, 1090 + (S.cabY || 0)); x.rotate(-.18); x.scale(2.6 - 1.6 * k, 2.6 - 1.6 * k); x.globalAlpha = cl(S.stamp.k * 4);
+  const col = win ? '#ffc94a' : '#ff3b30', label = win ? 'รอด!' : 'ตกรอบ';
+  x.font = `900 64px ${F}`; const w = x.measureText(label).width + 50;
+  x.strokeStyle = col; x.lineWidth = 9; x.beginPath(); x.roundRect(-w / 2, -50, w, 100, 14); x.stroke();
+  x.fillStyle = win ? 'rgba(40,30,0,.55)' : 'rgba(60,0,0,.5)'; x.fill();
+  txt(x, label, 0, 4, 64, col);
+  x.restore();
+}
+function topBand(x, S) {
+  if (S.banner && S.count == null) {
+    const k = ease(S.bannerK == null ? 1 : S.bannerK * 3);
+    x.save(); x.globalAlpha = k;
+    x.font = `800 46px ${F}`; const w = x.measureText(S.banner).width + 70;
+    x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.roundRect(540 - w / 2, 120 - 38, w, 76, 38); x.fill();
+    x.strokeStyle = 'rgba(255,201,74,.7)'; x.lineWidth = 3; x.stroke();
+    txt(x, S.banner, 540, 122, 46, '#f4efe8');
+    x.restore();
+  }
+  if (S.title) {
+    const k = S.titleK == null ? 1 : S.titleK;
+    const [a, b] = S.title;
+    const s1 = fit(x, a, 80, 960), s2 = fit(x, b, 132, 980);
+    x.save(); x.globalAlpha = cl(k * 5);
+    txt(x, a, 540, S.count != null ? 190 : 235, s1 * (0.8 + .2 * back(k * 3)), '#ffffff', {stroke: 'rgba(0,0,0,.55)'});
+    txt(x, b, 540, 355, s2 * back(cl(k * 3 - .3)), '#ffc94a', {stroke: 'rgba(0,0,0,.6)', glow: 'rgba(255,170,60,.6)'});
+    x.restore();
+  }
+  if (S.clock) {
+    txt(x, '⏱', 380, 300, 70, '#fff');
+    txt(x, S.clock, 600, 300, 120, '#ffffff', {stroke: 'rgba(0,0,0,.6)'});
+  }
+  if (S.count != null) {
+    const n = Math.ceil(S.count), f = S.count % 1;
+    x.save(); x.globalAlpha = .95;
+    O(x, 540, 370, 96, 'rgba(255,59,48,.92)');
+    x.strokeStyle = '#fff'; x.lineWidth = 10; x.beginPath(); x.arc(540, 370, 110, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f); x.stroke();
+    txt(x, String(n), 540, 376, 130 * (1 + .25 * f), '#fff');
+    x.restore();
+    const lb = S.countLabel || 'พิมพ์ชื่อเลย! 👇';
+    txt(x, lb, 540, 1680, fit(x, lb, 96, 980), '#ffc94a', {stroke: 'rgba(0,0,0,.75)', sw: 18});
+  }
+}
+function bottom(x, S) {
+  if (S.card) {
+    const k = ease((S.cardK == null ? 1 : S.cardK) * 4);
+    const lines = S.card.split('\n');
+    x.save(); x.globalAlpha = k; x.translate(0, (1 - k) * 60);
+    const h = 70 + lines.length * 92, y0 = Math.min(1555, 1860 - h);
+    x.fillStyle = 'rgba(12,10,20,.82)'; x.beginPath(); x.roundRect(60, y0, 960, h, 34); x.fill();
+    x.strokeStyle = S.cardCol || '#ffc94a'; x.lineWidth = 5; x.stroke();
+    lines.forEach((l, i) => txt(x, l, 540, y0 + 80 + i * 92, fit(x, l, i === 0 ? 68 : 60, 880), i === 0 ? (S.cardCol || '#ffc94a') : '#ffffff'));
+    x.restore();
+    return;
+  }
+  if (S.sub) {
+    const lines = S.sub.split('\n'), C = CAST[S.spk];
+    if (C) {
+      x.font = `800 38px ${F}`; const w = x.measureText(C.name).width + 40;
+      x.fillStyle = C.shirt; x.beginPath(); x.roundRect(540 - w / 2, 1548, w, 54, 27); x.fill();
+      txt(x, C.name, 540, 1576, 38, '#fff');
+    }
+    lines.forEach((l, i) => txt(x, l, 540, 1660 + i * 100, fit(x, l, 76, 980), i === lines.length - 1 && lines.length > 1 ? '#ffc94a' : '#ffffff', {stroke: 'rgba(0,0,0,.75)', sw: 16}));
+  }
+}
+function prevBanner(x, S) {
+  if (!S.prev) return;
+  const k = ease(S.prevK * 4);
+  x.save(); x.globalAlpha = k;
+  x.fillStyle = 'rgba(255,201,74,.95)'; x.beginPath(); x.roundRect(110, 470, 860, 70, 35); x.fill();
+  txt(x, S.prev, 540, 506, fit(x, S.prev, 40, 800), '#1a1400');
+  x.restore();
+}
+
+// ---------- รวมเฟรม ----------
+let _grain = null;
+function post(x, S) {
+  const v = x.createRadialGradient(540, 1000, 420, 540, 1000, 1250);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.62)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  if (!_grain) {
+    _grain = [];
+    for (let k = 0; k < 4; k++) {
+      const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d');
+      const id = g.createImageData(540, 960); for (let i = 0; i < id.data.length; i += 4) { const v2 = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v2; id.data[i + 3] = 14; }
+      g.putImageData(id, 0, 0); _grain.push(c);
+    }
+  }
+  x.drawImage(_grain[Math.floor(S.T * 12) % 4], 0, 0, W, H);
+  if (S.flash) { x.fillStyle = `rgba(255,255,255,${S.flash})`; x.fillRect(0, 0, W, H); }
+}
+function drawFrame(x, S) {
+  const T = S.T || 0;
+  x.save();
+  const sh = S.shake || 0; if (sh) x.translate(Math.sin(T * 53) * sh, Math.cos(T * 47) * sh);
+  // กล้อง: ซูมเข้าหาตัวละคร
+  const z = S.zoom || 1, zx = S.zx || 540, zy = S.zy || 1100;
+  x.translate(540, 1100); x.scale(z, z); x.translate(-zx, -zy);
+  x.translate(Math.sin(T * .5) * 5, Math.cos(T * .4) * 4);
+  shaft(x, S); cabin(x, S); lighting(x, S, 'pre');
+  x.save(); x.translate(0, S.cabY || 0);
+  ORDER.filter(k => (S.ch[k] || {}).out).forEach(k => character(x, k, S.ch[k], T));
+  ORDER.filter(k => !(S.ch[k] || {}).out && !(S.ch[k] || {}).hide).forEach(k => character(x, k, S.ch[k], T));
+  x.restore();
+  lighting(x, S, 'post');
+  nameTags(x, S); stamp(x, S);
+  x.restore();
+  post(x, S);
+  topBand(x, S); prevBanner(x, S); bottom(x, S);
+  if (S.progress != null) { x.fillStyle = 'rgba(255,255,255,.15)'; x.fillRect(0, 0, W, 10); x.fillStyle = '#ffc94a'; x.fillRect(0, 0, W * S.progress, 10); }
+}
+if (typeof module !== 'undefined') module.exports = {drawFrame, CAST};
