@@ -1,0 +1,107 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// ภาพตัวอย่าง "แบบผสม": Paper cut-out (ฉาก/ของ) + Hand-drawn line boil (ตัวละคร) + Vertical social captions (ซับ) + องค์ประกอบ duo_pro
+const c=document.getElementById('c'),x=c.getContext('2d');
+let seed=7;const R=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const INK='#1c1c1c',PAPER='#e9e3d5',CORAL='#e76f51',TEAL='#2a9d8f',SAND='#f4a261';
+const j=(k=3)=>(R()-.5)*k;
+// ---------- paper helpers ----------
+function grain(alpha=.06){for(let i=0;i<9000;i++){x.fillStyle=R()<.5?`rgba(0,0,0,${alpha})`:`rgba(255,255,255,${alpha*1.4})`;x.fillRect(R()*1080,R()*1920,1.4,1.4)}}
+function piece(path,fill,{edge=12,sh=[9,11],shA=.28}={}){
+  x.save();x.translate(sh[0],sh[1]);path();x.fillStyle=`rgba(40,25,10,${shA})`;x.fill();x.restore(); // เงาแข็งบนชั้นล่าง
+  path();x.lineJoin='round';x.strokeStyle='#fbf8f1';x.lineWidth=edge;x.stroke();            // ขอบกระดาษขาว (รอยกรรไกร)
+  path();x.fillStyle=fill;x.fill();
+}
+const poly=(pts)=>()=>{x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a+j(2),b+j(2)):x.moveTo(a+j(2),b+j(2)));x.closePath()};
+const rect=(a,b,w,h)=>poly([[a,b],[a+w,b],[a+w,b+h],[a,b+h]]);
+const circ=(cx,cy,r)=>()=>{x.beginPath();for(let i=0;i<=40;i++){const t=i/40*Math.PI*2,rr=r+j(3);i?x.lineTo(cx+Math.cos(t)*rr,cy+Math.sin(t)*rr):x.moveTo(cx+rr,cy)}x.closePath()};
+// ---------- line-boil ink ----------
+function ink(pts,w=9,col=INK){ // เส้นหมึกความหนาไม่เท่า วาด 2 ชั้นเยื้องกันเหมือนเส้นสั่น
+  for(let pass=0;pass<2;pass++){x.beginPath();pts.forEach(([a,b],i)=>{const p=[a+j(3),b+j(3)];i?x.lineTo(...p):x.moveTo(...p)});
+    x.strokeStyle=col;x.lineWidth=pass?w*.55:w;x.lineCap=x.lineJoin='round';x.globalAlpha=pass?.55:1;x.stroke();x.globalAlpha=1}}
+function inkCircle(cx,cy,r,w=9,fill='#fff'){const p=[];for(let i=0;i<=36;i++){const t=i/36*Math.PI*2;p.push([cx+Math.cos(t)*(r+j(4)),cy+Math.sin(t)*(r+j(4))])}
+  x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.fillStyle=fill;x.fill();ink(p,w)}
+function sticker(draw){ // ตัวละครเป็นสติกเกอร์กระดาษ: ขอบขาวหนา + เงาแข็ง
+  draw(true);draw(false)}
+// ---------- background (3–6 parallax layers) ----------
+const g=x.createLinearGradient(0,0,0,1300);g.addColorStop(0,'#f3e9d6');g.addColorStop(1,'#efd9bd');x.fillStyle=g;x.fillRect(0,0,1080,1920);grain(.05);
+piece(circ(840,430,120),SAND,{sh:[6,8],shA:.18});
+// far skyline (teal)
+[[30,640,150,560],[190,560,120,640],[320,700,170,500],[500,600,130,600],[640,520,150,680],[800,660,120,540],[930,590,160,610]].forEach(([a,b,w,h])=>{
+  piece(rect(a,b,w,h),TEAL,{sh:[7,9],shA:.22});
+  for(let yy=b+40;yy<b+h-60;yy+=70)for(let xx=a+22;xx<a+w-30;xx+=46)if(R()<.6){x.fillStyle='rgba(255,248,230,.55)';x.fillRect(xx+j(2),yy+j(2),22,30)}
+});
+// mid layer: shops (sand/coral) with awning
+piece(rect(-20,930,420,330),SAND);piece(poly([[-20,930],[400,930],[380,1000],[0,1000]]),CORAL);
+for(let i=0;i<7;i++){x.fillStyle=i%2?'#fbf8f1':CORAL;x.fillRect(i*60,930,60,70)}
+piece(rect(660,900,440,360),'#e9c39b');piece(rect(700,960,140,120),'#fbf8f1',{edge:8,sh:[5,6]});piece(rect(880,960,160,120),'#fbf8f1',{edge:8,sh:[5,6]});
+// round trees
+[[460,1050,85,'#3f8f5a'],[600,1080,70,'#4fa36a'],[1000,1110,60,'#3f8f5a']].forEach(([a,b,r,col])=>{piece(rect(a-9,b,18,170),'#8d5f33',{edge:6,sh:[4,5]});piece(circ(a,b,r),col)});
+// ground + road card
+piece(rect(-20,1250,1120,700),'#d9cdb6',{sh:[0,-8],shA:.18});piece(rect(-20,1700,1120,260),'#c9bba2',{sh:[0,-6],shA:.15});grain(.035);
+// ---------- giant food tower (the joke) ----------
+const foods=[['#fbf8f1',300,40],[CORAL,260,70],['#f2c14e',250,60],['#7bbf6a',240,55],['#a0522d',230,70],['#f7e3b5',220,55],[CORAL,210,60],['#f2c14e',200,50],['#7bbf6a',190,60],['#a0522d',180,55],['#f7e3b5',170,50],[CORAL,160,55],['#f2c14e',150,45]];
+let fy=1185;const fx=165;
+foods.forEach(([col,w,h],i)=>{fy-=h;const tilt=Math.sin(i*1.3)*10;piece(poly([[fx-w/2+tilt,fy],[fx+w/2+tilt,fy],[fx+w/2-6,fy+h],[fx-w/2-6,fy+h]]),col,{edge:9,sh:[7,8]})});
+piece(circ(fx+10,fy-30,38),'#e8262f',{edge:8}); // cherry on top
+ink([[fx+10,fy-66],[fx+30,fy-110],[fx+60,fy-120]],7);
+// ---------- bench ----------
+piece(rect(120,1195,840,40),'#c48a52');piece(rect(120,1250,840,28),'#c48a52');piece(rect(100,1300,880,40),'#b07a45');
+[[150,1340],[905,1340]].forEach(([a,b])=>piece(rect(a,b,30,100),'#8d5f33',{edge:8}));
+// ---------- characters: line-boil ink on paper stickers ----------
+function body(cx,headY,shirt,mirror,pose){
+  const s=mirror?-1:1,top=headY+95;
+  // sticker underlay (white edge + hard shadow)
+  x.save();x.translate(10,12);x.fillStyle='rgba(40,25,10,.25)';x.beginPath();x.ellipse(cx,headY,112,112,0,0,7);x.fill();x.fillRect(cx-85,top,170,250);x.restore();
+  x.fillStyle='#fbf8f1';x.beginPath();x.ellipse(cx,headY,110,110,0,0,7);x.fill();x.beginPath();x.roundRect(cx-88,top-6,176,262,50);x.fill();
+  // legs (sitting)
+  ink([[cx-30,top+230],[cx-30+s*95,top+250],[cx-30+s*95,top+420]],16);ink([[cx+30,top+230],[cx+30+s*90,top+262],[cx+40+s*90,top+425]],16);
+  // shirt capsule
+  x.beginPath();x.roundRect(cx-72,top,144,250,46);x.fillStyle=shirt;x.fill();ink([[cx-72,top+46],[cx-72,top+204],[cx-26,top+250],[cx+26,top+250],[cx+72,top+204],[cx+72,top+46],[cx+26,top],[cx-26,top],[cx-72,top+46]],9);
+  x.fillStyle='rgba(0,0,0,.12)';x.beginPath();x.roundRect(cx+s*20-(s>0?0:52),top+10,52,230,26);x.fill();
+  pose(cx,top,s);
+}
+// TON (left): grin + pointing at the food tower, spiky hair
+body(395,830,'#7ccf5a',false,(cx,top,s)=>{
+  ink([[cx-60,top+40],[cx-150,top-20],[cx-245,top-70]],16);inkCircle(cx-252,top-74,20,7);   // ชี้ไปที่ภูเขาอาหาร
+  ink([[cx+60,top+40],[cx+105,top+140],[cx+70,top+215]],16);inkCircle(cx+66,top+220,19,7);
+});
+inkCircle(395,830,100,10);
+ink([[305,780],[322,700],[350,770],[372,684],[400,762],[428,680],[448,764],[480,700],[488,790]],10);x.fillStyle=INK;x.beginPath();x.moveTo(305,790);[[322,700],[350,770],[372,684],[400,762],[428,680],[448,764],[480,700],[490,795]].forEach(p=>x.lineTo(...p));x.quadraticCurveTo(400,760,305,790);x.fill();
+ink([[343,830],[363,812],[383,830]],8);ink([[408,830],[428,812],[448,830]],8);          // ตายิ้ม ^^
+x.beginPath();x.moveTo(340,866);x.quadraticCurveTo(398,950,456,866);x.closePath();x.fillStyle='#fff';x.fill();ink([[340,866],[372,906],[398,918],[424,906],[456,866],[340,866]],8); // ยิ้มกว้าง
+// PLOY (right): rage, long hair
+body(740,840,'#f28bb3',true,(cx,top,s)=>{
+  ink([[cx+60,top+40],[cx+150,top-40],[cx+190,top-130]],16);inkCircle(cx+195,top-140,20,7);  // ชูกำปั้น
+  ink([[cx-60,top+40],[cx-120,top-30],[cx-150,top-120]],16);inkCircle(cx-155,top-128,20,7);
+});
+x.fillStyle=INK;x.beginPath();x.moveTo(635,980);x.quadraticCurveTo(620,785,740,722);x.quadraticCurveTo(860,785,845,980);x.lineTo(810,985);x.quadraticCurveTo(820,830,740,778);x.quadraticCurveTo(660,830,670,985);x.closePath();x.fill();
+inkCircle(740,850,96,10);
+x.fillStyle=INK;x.beginPath();x.moveTo(646,830);x.quadraticCurveTo(650,788,740,730);x.quadraticCurveTo(832,788,836,830);x.quadraticCurveTo(750,820,646,830);x.fill();
+[[702,842],[778,842]].forEach(([a,b])=>{inkCircle(a,b,30,7);x.fillStyle=INK;x.beginPath();x.arc(a+(a<690?6:-6),b+4,10,0,7);x.fill();
+  for(let k=0;k<5;k++){const t=k/5*6.28+.3;x.strokeStyle='#e0403c';x.lineWidth=3;x.beginPath();x.moveTo(a+Math.cos(t)*14,b+Math.sin(t)*14);x.lineTo(a+Math.cos(t)*28,b+Math.sin(t)*28);x.stroke()}});
+ink([[668,806],[718,826]],9);ink([[812,806],[762,826]],9);
+x.beginPath();x.ellipse(740,905,46,32,0,0,7);x.fillStyle='#7a1e22';x.fill();ink([[694,905],[710,880],[740,872],[770,880],[786,905],[770,932],[740,938],[710,932],[694,905]],8);
+x.fillStyle='#fff';for(let k=0;k<5;k++){x.beginPath();x.moveTo(652+k*18,880);x.lineTo(661+k*18,898);x.lineTo(670+k*18,880);x.fill()}
+// anger vein
+x.save();x.translate(662,744);x.strokeStyle='#e0403c';x.lineWidth=9;x.lineCap='round';[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{x.beginPath();x.moveTo(a*8,b*24);x.quadraticCurveTo(a*8,b*8,a*24,b*8);x.stroke()});x.restore();
+// "!" mark outside the head (duo_pro)
+x.save();x.translate(905,690);x.rotate(.15);x.font='900 190px "Noto Sans Thai"';x.textAlign='center';x.lineWidth=22;x.strokeStyle=INK;x.lineJoin='round';x.strokeText('!',0,0);x.fillStyle='#e8262f';x.fillText('!',0,0);x.restore();
+// ---------- paper confetti (foreground layer) ----------
+for(let i=0;i<26;i++){let a=R()*1080,b=R()*1500+60,w=14+R()*22;if(a>230&&a<930&&b>620&&b<1300){b-=640};x.save();x.translate(a,b);x.rotate(R()*6);piece(rect(-w/2,-w/3,w,w*.66),[CORAL,TEAL,SAND,'#ffe600'][i%4],{edge:4,sh:[3,4],shA:.2});x.restore()}
+// ---------- UI: progress bar + topic tag ----------
+x.fillStyle='#ffe600';x.fillRect(0,0,380,14);
+x.save();x.translate(540,215);x.rotate(-.035);x.font='800 62px "Noto Sans Thai"';const tw=x.measureText('1. บุฟเฟ่ต์').width+80;
+x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.roundRect(-tw/2+8,-52+10,tw,104,52);x.fill();
+x.fillStyle='#ffe600';x.beginPath();x.roundRect(-tw/2,-52,tw,104,52);x.fill();x.lineWidth=7;x.strokeStyle=INK;x.stroke();
+x.fillStyle=INK;x.textAlign='center';x.textBaseline='middle';x.fillText('1. บุฟเฟ่ต์',0,4);x.restore();
+// ---------- social captions: 1-4 words, one highlighted word ----------
+function cap(t,y,size,fill,rot=0){x.save();x.translate(540,y);x.rotate(rot);x.font=`800 ${size}px "Noto Sans Thai"`;x.textAlign='center';x.textBaseline='middle';
+  x.lineJoin='round';x.lineWidth=size*.26;x.strokeStyle=INK;x.strokeText(t,0,0);x.fillStyle=fill;x.fillText(t,0,0);x.restore()}
+cap('จานเดียวของผม',1450,80,'#ffffff',-.02);
+cap('สูงเท่าตึก!',1590,150,'#ffe600',.02);
+grain(.025);
+document.title='done';
+</script></body></html>
