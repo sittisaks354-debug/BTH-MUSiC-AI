@@ -1,0 +1,154 @@
+// [PRO] duo + ฉากไล่สีตามหัวข้อ, อนุภาคฉากหน้า, เครื่องหมายอารมณ์ (! / เหงื่อ), ทรานสิชันเปลี่ยนหัวข้อ, กล้องลอยช้า
+// คลิปสั้นแนว "คู่หูคุยกันบนม้านั่ง" (มุกเล่นคำ เออ จริงด้วย): พื้นขาว ลายเส้นเรียบ ตัดช็อตเร็ว ซูมหน้าคนพูด หน้าโมโหสุดขีด
+// แต่ละช็อต = 1 ประโยค; CUTS[i] กำหนดมุมกล้อง/สีหน้า/ท่า ของช็อตนั้น
+import {Layout, Node, Rect, Txt, makeScene2D} from '@revideo/2d';
+import {ThreadGenerator, all, createSignal, delay, easeOutBack, useTime} from '@revideo/core';
+import {INK, PB, T, fs, line, Paint} from './ink';
+import {FONT, P, Shot} from './engine';
+import {Pose, Stick} from './stick';
+
+export type Cam = 'W' | 'T' | 'P' | 'TT' | 'PP';            // W = สองคน, T/P = ซูมหน้า, TT/PP = ซูมแน่น (โมโห)
+export type Cut = {cam: Cam; t?: string; p?: string; tp?: string; pp?: string; shake?: number; fx?: string; tag?: string; pExit?: boolean};
+
+const SIT: Pose = {la: [30, 40], ra: [-20, -30], ll: [90, -90], rl: [84, -84]};
+export const DUO_POSES: Record<string, Pose> = {
+  sit: SIT,
+  sit_talk: {la: [40, 70], ra: [-10, -20], ll: [90, -90], rl: [84, -84]},
+  sit_point: {la: [30, 40], ra: [86, 0], ll: [90, -90], rl: [84, -84]},
+  sit_shrug: {la: [70, 90], ra: [-70, -90], ll: [90, -90], rl: [84, -84]},
+  sit_rage: {la: [150, 30], ra: [-150, -30], ll: [100, -70], rl: [96, -76], lean: -4},
+  sit_think: {la: [20, 20], ra: [130, 70], ll: [90, -90], rl: [84, -84], lean: 4},
+};
+
+const TX = 380, PX = 700, FY = 1500;                       // ตำแหน่งเท้าตัวละคร (ม้านั่งสูงพอดีสะโพก)
+const HEAD = FY - 432;
+const CAMS: Record<Cam, [number, number, number]> = {      // ซูม, cx, cy
+  W: [1.4, 540, 1170], T: [2.3, TX + 20, HEAD + 120], P: [2.3, PX - 20, HEAD + 120],
+  TT: [3.0, TX + 15, HEAD + 70], PP: [3.0, PX - 15, HEAD + 70],
+};
+
+function scenery(c: CanvasRenderingContext2D) {           // ตึกลายเส้น + ม้านั่งไม้ + พื้น
+  const g = FY - 88;
+  line(c, [[-200, g], [1280, g]], 5, '#c8c8c8');
+  fs(c, new PB().rect(250, 520, 580, g - 520 - 260), '#ffffff', 6, '#9a9aa2');               // ตึก
+  for (const [x, y] of [[300, 580], [430, 580], [560, 580], [690, 580], [300, 720], [690, 720]])
+    fs(c, new PB().rect(x, y, 90, 90), '#ffffff', 5, '#9a9aa2');
+  fs(c, new PB().rect(470, 720, 120, g - 260 - 720), '#ffffff', 5, '#9a9aa2');               // ประตู
+  fs(c, new PB().rect(130, FY - 300, 820, 40), '#c48a52', 5, INK);                         // พนักพิง
+  fs(c, new PB().rect(130, FY - 245, 820, 26), '#c48a52', 5, INK);
+  fs(c, new PB().rect(110, FY - 200, 860, 34), '#b07a45', 6, INK);                         // ที่นั่ง
+  for (const x of [150, 920]) fs(c, new PB().rect(x, FY - 166, 26, 82), '#8d5f33', 5, INK);
+}
+
+export const PAL = ['#fdf3dc', '#e3f1fb', '#fde6ee', '#e6f5e1', '#efe9fb', '#fff0d6', '#e0f4f1'];
+const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const fitSize = (r: string) => { const n = [...r.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '')].length; return n > 19 ? Math.round(74 * 19 / n) : 74; };
+const spring = (x: number) => x <= 0 ? 0 : 1 - Math.exp(-6 * x) * Math.cos(10 * x);
+
+export function makeDuoPro(name: string, tl: any, CUTS: Cut[], opts: {tShirt?: string; pShirt?: string} = {}) {
+  const SHOTS = tl.shots as Shot[], TOTAL = tl.total as number;
+  let cur: Shot = SHOTS[0];
+  const talk = (spk: string) => () => {
+    const t = T() - cur.start;
+    for (const L of cur.lines) if (L.spk.split('_')[0] === spk && L.a <= t && t <= L.b) {
+      const i = Math.floor((t - L.a) * 30), e = L.env, w = e.slice(Math.max(0, i - 1), i + 2);
+      return w.length ? w.reduce((a, b) => a + b, 0) / w.length : 0;
+    }
+    return 0;
+  };
+  return makeScene2D(name, function* (view) {
+    const z = createSignal(1), cx = createSignal(540), cy = createSignal(1150), sx = createSignal(0), sy = createSignal(0);
+    const ton = new Stick({who: 'work', shirt: opts.tShirt, position: [TX, FY], scale: [1, 1], talkFn: talk('WORK')});
+    const ploy = new Stick({who: 'work', shirt: opts.pShirt ?? '#f28bb3', hair: 'long', position: [PX, FY], scale: [-1, 1], talkFn: talk('PLOY')});
+    ton.setPose(SIT); ploy.setPose(SIT); ton.bob(0.4); ploy.bob(0.4);
+    ton.rotation(1.5); ploy.rotation(1.5);                  // เอียงนิดเดียว = ปิดเงาพื้นของท่ายืน
+    let curC: Cut = CUTS[0] ?? {cam: 'W'}; let cutT0 = 0, bit = 0;
+    const marks = new Paint({painter: c => {                 // เครื่องหมายอารมณ์เหนือหัว (คำนวณจากเวลาในช็อต)
+      const k = spring((T() - cutT0) / 0.5), now = T();
+      const mk = (x: number, e: string | undefined, sd: number) => {
+        if (!e) return;
+        if (e === 'shock' || e === 'rage') {
+          c.save(); c.translate(x - sd * 135, HEAD - 70); c.scale(k, k); c.rotate(-sd * 0.15);
+          c.font = '900 120px Waree'; c.textAlign = 'center'; c.lineWidth = 14; c.strokeStyle = INK; c.strokeText('!', 0, 0);
+          c.fillStyle = e === 'rage' ? '#e0403c' : '#ffd41a'; c.fillText('!', 0, 0); c.restore();
+        }
+        if (e === 'tired') {                                    // หยดเหงื่อไหลลงช้าๆ
+          const y = HEAD - 60 + ((now - cutT0) * 40) % 60;
+          c.save(); c.translate(x + sd * 62, y); c.scale(k, k); c.beginPath(); c.moveTo(0, -26); c.quadraticCurveTo(18, 4, 0, 16); c.quadraticCurveTo(-18, 4, 0, -26);
+          c.fillStyle = '#7cc8f2'; c.fill(); c.lineWidth = 5; c.strokeStyle = INK; c.stroke(); c.restore();
+        }
+      };
+      mk(TX + 40, curC.t, 1); mk(PX - 40, curC.p, -1);
+    }});
+    const world = new Node({children: [P(scenery), ton, ploy, marks]});
+    const bgCol = createSignal(PAL[0]);
+    view.add(new Rect({width: 1080, height: 1920, fill: bgCol}));
+    view.add(new Node({position: () => [-540 + sx(), -960 + sy()], children: [
+      new Node({position: [540, 960], scale: z, children: [new Node({position: () => [-cx() + Math.sin(T() * 0.55) * 7, -cy() + Math.cos(T() * 0.4) * 5], children: [world]})]}),
+    ]}));
+    view.add(new Paint({painter: c => {                        // ฉากหน้า: ฟองสีลอยขึ้นช้าๆ (ชั้นความลึกที่ 3)
+      const t = T();
+      for (let i = 0; i < 16; i++) {
+        const sp = 40 + rnd(i * 3) * 50, y = 960 - (((t * sp + rnd(i) * 2300) % 2300) - 150), x = -540 + rnd(i * 7) * 1080 + Math.sin(t * 0.7 + i) * 30;
+        c.globalAlpha = 0.16 + rnd(i * 5) * 0.14; c.fillStyle = ['#ffd41a', '#f28bb3', '#7cc8f2', '#8fd694'][i % 4];
+        c.beginPath(); c.arc(x, y, 10 + rnd(i * 11) * 26, 0, Math.PI * 2); c.fill();
+      }
+      c.globalAlpha = 1;
+    }}));
+    const wipe = new Rect({width: 1300, height: 2100, fill: '#ffd41a', x: -2000, rotation: 8}); 
+    const sub = new Layout({layout: true, direction: 'column', alignItems: 'center', position: [0, 470], width: 1000});
+    view.add(sub);
+    const fx = new Node({}); view.add(fx);
+    const tagTxt = new Txt({text: '', fontFamily: FONT, fontWeight: 700, fontSize: 50, fill: '#141418'});
+    const tag = new Rect({layout: true, padding: [14, 34], radius: 40, fill: '#ffd41a', stroke: '#141418', lineWidth: 6, position: [0, -800], scale: 0, children: [tagTxt]});
+    view.add(tag); view.add(wipe); let tagNow = '';
+    view.add(new Rect({x: () => -540 + (1080 * T()) / TOTAL / 2, y: -954, width: () => (1080 * T()) / TOTAL, height: 12, fill: '#ffd41a'}));
+
+    let done = false;
+    function* clock(): ThreadGenerator { while (!done) { T(useTime()); yield; } }
+    function* shake(amp: number, d: number): ThreadGenerator {
+      const t0 = useTime();
+      while (useTime() - t0 < d) { const u = (useTime() - t0) / d, k = amp * (1 - u); sx(Math.sin((useTime() - t0) * 83) * k); sy(Math.cos((useTime() - t0) * 71) * k); yield; }
+      sx(0); sy(0);
+    }
+    function* shots(): ThreadGenerator {
+      for (const [i, S] of SHOTS.entries()) {
+        cur = S; const C = CUTS[i] ?? {cam: 'W'}; curC = C; cutT0 = S.start;
+        const [zz, xx, yy] = CAMS[C.cam];
+        z(zz); cx(xx); cy(yy);
+        if (C.t) ton.expr(C.t); if (C.p) ploy.expr(C.p);
+        if (C.tp) ton.setPose(DUO_POSES[C.tp]); if (C.pp) ploy.setPose(DUO_POSES[C.pp]);
+        sub.removeChildren();
+        const L = S.lines[0];
+        if (L?.txt) for (const r of L.txt.split('\n')) sub.add(new Txt({text: r, fontFamily: FONT, fontWeight: 700, fontSize: fitSize(r), fill: '#ffffff',
+          stroke: '#141418', lineWidth: 18, strokeFirst: true, lineHeight: 96}));
+        sub.scale(0.85);
+        const tasks: ThreadGenerator[] = [sub.scale(1, 0.12, easeOutBack), z(zz * 1.04, S.D)];
+        if ((C.tag ?? '') !== tagNow) {                         // ป้ายหัวข้อ (เปลี่ยนเรื่อง = เด้งใหม่)
+          const first = tagNow === ''; tagNow = C.tag ?? ''; tagTxt.text(tagNow); tag.scale(0);
+          if (tagNow) {                                         // ทรานสิชัน: ปาดสีเหลือง + ป้ายใหญ่กลางจอแล้วเลื่อนขึ้นไปมุมบน
+            if (!first) { bit++; wipe.x(-1800); tasks.push(wipe.x(1800, 0.42)); }
+            tasks.push(bgCol(PAL[bit % PAL.length], 0.35));
+            tag.position([0, -330]);
+            tasks.push((function* () { yield* tag.scale(1.55, 0.22, easeOutBack); yield* delay(0.3, all(tag.scale(1, 0.3), tag.position([0, -800], 0.3))); })());
+          }
+        }
+        if (C.pExit) {                                          // พลอยลุกเดินหนีออกจากจอ
+          ploy.rotation(0); ploy.setPose('stand'); ploy.y(FY - 88);
+          tasks.push(delay(Math.max(0, (S.lines[0]?.b ?? 0) - 0.2), ploy.position.x(1500, 0.7)));
+        }
+        if (C.shake) tasks.push(shake(C.shake, Math.min(S.D, 0.9)));
+        if (C.fx) {
+          const t = new Txt({text: C.fx, fontFamily: FONT, fontWeight: 700, fontSize: 150, fill: '#e0403c', stroke: '#141418', lineWidth: 16,
+            strokeFirst: true, position: [300, -560], rotation: 12, scale: 0});
+          fx.add(t); tasks.push(t.scale(1, 0.15, easeOutBack));
+        }
+        tasks.push((function* () { const t0 = S.start + S.D; while (useTime() < t0 - 1e-4) yield; })());
+        yield* all(...tasks);
+        fx.removeChildren();
+      }
+      done = true;
+    }
+    yield* all(clock(), shots());
+  });
+}
