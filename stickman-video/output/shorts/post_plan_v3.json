@@ -37,7 +37,28 @@
    "asset": "6b26b2ce3bc763acbf476379",
    "dueAt": "2026-12-22T12:00:00+07:00",
    "post": "6b26b3a6c7a6e541bdd5adb0"
+  },
+  {
+   "id": "df4_fb",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b271fef3bc763acbf47c563",
+   "dueAt": "2026-12-23T20:00:00+07:00",
+   "post": "6b272b25c7a6e541bdffff82"
+  },
+  {
+   "id": "df4_tt",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b271fef3bc763acbf47c563",
+   "dueAt": "2026-12-23T20:00:00+07:00",
+   "post": "6b272b66c7a6e541bd0008c7"
+  },
+  {
+   "id": "df4_yt",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b271fef3bc763acbf47c563",
+   "dueAt": "2026-12-23T12:00:00+07:00",
+   "post": "6b272b69cdca2b4c2a4ecdad"
   }
  ],
- "cliffhanger": "duo_full3 ends with 'อะไรเอ่ย ยิ่งเอาออก ยิ่งใหญ่?' -> answer (หลุม) must be revealed at the start of the NEXT new long clip"
+ "cliffhanger": "duo_full4 ends with 'อะไรเอ่ย มีฟัน แต่ไม่เคยกินข้าว?' -> answer (หวี) must open the NEXT new long clip"
 }
