@@ -304,6 +304,73 @@ function forestLight(x, S, pass) {
   x.globalCompositeOperation = 'source-over';
 }
 
+// ---------- ฉาก 4: ออฟฟิศน้ำท่วม (S.set === 'office') ----------
+// ค่าที่ใช้: water(0-1 ระดับน้ำ) rain spark(ปลั๊กพ่วงไฟช็อต) breaker(0 เปิด/1 สับลงแล้ว) liftSign
+function office(x, S) {
+  const G = 1330;
+  const g = x.createLinearGradient(0, 0, 0, G); g.addColorStop(0, '#3b4655'); g.addColorStop(1, '#5d6a78');
+  x.fillStyle = g; x.fillRect(0, 0, W, G);
+  // หน้าต่างใหญ่ ฝนตก
+  const wx0 = 140, wx1 = 760, wy0 = 600, wy1 = 980;
+  const sky = x.createLinearGradient(0, wy0, 0, wy1); sky.addColorStop(0, '#29323f'); sky.addColorStop(1, '#4a5868');
+  x.fillStyle = sky; x.fillRect(wx0, wy0, wx1 - wx0, wy1 - wy0);
+  for (let i = 0; i < 8; i++) { x.fillStyle = '#1e2530'; const bh = 80 + hash(i + 4) * 160; x.fillRect(wx0 + i * 80, wy1 - bh, 64, bh); }
+  if (S.rain) { x.strokeStyle = 'rgba(200,220,255,.5)'; x.lineWidth = 2; for (let i = 0; i < 70; i++) { const rx = wx0 + ((hash(i) * 620 + S.T * 40) % 620), ry = wy0 + ((hash(i + 30) * 380 + S.T * 900) % 380); x.beginPath(); x.moveTo(rx, ry); x.lineTo(rx - 6, ry + 26); x.stroke(); } }
+  x.strokeStyle = '#c9ced6'; x.lineWidth = 14; x.strokeRect(wx0, wy0, wx1 - wx0, wy1 - wy0);
+  L(x, [[450, wy0], [450, wy1]], 8, '#c9ced6');
+  // ป้ายบันไดหนีไฟ (บนหน้าต่าง)
+  x.fillStyle = '#1f8a4c'; x.beginPath(); x.roundRect(170, 520, 260, 54, 8); x.fill();
+  txt(x, '🏃 บันไดหนีไฟ', 300, 548, 30, '#fff');
+  // ประตูลิฟต์ (ขวา)
+  x.fillStyle = '#8d97a6'; x.fillRect(800, 700, 240, 630); x.fillStyle = '#a9b2bf'; x.fillRect(812, 712, 106, 618); x.fillRect(922, 712, 106, 618);
+  x.fillStyle = '#05060a'; x.beginPath(); x.roundRect(860, 640, 120, 46, 8); x.fill(); txt(x, '▲▼', 920, 664, 28, '#ff6a3d');
+  // แผงเบรกเกอร์ (ผนังซ้าย)
+  x.fillStyle = '#c7c9cc'; x.fillRect(14, 640, 110, 150); x.strokeStyle = INK; x.lineWidth = 4; x.strokeRect(14, 640, 110, 150);
+  txt(x, '⚡', 69, 668, 30, '#e8b33a');
+  x.fillStyle = '#333'; x.fillRect(54, 700, 30, 70); x.fillStyle = S.breaker ? '#d23a32' : '#2f9e55'; x.fillRect(54, S.breaker ? 735 : 700, 30, 35);
+  // โต๊ะ + คอมพิวเตอร์ ด้านหลัง
+  [[60, 300], [380, 640]].forEach(([a, b]) => { x.fillStyle = '#a07650'; x.fillRect(a, 1180, b - a, 22); x.fillStyle = '#6b4d33'; x.fillRect(a + 10, 1202, 14, 128); x.fillRect(b - 24, 1202, 14, 128);
+    x.fillStyle = '#20242c'; x.fillRect((a + b) / 2 - 60, 1090, 120, 80); x.fillStyle = S.light > .5 ? '#7ec8ff' : '#1a2230'; x.fillRect((a + b) / 2 - 52, 1098, 104, 64); x.fillStyle = '#20242c'; x.fillRect((a + b) / 2 - 8, 1170, 16, 12); });
+  // พื้น
+  const fg = x.createLinearGradient(0, G, 0, H); fg.addColorStop(0, '#7b8590'); fg.addColorStop(1, '#3d444c');
+  x.fillStyle = fg; x.fillRect(0, G - 10, W, H - G + 10);
+  x.strokeStyle = 'rgba(0,0,0,.15)'; x.lineWidth = 3; for (let i = -6; i < 14; i++) { x.beginPath(); x.moveTo(540 + i * 50, G); x.lineTo(540 + i * 170, H); x.stroke(); }
+  // ปลั๊กพ่วงบนพื้น
+  x.fillStyle = '#f2f2f2'; x.beginPath(); x.roundRect(120, 1440, 120, 34, 8); x.fill(); x.strokeStyle = INK; x.lineWidth = 4; x.stroke();
+  L(x, [[240, 1457], [330, 1450], [380, 1330]], 5, '#222');
+}
+function officeFront(x, S) {
+  // น้ำ (วาดทับขาตัวละคร)
+  const w = S.water || 0;
+  if (w > 0.01) {
+    const top = 1500 - w * 330;
+    x.fillStyle = 'rgba(120,96,58,.72)';
+    x.beginPath(); x.moveTo(0, H); x.lineTo(0, top);
+    for (let px = 0; px <= W; px += 30) x.lineTo(px, top + Math.sin(px * .03 + S.T * 3) * 8);
+    x.lineTo(W, H); x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 4; x.beginPath();
+    for (let px = 0; px <= W; px += 30) x.lineTo(px, top + Math.sin(px * .03 + S.T * 3) * 8); x.stroke();
+    for (let i = 0; i < 4; i++) { const fx = (hash(i + 70) * W + S.T * 30) % W; txt(x, ['📄', '🥤', '🩴', '📎'][i], fx, top + 4, 40, '#fff'); }
+  }
+  if (S.spark) {   // ประกายไฟช็อต
+    for (let i = 0; i < 8; i++) { const a = hash(i + Math.floor(S.T * 20)) * 6.28, r = 30 + hash(i * 3 + Math.floor(S.T * 20)) * 70;
+      L(x, [[180, 1440], [180 + Math.cos(a) * r * .5, 1440 + Math.sin(a) * r * .5], [180 + Math.cos(a) * r, 1440 + Math.sin(a) * r]], 5, i % 2 ? '#fff6a0' : '#7ec8ff'); }
+  }
+}
+function officeLight(x, S, pass) {
+  if (S.light > .5) { if (pass === 'post') { x.fillStyle = 'rgba(160,190,230,.08)'; x.fillRect(0, 0, W, H); } return; }
+  const fl = S.mode === 'red' ? (.55 + .45 * Math.sign(Math.sin(S.T * 7))) : 1;
+  x.fillStyle = `rgba(6,8,22,${pass === 'pre' ? .42 : .14})`; x.fillRect(0, 0, W, H);
+  if (pass === 'pre') return;
+  x.globalCompositeOperation = 'screen';
+  const glow = (px, py, r, col) => { const q = x.createRadialGradient(px, py, 8, px, py, r); q.addColorStop(0, col); q.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = q; x.fillRect(0, 0, W, H); };
+  glow(450, 790, 650, 'rgba(120,150,210,.22)');
+  if (S.spark) glow(180, 1440, 420, 'rgba(140,200,255,.6)');
+  if (S.mode === 'red') glow(540, 300, 900, `rgba(255,60,40,${.3 * fl})`);
+  if (S.torch) glow(S.torch[0], S.torch[1] - 120, 520, 'rgba(220,235,255,.55)');
+  x.globalCompositeOperation = 'source-over';
+}
+
 // ---------- ตัวละคร ----------
 // pose: stand | panic | pry | jump | phone | sit | sitout | faint | point | breath | cheer | think
 function character(x, who, st, T) {
@@ -557,12 +624,13 @@ function drawFrame(x, S) {
   x.translate(Math.sin(T * .5) * 5, Math.cos(T * .4) * 4);
   const isRoom = S.set === 'room';
   const isForest = S.set === 'forest';
-  if (isForest) { forest(x, S); forestLight(x, S, 'pre'); } else if (isRoom) { room(x, S); roomLight(x, S, 'pre'); } else { shaft(x, S); cabin(x, S); lighting(x, S, 'pre'); }
+  const isOffice = S.set === 'office';
+  if (isOffice) { office(x, S); officeLight(x, S, 'pre'); } else if (isForest) { forest(x, S); forestLight(x, S, 'pre'); } else if (isRoom) { room(x, S); roomLight(x, S, 'pre'); } else { shaft(x, S); cabin(x, S); lighting(x, S, 'pre'); }
   x.save(); x.translate(0, S.cabY || 0);
   ORDER.filter(k => (S.ch[k] || {}).out && !(S.ch[k] || {}).hide).forEach(k => character(x, k, S.ch[k], T));
   ORDER.filter(k => !(S.ch[k] || {}).out && !(S.ch[k] || {}).hide).forEach(k => character(x, k, S.ch[k], T));
   x.restore();
-  if (isForest) forestLight(x, S, 'post'); else if (isRoom) roomLight(x, S, 'post'); else lighting(x, S, 'post');
+  if (isOffice) { officeFront(x, S); officeLight(x, S, 'post'); } else if (isForest) forestLight(x, S, 'post'); else if (isRoom) roomLight(x, S, 'post'); else lighting(x, S, 'post');
   nameTags(x, S); stamp(x, S);
   x.restore();
   if (S.ots) otsShoulder(x, S);

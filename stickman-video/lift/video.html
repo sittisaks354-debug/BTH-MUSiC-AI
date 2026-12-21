@@ -4,7 +4,7 @@
 <script>
 const ctx=document.getElementById('c').getContext('2d');
 let TL=null;
-const PERSIST=['banner','light','mode','alarmBtn','torch','set','city','candle','fire','smoke','stove','fridge','buckets','campfire','sos','mush','stream'];
+const PERSIST=['banner','light','mode','alarmBtn','torch','set','city','candle','fire','smoke','stove','fridge','buckets','campfire','sos','mush','stream','water','rain','spark','breaker'];
 function stateAt(T){
   const sh=TL.shots; let i=sh.findIndex(s=>T<s.start+s.D); if(i<0)i=sh.length-1;
   const S={T,ch:{},light:1,mode:'normal',cabY:0,shaftY:0,progress:T/TL.total};

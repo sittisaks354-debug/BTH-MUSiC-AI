@@ -34,7 +34,7 @@ ffmpeg -i lift/out/<name>_9x16.mp4 -vf "fps=1/4,scale=216:384,tile=11x3" -frames
 - ห้ามใช้ ctx.filter ใน engine (ช้ามาก)
 
 ## ฉากที่มีแล้ว (v.set)
-- (ไม่ใส่) = ลิฟต์ · `room` = ห้องคอนโดไฟดับ (city candle fire smoke stove fridge buckets day) → blackout1 · `forest` = ป่า (light 1 กลางวัน/0 กลางคืน, stream campfire mush sos heli day) → forest1
+- (ไม่ใส่) = ลิฟต์ · `room` = ห้องคอนโดไฟดับ (city candle fire smoke stove fridge buckets day) → blackout1 · `forest` = ป่า (light 1 กลางวัน/0 กลางคืน, stream campfire mush sos heli day) → forest1 · `office` = ออฟฟิศน้ำท่วม (water 0-1 ระดับน้ำ, rain, spark ไฟช็อตที่ปลั๊ก, breaker สับคัทเอาท์ที่ผนังซ้าย, ลิฟต์ขวา, ป้ายบันไดหนีไฟ) → flood1
 - ตัวละครออกจากฉาก: ch={WHO:{hide:True}}
 
 ## กล้องภาพยนตร์ (อัตโนมัติใน video.html → cinema())
@@ -42,4 +42,4 @@ ffmpeg -i lift/out/<name>_9x16.mp4 -vf "fps=1/4,scale=216:384,tile=11x3" -frames
 - นับถอยหลัง = กว้างดันเข้า · เฉลย stamp = ซูมกระแทกใกล้ · การ์ดความรู้ = กว้างถอยออก · เปิดด่าน = establishing ถอยออก · ผู้บรรยาย = กว้าง/ทูช็อต หรือซูมตัวที่ใส่ cam
 
 ## หัวข้อภาคต่อไป
-(ทำแล้ว: ลิฟต์ ไฟดับ หลงป่า) น้ำท่วมออฟฟิศ / ติดเกาะ — ให้คนดูเลือกจากคอมเมนต์
+(ทำแล้ว: ลิฟต์=พลอย ไฟดับ=ต้น หลงป่า=มิ้น น้ำท่วม=พี่บอส) ติดเกาะ / แผ่นดินไหว — ให้คนดูเลือกจากคอมเมนต์

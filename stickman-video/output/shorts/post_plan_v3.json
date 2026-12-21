@@ -143,6 +143,20 @@
    "asset": "6b28b3523bc763acbf492359",
    "dueAt": "2026-12-22T12:00:00+07:00",
    "post": "6b28aeab1ade8fa540e650ab"
+  },
+  {
+   "id": "flood1_fb",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b28cce17d05501a253d3907",
+   "dueAt": "2026-12-22T17:00:00+07:00",
+   "post": "6b28dc1fe5e3a1422b5bb365"
+  },
+  {
+   "id": "flood1_tt",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b28cce17d05501a253d3907",
+   "dueAt": "2026-12-22T17:00:00+07:00",
+   "post": "6b28dc28f2c012c1b7b445dd"
   }
  ],
  "cliffhanger": "duo_full5 ends with riddle 'อะไรเอ่ย ยิ่งตาก ยิ่งเปียก' -> next clip (25 Dec) must open with answer: ผ้าเช็ดตัว"
