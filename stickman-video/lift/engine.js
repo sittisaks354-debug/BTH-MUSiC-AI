@@ -520,6 +520,17 @@ function prevBanner(x, S) {
   x.restore();
 }
 
+// ฉากหน้าแบบข้ามไหล่ (ไหล่+ท้ายทอยผู้ฟัง มืดๆ ใกล้กล้อง)
+function otsShoulder(x, S) {
+  const C = CAST[S.ots.who]; if (!C) return;
+  const sd = S.ots.side < 0 ? -1 : 1, cx = sd < 0 ? 40 : 1040, hx = cx - sd * 40;
+  x.save();
+  x.fillStyle = C.shirt; x.beginPath(); x.ellipse(cx, 1900, 300, 380, 0, 0, 7); x.fill();
+  x.fillStyle = 'rgba(0,0,0,.6)'; x.fill();
+  x.fillStyle = '#100c16'; x.beginPath(); x.arc(hx, 1330, 220, 0, 7); x.fill();               // ท้ายทอย (ผม)
+  x.strokeStyle = 'rgba(255,220,170,.35)'; x.lineWidth = 8; x.beginPath(); x.arc(hx, 1330, 220, sd < 0 ? -1.3 : Math.PI + .3, sd < 0 ? -.3 : Math.PI + 1.3); x.stroke();  // แสงขอบ
+  x.restore();
+}
 // ---------- รวมเฟรม ----------
 let _grain = null;
 function post(x, S) {
@@ -542,7 +553,7 @@ function drawFrame(x, S) {
   const sh = S.shake || 0; if (sh) x.translate(Math.sin(T * 53) * sh, Math.cos(T * 47) * sh);
   // กล้อง: ซูมเข้าหาตัวละคร
   const z = S.zoom || 1, zx = S.zx || 540, zy = S.zy || 1100;
-  x.translate(540, 1100); x.scale(z, z); x.translate(-zx, -zy);
+  x.translate(540, 1100); if (S.rot) x.rotate(S.rot); x.scale(z, z * (S.low ? 1.1 : 1)); x.translate(-zx, -zy);
   x.translate(Math.sin(T * .5) * 5, Math.cos(T * .4) * 4);
   const isRoom = S.set === 'room';
   const isForest = S.set === 'forest';
@@ -554,6 +565,7 @@ function drawFrame(x, S) {
   if (isForest) forestLight(x, S, 'post'); else if (isRoom) roomLight(x, S, 'post'); else lighting(x, S, 'post');
   nameTags(x, S); stamp(x, S);
   x.restore();
+  if (S.ots) otsShoulder(x, S);
   post(x, S);
   topBand(x, S); prevBanner(x, S); bottom(x, S);
   if (S.progress != null) { x.fillStyle = 'rgba(255,255,255,.15)'; x.fillRect(0, 0, W, 10); x.fillStyle = '#ffc94a'; x.fillRect(0, 0, W * S.progress, 10); }

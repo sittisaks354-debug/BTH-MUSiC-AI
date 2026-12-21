@@ -83,7 +83,7 @@
   {
    "id": "lift1_yt",
    "channelId": "6b1d1a385ead0a865da6cd02",
-   "asset": "6b278b9f3bc763acbf480a05",
+   "asset": "6b28b353cbd811272168e8b1",
    "dueAt": "2026-12-25T12:00:00+07:00",
    "post": "6b27a739425e7504c4973e66"
   },
@@ -104,14 +104,14 @@
   {
    "id": "blackout1_fb",
    "channelId": "6b1d1a235ead0a865da6cc6d",
-   "asset": "6b289261019212962db774b3",
+   "asset": "6b28b352019212962db79204",
    "dueAt": "2026-12-21T17:00:00+07:00",
    "post": "6b2893330a2e7b2b42b448a5"
   },
   {
    "id": "blackout1_tt",
    "channelId": "6b1d1a935ead0a865da6cf53",
-   "asset": "6b289261019212962db774b3",
+   "asset": "6b28b352019212962db79204",
    "dueAt": "2026-12-21T17:00:00+07:00",
    "post": "6b2893350a2e7b2b42b448b6"
   },
@@ -133,14 +133,14 @@
   {
    "id": "forest1_fb",
    "channelId": "6b1d1a235ead0a865da6cc6d",
-   "asset": "6b28ab91cbd811272168e25d",
+   "asset": "6b28b3523bc763acbf492359",
    "dueAt": "2026-12-22T12:00:00+07:00",
    "post": "6b28aea00a2e7b2b42bc904e"
   },
   {
    "id": "forest1_tt",
    "channelId": "6b1d1a935ead0a865da6cf53",
-   "asset": "6b28ab91cbd811272168e25d",
+   "asset": "6b28b3523bc763acbf492359",
    "dueAt": "2026-12-22T12:00:00+07:00",
    "post": "6b28aeab1ade8fa540e650ab"
   }

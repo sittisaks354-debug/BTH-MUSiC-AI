@@ -37,5 +37,9 @@ ffmpeg -i lift/out/<name>_9x16.mp4 -vf "fps=1/4,scale=216:384,tile=11x3" -frames
 - (ไม่ใส่) = ลิฟต์ · `room` = ห้องคอนโดไฟดับ (city candle fire smoke stove fridge buckets day) → blackout1 · `forest` = ป่า (light 1 กลางวัน/0 กลางคืน, stream campfire mush sos heli day) → forest1
 - ตัวละครออกจากฉาก: ch={WHO:{hide:True}}
 
+## กล้องภาพยนตร์ (อัตโนมัติใน video.html → cinema())
+- ตัดชอตทุกประโยค: ใกล้ / ข้ามไหล่ (ไหล่ผู้ฟังเป็นฉากหน้า) / กลาง / มุมต่ำ (ตอนมั่นใจ smug/determined/cheer) / มุมเอียง (ตอนตกใจ scared/shock/panic) + ดันกล้องช้าๆ ในชอต
+- นับถอยหลัง = กว้างดันเข้า · เฉลย stamp = ซูมกระแทกใกล้ · การ์ดความรู้ = กว้างถอยออก · เปิดด่าน = establishing ถอยออก · ผู้บรรยาย = กว้าง/ทูช็อต หรือซูมตัวที่ใส่ cam
+
 ## หัวข้อภาคต่อไป
 (ทำแล้ว: ลิฟต์ ไฟดับ หลงป่า) น้ำท่วมออฟฟิศ / ติดเกาะ — ให้คนดูเลือกจากคอมเมนต์
