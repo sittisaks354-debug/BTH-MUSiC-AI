@@ -33,5 +33,9 @@ ffmpeg -i lift/out/<name>_9x16.mp4 -vf "fps=1/4,scale=216:384,tile=11x3" -frames
 ปก: `lift/cover_bg.html` → `output/covers/bg_<name>.png` แล้ว `node output/covers/cover.js items.json` (pos top) แล้วอบปก 0.4 วิแรก
 - ห้ามใช้ ctx.filter ใน engine (ช้ามาก)
 
+## ฉากที่มีแล้ว (v.set)
+- (ไม่ใส่) = ลิฟต์ · `room` = ห้องคอนโดไฟดับ (city candle fire smoke stove fridge buckets day) → blackout1 · `forest` = ป่า (light 1 กลางวัน/0 กลางคืน, stream campfire mush sos heli day) → forest1
+- ตัวละครออกจากฉาก: ch={WHO:{hide:True}}
+
 ## หัวข้อภาคต่อไป
-ไฟดับทั้งเมือง 7 วัน / หลงป่า 3 วัน (กฎเลข 3) / น้ำท่วมออฟฟิศ / ติดเกาะ — ให้คนดูเลือกจากคอมเมนต์
+(ทำแล้ว: ลิฟต์ ไฟดับ หลงป่า) น้ำท่วมออฟฟิศ / ติดเกาะ — ให้คนดูเลือกจากคอมเมนต์

@@ -4,7 +4,7 @@
 <script>
 const ctx=document.getElementById('c').getContext('2d');
 let TL=null;
-const PERSIST=['banner','light','mode','alarmBtn','torch','set','city','candle','fire','smoke','stove','fridge','buckets'];
+const PERSIST=['banner','light','mode','alarmBtn','torch','set','city','candle','fire','smoke','stove','fridge','buckets','campfire','sos','mush','stream'];
 function stateAt(T){
   const sh=TL.shots; let i=sh.findIndex(s=>T<s.start+s.D); if(i<0)i=sh.length-1;
   const S={T,ch:{},light:1,mode:'normal',cabY:0,shaftY:0,progress:T/TL.total};
@@ -21,6 +21,7 @@ function stateAt(T){
   if(v.card){S.card=v.card;S.cardCol=v.cardCol;S.cardK=u;}
   if(v.clock){const k=cl(u/1.2);const mins=Math.round(180*k);S.clock=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');}
   if(v.day)S.day=v.day;
+  if(v.heli)S.heli=cl(u/2.5);
   if(v.shake)S.shake=v.shake*Math.max(0,1-u/0.9);
   if(v.flash)S.flash=v.flash*Math.max(0,1-u/0.25);
   if(v.stamp){S.stamp={who:v.stamp,k:u,win:v.win};}

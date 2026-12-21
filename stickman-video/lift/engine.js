@@ -229,6 +229,81 @@ function roomLight(x, S, pass) {
   }
 }
 
+// ---------- ฉาก 3: ป่า (S.set === 'forest') ----------
+// ค่าที่ใช้: light(1 กลางวัน/0 กลางคืน) campfire[x,y] sos(ก้อนหิน SOS) mush(เห็ดข้างพลอย) heli(0-1 ฮ.บินมา) stream
+function tree(x, cx, base, h, col, k) {
+  x.fillStyle = col;
+  x.fillRect(cx - 10 * k, base - h * .35, 20 * k, h * .35);
+  for (let i = 0; i < 3; i++) {
+    const w = (120 - i * 28) * k, y0 = base - h * .25 - i * h * .22;
+    x.beginPath(); x.moveTo(cx - w, y0); x.lineTo(cx, y0 - h * .4); x.lineTo(cx + w, y0); x.closePath(); x.fill();
+  }
+}
+function forest(x, S) {
+  const day = S.light > .5, G = 1330;
+  const g = x.createLinearGradient(0, 0, 0, G);
+  if (day) { g.addColorStop(0, '#6fb6d9'); g.addColorStop(1, '#cfe7c9'); } else { g.addColorStop(0, '#0b1530'); g.addColorStop(1, '#2a4256'); }
+  x.fillStyle = g; x.fillRect(0, 0, W, G);
+  if (!day) { O(x, 820, 640, 46, '#f3efd9'); for (let i = 0; i < 40; i++) O(x, hash(i) * W, 520 + hash(i + 9) * 300, 2 + hash(i + 3) * 2, 'rgba(255,255,255,.7)'); }
+  else O(x, 830, 620, 60, '#fff4c2');
+  // ภูเขาไกล
+  x.fillStyle = day ? '#8fb7a6' : '#14222e';
+  x.beginPath(); x.moveTo(0, 1000); [[180, 860], [360, 960], [560, 820], [760, 950], [940, 870], [1080, 940], [1080, G], [0, G]].forEach(([a, b]) => x.lineTo(a, b)); x.closePath(); x.fill();
+  // แถวต้นไม้ไกล / ใกล้
+  for (let i = 0; i < 14; i++) tree(x, i * 82 + hash(i) * 30, 1150, 260 + hash(i + 1) * 120, day ? '#4f8a5e' : '#0f1d1f', .8);
+  // ลำธาร
+  if (S.stream) {
+    x.fillStyle = day ? '#5fb3d6' : '#1d3b52';
+    x.beginPath(); x.moveTo(0, 1180); x.bezierCurveTo(300, 1150, 700, 1230, 1080, 1170); x.lineTo(1080, 1215); x.bezierCurveTo(700, 1280, 300, 1200, 0, 1230); x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.4)'; x.lineWidth = 3;
+    for (let i = 0; i < 6; i++) { const u = (S.T * .15 + i / 6) % 1; x.beginPath(); x.moveTo(u * 1080, 1195 + Math.sin(u * 9) * 8); x.lineTo(u * 1080 + 40, 1195 + Math.sin(u * 9) * 8); x.stroke(); }
+  }
+  for (let i = 0; i < 9; i++) tree(x, -40 + i * 140 + hash(i + 7) * 40, G + 10, 420 + hash(i + 2) * 160, day ? '#2f6b45' : '#0a1415', 1.1);
+  // พื้นดิน
+  const fg = x.createLinearGradient(0, G, 0, H); fg.addColorStop(0, day ? '#5d8a3c' : '#1c2a18'); fg.addColorStop(1, day ? '#3a5a26' : '#0b120a');
+  x.fillStyle = fg; x.fillRect(0, G - 20, W, H - G + 20);
+  x.strokeStyle = day ? '#7fae4e' : '#2a3d22'; x.lineWidth = 4;
+  for (let i = 0; i < 60; i++) { const gx = hash(i + 50) * W, gy = G + hash(i + 80) * 420; x.beginPath(); x.moveTo(gx, gy); x.lineTo(gx - 6, gy - 22); x.moveTo(gx, gy); x.lineTo(gx + 6, gy - 20); x.stroke(); }
+  // SOS ด้วยหิน
+  if (S.sos) { x.save(); x.globalAlpha = cl(S.sos); txt(x, 'S O S', 540, 1292, 92, '#d9d4c8', {stroke: 'rgba(0,0,0,.5)', sw: 10}); x.restore(); }
+  // เห็ด
+  if (S.mush) [[380, 1440], [520, 1450], [455, 1470]].forEach(([mx, my]) => {
+    x.fillStyle = '#efe6d2'; x.fillRect(mx - 7, my - 30, 14, 30);
+    x.fillStyle = '#d23a32'; x.beginPath(); x.ellipse(mx, my - 30, 30, 18, 0, Math.PI, 0); x.fill();
+    O(x, mx - 10, my - 38, 4, '#fff'); O(x, mx + 9, my - 36, 4, '#fff');
+  });
+  // กองไฟ
+  if (S.campfire) {
+    const [fx, fy] = S.campfire;
+    L(x, [[fx - 50, fy], [fx + 50, fy - 16]], 14, '#5a3a22'); L(x, [[fx - 50, fy - 16], [fx + 50, fy]], 14, '#6b4529');
+    for (let i = 0; i < 5; i++) { const h = (70 + 30 * hash(i)) * (1 + Math.sin(S.T * 13 + i) * .18), ox = (i - 2) * 16;
+      x.fillStyle = i % 2 ? '#ff7a1a' : '#ffcf3a'; x.beginPath(); x.moveTo(fx + ox - 18, fy - 10); x.quadraticCurveTo(fx + ox, fy - 10 - h * 1.5, fx + ox + 18, fy - 10); x.closePath(); x.fill(); }
+  }
+  // เฮลิคอปเตอร์
+  if (S.heli) {
+    const hx = 1200 - 700 * ease(S.heli), hy = 600;
+    x.fillStyle = '#c8452f'; x.beginPath(); x.ellipse(hx, hy, 90, 40, 0, 0, 7); x.fill(); x.fillRect(hx + 60, hy - 12, 150, 16); x.strokeStyle = INK; x.lineWidth = 5; x.beginPath(); x.ellipse(hx, hy, 90, 40, 0, 0, 7); x.stroke();
+    L(x, [[hx - 140 + Math.sin(S.T * 40) * 20, hy - 50], [hx + 140 - Math.sin(S.T * 40) * 20, hy - 50]], 8, '#3a3f4a');
+    x.fillStyle = '#9fd1ff'; x.beginPath(); x.ellipse(hx - 40, hy - 6, 30, 20, 0, 0, 7); x.fill();
+    O(x, hx - 60, hy + 30, 8, S.T * 4 % 1 < .5 ? '#ff3b30' : '#661111');
+  }
+}
+function forestLight(x, S, pass) {
+  if (S.light > .5) return;
+  x.fillStyle = `rgba(4,8,20,${pass === 'pre' ? .28 : .08})`; x.fillRect(0, 0, W, H);
+  if (pass === 'pre') return;
+  x.globalCompositeOperation = 'screen';
+  const glow = (px, py, r, col) => { const q = x.createRadialGradient(px, py, 8, px, py, r); q.addColorStop(0, col); q.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = q; x.fillRect(0, 0, W, H); };
+  glow(820, 640, 600, 'rgba(120,150,230,.18)');
+  if (S.campfire) glow(S.campfire[0], S.campfire[1] - 60, 560 * (1 + Math.sin(S.T * 13) * .04), 'rgba(255,140,50,.55)');
+  if (S.torch) glow(S.torch[0], S.torch[1] - 120, 520, 'rgba(220,235,255,.55)');
+  if (S.heli) {
+    const hx = 1200 - 700 * ease(S.heli);
+    x.fillStyle = 'rgba(230,240,255,.28)'; x.beginPath(); x.moveTo(hx - 50, 640); x.lineTo(hx - 330, 1600); x.lineTo(hx + 230, 1600); x.closePath(); x.fill();
+  }
+  x.globalCompositeOperation = 'source-over';
+}
+
 // ---------- ตัวละคร ----------
 // pose: stand | panic | pry | jump | phone | sit | sitout | faint | point | breath | cheer | think
 function character(x, who, st, T) {
@@ -470,12 +545,13 @@ function drawFrame(x, S) {
   x.translate(540, 1100); x.scale(z, z); x.translate(-zx, -zy);
   x.translate(Math.sin(T * .5) * 5, Math.cos(T * .4) * 4);
   const isRoom = S.set === 'room';
-  if (isRoom) { room(x, S); roomLight(x, S, 'pre'); } else { shaft(x, S); cabin(x, S); lighting(x, S, 'pre'); }
+  const isForest = S.set === 'forest';
+  if (isForest) { forest(x, S); forestLight(x, S, 'pre'); } else if (isRoom) { room(x, S); roomLight(x, S, 'pre'); } else { shaft(x, S); cabin(x, S); lighting(x, S, 'pre'); }
   x.save(); x.translate(0, S.cabY || 0);
-  ORDER.filter(k => (S.ch[k] || {}).out).forEach(k => character(x, k, S.ch[k], T));
+  ORDER.filter(k => (S.ch[k] || {}).out && !(S.ch[k] || {}).hide).forEach(k => character(x, k, S.ch[k], T));
   ORDER.filter(k => !(S.ch[k] || {}).out && !(S.ch[k] || {}).hide).forEach(k => character(x, k, S.ch[k], T));
   x.restore();
-  if (isRoom) roomLight(x, S, 'post'); else lighting(x, S, 'post');
+  if (isForest) forestLight(x, S, 'post'); else if (isRoom) roomLight(x, S, 'post'); else lighting(x, S, 'post');
   nameTags(x, S); stamp(x, S);
   x.restore();
   post(x, S);
