@@ -118,6 +118,117 @@ function lighting(x, S, pass) {
   x.restore();
 }
 
+// ---------- ฉาก 2: ห้องคอนโด ไฟดับทั้งเมือง (S.set === 'room') ----------
+// ค่าที่ใช้: city(ไฟเมืองติด 0/1) candle[x,y] fire(0-1 ผ้าม่านไหม้) smoke(0-1 ควันถ่าน) stove fridge(0-1 ประตูเปิด) buckets
+const ROOM = {floor: 1330, winX0: 300, winX1: 800, winY0: 640, winY1: 1010};
+function room(x, S) {
+  const R = ROOM;
+  // ผนัง
+  const g = x.createLinearGradient(0, 0, 0, R.floor);
+  g.addColorStop(0, '#2a2236'); g.addColorStop(1, '#4a3d52');
+  x.fillStyle = g; x.fillRect(0, 0, W, R.floor);
+  x.globalAlpha = .07; for (let i = 0; i < 14; i++) { x.fillStyle = i % 2 ? '#fff' : '#000'; x.fillRect(i * 80, 0, 40, R.floor); } x.globalAlpha = 1;
+  // บัวพื้น + พื้นไม้
+  const fg = x.createLinearGradient(0, R.floor, 0, H); fg.addColorStop(0, '#6b4a33'); fg.addColorStop(1, '#2e1f16');
+  x.fillStyle = fg; x.fillRect(0, R.floor, W, H - R.floor);
+  x.strokeStyle = 'rgba(0,0,0,.25)'; x.lineWidth = 3;
+  for (let i = -6; i < 14; i++) { x.beginPath(); x.moveTo(540 + i * 40, R.floor); x.lineTo(540 + i * 160, H); x.stroke(); }
+  x.fillStyle = '#2a1d16'; x.fillRect(0, R.floor - 16, W, 18);
+  // หน้าต่าง + วิวเมือง
+  const sky = x.createLinearGradient(0, R.winY0, 0, R.winY1);
+  if (S.city) { sky.addColorStop(0, '#1b2350'); sky.addColorStop(1, '#5a3a6e'); } else { sky.addColorStop(0, '#05070f'); sky.addColorStop(1, '#141a2c'); }
+  x.fillStyle = sky; x.fillRect(R.winX0, R.winY0, R.winX1 - R.winX0, R.winY1 - R.winY0);
+  O(x, 700, 720, 34, S.city ? 'rgba(240,235,210,.5)' : '#f3efd9');   // พระจันทร์
+  x.save(); x.beginPath(); x.rect(R.winX0, R.winY0, R.winX1 - R.winX0, R.winY1 - R.winY0); x.clip();
+  for (let i = 0; i < 11; i++) {
+    const bx = R.winX0 - 10 + i * 48, bw = 40 + hash(i + 3) * 18, bh = 120 + hash(i) * 230, by = R.winY1 - bh;
+    x.fillStyle = S.city ? '#1a1530' : '#0a0c14'; x.fillRect(bx, by, bw, bh);
+    for (let r = 0; r < bh / 26 - 1; r++) for (let c = 0; c < 3; c++) {
+      const on = S.city && hash(i * 31 + r * 7 + c) > .35;
+      if (on) { x.fillStyle = hash(i + r + c * 5) > .5 ? '#ffd98a' : '#fff1c4'; x.fillRect(bx + 6 + c * 12, by + 12 + r * 26, 7, 12); }
+    }
+  }
+  x.restore();
+  x.strokeStyle = '#d8cfc0'; x.lineWidth = 14; x.strokeRect(R.winX0, R.winY0, R.winX1 - R.winX0, R.winY1 - R.winY0);
+  L(x, [[550, R.winY0], [550, R.winY1]], 8, '#d8cfc0');
+  x.fillStyle = '#e8dfd0'; x.fillRect(R.winX0 - 30, R.winY1 + 6, R.winX1 - R.winX0 + 60, 18);   // ขอบหน้าต่าง
+  // ผ้าม่าน (ซ้าย/ขวา)
+  [[R.winX0 - 70, R.winX0 + 10], [R.winX1 - 10, R.winX1 + 70]].forEach(([a, b], k) => {
+    const burn = k === 0 ? (S.fire || 0) : 0;
+    x.fillStyle = burn > .05 ? '#3a1d1a' : '#8a3c4c';
+    x.beginPath(); x.moveTo(a, R.winY0 - 50);
+    for (let y = R.winY0 - 50; y <= R.winY1 + 120; y += 30) x.lineTo(a + Math.sin(y * .05) * 6, y);
+    x.lineTo(b, R.winY1 + 120 - burn * 260); x.lineTo(b, R.winY0 - 50); x.closePath(); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < 3; i++) x.fillRect(a + 14 + i * 22, R.winY0 - 50, 6, R.winY1 - R.winY0 + 170 - burn * 260);
+  });
+  L(x, [[R.winX0 - 100, R.winY0 - 56], [R.winX1 + 100, R.winY0 - 56]], 10, '#3a2e2a');
+  // ตู้เย็น (ขวา)
+  const fx0 = 930, fx1 = 1070, fy0 = 860;
+  x.fillStyle = '#c9ccd4'; x.beginPath(); x.roundRect(fx0, fy0, fx1 - fx0, R.floor - fy0, 14); x.fill();
+  x.strokeStyle = INK; x.lineWidth = 6; x.stroke();
+  L(x, [[fx0, fy0 + 150], [fx1, fy0 + 150]], 5, INK);
+  const fo = ease(S.fridge || 0);
+  if (fo > .01) {
+    x.fillStyle = '#e9eef5'; x.fillRect(fx0 + 8, fy0 + 158, fx1 - fx0 - 16, R.floor - fy0 - 170);
+    for (let i = 0; i < 3; i++) { x.fillStyle = '#9aa3b4'; x.fillRect(fx0 + 8, fy0 + 240 + i * 75, fx1 - fx0 - 16, 6); }
+    O(x, fx0 + 40, fy0 + 220, 18, '#e85a4f'); O(x, fx0 + 90, fy0 + 300, 16, '#f2c14e'); x.fillStyle = '#7ec8ff'; x.fillRect(fx0 + 30, fy0 + 330, 26, 40);
+    // ประตูแง้ม
+    x.fillStyle = '#b5b9c3'; x.beginPath(); x.moveTo(fx0, fy0 + 154); x.lineTo(fx0 - 110 * fo, fy0 + 130); x.lineTo(fx0 - 110 * fo, R.floor - 6); x.lineTo(fx0, R.floor - 12); x.closePath(); x.fill(); x.strokeStyle = INK; x.lineWidth = 5; x.stroke();
+  } else { L(x, [[fx0 + 20, fy0 + 190], [fx0 + 20, fy0 + 280]], 8, '#7d828e'); }
+  L(x, [[fx0 + 20, fy0 + 40], [fx0 + 20, fy0 + 110]], 8, '#7d828e');
+  // ถังน้ำ (ซ้าย)
+  if (S.buckets) [[70, 0], [150, 1]].forEach(([bx, i]) => {
+    x.fillStyle = i ? '#3c7fd0' : '#2f6bb5'; x.beginPath(); x.moveTo(bx - 40, 1300 + i * 40); x.lineTo(bx + 40, 1300 + i * 40); x.lineTo(bx + 30, 1400 + i * 40); x.lineTo(bx - 30, 1400 + i * 40); x.closePath(); x.fill(); x.strokeStyle = INK; x.lineWidth = 5; x.stroke();
+    x.fillStyle = '#9fd1ff'; x.fillRect(bx - 34, 1304 + i * 40, 68, 10);
+  });
+  // เทียนบนขอบหน้าต่าง
+  if (S.candle) {
+    const [cx, cy] = S.candle;
+    x.fillStyle = '#f4ead2'; x.fillRect(cx - 10, cy - 50, 20, 50); x.strokeStyle = INK; x.lineWidth = 3; x.strokeRect(cx - 10, cy - 50, 20, 50);
+    const fl = 1 + Math.sin(S.T * 23) * .12;
+    x.fillStyle = '#ffb02e'; x.beginPath(); x.ellipse(cx, cy - 66, 9 * fl, 18 * fl, 0, 0, 7); x.fill();
+    x.fillStyle = '#fff3b0'; x.beginPath(); x.ellipse(cx, cy - 62, 4, 9, 0, 0, 7); x.fill();
+  }
+  // เตาถ่าน
+  if (S.stove) {
+    const [sx, sy] = S.stove;
+    x.fillStyle = '#6b6f78'; x.beginPath(); x.moveTo(sx - 60, sy - 70); x.lineTo(sx + 60, sy - 70); x.lineTo(sx + 44, sy); x.lineTo(sx - 44, sy); x.closePath(); x.fill(); x.strokeStyle = INK; x.lineWidth = 5; x.stroke();
+    x.fillStyle = '#ff5a1f'; x.fillRect(sx - 50, sy - 80, 100, 12);
+    x.fillStyle = '#c0c4cc'; x.beginPath(); x.ellipse(sx, sy - 96, 70, 18, 0, 0, 7); x.fill(); x.stroke();
+    for (let i = 0; i < 5; i++) { const u = (S.T * .35 + i / 5) % 1; x.globalAlpha = .35 * (1 - u); O(x, sx + Math.sin(u * 7 + i) * 30, sy - 120 - u * 420, 26 + u * 60, '#9a9aa6'); }
+    x.globalAlpha = 1;
+  }
+}
+function roomLight(x, S, pass) {
+  if (S.light > .5) {
+    if (pass === 'pre') return;
+    const g = x.createRadialGradient(540, 500, 60, 540, 900, 1000);
+    g.addColorStop(0, 'rgba(255,236,200,.28)'); g.addColorStop(1, 'rgba(255,236,200,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    return;
+  }
+  const fl = S.mode === 'red' ? (.55 + .45 * Math.sign(Math.sin(S.T * 7))) : 1;
+  x.fillStyle = `rgba(6,6,22,${(pass === 'pre' ? .55 : .22) - .1 * (1 - fl)})`; x.fillRect(0, 0, W, H);
+  if (pass === 'pre') return;
+  x.globalCompositeOperation = 'screen';
+  // แสงจันทร์จากหน้าต่าง
+  let g = x.createRadialGradient(550, 820, 40, 550, 1100, 700);
+  g.addColorStop(0, 'rgba(120,150,230,.28)'); g.addColorStop(1, 'rgba(120,150,230,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const glow = (px, py, r, col) => { const q = x.createRadialGradient(px, py, 8, px, py, r); q.addColorStop(0, col); q.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = q; x.fillRect(0, 0, W, H); };
+  if (S.candle) glow(S.candle[0], S.candle[1] - 66, 480 * (1 + Math.sin(S.T * 23) * .04), 'rgba(255,170,70,.5)');
+  if (S.stove) glow(S.stove[0], S.stove[1] - 80, 380, 'rgba(255,90,30,.45)');
+  if (S.fire) glow(270, 900, 300 + 600 * S.fire, `rgba(255,${100 + 40 * Math.sin(S.T * 17)},30,${.75 * S.fire})`);
+  if (S.mode === 'red') glow(540, 300, 900, `rgba(255,60,40,${.35 * fl})`);
+  if (S.torch) glow(S.torch[0], S.torch[1] - 120, 520, 'rgba(220,235,255,.55)');
+  x.globalCompositeOperation = 'source-over';
+  if (S.smoke) { x.fillStyle = `rgba(110,110,120,${.45 * S.smoke})`; x.fillRect(0, 0, W, H); }
+  if (S.fire) {   // เปลวไฟบนผ้าม่าน
+    for (let i = 0; i < 9; i++) {
+      const fx = 232 + (i % 3) * 34 + Math.sin(S.T * 9 + i) * 8, fy = 1130 - S.fire * 300 - Math.floor(i / 3) * 70, h = (60 + 40 * hash(i)) * (1 + Math.sin(S.T * 14 + i) * .2) * S.fire;
+      x.fillStyle = i % 2 ? '#ff7a1a' : '#ffcf3a'; x.beginPath(); x.moveTo(fx - 22, fy); x.quadraticCurveTo(fx, fy - h * 1.6, fx + 22, fy); x.closePath(); x.fill();
+    }
+  }
+}
+
 // ---------- ตัวละคร ----------
 // pose: stand | panic | pry | jump | phone | sit | sitout | faint | point | breath | cheer | think
 function character(x, who, st, T) {
@@ -291,6 +402,7 @@ function topBand(x, S) {
     txt(x, '⏱', 380, 300, 70, '#fff');
     txt(x, S.clock, 600, 300, 120, '#ffffff', {stroke: 'rgba(0,0,0,.6)'});
   }
+  if (S.day) txt(x, 'วันที่ ' + S.day, 540, 300, 120, '#ffffff', {stroke: 'rgba(0,0,0,.6)'});
   if (S.count != null) {
     const n = Math.ceil(S.count), f = S.count % 1;
     x.save(); x.globalAlpha = .95;
@@ -357,12 +469,13 @@ function drawFrame(x, S) {
   const z = S.zoom || 1, zx = S.zx || 540, zy = S.zy || 1100;
   x.translate(540, 1100); x.scale(z, z); x.translate(-zx, -zy);
   x.translate(Math.sin(T * .5) * 5, Math.cos(T * .4) * 4);
-  shaft(x, S); cabin(x, S); lighting(x, S, 'pre');
+  const isRoom = S.set === 'room';
+  if (isRoom) { room(x, S); roomLight(x, S, 'pre'); } else { shaft(x, S); cabin(x, S); lighting(x, S, 'pre'); }
   x.save(); x.translate(0, S.cabY || 0);
   ORDER.filter(k => (S.ch[k] || {}).out).forEach(k => character(x, k, S.ch[k], T));
   ORDER.filter(k => !(S.ch[k] || {}).out && !(S.ch[k] || {}).hide).forEach(k => character(x, k, S.ch[k], T));
   x.restore();
-  lighting(x, S, 'post');
+  if (isRoom) roomLight(x, S, 'post'); else lighting(x, S, 'post');
   nameTags(x, S); stamp(x, S);
   x.restore();
   post(x, S);
