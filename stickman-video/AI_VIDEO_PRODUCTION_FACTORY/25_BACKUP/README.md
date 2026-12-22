@@ -7,7 +7,7 @@
 - ✅ ไฟล์พร้อมโพสต์ที่อัปโหลดเข้า Buffer แล้ว มีสำเนาอยู่ใน Buffer/แพลตฟอร์ม
 - ⚠️ ไฟล์ที่เหลือ: สร้างใหม่ได้จากโค้ด (บท + เรนเดอร์) แต่ใช้เวลานาน · ทางเลือกสำรองฟรี: ดาวน์โหลดไฟล์ final เก็บในเครื่อง/Google Drive ของคุณเอง หรืออัปโหลดเป็น GitHub Release ของ repo นี้ (ไฟล์ละไม่เกิน 2 GB) — **ต้องได้รับอนุญาตก่อน**
 
-## ไฟล์ที่ยังอยู่แค่ในเครื่อง (104 ไฟล์ · 3363.4 MB)
+## ไฟล์ที่ยังอยู่แค่ในเครื่อง (118 ไฟล์ · 3363.9 MB)
 | ไฟล์ | ขนาด |
 |---|---|
 | lift/out/midnight01_9x16.mp4 | 1016.8 MB |
@@ -38,6 +38,7 @@
 | output/comic_office_9x16.mp4 | 5.8 MB |
 | output/from_drawing_demo_9x16.mp4 | 5.2 MB |
 | output/ref_comic_9x16.mp4 | 5.2 MB |
+| lift/out/midnight01_30.jpg | 507 KB |
 | lift/out/midnight01_29.8.jpg | 507 KB |
 | lift/out/midnight01_8.7.jpg | 505 KB |
 | lift/out/midnight01_14.2.jpg | 501 KB |
@@ -91,7 +92,6 @@
 | ../.claude/skills/algorithmic-art/SKILL.md | 20 KB |
 | ../.claude/skills/roblox-ai-movie-studio/SKILL.md | 18 KB |
 | ../.claude/skills/life-sim/SKILL.md | 15 KB |
-| studio/system/factory.py | 15 KB |
 | ../.claude/skills/voxel/SKILL.md | 15 KB |
 | ../.claude/skills/low-poly/SKILL.md | 15 KB |
 | ../.claude/skills/stick-figure/SKILL.md | 13 KB |
@@ -114,3 +114,17 @@
 | ../.claude/skills/stickman-scriptwriter/SKILL.md | 3 KB |
 | ../.claude/skills/stickman-designer/SKILL.md | 2 KB |
 | ../.claude/skills/video-director/SKILL.md | 2 KB |
+| studio/system/data/qc/office_types.json | 0 KB |
+| studio/system/data/qc/duo_full2.json | 0 KB |
+| studio/system/data/qc/duo_full3.json | 0 KB |
+| studio/system/data/qc/duo_full4.json | 0 KB |
+| studio/system/data/qc/duo_full5.json | 0 KB |
+| studio/system/data/qc/riddles3.json | 0 KB |
+| studio/system/data/qc/riddles4.json | 0 KB |
+| studio/system/data/qc/riddles5.json | 0 KB |
+| studio/system/data/qc/blackout1.json | 0 KB |
+| studio/system/data/qc/no_sleep.json | 0 KB |
+| studio/system/data/qc/riddles2.json | 0 KB |
+| studio/system/data/qc/forest1.json | 0 KB |
+| studio/system/data/qc/ghost04_shifts.json | 0 KB |
+| studio/system/data/qc/lift1.json | 0 KB |

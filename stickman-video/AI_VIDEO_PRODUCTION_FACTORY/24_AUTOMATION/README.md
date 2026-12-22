@@ -7,7 +7,7 @@
 
 | ไฟล์ | ขนาด | อยู่ใน git |
 |---|---|---|
-| [studio/system/factory.py](../../studio/system/factory.py) | 15 KB | 💾 เครื่องเท่านั้น |
+| [studio/system/factory.py](../../studio/system/factory.py) | 15 KB | ✅ |
 | [studio/system/pipeline.py](../../studio/system/pipeline.py) | 8 KB | ✅ |
 | [studio/system/studio.py](../../studio/system/studio.py) | 14 KB | ✅ |
 | [studio/make_docs.py](../../studio/make_docs.py) | 19 KB | ✅ |

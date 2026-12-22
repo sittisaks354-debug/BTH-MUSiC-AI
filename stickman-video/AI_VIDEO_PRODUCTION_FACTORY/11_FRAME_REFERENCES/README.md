@@ -3,7 +3,7 @@
 
 Start/Key/End frame + ภาพนิ่งตรวจช็อต
 
-ไฟล์ 35 รายการ · ขนาดรวม 15.5 MB · ไฟล์จริงอยู่ที่ตำแหน่งเดิม (ดัชนีนี้ไม่คัดลอกไฟล์)
+ไฟล์ 36 รายการ · ขนาดรวม 16.0 MB · ไฟล์จริงอยู่ที่ตำแหน่งเดิม (ดัชนีนี้ไม่คัดลอกไฟล์)
 
 | ไฟล์ | ขนาด | อยู่ใน git |
 |---|---|---|
@@ -29,6 +29,7 @@ Start/Key/End frame + ภาพนิ่งตรวจช็อต
 | [lift/out/midnight01_24.2.jpg](../../lift/out/midnight01_24.2.jpg) | 500 KB | 💾 เครื่องเท่านั้น |
 | [lift/out/midnight01_29.8.jpg](../../lift/out/midnight01_29.8.jpg) | 507 KB | 💾 เครื่องเท่านั้น |
 | [lift/out/midnight01_3.jpg](../../lift/out/midnight01_3.jpg) | 473 KB | 💾 เครื่องเท่านั้น |
+| [lift/out/midnight01_30.jpg](../../lift/out/midnight01_30.jpg) | 507 KB | 💾 เครื่องเท่านั้น |
 | [lift/out/midnight01_35.2.jpg](../../lift/out/midnight01_35.2.jpg) | 441 KB | 💾 เครื่องเท่านั้น |
 | [lift/out/midnight01_40.8.jpg](../../lift/out/midnight01_40.8.jpg) | 452 KB | 💾 เครื่องเท่านั้น |
 | [lift/out/midnight01_46.2.jpg](../../lift/out/midnight01_46.2.jpg) | 477 KB | 💾 เครื่องเท่านั้น |

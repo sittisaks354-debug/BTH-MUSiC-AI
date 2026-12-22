@@ -7,10 +7,10 @@
   "docs": null,
   "cover": true,
   "final": true,
-  "qc": false,
+  "qc": true,
   "approved": true,
   "scheduled": true,
-  "next": "qc"
+  "next": "done"
  },
  {
   "name": "duo1",
@@ -202,10 +202,10 @@
   "docs": null,
   "cover": true,
   "final": true,
-  "qc": false,
+  "qc": true,
   "approved": true,
   "scheduled": true,
-  "next": "qc"
+  "next": "done"
  },
  {
   "name": "ghost01_ot",
@@ -254,10 +254,10 @@
   "docs": null,
   "cover": true,
   "final": true,
-  "qc": false,
+  "qc": true,
   "approved": false,
   "scheduled": false,
-  "next": "qc"
+  "next": "approved"
  },
  {
   "name": "lift1",
@@ -267,10 +267,10 @@
   "docs": null,
   "cover": true,
   "final": true,
-  "qc": false,
+  "qc": true,
   "approved": true,
   "scheduled": true,
-  "next": "qc"
+  "next": "done"
  },
  {
   "name": "midnight01",
@@ -293,10 +293,10 @@
   "docs": null,
   "cover": true,
   "final": true,
-  "qc": false,
+  "qc": true,
   "approved": false,
   "scheduled": false,
-  "next": "qc"
+  "next": "approved"
  },
  {
   "name": "obby1",
@@ -332,10 +332,10 @@
   "docs": null,
   "cover": true,
   "final": true,
-  "qc": false,
+  "qc": true,
   "approved": false,
   "scheduled": false,
-  "next": "qc"
+  "next": "approved"
  },
  {
   "name": "phee_um",
@@ -371,10 +371,10 @@
   "docs": null,
   "cover": true,
   "final": true,
-  "qc": false,
+  "qc": true,
   "approved": false,
   "scheduled": false,
-  "next": "qc"
+  "next": "approved"
  },
  {
   "name": "riddles3",

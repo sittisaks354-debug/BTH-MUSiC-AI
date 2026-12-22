@@ -1,5 +1,5 @@
 # AI VIDEO PRODUCTION FACTORY
-อัปเดต 2026-12-22 07:50 · สร้างใหม่: `python3 studio/system/factory.py`
+อัปเดต 2026-12-22 08:04 · สร้างใหม่: `python3 studio/system/factory.py`
 
 โรงงานนี้เป็น **ดัชนีกลาง** ของงานทั้งหมด: ทุกหมวดมี README ชี้ไปยังไฟล์จริง (ไม่คัดลอก ไม่ย้าย ไม่ลบของเดิม) — ตัวเลขในวงเล็บคือจำนวนไฟล์
 
@@ -20,7 +20,7 @@ AI_VIDEO_PRODUCTION_FACTORY/
 ├── 08_PROPS_LIBRARY/  (1)
 ├── 09_STORYBOARD/  (2)
 ├── 10_CAMERA_SHOTS/  (1)
-├── 11_FRAME_REFERENCES/  (35)
+├── 11_FRAME_REFERENCES/  (36)
 ├── 12_IMAGE_ASSETS/  (32)
 ├── 13_VIDEO_ASSETS/  (59)
 ├── 14_VOICE_LIBRARY/  (9)
@@ -32,9 +32,9 @@ AI_VIDEO_PRODUCTION_FACTORY/
 ├── 20_FINAL_EXPORTS/  (20)
 ├── 21_SOCIAL_MEDIA/  (5)
 ├── 22_ANALYTICS/  (2)
-├── 23_QUALITY_CONTROL/  (4)
+├── 23_QUALITY_CONTROL/  (18)
 ├── 24_AUTOMATION/  (37)
-├── 25_BACKUP/  (104)
+├── 25_BACKUP/  (118)
 ```
 
 ขั้นตอนผลิต A→S: ดู [00_MASTER_CONTROL](00_MASTER_CONTROL/README.md) · สถานะทุกตอน: [01_PROJECTS](01_PROJECTS/README.md) · ไฟล์ที่ยังไม่สำรอง: [25_BACKUP](25_BACKUP/README.md)

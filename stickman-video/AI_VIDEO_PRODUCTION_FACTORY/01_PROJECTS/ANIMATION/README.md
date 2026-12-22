@@ -23,12 +23,12 @@
 | ghost01_ot | ✅ | ✅ | ✅ | · | · | · | · | cover |
 | ghost02_meeting | ✅ | ✅ | ✅ | · | · | · | · | cover |
 | ghost03_training | ✅ | ✅ | ✅ | · | · | · | · | cover |
-| ghost04_shifts | ✅ | ✅ | ✅ | ✅ | ✅ | · | · | qc |
-| no_sleep | ✅ | ✅ | ✅ | ✅ | ✅ | · | · | qc |
+| ghost04_shifts | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | approved |
+| no_sleep | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | approved |
 | office_ep02_meeting | ✅ | ✅ | ✅ | · | · | · | · | cover |
-| office_types | ✅ | ✅ | ✅ | ✅ | ✅ | · | · | qc |
+| office_types | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | approved |
 | riddles | ✅ | ✅ | ✅ | · | · | · | · | cover |
-| riddles2 | ✅ | ✅ | ✅ | ✅ | ✅ | · | · | qc |
+| riddles2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | · | approved |
 | riddles3 | ✅ | ✅ | ✅ | ✅ | ✅ | · | · | qc |
 | riddles4 | ✅ | ✅ | ✅ | ✅ | ✅ | · | · | qc |
 | riddles5 | ✅ | ✅ | ✅ | ✅ | ✅ | · | ✅ | qc |

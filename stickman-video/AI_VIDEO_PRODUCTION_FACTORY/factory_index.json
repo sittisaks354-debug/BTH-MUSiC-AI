@@ -2,12 +2,12 @@
 "00_MASTER_CONTROL": [
 {
 "path": "studio/system/SYSTEM.md",
-"bytes": 17709,
+"bytes": 17957,
 "in_git": true
 },
 {
 "path": "studio/system/REPORT.md",
-"bytes": 3012,
+"bytes": 3049,
 "in_git": true
 },
 {
@@ -708,6 +708,11 @@
 {
 "path": "lift/out/midnight01_3.jpg",
 "bytes": 472809,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_30.jpg",
+"bytes": 506642,
 "in_git": false
 },
 {
@@ -1619,7 +1624,7 @@
 },
 {
 "path": "studio/system/data/production_board.json",
-"bytes": 6671,
+"bytes": 6694,
 "in_git": true
 }
 ],
@@ -1630,14 +1635,84 @@
 "in_git": true
 },
 {
+"path": "studio/system/data/qc/blackout1.json",
+"bytes": 402,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/duo_full2.json",
+"bytes": 404,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/duo_full3.json",
+"bytes": 404,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/duo_full4.json",
+"bytes": 404,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/duo_full5.json",
+"bytes": 404,
+"in_git": false
+},
+{
 "path": "studio/system/data/qc/flood1.json",
 "bytes": 399,
 "in_git": true
 },
 {
+"path": "studio/system/data/qc/forest1.json",
+"bytes": 400,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/ghost04_shifts.json",
+"bytes": 400,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/lift1.json",
+"bytes": 398,
+"in_git": false
+},
+{
 "path": "studio/system/data/qc/midnight01.json",
 "bytes": 403,
 "in_git": true
+},
+{
+"path": "studio/system/data/qc/no_sleep.json",
+"bytes": 401,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/office_types.json",
+"bytes": 405,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/riddles2.json",
+"bytes": 401,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/riddles3.json",
+"bytes": 403,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/riddles4.json",
+"bytes": 403,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/riddles5.json",
+"bytes": 403,
+"in_git": false
 },
 {
 "path": "studio/system/data/fixes/midnight01.json",
@@ -1649,7 +1724,7 @@
 {
 "path": "studio/system/factory.py",
 "bytes": 15232,
-"in_git": false
+"in_git": true
 },
 {
 "path": "studio/system/pipeline.py",
