@@ -15,6 +15,7 @@
 - 🆕 `python3 studio/system/studio.py scan` สร้าง **Production Board** ของทั้ง 32 บท (`REPORT.md`)
   - มีขั้น script → audio → render → docs → cover → final → qc → approved → scheduled
   - บอกขั้นต่อไปของแต่ละตอน
+- 🆕 **Production Pipeline A→S** (ตาม flowchart ของผู้ใช้): `python3 studio/system/pipeline.py <name> <EPxx>` ตรวจไฟล์จริงทุกขั้น → `pipeline_<name>.md` + แผนภาพสี (`output/pipeline_<name>.png`) · บันทึกการแก้เฉพาะจุด (O→M) ใน `data/fixes/<name>.json`
 - 🆕 `data/approvals.json` เก็บชื่อตอนที่ผู้ใช้อนุมัติแล้ว เป็นด่านก่อนโพสต์
 - ⚠️ ข้อมูลโพสต์ที่ลงก่อนแผน `post_plan_v3` ยังไม่ถูกนับในบอร์ด
 
