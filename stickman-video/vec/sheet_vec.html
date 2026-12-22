@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>
+<canvas id="out" width="2400" height="1800"></canvas><script src="chars_vec.js"></script><script>
+document.fonts.load('800 40px "Noto Sans Thai"').then(() => {
+const who = new URLSearchParams(location.search).get('who') || 'WORK', C = VC[who];
+const x = document.getElementById('out').getContext('2d'), F = '"Noto Sans Thai","DejaVu Sans"';
+x.fillStyle = '#f1ede4'; x.fillRect(0, 0, 2400, 1800);
+const t = (s, X, Y, z, col, al = 'left', w = 800) => { x.font = `${w} ${z}px ${F}`; x.fillStyle = col; x.textAlign = al; x.fillText(s, X, Y); };
+const card = (X, Y, w, h) => { x.save(); x.shadowColor = 'rgba(80,60,40,.12)'; x.shadowBlur = 24; x.shadowOffsetY = 8; x.fillStyle = '#fff'; x.beginPath(); x.roundRect(X, Y, w, h, 32); x.fill(); x.restore(); };
+// หัว
+x.fillStyle = C.shirt; x.beginPath(); x.roundRect(40, 30, 2320, 120, 36); x.fill();
+t(`${C.name} · MODEL SHEET`, 90, 112, 68, '#fff'); t(`นิสัย: ${C.tag}`, 2310, 108, 40, '#fff', 'right', 700);
+// มุมหมุน
+t('มุมหมุนรอบตัว', 60, 225, 44, '#2a2433');
+[['หน้า', 'front', 'normal'], ['เฉียง ¾', 'three', 'normal'], ['หลัง', 'back', 'normal'], ['พูด', 'front', 'happy']].forEach(([n, v, e], i) => {
+  const X = 60 + i * 390; card(X, 250, 360, 800); x.save(); x.translate(X + 180, 960); x.scale(.98, .98); drawChar(x, who, {view: v, expr: e, T: 1, mouth: i === 3 ? .8 : 0}); x.restore(); t(n, X + 180, 1025, 34, '#6a6074', 'center', 700); });
+// พาเลต + จุดจำ
+t('พาเลตสี', 1660, 225, 44, '#2a2433');
+[['ผิว', C.skin], ['ผม', C.hair], ['เสื้อ', C.shirt], ['กางเกง', C.pants], ['รองเท้า', C.shoe]].forEach(([n, c], i) => { const Y = 255 + i * 108;
+  x.fillStyle = c; x.beginPath(); x.roundRect(1660, Y, 88, 88, 24); x.fill(); x.strokeStyle = 'rgba(0,0,0,.12)'; x.lineWidth = 3; x.stroke(); t(n, 1770, Y + 40, 34, '#2a2433', 'left', 700); t(c.toUpperCase(), 1770, Y + 78, 28, '#8a8094', 'left', 600); });
+t('จุดจำ', 1660, 860, 44, '#2a2433');
+({WORK: ['ผมตั้งแหลม 7 แฉก', 'เสื้อโปโลเขียว กระดุม 3 เม็ด', 'ตกใจง่าย ท่าประจำ: ชูมือ'], PLOY: ['ผมบ็อบหน้าม้าตรง', 'เสื้อชมพูปกขาว ป้ายชื่อชมพู', 'นิ่ง ฉลาด ท่าประจำ: คิด'],
+  BOSS: ['ผมเสยข้าง ขมับสีเทา แว่นเหลี่ยมมน', 'สูทกรม เนกไทแดง', 'ตัวใหญ่สุด ท่าประจำ: ชี้'], MINT: ['ผมมัดจุก กิ๊บส้ม', 'คาร์ดิแกนเหลือง บัตรฝึกงาน', 'ตัวเล็กสุด ท่าประจำ: มือถือ']})[who]
+  .forEach((s, i) => t('• ' + s, 1660, 920 + i * 54, 32, '#3a3446', 'left', 600));
+// สีหน้า
+t('สีหน้า', 60, 1120, 44, '#2a2433');
+[['ปกติ', 'normal'], ['ดีใจ', 'happy'], ['ตกใจ', 'shock'], ['เศร้า', 'sad'], ['โกรธ', 'angry'], ['มั่นใจ', 'smug'], ['มึน', 'dizzy']].forEach(([n, e], i) => {
+  const X = 60 + i * 330; card(X, 1145, 300, 300); x.save(); x.beginPath(); x.roundRect(X, 1145, 300, 300, 32); x.clip(); x.translate(X + 150, 1145 + 175 + 500 * .6 * C.s); x.scale(.6, .6); drawChar(x, who, {expr: e, T: .6}); x.restore(); x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.roundRect(X + 90, 1395, 120, 44, 22); x.fill(); t(n, X + 150, 1428, 30, '#6a6074', 'center', 700); });
+// ท่า
+t('ท่าทาง', 60, 1510, 44, '#2a2433');
+[['ยืน', 'stand', 'normal'], ['โบกมือ', 'wave', 'happy'], ['ชี้', 'point', 'angry'], ['ดีใจ', 'cheer', 'happy'], ['ตกใจ', 'panic', 'shock'], ['คิด', 'think', 'smug'], ['มือถือ', 'phone', 'happy'], ['ยักไหล่', 'shrug', 'sad']].forEach(([n, p, e], i) => {
+  const X = 60 + i * 290; card(X, 1530, 270, 250); x.save(); x.translate(X + 135, 1755); x.scale(.32, .32); drawChar(x, who, {pose: p, expr: e, T: .3}); x.restore(); t(n, X + 225, 1575, 26, '#6a6074', 'center', 700); });
+document.title = 'done'; });
+</script></body></html>
