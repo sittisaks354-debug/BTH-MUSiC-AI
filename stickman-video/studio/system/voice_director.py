@@ -96,11 +96,17 @@ def act(spk, text, emo="calm", seed=None, stress_db=3.0):
     voice, p0, r0, v0 = CAST.get(spk, CAST["PLOY"])
     dp, dr, dv, gap, breath, fx = EMO.get(emo, EMO["calm"])
     rng = np.random.default_rng(seed if seed is not None else int(hashlib.md5(text.encode()).hexdigest()[:6], 16))
+    plain = re.sub(r"[\s/*.!?…]", "", text)
+    if len(plain) <= 14:                                        # ประโยคสั้น ("อย่าขยับ", "เจอแล้ว"): พูดรวดเดียว ไม่ตัดคำจนสะดุด
+        text = re.sub(r"\s*//\s*", "... ", text); text = re.sub(r"\s*/\s*", " ", text)
     tokens = re.split(r"\s*(//|/)\s*", text.strip())
     phrases, pauses = [], []
     for tok in tokens:
         if tok in PAUSE: pauses[-1:] = [PAUSE[tok]]; continue
-        if tok: phrases.append(tok); pauses.append(0.0)
+        if not tok: continue
+        if phrases and len(re.sub(r"[\s*.!?…]", "", tok)) < 5:  # วลีสั้นมาก (< 5 ตัวอักษร) ต่อท้ายวลีก่อนหน้า
+            phrases[-1] += " " + tok; continue
+        phrases.append(tok); pauses.append(0.0)
     out = [np.zeros(int(.05 * SR), np.float32)]
     if breath: out.append(_breath(breath, rng))
     n = len(phrases)
