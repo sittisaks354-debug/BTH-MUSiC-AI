@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 name = sys.argv[1]
 video = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "output", "covers", f"{name}_cover.mp4")
 J = json.load(open(os.path.join(ROOT, "lift", "out", f"{name}.json")))
-OUT = os.path.join(ROOT, "output", "audit"); TMP = os.path.join(OUT, "_frames", name); DAT = os.path.join(HERE, "data", "audit")
+OUT = os.path.join(ROOT, "output", "audit"); TMP = os.path.join(ROOT, f"build_audit_{name}"); DAT = os.path.join(HERE, "data", "audit")
 for d in (OUT, TMP, DAT): os.makedirs(d, exist_ok=True)
 TH = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSansThai-Bold.ttf", 22)
 EN = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)
