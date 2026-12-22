@@ -17,3 +17,8 @@
 - [ ] 2. ท่ายาก (วิ่ง ตกใจกระโดด ล้ม) ทดสอบเป็นคลิปสั้น
 - [ ] 3. ผูกกับระบบเสียง/ซับ/กล้อง (lift/make_lift.py → render)
 - [ ] 4. ตอนแรก 2–3 นาที
+
+## 22 ธ.ค. — ผู้ใช้ส่งตัวอย่างแนวตัวบล็อก + skill roblox-character-creator
+- [x] ทำ `lift3d/avatar.js` ตัวบล็อก 3D ผมอนิเมะ ตาอนิเมะ + `sheet2.html` เลย์เอาต์แบบตัวอย่าง (ไม่มีโลโก้เกมจริง)
+- [x] model sheet 4 ตัว → `output/model_sheets_block/*.jpg` — รอผู้ใช้อนุมัติ
+- [x] skill `.claude/skills/roblox-character-creator/SKILL.md`
