@@ -1,6 +1,6 @@
 ---
 name: roblox-character-creator
-description: สร้างตัวละครบล็อก 3D แนวเกมบล็อก (ผมอนิเมะ ตาอนิเมะ) พร้อม model sheet ภาพอ้างอิงทุกมุม สีหน้า ท่า ชุด Character Lock และ Prompt สำหรับซีรีส์/วิดีโอ ใช้เมื่อผู้ใช้พิมพ์ /roblox-create /roblox-hero /roblox-heroine /roblox-villain /roblox-character /roblox-reference /roblox-lock /roblox-outfit /roblox-animation /roblox-video /roblox-series /roblox-batch หรือขอตัวละครแนว Roblox
+description: สร้างตัวละครบล็อก 3D แนวเกมบล็อก (ผมอนิเมะ ตาอนิเมะ) พร้อม model sheet ภาพอ้างอิงทุกมุม สีหน้า ท่า ชุด Character Lock และ Prompt สำหรับซีรีส์/วิดีโอ ใช้เมื่อผู้ใช้พิมพ์ /roblox-audit /roblox-repair (ตรวจ/ซ่อมคุณภาพวิดีโอ) /roblox-create /roblox-hero /roblox-heroine /roblox-villain /roblox-character /roblox-reference /roblox-lock /roblox-outfit /roblox-animation /roblox-video /roblox-series /roblox-batch หรือขอตัวละครแนว Roblox
 ---
 
 # ROBLOX-STYLE CHARACTER CREATOR (ตัวละครบล็อก 3D)
@@ -47,6 +47,8 @@ Blocky 3D character (R15-like proportions), anime hair, anime eyes, cinematic li
 | /roblox-video | storyboard + prompt วิดีโอ + เรนเดอร์ด้วย pipeline เสียงก่อน |
 | /roblox-series | วางซีรีส์หลายตอน ตัวละครคงที่ |
 | /roblox-batch | ทำหลายตัวพร้อมกัน |
+| /roblox-audit | ตรวจวิดีโอที่ทำแล้วทุกช็อต ให้คะแนน 10 หัวข้อ + แผนแก้ 14 รายการ → อ่าน `QUALITY_REPAIR_DIRECTOR.md` ในโฟลเดอร์นี้ก่อน |
+| /roblox-repair | ซ่อมตามแผน (ต้องได้รับอนุญาตก่อน) → `QUALITY_REPAIR_DIRECTOR.md` |
 
 ## Prompt (เมื่อผู้ใช้ต้องการใช้กับเครื่อง AI ภายนอก)
 ให้ทุกครั้ง พร้อมคัดลอก:
