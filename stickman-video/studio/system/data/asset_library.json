@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T07:14",
+ "updated": "2026-12-22T07:44",
  "characters": {
   "BX-01": {
    "key": "WORK",
@@ -183,6 +183,7 @@
   "lift/out/forest1_9x16.mp4",
   "lift/out/lift1_9x16.mp4",
   "lift/out/lift1_clip_9x16.mp4",
+  "lift/out/midnight01_9x16.mp4",
   "lift/out/midnight01_fix_9x16.mp4",
   "lift/out/midnight01_p1_9x16.mp4",
   "lift/out/midnight01_p2_9x16.mp4",
@@ -199,6 +200,7 @@
   "output/covers/ghost04_cover.mp4",
   "output/covers/lift1_cover.mp4",
   "output/covers/lift1_cover_v2.mp4",
+  "output/covers/midnight01_cover.mp4",
   "output/covers/no_sleep_cover.mp4",
   "output/covers/office_types_cover.mp4",
   "output/covers/riddles2_cover.mp4",

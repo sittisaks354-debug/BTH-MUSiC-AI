@@ -189,10 +189,10 @@
   "docs": null,
   "cover": true,
   "final": true,
-  "qc": false,
+  "qc": true,
   "approved": true,
   "scheduled": true,
-  "next": "qc"
+  "next": "done"
  },
  {
   "name": "forest1",
@@ -276,14 +276,14 @@
   "name": "midnight01",
   "script": true,
   "audio": true,
-  "render": false,
+  "render": true,
   "docs": true,
   "cover": true,
-  "final": false,
-  "qc": false,
+  "final": true,
+  "qc": true,
   "approved": false,
   "scheduled": false,
-  "next": "render"
+  "next": "approved"
  },
  {
   "name": "no_sleep",
