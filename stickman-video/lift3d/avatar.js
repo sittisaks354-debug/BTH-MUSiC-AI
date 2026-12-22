@@ -16,6 +16,9 @@ export const CAST = {
   MINT: {id: 'BX-04', name: 'น้องมิ้น', en: 'Mint', age: 20, sex: 'หญิง', role: 'เด็กฝึกงาน', tag: 'ติดโซเชียล ร่าเริง',
     trait: 'ร่าเริง ไว ชอบไลฟ์', skin: '#fad9bd', hair: '#2b1f1d', eye: '#5a3220', shirt: '#eeb233', inner: '#ffffff', pants: '#78a0d4', shoe: '#ffffff', sole: '#e9e4dc', s: .94,
     hairTxt: 'มัดจุกสูง กิ๊บส้ม', outfit: 'คาร์ดิแกนมัสตาร์ด เสื้อยืดขาว ยีนส์ฟ้า', acc: 'บัตรฝึกงาน + มือถือ', mark: 'ตัวเล็กสุด มือถือไม่ห่าง'},
+  SHADE: {id: 'BX-99', name: 'ผู้ไร้หน้า', en: 'The Faceless', age: '?', sex: '?', role: 'ตัวร้ายลึกลับ', tag: 'ไม่มีใครเห็นหน้า',
+    trait: 'เงียบ ไม่รีบ ปรากฏตอนไฟกะพริบ', skin: '#e9e6e2', hair: '#0b0b10', eye: '#000000', shirt: '#14141c', inner: '#2a2a33', pants: '#101016', shoe: '#0b0b10', sole: '#1a1a22', s: 1.22,
+    hairTxt: 'ฮู้ดดำคลุมหัว', outfit: 'สูทดำยาว', acc: 'ไม่มี', mark: 'หน้าขาวว่างเปล่า สูงที่สุด'},
 };
 const V3 = THREE.Vector3;
 const RB = (w, h, d, r = .1) => new RoundedBoxGeometry(w, h, d, 4, r);
@@ -28,11 +31,11 @@ function decal(parent, w, h, tex, p, ry = 0) {
   const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(...p); o.rotation.y = ry; o.receiveShadow = true; parent.add(o); return o;
 }
 // ---------- หน้า (วาดเป็นเท็กซ์เจอร์ แบบตาอนิเมะ) ----------
-function drawFace(g, C, who, ex) {
+function drawFace(g, C, who, ex, fo = {}) {
   const W = 512, ink = '#1d1416', girl = who === 'PLOY' || who === 'MINT';
   g.clearRect(0, 0, W, W);
   const EY = 286, EX = [160, 352];
-  const eyeOpen = (cx, side, o = {}) => {
+  let eyeOpen = (cx, side, o = {}) => {
     const rx = (o.rx || 44) * 1.25, ry = (o.ry || 54) * 1.22;
     g.save(); g.beginPath(); g.ellipse(cx, EY, rx, ry, 0, 0, Math.PI * 2); g.fillStyle = '#ffffff'; g.fill(); g.clip();
     const ir = o.iris || 1, iy = EY + 8 + (o.look || 0);
@@ -50,9 +53,9 @@ function drawFace(g, C, who, ex) {
     if (girl) { g.beginPath(); g.moveTo(cx + side * (rx + 4), top + 22); g.lineTo(cx + side * (rx + 20), top + 4); g.lineWidth = 8; g.stroke(); }
     g.beginPath(); g.arc(cx, EY + 6, rx - 6, Math.PI * .28, Math.PI * .72); g.lineWidth = 4; g.strokeStyle = 'rgba(40,20,20,.55)'; g.stroke();
   };
-  const eyeArc = (cx, up = 1) => { g.beginPath(); g.arc(cx, EY + 16 * up, 48, up > 0 ? Math.PI * 1.12 : Math.PI * .12, up > 0 ? Math.PI * 1.88 : Math.PI * .88); g.strokeStyle = ink; g.lineWidth = 12; g.lineCap = 'round'; g.stroke(); };
+  let eyeArc = (cx, up = 1) => { g.beginPath(); g.arc(cx, EY + 16 * up, 48, up > 0 ? Math.PI * 1.12 : Math.PI * .12, up > 0 ? Math.PI * 1.88 : Math.PI * .88); g.strokeStyle = ink; g.lineWidth = 12; g.lineCap = 'round'; g.stroke(); };
   const brow = (cx, side, dy, tilt, arch = 0) => { g.save(); g.translate(cx, 186 + dy); g.rotate(side * tilt); g.beginPath(); g.moveTo(-40, 6); g.quadraticCurveTo(0, -10 - arch, 40, 4); g.strokeStyle = C.hair; g.lineWidth = who === 'BOSS' ? 15 : 12; g.lineCap = 'round'; g.stroke(); g.restore(); };
-  const mouth = (type) => {
+  let mouth = (type) => {
     const mx = 256, my = 418; g.lineCap = 'round'; g.strokeStyle = '#4a1a1e'; g.lineWidth = 7;
     const open = (w, h, flat = 0) => { g.beginPath(); g.moveTo(mx - w, my - flat); g.quadraticCurveTo(mx, my - 8 - flat, mx + w, my - flat); g.quadraticCurveTo(mx + w * .7, my + h, mx, my + h); g.quadraticCurveTo(mx - w * .7, my + h, mx - w, my - flat); g.closePath(); g.fillStyle = '#5a1620'; g.fill(); g.save(); g.clip(); g.fillStyle = '#ff8b8b'; g.beginPath(); g.ellipse(mx, my + h, w * .55, h * .45, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fff'; g.fillRect(mx - w, my - 14 - flat, w * 2, 12); g.restore(); };
     if (type === 'smile') { g.beginPath(); g.moveTo(mx - 28, my - 6); g.quadraticCurveTo(mx, my + 18, mx + 28, my - 6); g.stroke(); }
@@ -73,6 +76,14 @@ function drawFace(g, C, who, ex) {
   const tear = (x, y, big) => { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 16, y + 30, x, y + 40); g.quadraticCurveTo(x - 16, y + 30, x, y); g.fillStyle = '#7cc8ff'; g.fill(); if (big) { g.fillStyle = 'rgba(124,200,255,.8)'; g.fillRect(x - 8, y + 20, 16, 130); } };
   const sweat = () => { g.beginPath(); g.moveTo(430, 150); g.quadraticCurveTo(452, 190, 430, 204); g.quadraticCurveTo(408, 190, 430, 150); g.fillStyle = '#9ad8ff'; g.fill(); g.strokeStyle = '#4aa0d8'; g.lineWidth = 3; g.stroke(); };
   const E = ex || 'normal';
+  if (who === 'SHADE') {   // หน้าว่างเปล่า (ยิ้มกว้างเฉพาะตอนเฉลย)
+    if (E === 'smile') { g.beginPath(); g.moveTo(120, 380); g.quadraticCurveTo(256, 470, 392, 380); g.strokeStyle = '#1a1416'; g.lineWidth = 6; g.stroke(); }
+    return;
+  }
+  if (fo.blink && !['happy', 'laugh', 'cry', 'dizzy'].includes(E)) { eyeOpen = (cx) => { g.beginPath(); g.moveTo(cx - 46, EY + 8); g.quadraticCurveTo(cx, EY + 26, cx + 46, EY + 8); g.strokeStyle = ink; g.lineWidth = 11; g.lineCap = 'round'; g.stroke(); }; }
+  if (fo.talk) { const m0 = mouth, lv = fo.talk; mouth = (type) => {
+    const mx = 256, my = 418, w = 22 + lv * 7, h = 10 + lv * 14; g.beginPath(); g.ellipse(mx, my + 6, w, h, 0, 0, Math.PI * 2); g.fillStyle = '#5a1620'; g.fill();
+    g.save(); g.clip(); g.fillStyle = '#ff8b8b'; g.beginPath(); g.ellipse(mx, my + 6 + h, w * .6, h * .5, 0, 0, Math.PI * 2); g.fill(); if (lv > 1) { g.fillStyle = '#fff'; g.fillRect(mx - w, my + 6 - h, w * 2, 7); } g.restore(); }; }
   blush(girl ? .34 : .18);
   // จมูก
   g.beginPath(); g.moveTo(256, 352); g.lineTo(250, 366); g.strokeStyle = 'rgba(140,80,60,.45)'; g.lineWidth = 5; g.lineCap = 'round'; g.stroke();
@@ -182,6 +193,12 @@ function hair(hd, who, C) {
     const grey = mat('#a4a2ac'); [-1, 1].forEach(s => M(RB(.08, .3, .42, .03), grey, [s * .82, .2, .1], hd));
     [-1, 1].forEach(s => M(RB(.04, .05, .7, .02), mat('#191820'), [s * .77, .0, .3], hd));
   }
+  if (who === 'SHADE') {
+    const hm = mat('#0d0d14', {roughness: .8});
+    M(RB(1.74, .36, 1.6, .16), hm, [0, .72, -.02], hd); M(RB(1.72, 1.7, .22, .1), hm, [0, -.05, -.78], hd);
+    [-1, 1].forEach(s => M(RB(.16, 1.6, 1.56, .08), hm, [s * .86, -.05, -.02], hd));
+    M(RB(1.74, .22, .2, .08), hm, [0, .62, .72], hd);
+  }
   if (who === 'MINT') {
     M(RB(1.66, .54, 1.54, .24), m, [0, .5, -.02], hd); M(RB(1.64, 1.0, .2, .1), m, [0, .12, -.74], hd);
     [-1, 1].forEach(s => M(RB(.14, .8, 1.3, .06), m, [s * .8, .2, -.08], hd));
@@ -208,6 +225,24 @@ export const POSES = {
   jump: {la: [-.3, 2.6], ra: [-.3, 2.6], ll: [-.6, 0], rl: [.35, 0], hd: [-.15, 0, 0]},
   shrug: {la: [-.4, .7], ra: [-.4, .7], hd: [0, 0, .14]},
 };
+const FACE_CACHE = {};
+export function faceTex(who, expr, talk = 0, blink = 0, C = CAST[who]) {
+  const k = [who, expr, talk, blink, C.shirt].join('|');
+  return FACE_CACHE[k] || (FACE_CACHE[k] = canvasTex(512, 512, g => drawFace(g, C, who, expr, {talk, blink})));
+}
+export function setFace(a, expr, talk = 0, blink = 0) {
+  const u = a.userData, k = expr + talk + blink; if (u.face === k) return; u.face = k;
+  u.faceMesh.material.map = faceTex(u.who, expr, talk, blink, u.C); u.faceMesh.material.needsUpdate = true;
+}
+const lerp = (a, b, k) => a + (b - a) * k;
+export function poseOf(name) { return Object.assign({la: [0, .06], ra: [0, .06], ll: [0, 0], rl: [0, 0], hd: [0, 0, 0]}, POSES[name] || POSES.stand); }
+export function mixPose(A, B, k) { const o = {}; for (const key of ['la', 'ra', 'll', 'rl', 'hd']) o[key] = A[key].map((v, i) => lerp(v, B[key][i], k)); return o; }
+export function setPose(a, P) {
+  const u = a.userData;
+  u.legs.forEach((L, i) => { const pr = i ? P.rl : P.ll; L.rotation.set(pr[0], 0, pr[1]); });
+  u.arms.forEach((A, i) => { const s = i ? 1 : -1, pr = i ? P.ra : P.la; A.rotation.set(pr[0], 0, s * pr[1]); });
+  u.head.rotation.set(...P.hd);
+}
 export function avatar(who, o = {}) {
   const C = Object.assign({}, CAST[who], o.colors || {}), root = new THREE.Group();
   const P = Object.assign({la: [0, .06], ra: [0, .06], ll: [0, 0], rl: [0, 0], hd: [0, 0, 0]}, POSES[o.pose || 'stand']);
@@ -234,16 +269,16 @@ export function avatar(who, o = {}) {
     if (who === 'BOSS') M(RB(.9, .1, .92, .04), mat('#ffffff'), [0, -1.5, 0], A);
     if (who === 'MINT') M(RB(.96, .16, .98, .06), mat('#d29a24'), [0, -1.46, 0], A);
     return A; });
-  if (o.pose === 'phone') { const ph = M(RB(.5, .8, .12, .06), mat('#26232c'), [0, -2.0, .52], arms[1]); ph.rotation.x = 1.25;
-    const scr = new THREE.Mesh(new THREE.PlaneGeometry(.4, .66), new THREE.MeshBasicMaterial({color: '#8fd0ff'})); scr.position.set(0, 0, .065); ph.add(scr); }
+  const phone = M(RB(.5, .8, .12, .06), mat('#26232c'), [0, -2.0, .52], arms[1]); phone.rotation.x = 1.25; phone.visible = o.pose === 'phone';
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(.4, .66), new THREE.MeshBasicMaterial({color: '#8fd0ff'})); scr.position.set(0, 0, .065); phone.add(scr);
   // หัว
   const hd = new THREE.Group(); hd.position.set(0, 4.72, 0); body.add(hd); hd.rotation.set(...P.hd);
   M(RB(1.5, 1.42, 1.36, .3), sk, [0, 0, 0], hd);
-  const ft = canvasTex(512, 512, g => drawFace(g, C, who, o.expr)); decal(hd, 1.42, 1.42, ft, [0, -.02, .684]);
+  const faceMesh = decal(hd, 1.42, 1.42, faceTex(who, o.expr || 'normal', 0, 0, C), [0, -.02, .684]);
   hair(hd, who, C);
   if (o.pose === 'jump') root.position.y = .6;
   root.scale.setScalar(C.s);
-  root.userData = {head: hd, arms, legs, body};
+  root.userData = {head: hd, arms, legs, body, faceMesh, who, C, face: '', phone};
   return root;
 }
 export function lights(scene) {
