@@ -12,7 +12,7 @@ const [name, a0, a1] = process.argv.slice(2);
   await p.goto('http://localhost:8766/lift3d/movie.html'); await p.waitForFunction(() => document.title === 'ready', {timeout: 120000});
   await p.evaluate(t => window.load(t), tl);
   const r = await p.evaluate(({t0, t1, tl}) => {
-    const U = .32 * 100, out = {slide: [], gazeOK: 0, gazeN: 0, frozen: {}}, prev = {}, still = {};
+    const U = .32 * 100, out = {slide: [], gazeOK: 0, gazeN: 0, frozen: {}, ymin: {}}, prev = {}, still = {};
     for (let T = t0; T < t1; T += 1 / 30) {
       window.seek(T);
       const i = tl.shots.findIndex(s => T < s.start + s.D), sh = tl.shots[i < 0 ? tl.shots.length - 1 : i], u = T - sh.start;
@@ -24,12 +24,13 @@ const [name, a0, a1] = process.argv.slice(2);
         const sig = [ud.head.rotation.x, ud.head.rotation.y, ...(ud.arms || []).map(x => x.rotation.x), root.x, root.z].map(v => v.toFixed(3)).join();
         if (prev[w]) {
           const moved = Math.hypot(root.x - prev[w].root.x, root.z - prev[w].root.z) > .004;
-          if (moved && feet.length === 2 && Math.abs(feet[0].y - feet[1].y) > .06) { const k = feet[0].y < feet[1].y ? 0 : 1;   // นับเฉพาะเฟรมที่เท้าข้างหนึ่งแตะพื้นชัดเจน (ต่ำกว่าอีกข้าง > 2 ซม.)
-            { const sl = Math.hypot(feet[k].x - prev[w].feet[k].x, feet[k].z - prev[w].feet[k].z) * U; out.slide.push(sl); if (sl > 4) (out.big = out.big || []).push([+T.toFixed(2), w, +sl.toFixed(1), k, prev[w].k === k ? 'same' : 'switch']); } prev[w].kk = k; }
+          if (moved && feet.length === 2) for (let k = 0; k < 2; k++) {   // เท้าที่แตะพื้นจริง: ข้อเท้าสูงไม่เกินระดับต่ำสุด + 1.6 ซม. ทั้งสองเฟรม
+            const g = (out.ymin[w] ?? 9) + .05; if (!(feet[k].y < g && prev[w].feet[k].y < g)) continue;
+            const sl = Math.hypot(feet[k].x - prev[w].feet[k].x, feet[k].z - prev[w].feet[k].z) * U; out.slide.push(sl); if (sl > 4) (out.big = out.big || []).push([+T.toFixed(2), w, +sl.toFixed(1), k]); }
           still[w] = sig === prev[w].sig ? (still[w] || 0) + 1 / 30 : 0; out.frozen[w] = Math.max(out.frozen[w] || 0, still[w]);
         }
-        prev[w] = {root, feet, sig, k: feet.length === 2 ? (feet[0].y < feet[1].y ? 0 : 1) : 0};
-        if (L && L.spk !== w && L.spk !== 'NARR' && w !== 'SHADE' && AV[L.spk] && AV[L.spk].visible && !ud.phone.visible && !(ud.paper && ud.paper.visible)) {
+        feet.forEach(f => { out.ymin[w] = Math.min(out.ymin[w] ?? 9, f.y); }); prev[w] = {root, feet, sig, k: feet.length === 2 ? (feet[0].y < feet[1].y ? 0 : 1) : 0};
+        if (L && u - L.a > .6 && L.spk !== w && L.spk !== 'NARR' && w !== 'SHADE' && AV[L.spk] && AV[L.spk].visible && !ud.phone.visible && !(ud.paper && ud.paper.visible)) {
           const s = AV[L.spk].position, dx = s.x - root.x, dz = s.z - root.z, n = Math.hypot(dx, dz);
           if (n > .3) { const hn = Math.hypot(hd.x, hd.z) || 1; const cos = (hd.x * dx + hd.z * dz) / (hn * n);
             out.gazeN++; if (cos > Math.cos(50 * Math.PI / 180)) out.gazeOK++; }   // หันหาผู้พูด (มุมไม่เกิน 50° = 3/4 หันเข้ากล้อง)

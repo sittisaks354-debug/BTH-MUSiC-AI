@@ -43,7 +43,7 @@ const SET = {panels: [], cpanels: [], lights: [], clights: [], red: []};
   box(.5, 2.2, 19, wall, [-10, 1.1, 6.5], 0); box(.5, 1.8, 19, wall, [-10, 9.1, 6.5], 0);
   for (let z = -2.5; z <= 15.5; z += 3.6) box(.5, 6, .3, wall2, [-10, 5.2, z], 0);
   // ประตูทางออก (ผนังขวา) + ป้าย EXIT
-  box(.3, 7, 3.4, mat('#6b4b34'), [9.8, 3.5, 6.8], .04); box(.35, .3, .8, mat('#c9b27a', {metalness: .6, roughness: .3}), [9.6, 3.5, 5.6], .05);
+  SET.door = box(.3, 7, 3.4, mat('#6b4b34'), [9.8, 3.5, 6.8], .04); SET.knob = box(.35, .3, .8, mat('#c9b27a', {metalness: .6, roughness: .3}), [9.6, 3.5, 5.6], .05);
   const exitT = ctex(256, 96, g => { g.fillStyle = '#0f8a3c'; g.fillRect(0, 0, 256, 96); g.fillStyle = '#eaffef'; g.font = '800 56px DejaVu Sans'; g.textAlign = 'center'; g.fillText('EXIT', 128, 68); });
   const ex = new THREE.Mesh(new THREE.PlaneGeometry(1.8, .68), new THREE.MeshBasicMaterial({map: exitT})); ex.rotation.y = -Math.PI / 2; ex.position.set(9.75, 7.8, 6.8); scene.add(ex); SET.exit = ex;
   // นาฬิกาดิจิทัลบนผนังหลัง
@@ -224,12 +224,15 @@ function applyCharsV3(S) {
     const st = S.ch[w] || {hide: true}, pv = S.prevCh[w] || st;
     let X = st.x ?? 0, Z = st.z ?? 0; const pX = pv.x ?? X, pZ = pv.z ?? Z; let walk = null;
     if (st.to) { const L = Math.hypot(st.to[0] - X, st.to[1] - Z), Tm = Math.max(1, cur.D * .8), kk = M3.ease((S.u - .4) / (Tm - .4));   // หันตัวก่อน 0.4 วิ แล้วค่อยออกเดิน
-      walk = {on: S.u > .4 && S.u < Tm, dist: L * kk, stop: S.u - Tm}; X += (st.to[0] - X) * kk; Z += (st.to[1] - Z) * kk; }
+      walk = {on: S.u > .4 && S.u < Tm, dist: L * kk, stop: S.u - Tm, dir: Math.atan2(st.to[0] - X, st.to[1] - Z), ws: .4, we: Tm}; X += (st.to[0] - X) * kk; Z += (st.to[1] - Z) * kk; }
     else if ((pX !== X || pZ !== Z) && !pv.hide && !pv.to) { const L = Math.hypot(X - pX, Z - pZ), wb = M3.ease((S.u - .4) / 1.4);
-      walk = {on: S.u > .4 && S.u < 1.8, dist: L * wb, stop: S.u - 1.8}; X = pX + (X - pX) * wb; Z = pZ + (Z - pZ) * wb; }
+      walk = {on: S.u > .4 && S.u < 1.8, dist: L * wb, stop: S.u - 1.8, dir: Math.atan2(X - pX, Z - pZ), ws: .4, we: 1.8}; X = pX + (X - pX) * wb; Z = pZ + (Z - pZ) * wb; }
     if (pv.to && !st.to && st.x == null) { X = pv.to[0]; Z = pv.to[1]; }
-    const ry0 = st.ry ?? 0, pry = pv.ry ?? ry0;
-    POS[w] = {x: X, z: Z, ry: pry + (ry0 - pry) * blend, vis: !st.hide}; W[w] = walk;
+    const ry0 = st.ry ?? 0, pry = pv.ry ?? ry0; let ry = pry + (ry0 - pry) * blend;
+    if (walk && w !== 'SHADE') {   // เดินไปทางไหน หันตัวไปทางนั้น (ไม่เดินเฉียง/ถอยหลัง = เท้าไม่ไถล) แล้วค่อยหันกลับตอนหยุด
+      const k = S.u < walk.ws ? M3.ease(S.u / walk.ws) : S.u <= walk.we ? 1 : 1 - M3.ease((S.u - walk.we) / .35);
+      const base = S.u < walk.ws ? pry : ry0; ry = base + Math.atan2(Math.sin(walk.dir - base), Math.cos(walk.dir - base)) * k; }
+    POS[w] = {x: X, z: Z, ry, vis: !st.hide}; W[w] = walk;
   });
   WHO.forEach((w, wi) => {
     const a = AV[w], st = S.ch[w] || {hide: true}, pv = S.prevCh[w] || st;
@@ -240,7 +243,7 @@ function applyCharsV3(S) {
     Q = M3.layer(Q, {w, T, u: S.u, wi, moving, lines: cur.lines, acts, R15: true});
     if (!st.hold && !moving) { let [gh, gw] = M3.gaze(w, S.u, cur.lines, acts, POS);
       if (S.camPos && w !== 'SHADE') { const cy = Math.atan2(S.camPos.x - POS[w].x, S.camPos.z - POS[w].z) - POS[w].ry, d = Math.atan2(Math.sin(gh + gw - cy), Math.cos(gh + gw - cy));
-        if (Math.abs(d) > 1.6) { const ex = d - Math.sign(d) * 1.6; gh -= ex * .7; gw -= ex * .3; } }   // หน้าไม่หันเกิน 92° จากกล้อง (อย่างน้อยเห็นหน้าด้านข้าง)
+        const lim = w === 'PLOY' ? 1.05 : 1.35; if (Math.abs(d) > lim) { const ex = d - Math.sign(d) * lim; gh -= ex * .7; gw -= ex * .3; } }   // หน้าไม่หันเกิน 60° จากกล้อง (ผมทรงบล็อกบังหน้าเมื่อมองด้านข้าง)
       Q.hd = [Q.hd[0], Q.hd[1] * .3 + gh, Q.hd[2]]; Q.waist = [Q.waist[0], Q.waist[1] + gw]; }
     if (st.hold && HOLD[st.hold]) HOLD[st.hold](Q);
     if (w === 'SHADE') { Q.hd = [.08, .06 * Math.sin(T * .4), .14 + .1 * Math.sin(T * .3)]; Q.la = [0, .03]; Q.ra = [0, .03]; }
@@ -256,6 +259,8 @@ function applyCharsV3(S) {
     setFace(a, expr || 'normal', w === 'SHADE' ? 0 : talk, w === 'SHADE' ? 0 : blink);
   });
   if (SET.floorPaper) { const ps = S.v.paperSlide; SET.floorPaper.visible = ps === 'rest' ? S.u < (S.v.pickAt || 1.2) : !!ps; if (ps) SET.floorPaper.position.x = ps === 'rest' ? 8.3 : 10.2 - 1.9 * ease(cl((S.u - .4) / 2.2)); }
+  if (SET.door) { let k = 0; (S.v.doorShake || []).forEach(t0 => { const d = S.u - t0; if (d >= 0 && d < .45) k += Math.sin(d * 55) * Math.exp(-d * 7); });   // ประตูสั่นตอนถูกดึง (ฉากตอบสนอง)
+    SET.door.position.x = 9.8 - .07 * Math.abs(k); SET.door.rotation.z = .012 * k; SET.knob.position.x = 9.6 - .12 * Math.abs(k); SET.knob.rotation.x = .25 * k; }
 }
 // ไม่ให้ตัวละครอื่นบังกล้อง/ถูกตัดครึ่งที่ขอบเฟรม ในช็อตใกล้ (v.keep = ชื่อที่ต้องการให้อยู่)
 function hideNear(S) {
