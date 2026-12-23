@@ -40,6 +40,8 @@ function scenery(c: CanvasRenderingContext2D) {           // ตึกลาย�
   for (const x of [150, 920]) fs(c, new PB().rect(x, FY - 166, 26, 82), '#8d5f33', 5, INK);
 }
 
+// ซับยาวเกินจอ -> ย่อให้พอดี (อีโมจินับกว้างเพิ่ม)
+const fitSize = (r: string) => { const c = [...r.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\uFE0F]/g, '')], n = c.length + 2 * c.filter(x => x.codePointAt(0)! > 0xffff).length; return n > 19 ? Math.round(74 * 19 / n) : 74; };
 export function makeDuo(name: string, tl: any, CUTS: Cut[], opts: {tShirt?: string; pShirt?: string} = {}) {
   const SHOTS = tl.shots as Shot[], TOTAL = tl.total as number;
   let cur: Shot = SHOTS[0];
@@ -85,7 +87,7 @@ export function makeDuo(name: string, tl: any, CUTS: Cut[], opts: {tShirt?: stri
         if (C.tp) ton.setPose(DUO_POSES[C.tp]); if (C.pp) ploy.setPose(DUO_POSES[C.pp]);
         sub.removeChildren();
         const L = S.lines[0];
-        if (L?.txt) for (const r of L.txt.split('\n')) sub.add(new Txt({text: r, fontFamily: FONT, fontWeight: 700, fontSize: 74, fill: '#ffffff',
+        if (L?.txt) for (const r of L.txt.split('\n')) sub.add(new Txt({text: r, fontFamily: FONT, fontWeight: 700, fontSize: fitSize(r), fill: '#ffffff',
           stroke: '#141418', lineWidth: 18, strokeFirst: true, lineHeight: 96}));
         sub.scale(0.85);
         const tasks: ThreadGenerator[] = [sub.scale(1, 0.12, easeOutBack), z(zz * 1.04, S.D)];
