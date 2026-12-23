@@ -118,6 +118,7 @@ function applyLight(S) {
   SET.clights.forEach((l, j) => l.intensity = 26 * cor * (m === 'flicker' ? flick(T + j * .37) : 1)); SET.cpanels.forEach((p, j) => p.material.color.setScalar(.04 + .96 * cor * (m === 'flicker' ? flick(T + j * .37) : 1)));
   SET.red.forEach(l => l.intensity = 60 * red * (m === 'red' ? .8 + .2 * Math.sin(T * 6) : 1));
   SET.hemi.intensity = hemi; SET.hemi.color.set(m === 'red' || m === 'alarm' ? '#ffc4c4' : m === 'night' ? '#6f92ff' : '#dfe6ff'); SET.key.intensity = key; SET.moon.intensity = moon; scene.fog.density = fog;
+  if (S.v.look) { SET.rim.intensity = S.v.look.rim ?? .9; SET.rim.color.set(m === 'alarm' ? '#ff8a7a' : '#8fc8ff'); }
   SET.screens.forEach(s => s.material.color.set('#6fb6ff').multiplyScalar(scr));
   // นาฬิกา
   const t = S.clock || '23:58', blinkOn = !(t === '00:00' && Math.floor(T * 2) % 2), g = SET.clockC.getContext('2d');
@@ -364,9 +365,16 @@ function applyCam(S) {
 const grain = document.createElement('canvas'); grain.width = grain.height = 256; { const g = grain.getContext('2d'), id = g.createImageData(256, 256); for (let i = 0; i < id.data.length; i += 4) { const v = hash(i) * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 22; } g.putImageData(id, 0, 0); }
 function wrapText(s) { return (s || '').split('\n'); }
 function txt(s, X, Y, z, col = '#fff', al = 'center', w = 800, stroke = 10) { x.font = `${w} ${z}px ${F}`; x.textAlign = al; x.lineJoin = 'round'; if (stroke) { x.strokeStyle = 'rgba(0,0,0,.85)'; x.lineWidth = stroke; x.strokeText(s, X, Y); } x.fillStyle = col; x.fillText(s, X, Y); }
+const GL = document.createElement('canvas'); GL.width = 270; GL.height = 480; const GX = GL.getContext('2d');
+function txtHL(s, X, Y, z, words) {   // ซับที่เน้นคำสำคัญเป็นสีเหลือง
+  const w = (words || []).find(q => s.includes(q)); if (!w) return txt(s, X, Y, z, '#ffffff', 'center', 800, 12);
+  const i = s.indexOf(w), P = [[s.slice(0, i), '#ffffff'], [w, '#ffd34a'], [s.slice(i + w.length), '#ffffff']]; x.font = `800 ${z}px ${F}`; const ws = P.map(q => x.measureText(q[0]).width); let X0 = X - ws.reduce((a, b) => a + b, 0) / 2;
+  for (const st of [1, 0]) { let xx = X0; P.forEach((q, j) => { x.font = `800 ${z}px ${F}`; x.textAlign = 'left'; x.lineJoin = 'round'; if (st) { x.strokeStyle = 'rgba(0,0,0,.85)'; x.lineWidth = 12; x.strokeText(q[0], xx, Y); } else { x.fillStyle = q[1]; x.fillText(q[0], xx, Y); } xx += ws[j]; }); } }
 function overlay(S) {
   const v = S.v, u = S.u, T = S.T;
   x.drawImage(R.domElement, 0, 0);
+  if (v.look) { GX.filter = 'none'; GX.globalCompositeOperation = 'source-over'; GX.drawImage(ui, 0, 0, GL.width, GL.height); GX.globalCompositeOperation = 'multiply'; GX.drawImage(GL, 0, 0); GX.globalCompositeOperation = 'source-over';
+    x.save(); x.globalCompositeOperation = 'soft-light'; x.globalAlpha = v.look.con ?? .3; x.drawImage(R.domElement, 0, 0); x.globalCompositeOperation = 'screen'; x.globalAlpha = v.look.glow ?? .35; x.filter = 'blur(22px)'; x.drawImage(GL, 0, 0, W, H); x.restore(); }   // v.look = {rim, glow, con} ลุคหนัง
   // ภาพกระตุก
   const gl = (v.glitch || 0) * Math.max(0, 1 - u / .9);
   if (gl > .02) { for (let j = 0; j < 9; j++) { const yy = hash(Math.floor(T * 20) + j) * H, hh = 30 + hash(j + T) * 120, dx = (hash(j * 3 + Math.floor(T * 24)) - .5) * 160 * gl; x.drawImage(ui, 0, yy, W, hh, dx, yy, W, hh); }
@@ -407,7 +415,7 @@ function overlay(S) {
   const L = S.cur.lines.find(l => u >= l.a - .1 && u <= (S.cur.lines[S.cur.lines.indexOf(l) + 1]?.a ?? S.cur.D) - .15);
   if (!window.NOSUB && L && L.txt && !(S.note && L.spk === 'PLOY' && !L.txt)) { const lines = wrapText(L.txt), Y0 = 1500 - (lines.length - 1) * 40;
     const nm = NAMES[L.spk]; if (nm) txt(nm, W / 2, Y0 - 78, 40, NAMECOL[L.spk], 'center', 800, 8);
-    lines.forEach((s, j) => txt(s, W / 2, Y0 + j * 80, 62, '#ffffff', 'center', 800, 12)); }
+    const hl = v.look && ((v.act || [])[S.cur.lines.indexOf(L)] || {}).hl; lines.forEach((s, j) => txtHL(s, W / 2, Y0 + j * 80, 62, hl)); }
   // เฟดเข้า/ออก + กระตุกตัดฉากสุดท้าย
   let fade = 0; if (v.fade === 'in') fade = Math.max(fade, 1 - cl(u / 1.0)); if (T > TL.total - 1) fade = Math.max(fade, cl((T - (TL.total - 1)) / 1));
   if (fade > 0) { x.fillStyle = `rgba(0,0,0,${fade})`; x.fillRect(0, 0, W, H); }
