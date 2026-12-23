@@ -51,17 +51,17 @@ shot([ln("MINT", "PLOY", "กลัว", "fear", "อยู่แทน... / *�
 # ---- ด่าน 1 ----
 shot([ln("WORK", "BOSS", "ทดสอบ", "smug", "โบนัสปีนี้ / ให้กี่เดือนครับ"), ln("BOSS2", "WORK", "เอาใจ", "happy@BOSS", "ให้*หกเดือน*เลย!"), ln("BOSS", "WORK", "ตามจริง", "angry", "โบนัสอะไร // *ไม่มี!*")],
      dict(WORK=P(-3.6, 8.2, .4, "smug", ng=True), BOSS=P(-1.35, 7.2, .1, "angry", ng=True), BOSS2=dict(P(1.35, 7.2, -.1, "happy", ng=True))),
-     [[0, "fit:WORK:18:3:.6"], [2.2, "fit:BOSS2:-6:3:.6"], [3.9, "fit:BOSS:6:3:.6", "snap"]], sfx=[(2.2, "ding"), (3.9, "hit")], scene="SC04 ด่าน 1")
+     [[0, "fit:WORK:18:3:.6"], [2.35, "fit:BOSS2:-6:3:.6"], [3.6, "fit:BOSS:6:3:.6", "snap"]], sfx=[(2.35, "ding"), (3.55, "hit")], scene="SC04 ด่าน 1")
 shot([ln("NARR", "VIEWER", "ด่าน 1", "suspicious", "ด่านแรก // ใครปลอม?", sub="")], B2, "fit:BOSS+BOSS2:0:2:.95", mn=7.0, move="static", scene="SC04 ด่าน 1", sfx=TICK(1.7, 5) + [(6.7, "hit")], **quiz("ด่าน 1 : ง่าย", dict(BOSS="A", BOSS2="B"), t0=1.7))
 shot([ln("PLOY", "ALL", "เฉลย", "calm", "ดูผ้าเช็ดหน้าที่อก // ของจริงอยู่*ข้างซ้าย*ของพี่เขา")], dict(BOSS=dict(P(-1.35, 7.2, .0, "normal", ng=True)), BOSS2=P(1.35, 7.2, 0, "shock", ng=True)), "fit:BOSS+BOSS2:0:2:.95", move="static",
      ring=[[.3, 9, "BOSS", .53, 3.35, 74], [.3, 9, "BOSS2", .53, 3.35, 74]], mark=[[2.0, "BOSS", 1], [2.0, "BOSS2", 0]], sfx=[(2.0, "ding")], scene="SC04 ด่าน 1")
 shot([ln("SHADE", "ALL", "โดนจับได้", "eerie", "รู้ได้ไง...")], dict(SHADE=SHD(1.35, 7.0), BOSS=P(-1.6, 6.0, .5, "shock")), "fit:SHADE:0:2:.5", light="alarm", glitch=.9, fill=40, sfx=[(0.0, "hit"), (0.1, "glitch")], scene="SC04 ด่าน 1")
 shot([ln("BOSS", "WORK", "ซึ้ง", "calm", "ต้นรู้ได้ไง / ว่าพี่ตัวจริง"), ln("WORK", "BOSS", "มุก", "smug", "ตัวจริง // *ไม่เคยให้โบนัส*ครับ")],
-     dict(BOSS=P(1.3, 7.2, -.35, "happy", ng=True), WORK=P(-1.3, 7.2, .35, "smug", ng=True)), [[0, "fit:WORK+BOSS:0:4:.8"], [1.9, "fit:WORK:14:3:.55", "snap"]], sfx=[(3.9, "ding")], scene="SC04 ด่าน 1")
+     dict(BOSS=P(1.3, 7.2, -.35, "happy", ng=True), WORK=P(-1.3, 7.2, .35, "smug", ng=True)), [[0, "fit:WORK+BOSS:0:4:.8"], [2.45, "fit:WORK:14:3:.55", "snap"]], sfx=[(3.9, "ding")], scene="SC04 ด่าน 1")
 # ---- ไฟดับครั้งแรก = มิ้นถูกสลับตัวตรงนี้ ----
 shot([ln("NARR", "VIEWER", "มืด", "eerie", "แล้วไฟ... // ก็ดับ")], FOUR("shock"), F4 + ":0:5:1.1", light="flicker", fill=35, sfx=[(0.0, "buzz"), (1.3, "boom")], move="handheld", scene="SC05 ด่าน 2")
 P2 = dict(PLOY2=P(-1.2, -9, .1, "scared", ng=True), PLOY=P(1.2, -9, -.1, "scared", ng=True))
-shot([ln("PLOY2", "WORK", "หลอก", "fear@PLOY", "ต้น! // ฉันอยู่นี่"), ln("PLOY", "WORK", "เถียง", "angry", "อย่าเชื่อ! / *ฉันต่างหาก!*")], P2, [[0, "fit:PLOY2+PLOY:0:3:1.2"], [1.7, "fit:PLOY2+PLOY:0:3:.8", "push"]], fill=45, sfx=[(0.0, "sting")], scene="SC05 ด่าน 2")
+shot([ln("PLOY2", "WORK", "หลอก", "fear@PLOY", "ต้น! // ฉันอยู่นี่"), ln("PLOY", "WORK", "เถียง", "angry", "อย่าเชื่อ! / *ฉันต่างหาก!*")], P2, [[0, "fit:PLOY2+PLOY:0:3:1.2"], [2.75, "fit:PLOY2+PLOY:0:3:.8", "push"]], fill=45, sfx=[(0.0, "sting")], scene="SC05 ด่าน 2")
 shot([ln("MINT2", "BOSS", "ยุให้ผิด", "suspicious@MINT", "หนูว่า... // คนขวา*ปลอม*ค่ะ")], dict(M(FAKE, .9, 7.4, -.1, "smug"), BOSS=P(-1.6, 6.8, .3, "doubt", ng=True)), f"fit:BOSS+{FAKE}:0:4:.65", scene="SC05 ด่าน 2")
 shot([ln("NARR", "VIEWER", "ด่าน 2", "suspicious", "ด่านสอง // ดูให้ดี", sub="")], P2, "fit:PLOY2+PLOY:0:2:.95", mn=7.0, move="static", fill=45, scene="SC05 ด่าน 2", sfx=TICK(1.7, 5) + [(6.7, "hit")], **quiz("ด่าน 2 : กลาง", dict(PLOY2="A", PLOY="B"), t0=1.7))
 shot([ln("WORK", "ALL", "เฉลย", "shock", "ป้ายชื่อ! // ของพลอยอยู่*อกซ้าย*")], dict(PLOY2=P(-1.2, -9, 0, "shock", ng=True), PLOY=P(1.2, -9, 0, "happy", ng=True)), "fit:PLOY2+PLOY:0:2:.95", move="static", fill=45,
@@ -71,8 +71,8 @@ shot([ln("BOSS", "MINT2", "สงสัยแวบเดียว", "suspicious
      dict(BOSS=P(-1.6, 7.0, .4, "doubt", ng=True), **M(FAKE, 1.2, 7.3, -.2, "happy")), [[0, f"fit:BOSS+{FAKE}:0:4:.7"], [3.0, f"fit:{FAKE}:0:3:.8", "push"]], sfx=[(3.0, "heart")], hold=.3, scene="SC05 ด่าน 2")
 # ---- ด่าน 3 ริมหน้าต่าง ----
 W2 = dict(WORK=P(-5.2, 6.0, .72, "angry", ng=True), WORK2=P(-3.4, 4.4, .72, "angry", ng=True))
-shot([ln("WORK", "WORK2", "ตกใจ", "shock", "เฮ้ย! // เลียนแบบฉันทำไม!"), ln("WORK2", "WORK", "สวน", "angry@WORK", "นาย*ต่างหาก* / เลียนแบบฉัน!")], W2, [[0, "fit:WORK+WORK2:41:3:1.1", "snap"], [2.0, "fit:WORK2+WORK:41:3:.75"]], fill=30, sfx=[(0.0, "whoosh"), (0.1, "sting")], scene="SC06 ด่าน 3")
-shot([ln("NARR", "VIEWER", "ด่าน 3", "suspicious", "ด่านสุดท้าย // ยากที่สุด", sub="")], W2, "fit:WORK+WORK2:41:2:.95", mn=8.2, move="static", fill=30, scene="SC06 ด่าน 3", sfx=TICK(1.9, 6) + [(7.9, "hit")], **quiz("ด่าน 3 : ยาก", dict(WORK="A", WORK2="B"), sec=6, t0=1.9))
+shot([ln("WORK", "WORK2", "ตกใจ", "shock", "เฮ้ย! // เลียนแบบฉันทำไม!"), ln("WORK2", "WORK", "สวน", "angry@WORK", "นาย*ต่างหาก* / เลียนแบบฉัน!")], W2, [[0, "fit:WORK+WORK2:41:3:1.1", "snap"], [2.25, "fit:WORK2+WORK:41:3:.75"]], fill=30, sfx=[(0.0, "whoosh"), (0.1, "sting")], scene="SC06 ด่าน 3")
+shot([ln("NARR", "VIEWER", "ด่าน 3", "suspicious", "ด่านสุดท้าย // ยากที่สุด", sub="")], W2, "fit:WORK+WORK2:41:2:.95", mn=8.2, move="static", fill=30, scene="SC06 ด่าน 3", sfx=TICK(2.8, 5) + [(7.8, "hit")], **quiz("ด่าน 3 : ยาก", dict(WORK="A", WORK2="B"), sec=5, t0=2.8))
 shot([ln("PLOY", "ALL", "เฉลย", "determined" if False else "calm", "สายฟ้าบนเสื้อ // ตัวขวา*กลับด้าน*!")], dict(WORK=P(-5.2, 6.0, .72, "happy", ng=True), WORK2=P(-3.4, 4.4, .72, "shock", ng=True)), "fit:WORK+WORK2:41:2:.95", move="static", fill=30,
      ring=[[.2, 9, "WORK", 0, 3.2, 84], [.2, 9, "WORK2", 0, 3.2, 84]], mark=[[1.5, "WORK", 1], [1.5, "WORK2", 0]], sfx=[(1.5, "ding")], scene="SC06 ด่าน 3")
 # ---- หักมุม ----
@@ -129,6 +129,8 @@ def setup(O):
         y = (vo + wet * .8 + fx * .65 * (1 - .4 * env) + bed) * np.minimum(1, (n - np.arange(n)) / (.8 * SR))[:, None] * GAIN
         pk = np.abs(y).max(1); w = int(.012 * SR); g = np.minimum(1, .86 / np.maximum(pk, 1e-6)); g = np.lib.stride_tricks.sliding_window_view(np.pad(g, (w, w), mode="edge"), 2 * w + 1).min(1)
         g = np.convolve(np.pad(g, (w // 2, w - w // 2 - 1), mode="edge"), np.ones(w) / w, "valid"); y = y * g[:, None]
+        db = lambda x: 20 * np.log10(rms(x)); q = env[:, 0] > .9; oth = bed + wet * .8 + fx * .65 * (1 - .4 * env)
+        print("เสียงพูดดังกว่าเสียงอื่น %.1f dB | ดังกว่าเพลง %.1f dB" % (db(vo[q]) - db(oth[q]), db(vo[q]) - db(bed[q])))
         p = os.path.join(O.BUILD, "mix.wav")
         with wave.open(p, "wb") as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((y * 32767).astype(np.int16).tobytes())
         print("ลดยอดเฉลี่ย %.2f dB | ลดเกิน 3 dB %.2f%% ของเวลา" % (-20 * np.log10(g.mean()), 100 * (g < .708).mean())); return p
