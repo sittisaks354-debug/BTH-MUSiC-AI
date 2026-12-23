@@ -5,7 +5,7 @@
 // ภาพยนตร์ตัวบล็อก 3D: อ่านไทม์ไลน์ lift/out/<name>.json (จาก make_lift.py) แล้ววาดทุกเฟรมจากเวลา T (ทุกเฟรม = เวลา ไม่มีสุ่ม)
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {CAST, avatar, setPose, setFace, poseOf, mixPose} from './avatar.js';
+import {CAST, avatar, setPose, setFace, poseOf, mixPose, faceTex} from './avatar.js';
 import {rig as mRig, apply as mApply, sample as mSample, CLIPS, BASE as MBASE, mix as mMix} from './motion.js';
 const CLIP = Object.fromEntries(CLIPS.map(c => [c.id, c]));
 import * as M3 from './motion3.js';
@@ -89,10 +89,11 @@ const SET = {panels: [], cpanels: [], lights: [], clights: [], red: []};
   scene.fog = new THREE.FogExp2('#0a0a12', .01);
 })();
 // ---------------- ตัวละคร ----------------
-const WHO = ['WORK', 'PLOY', 'BOSS', 'MINT', 'SHADE'], AV = {};
-WHO.forEach(w => { AV[w] = avatar(w, {pose: 'stand'}); scene.add(AV[w]); AV[w].traverse(o => { if (o.isMesh) o.castShadow = true; }); });
-const NAMECOL = {WORK: '#4fd18f', PLOY: '#ff7fae', BOSS: '#7fa8ff', MINT: '#ffc94a', SHADE: '#ff4040', NARR: '#d0d0d8'};
-const NAMES = {WORK: 'ต้น', PLOY: 'พลอย', BOSS: 'พี่บอส', MINT: 'น้องมิ้น', SHADE: '???', NARR: ''};
+const WHO = ['WORK', 'PLOY', 'BOSS', 'MINT', 'SHADE', 'WORK2', 'PLOY2', 'BOSS2', 'MINT2'], AV = {}, baseOf = w => w.replace('2', '');   // XX2 = ตัวปลอม (เงาในกระจก: กลับซ้ายขวา)
+WHO.forEach(w => { if (w !== baseOf(w)) CAST[w] = CAST[baseOf(w)]; });
+WHO.forEach(w => { AV[w] = avatar(baseOf(w), {pose: 'stand'}); scene.add(AV[w]); AV[w].traverse(o => { if (o.isMesh) o.castShadow = true; }); });
+const NAMECOL = {WORK2: '#4fd18f', PLOY2: '#ff7fae', BOSS2: '#7fa8ff', MINT2: '#ffc94a', WORK: '#4fd18f', PLOY: '#ff7fae', BOSS: '#7fa8ff', MINT: '#ffc94a', SHADE: '#ff4040', NARR: '#d0d0d8'};
+const NAMES = {WORK2: 'ต้น', PLOY2: 'พลอย', BOSS2: 'พี่บอส', MINT2: 'น้องมิ้น', WORK: 'ต้น', PLOY: 'พลอย', BOSS: 'พี่บอส', MINT: 'น้องมิ้น', SHADE: '???', NARR: ''};
 // ---------------- สถานะ ณ เวลา T ----------------
 let TL = null;
 const PERSIST = ['light', 'clock'];
@@ -288,9 +289,13 @@ function hideNear(S) {
 // มือถือ: วาดหน้าจอไลฟ์ (ใช้ทั้งบนจอมือถือ 3D และภาพแทรกเต็มจอ)
 const PIMG = {}; const PH = document.createElement('canvas'); PH.width = 470; PH.height = 760; let PHT = null, PHK = '';
 function t2(g, s, X, Y, z, col, al = 'center', w = 800) { g.font = `${w} ${z}px ${F}`; g.textAlign = al; g.fillStyle = col; g.fillText(s, X, Y); }
+let FCV = null; function faceCanvas() { return FCV || (FCV = faceTex('MINT', 'scared').image); }
 function drawPhone(P, u) {
-  const nChat = (P.chat || []).filter((c, j) => u - .3 - j * .55 > 0).length, key = P.view + '|' + nChat + '|' + (P.img || ''); if (key === PHK) return; PHK = key;
+  const nChat = (P.chat || []).filter((c, j) => u - .3 - j * .55 > 0).length, key = P.view + '|' + nChat + '|' + (P.img || '') + '|' + (P.call || ''); if (key === PHK) return; PHK = key;
   const g = PH.getContext('2d'); g.fillStyle = '#15151b'; g.fillRect(0, 0, 470, 760); g.fillStyle = '#0c0c12'; g.beginPath(); g.roundRect(18, 18, 434, 724, 40); g.fill();
+  if (P.call) { const gr = g.createLinearGradient(0, 0, 0, 760); gr.addColorStop(0, '#2b1f4a'); gr.addColorStop(1, '#0d1020'); g.fillStyle = gr; g.beginPath(); g.roundRect(18, 18, 434, 724, 40); g.fill();
+    t2(g, 'สายเรียกเข้า', 235, 110, 32, '#c9c4e0'); g.save(); g.beginPath(); g.arc(235, 290, 112, 0, 7); g.fillStyle = '#eeb233'; g.fill(); g.clip(); g.drawImage(faceCanvas(), 145, 205, 180, 180); g.restore();
+    t2(g, P.call, 235, 480, 54, '#ffffff'); t2(g, 'โทรศัพท์มือถือ', 235, 525, 26, '#c9c4e0'); [[130, '#ff3b4a'], [340, '#2fcf6b']].forEach(([X, c]) => { g.fillStyle = c; g.beginPath(); g.arc(X, 640, 50, 0, 7); g.fill(); }); t2(g, '✕', 130, 656, 44, '#fff'); t2(g, '✓', 340, 656, 44, '#fff'); if (PHT) PHT.needsUpdate = true; return; }
   const im = P.img && PIMG[P.img]; if (im) { g.save(); g.clip(); const k = Math.max(434 / im.width, 724 / im.height); g.drawImage(im, 235 - im.width * k / 2, 380 - im.height * k / 2, im.width * k, im.height * k); g.restore(); }
   g.fillStyle = '#ff2d4a'; g.beginPath(); g.roundRect(44, 52, 120, 50, 12); g.fill(); t2(g, '🔴 LIVE', 104, 88, 28, '#fff'); t2(g, '👁 ' + P.view, 420, 88, 32, '#fff', 'right');
   (P.chat || []).slice(0, nChat).forEach((c, j) => { const yy = 520 + j * 70 - (P.chat.length - 1) * 35; g.fillStyle = im ? 'rgba(0,0,0,.6)' : 'rgba(255,255,255,.12)'; g.beginPath(); g.roundRect(40, yy - 44, 390, 60, 18); g.fill();
@@ -303,9 +308,9 @@ function bigRoom() {   // ต่อพื้น/เพดานมาด้า�
   const mk = (y, rx, col) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(44, 26), mat(col, {roughness: .95})); m.rotation.x = rx; m.position.set(0, y, 28.9); m.receiveShadow = y < 1; scene.add(m); };
   mk(-.005, -Math.PI / 2, '#464f62'); mk(10, Math.PI / 2, '#e8e4dc'); }
 function initV2() {
-  WHO.forEach(w => { scene.remove(AV[w]); AV[w] = mRig(w, {rig: 'R15', pose: 'stand'}); scene.add(AV[w]); AV[w].traverse(o => { if (o.isMesh) o.castShadow = true; }); });
+  WHO.forEach(w => { scene.remove(AV[w]); AV[w] = mRig(baseOf(w), {rig: 'R15', pose: 'stand'}); if (w !== baseOf(w)) AV[w].scale.x *= -1; scene.add(AV[w]); AV[w].traverse(o => { if (o.isMesh) o.castShadow = true; }); });
   PHT = new THREE.CanvasTexture(PH); PHT.colorSpace = THREE.SRGBColorSpace;
-  const scr = AV.MINT.userData.phone.children[0]; scr.material = new THREE.MeshBasicMaterial({map: PHT}); scr.geometry = new THREE.PlaneGeometry(.42, .68);
+  ['MINT', 'MINT2', 'BOSS'].forEach(q => { const scr = AV[q].userData.phone.children[0]; scr.material = new THREE.MeshBasicMaterial({map: PHT}); scr.geometry = new THREE.PlaneGeometry(.42, .68); });
   const note = TL.shots.map(s => s.v && s.v.noteText).find(Boolean) || ['กฎ'];
   const nt = noteTex(note), pm = new THREE.MeshStandardMaterial({map: nt, roughness: .9, side: THREE.DoubleSide});
   const paper = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.33), pm); paper.position.set(0, 1.35, 1.75); paper.rotation.set(-.55, Math.PI, 0); paper.castShadow = true; paper.visible = false;
@@ -416,11 +421,21 @@ function overlay(S) {
     txt(v.end[0], W / 2, 700, 110, '#ffd34a', 'center', 900, 12); txt(v.end[1], W / 2, 830, 90, '#ffffff', 'center', 900, 12); txt(v.end[2], W / 2, 920, 52, '#ff6a6a', 'center', 800, 8);
     txt('👍 กดติดตาม ไม่พลาดกฎข้อต่อไป', W / 2, 1110, 50, '#ffffff', 'center', 800, 8); x.globalAlpha = 1; }
   (v.cap || []).forEach(([a, b, t]) => { if (u < a || u > b) return; const k = ease(cl((u - a) / .18)), ls = t.split('\n'); x.globalAlpha = k * cl((b - u) / .2); ls.forEach((q, j) => txt(q, W / 2, 330 + j * 135, 112 + 24 * (1 - k), '#ff4b4b', 'center', 900, 18)); x.globalAlpha = 1; });   // v.cap = [[เริ่ม, จบ, คำ]]
+  if (v.quiz) { const z = v.quiz, n = z.t0 + z.sec - u, a = ease(cl((u - (z.show ?? 0)) / .25)); x.globalAlpha = a;   // v.quiz = {t0, sec, lab: {BOSS: 'A'}, q, lv}
+    if (z.lv) { x.font = `900 46px ${F}`; const w = x.measureText(z.lv).width + 70; x.fillStyle = '#e0202e'; x.beginPath(); x.roundRect(W / 2 - w / 2, 150, w, 78, 39); x.fill(); txt(z.lv, W / 2, 205, 46, '#fff', 'center', 900, 0); }
+    txt(z.q, W / 2, 330, 96, '#ffd34a', 'center', 900, 18);
+    for (const w in z.lab) { const h = head(w).add(V(0, 1.75, 0)).project(cam), X = (h.x + 1) / 2 * W, Y = (1 - h.y) / 2 * H, pu = 1 + .05 * Math.sin(T * 7); x.fillStyle = '#111'; x.beginPath(); x.arc(X, Y, 74 * pu, 0, 7); x.fill(); x.fillStyle = z.lab[w] === 'A' ? '#2f7bff' : '#ff8a1f'; x.beginPath(); x.arc(X, Y, 64 * pu, 0, 7); x.fill(); txt(z.lab[w], X, Y + 32, 90, '#fff', 'center', 900, 0); }
+    if (n > 0 && u >= z.t0) { const c = Math.ceil(n), f = n - Math.floor(n), Y = 1560; x.fillStyle = 'rgba(0,0,0,.72)'; x.beginPath(); x.arc(W / 2, Y, 128, 0, 7); x.fill(); x.strokeStyle = 'rgba(255,255,255,.2)'; x.lineWidth = 18; x.beginPath(); x.arc(W / 2, Y, 108, 0, 7); x.stroke();
+      x.strokeStyle = c <= 2 ? '#ff3b4a' : '#ffd34a'; x.lineCap = 'round'; x.beginPath(); x.arc(W / 2, Y, 108, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * n / z.sec); x.stroke(); txt(String(c), W / 2, Y + 50, 130 + 26 * ease(cl((f - .75) / .25)), '#fff', 'center', 900, 0); }
+    x.globalAlpha = 1; }
+  (v.mark || []).forEach(([t0, w, ok]) => { if (u < t0 || !AV[w].visible) return; const k = 1 + 1.2 * (1 - ease(cl((u - t0) / .18))), h = head(w).add(V(0, 1.7, 0)).project(cam), X = (h.x + 1) / 2 * W, Y = (1 - h.y) / 2 * H; x.fillStyle = ok ? '#1faa55' : '#e0202e'; x.beginPath(); x.arc(X, Y, 78 * k, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 16 * k; x.lineCap = 'round'; x.beginPath(); const q = 34 * k;
+    if (ok) { x.moveTo(X - q, Y); x.lineTo(X - q * .25, Y + q * .75); x.lineTo(X + q, Y - q * .7); } else { x.moveTo(X - q, Y - q); x.lineTo(X + q, Y + q); x.moveTo(X + q, Y - q); x.lineTo(X - q, Y + q); } x.stroke(); });   // v.mark = [[วินาที, ใคร, ถูก?]]
+  (v.ring || []).forEach(([a, b, w, dx, dy, r]) => { if (u < a || u > b || !AV[w].visible) return; const o = AV[w], sgn = Math.sign(o.scale.x), [s, c] = facing(w), h = V(o.position.x + dx * sgn * c + .6 * s, dy * CAST[w].s, o.position.z - dx * sgn * s + .6 * c).project(cam); x.strokeStyle = '#ffe14a'; x.lineWidth = 14; x.beginPath(); x.arc((h.x + 1) / 2 * W, (1 - h.y) / 2 * H, r * (1 + .06 * Math.sin(T * 9)) * ease(cl((u - a) / .2)), 0, 7); x.stroke(); });   // v.ring = วงเหลืองชี้จุดผิด
   // ซับไตเติล
   const L = S.cur.lines.find(l => u >= l.a - .1 && u <= (S.cur.lines[S.cur.lines.indexOf(l) + 1]?.a ?? S.cur.D) - .15);
   if (!window.NOSUB && L && L.txt && !(S.note && L.spk === 'PLOY' && !L.txt)) { const lines = wrapText(L.txt), Y0 = 1500 - (lines.length - 1) * 40;
     const nm = NAMES[L.spk]; if (nm) txt(nm, W / 2, Y0 - 78, 40, NAMECOL[L.spk], 'center', 800, 8);
-    const hl = v.look && ((v.act || [])[S.cur.lines.indexOf(L)] || {}).hl; lines.forEach((s, j) => txtHL(s, W / 2, Y0 + j * 80, 62, hl)); }
+    const hl = v.look && ((v.act || [])[S.cur.lines.indexOf(L)] || {}).hl; lines.forEach((s, j) => { x.font = `800 68px ${F}`; txtHL(s, W / 2, Y0 + j * 86, Math.min(68, Math.floor(68 * 940 / x.measureText(s).width)), hl); }); }
   // เฟดเข้า/ออก + กระตุกตัดฉากสุดท้าย
   let fade = 0; if (v.fade === 'in') fade = Math.max(fade, 1 - cl(u / 1.0)); if (T > TL.total - 1) fade = Math.max(fade, cl((T - (TL.total - 1)) / 1));
   if (fade > 0) { x.fillStyle = `rgba(0,0,0,${fade})`; x.fillRect(0, 0, W, H); }

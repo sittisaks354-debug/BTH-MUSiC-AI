@@ -6,7 +6,7 @@ const name=process.argv[2], mode=process.argv[3], arg=process.argv[4];
 const OUT=path.join(__dirname,'..','lift','out');const tl=JSON.parse(fs.readFileSync(path.join(OUT,name+'.json')));
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{if(m.type()==='error')console.log('CON',m.text())});
-await p.goto('http://localhost:8766/lift3d/movie.html');await p.waitForFunction(()=>document.title==='ready',{timeout:120000});
+await p.goto('http://localhost:8766/lift3d/'+(process.env.PAGE||'movie')+'.html');await p.waitForFunction(()=>document.title==='ready',{timeout:120000});
 await p.evaluate(t=>window.load(t),tl);if(process.env.NOSUB)await p.evaluate(()=>{window.NOSUB=true});
 if(mode==='stills'){for(const t of arg.split(',').map(Number)){const st=Date.now();const d=await p.evaluate(t=>window.grab(t,0.88),t);
   const f=path.join(OUT,`${name}_${t}.jpg`);fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));console.log('still',f,Date.now()-st,'ms');}await b.close();return;}
