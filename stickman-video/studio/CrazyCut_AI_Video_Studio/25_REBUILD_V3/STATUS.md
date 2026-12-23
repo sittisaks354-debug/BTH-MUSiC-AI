@@ -93,3 +93,4 @@ v1 บอกว่าผ่านเร็วเกินไป: ดูช็อ
 - รออนุมัติเปลี่ยนไฟล์ในโพสต์เดิม (edit_post): EP01 FB 6b2b0dad0e2d6912ecb8229a / TT 6b2b0db0a30292cd83313083, EP02 FB 6b2b4391e4cc67a486e29d4d / TT 6b2b44b0e4cc67a486e2f0b8
 - อนุมัติแล้ว 23 ธ.ค.: เปลี่ยนไฟล์ในโพสต์เดิมครบ 4 โพสต์ (EP01 v5 = 6b2b5e28f2d93bcd69020368, EP02 v4 = 6b2b5e28d8fc4154ec30ec6d) และแก้ post_plan_v3 ให้ตรง กันระบบเติมคิวสร้างโพสต์ซ้ำ
 - 23 ธ.ค.: ทดลองภาพ HD ในไฟล์ใหม่ lift3d/movie_hd.html (แสงสะท้อนรอบห้อง, เงาตามซอก GTAO, เงานุ่ม, สปอตเพดาน) ไม่แตะ movie.html; เทียบภาพ output/compare/ep13_before_after.jpg; ช้ากว่าเดิม ~1.8 เท่า/เฟรม; รอผู้ใช้อนุมัติก่อนใช้กับ EP03. ปลั๊กอิน Motion Reel ยังไม่โหลดใน session นี้
+- 23 ธ.ค.: ตรวจคลิปยาว 21 คลิป สรุปใน studio/CLIP_REVIEW_GUIDE.md; ปลั๊กอิน 4 ตัว (motion-reel, director-mode, zsky, animation-studio) โหลดแล้ว
