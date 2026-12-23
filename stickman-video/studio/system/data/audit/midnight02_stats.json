@@ -1,0 +1,711 @@
+{
+ "summary": {
+  "name": "midnight02",
+  "video": "output/covers/midnight02_cover.mp4",
+  "total": 141.6,
+  "shots": 26,
+  "dur_counter": [
+   [
+    5.6,
+    2
+   ],
+   [
+    5.8,
+    2
+   ],
+   [
+    7.5,
+    1
+   ],
+   [
+    4.9,
+    1
+   ]
+  ],
+  "cam_counter": [
+   [
+    "fit",
+    17
+   ],
+   [
+    "corridor",
+    4
+   ],
+   [
+    "wide",
+    2
+   ],
+   [
+    "floor",
+    1
+   ],
+   [
+    "paper",
+    1
+   ],
+   [
+    "behind",
+    1
+   ]
+  ],
+  "move_counter": [
+   [
+    "push",
+    12
+   ],
+   [
+    "static",
+    4
+   ],
+   [
+    "dolly",
+    3
+   ],
+   [
+    "pull",
+    3
+   ],
+   [
+    "handheld",
+    2
+   ],
+   [
+    "crane",
+    1
+   ],
+   [
+    "arc",
+    1
+   ]
+  ],
+  "pose_counter": [
+   [
+    "-",
+    53
+   ],
+   [
+    "stand",
+    6
+   ]
+  ],
+  "dark_shots": [],
+  "speaker_off_screen": [
+   [
+    "SH09",
+    [
+     "WORK"
+    ]
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "shot": "SH01",
+   "start": 0.0,
+   "dur": 7.52,
+   "cam": "corridor",
+   "move": "dolly",
+   "light": "red",
+   "chars": {
+    "WORK": "stand/scared",
+    "PLOY": "stand/scared",
+    "BOSS": "stand/scared",
+    "MINT": "stand/scared",
+    "SHADE": "stand/normal"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    44.4,
+    33.8,
+    33.7
+   ],
+   "dark": false,
+   "line": "ถ้ามีคนเรียกชื่อคุณ จากในความมืด ด้วยเสียงเพื่อนคุณ คุณจะตอบไหม?"
+  },
+  {
+   "shot": "SH02",
+   "start": 7.52,
+   "dur": 4.89,
+   "cam": "wide",
+   "move": "crane",
+   "light": "red",
+   "chars": {
+    "WORK": "-/-",
+    "BOSS": "-/-",
+    "MINT": "-/-",
+    "PLOY": "-/-"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    41.8,
+    36.9,
+    32.2
+   ],
+   "dark": false,
+   "line": ""
+  },
+  {
+   "shot": "SH03",
+   "start": 12.41,
+   "dur": 5.98,
+   "cam": "fit:SHADE:0:2:.45",
+   "move": "push",
+   "light": "red",
+   "chars": {
+    "SHADE": "-/smile",
+    "MINT": "-/shock"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    37.5,
+    31.6,
+    36.2
+   ],
+   "dark": false,
+   "line": "ตอนที่แล้ว ผู้ไร้หน้าพูดกับน้องมิ้นว่า... เจอแล้ว"
+  },
+  {
+   "shot": "SH04",
+   "start": 18.39,
+   "dur": 5.09,
+   "cam": "fit:MINT+PLOY:-10:6:.7",
+   "move": "push",
+   "light": "office",
+   "chars": {
+    "SHADE": "-/-",
+    "MINT": "-/scared",
+    "PLOY": "-/sad"
+   },
+   "speakers": [
+    "MINT"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    83.0,
+    85.4,
+    86.8
+   ],
+   "dark": false,
+   "line": "มันยืน... ห่างหนูแค่คืบเดียว แล้วก็หายไป"
+  },
+  {
+   "shot": "SH05",
+   "start": 23.48,
+   "dur": 4.46,
+   "cam": "fit:BOSS:-8:4:.6",
+   "move": "static",
+   "light": "",
+   "chars": {
+    "BOSS": "-/angry",
+    "PLOY": "-/-",
+    "MINT": "-/-"
+   },
+   "speakers": [
+    "BOSS"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    67.9,
+    64.7,
+    69.5
+   ],
+   "dark": false,
+   "line": "พอแล้ว! พี่จะโทรหายาม เดี๋ยวนี้"
+  },
+  {
+   "shot": "SH06",
+   "start": 27.94,
+   "dur": 5.6,
+   "cam": "fit:MINT:-12:6:.6",
+   "move": "push",
+   "light": "",
+   "chars": {
+    "MINT": "-/doubt",
+    "PLOY": "-/scared",
+    "BOSS": "-/scared"
+   },
+   "speakers": [
+    "MINT"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    89.5,
+    27.8,
+    88.4
+   ],
+   "dark": false,
+   "line": "แต่ไลฟ์หนู ยังไม่ตัด คนดูเป็นศูนย์ แต่แชทยังขึ้น..."
+  },
+  {
+   "shot": "SH07",
+   "start": 33.54,
+   "dur": 5.41,
+   "cam": "fit:BOSS:-55:8:1.05",
+   "move": "push",
+   "light": "",
+   "chars": {
+    "BOSS": "-/scared",
+    "WORK": "-/scared"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    73.5,
+    66.1,
+    67.2
+   ],
+   "dark": false,
+   "line": "แล้ว... ก็มีเสียงเคาะประตู สามครั้ง"
+  },
+  {
+   "shot": "SH08",
+   "start": 38.95,
+   "dur": 3.2,
+   "cam": "floor",
+   "move": "dolly",
+   "light": "",
+   "chars": {
+    "BOSS": "-/-",
+    "PLOY": "-/-",
+    "WORK": "-/-"
+   },
+   "speakers": [],
+   "speaker_off_screen": [],
+   "luma": [
+    72.6,
+    85.8,
+    82.3
+   ],
+   "dark": false,
+   "line": ""
+  },
+  {
+   "shot": "SH09",
+   "start": 42.15,
+   "dur": 2.6,
+   "cam": "fit:PLOY+WORK:-20:12:1.2",
+   "move": "static",
+   "light": "",
+   "chars": {
+    "PLOY": "-/determined",
+    "BOSS": "-/-"
+   },
+   "speakers": [
+    "WORK"
+   ],
+   "speaker_off_screen": [
+    "WORK"
+   ],
+   "luma": [
+    71.7,
+    70.4,
+    72.0
+   ],
+   "dark": false,
+   "line": "อย่าหยิบนะพลอย..."
+  },
+  {
+   "shot": "SH10",
+   "start": 44.75,
+   "dur": 10.25,
+   "cam": "paper:PLOY",
+   "move": "static",
+   "light": "",
+   "chars": {
+    "PLOY": "stand/scared"
+   },
+   "speakers": [
+    "PLOY"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    149.5,
+    152.0,
+    153.2
+   ],
+   "dark": false,
+   "line": ""
+  },
+  {
+   "shot": "SH11",
+   "start": 55.0,
+   "dur": 9.59,
+   "cam": "fit:PLOY+WORK:0:6:.55",
+   "move": "arc",
+   "light": "",
+   "chars": {
+    "PLOY": "-/determined",
+    "WORK": "-/smug",
+    "BOSS": "-/-",
+    "MINT": "-/-"
+   },
+   "speakers": [
+    "PLOY",
+    "WORK"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    82.2,
+    83.2,
+    83.7
+   ],
+   "dark": false,
+   "line": "ง่ายจะตาย แค่อย่าตอบ ใครจะไปตอบผี"
+  },
+  {
+   "shot": "SH12",
+   "start": 64.59,
+   "dur": 4.4,
+   "cam": "corridor",
+   "move": "dolly",
+   "light": "shadow",
+   "chars": {
+    "SHADE": "-/-",
+    "WORK": "-/scared"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    27.0,
+    25.9,
+    25.2
+   ],
+   "dark": false,
+   "line": "แล้วไฟ... ก็ดับอีกครั้ง"
+  },
+  {
+   "shot": "SH13",
+   "start": 68.99,
+   "dur": 3.84,
+   "cam": "behind",
+   "move": "push",
+   "light": "shadow",
+   "chars": {
+    "SHADE": "-/-"
+   },
+   "speakers": [
+    "SHADE"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    29.7,
+    29.2,
+    28.9
+   ],
+   "dark": false,
+   "line": "(เสียงพลอย) ต้น... มาช่วยฉันหน่อย"
+  },
+  {
+   "shot": "SH14",
+   "start": 72.82,
+   "dur": 4.84,
+   "cam": "fit:PLOY+WORK:0:6:.55",
+   "move": "handheld",
+   "light": "shadow",
+   "chars": {
+    "WORK": "-/scared",
+    "PLOY": "-/determined"
+   },
+   "speakers": [
+    "PLOY",
+    "WORK"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    36.5,
+    35.8,
+    35.4
+   ],
+   "dark": false,
+   "line": "พลอย...?"
+  },
+  {
+   "shot": "SH15",
+   "start": 77.67,
+   "dur": 5.83,
+   "cam": "fit:BOSS:-55:8:1.05",
+   "move": "push",
+   "light": "shadow",
+   "chars": {
+    "BOSS": "-/scared",
+    "SHADE": "-/-"
+   },
+   "speakers": [
+    "SHADE"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    49.9,
+    53.5,
+    56.1
+   ],
+   "dark": false,
+   "line": "(เสียงน้องมิ้น) พี่บอสคะ... หนูอยู่ข้างนอกแล้ว ประตูเปิดแล้วค่ะ"
+  },
+  {
+   "shot": "SH16",
+   "start": 83.5,
+   "dur": 3.72,
+   "cam": "fit:BOSS+MINT:-20:6:.7",
+   "move": "push",
+   "light": "shadow",
+   "chars": {
+    "BOSS": "-/shock",
+    "MINT": "-/scared"
+   },
+   "speakers": [
+    "BOSS"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    26.6,
+    42.4,
+    48.6
+   ],
+   "dark": false,
+   "line": "มิ้น... ก็ยืนอยู่ข้างพี่นี่"
+  },
+  {
+   "shot": "SH17",
+   "start": 87.21,
+   "dur": 5.78,
+   "cam": "corridor",
+   "move": "push",
+   "light": "shadow",
+   "chars": {
+    "SHADE": "-/-"
+   },
+   "speakers": [
+    "SHADE"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    27.0,
+    27.2,
+    31.4
+   ],
+   "dark": false,
+   "line": "(เสียงพี่บอส) ใครทำงานเสร็จแล้ว กลับบ้านได้เลย ได้โบนัสด้วย"
+  },
+  {
+   "shot": "SH18",
+   "start": 92.99,
+   "dur": 5.6,
+   "cam": "fit:WORK+PLOY+BOSS+MINT:0:7",
+   "move": "handheld",
+   "light": "flicker",
+   "chars": {
+    "SHADE": "-/-",
+    "WORK": "-/happy",
+    "PLOY": "-/angry",
+    "BOSS": "-/doubt",
+    "MINT": "-/-"
+   },
+   "speakers": [
+    "BOSS",
+    "PLOY",
+    "WORK"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    16.2,
+    29.1,
+    28.9
+   ],
+   "dark": false,
+   "line": "ครับ..."
+  },
+  {
+   "shot": "SH19",
+   "start": 98.59,
+   "dur": 3.64,
+   "cam": "fit:WORK+PLOY+BOSS+MINT:6:6",
+   "move": "pull",
+   "light": "office",
+   "chars": {
+    "WORK": "-/sad",
+    "PLOY": "-/normal",
+    "BOSS": "-/normal",
+    "MINT": "-/normal"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    77.1,
+    77.3,
+    74.1
+   ],
+   "dark": false,
+   "line": "ไฟติดแล้ว ทุกคนรอด... อีกครั้ง"
+  },
+  {
+   "shot": "SH20",
+   "start": 102.23,
+   "dur": 4.32,
+   "cam": "fit:BOSS:-8:4:.6",
+   "move": "push",
+   "light": "",
+   "chars": {
+    "BOSS": "-/normal"
+   },
+   "speakers": [
+    "BOSS"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    66.5,
+    70.7,
+    65.2
+   ],
+   "dark": false,
+   "line": "เอ้า นับคน หนึ่ง สอง สาม สี่..."
+  },
+  {
+   "shot": "SH21",
+   "start": 106.56,
+   "dur": 6.83,
+   "cam": "fit:MINT:-12:6:.6",
+   "move": "push",
+   "light": "",
+   "chars": {
+    "MINT": "-/scared"
+   },
+   "speakers": [
+    "MINT"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    87.9,
+    89.1,
+    87.7
+   ],
+   "dark": false,
+   "line": "พี่บอส... ในไลฟ์ ข้างหลังพี่ มีคนยืนยิ้มอยู่"
+  },
+  {
+   "shot": "SH22",
+   "start": 113.38,
+   "dur": 3.3,
+   "cam": "fit:BOSS+SHADE:-25:5:.75",
+   "move": "push",
+   "light": "red",
+   "chars": {
+    "BOSS": "-/scared",
+    "SHADE": "-/smile"
+   },
+   "speakers": [
+    "SHADE"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    49.6,
+    47.5,
+    52.0
+   ],
+   "dark": false,
+   "line": "(เสียงน้องมิ้น) พี่บอส..."
+  },
+  {
+   "shot": "SH23",
+   "start": 116.68,
+   "dur": 2.8,
+   "cam": "fit:BOSS+SHADE:-25:5:.75",
+   "move": "static",
+   "light": "red",
+   "chars": {
+    "BOSS": "-/normal"
+   },
+   "speakers": [
+    "BOSS"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    46.3,
+    42.6,
+    43.1
+   ],
+   "dark": false,
+   "line": "ครับ?"
+  },
+  {
+   "shot": "SH24",
+   "start": 119.48,
+   "dur": 4.0,
+   "cam": "fit:SHADE:0:2:.45",
+   "move": "push",
+   "light": "red",
+   "chars": {
+    "SHADE": "-/smile"
+   },
+   "speakers": [
+    "SHADE"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    37.8,
+    30.4,
+    29.0
+   ],
+   "dark": false,
+   "line": "ขานรับ... แล้ว"
+  },
+  {
+   "shot": "SH25",
+   "start": 123.48,
+   "dur": 7.98,
+   "cam": "corridor",
+   "move": "pull",
+   "light": "red",
+   "chars": {
+    "SHADE": "-/-",
+    "BOSS": "-/-"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    33.5,
+    34.0,
+    35.4
+   ],
+   "dark": false,
+   "line": "คืนนี้ มีคนหนึ่งขานรับไปแล้ว... แล้วกฎข้อที่ 3 จะเอาใครไปอีก?"
+  },
+  {
+   "shot": "SH26",
+   "start": 131.46,
+   "dur": 10.1,
+   "cam": "wide",
+   "move": "pull",
+   "light": "red",
+   "chars": {},
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    35.8,
+    22.7,
+    4.7
+   ],
+   "dark": false,
+   "line": "ถ้าเสียงเพื่อนเรียกชื่อคุณในความมืด... ตอบ หรือ เงียบ? คอมเมนต์เลย 👇 กดติดตาม รอกฎข้อที่ 3"
+  }
+ ]
+}
