@@ -100,6 +100,8 @@ function stateAt(T) {
     if (v.ch) for (const c in v.ch) S.ch[c] = Object.assign({}, S.ch[c] || {}, v.ch[c]);
     if ('phone' in v) S.phone = v.phone; if ('note' in v) S.note = v.note; }
   S.cur = sh[i]; S.v = S.cur.v || {}; S.u = T - S.cur.start; S.k = S.u / S.cur.D;
+  for (const c in S.ch) { const e = S.ch[c].exprs; if (e) for (const [t0, x0] of e) if (S.u >= t0) S.ch[c].expr = x0; }   // สีหน้าเปลี่ยนกลางช็อต
+  if (S.v.cams) { const cs = S.v.cams; let j = cs.length - 1; while (j > 0 && S.u < cs[j][0]) j--; const c0 = cs[j][0], c1 = cs[j + 1] ? cs[j + 1][0] : S.cur.D; S.v = Object.assign({}, S.v, {cam: cs[j][1], move: cs[j][2] || S.v.move}); S.k = (S.u - c0) / (c1 - c0); }   // v.cams = [[วินาที, กล้อง, การเคลื่อน], ...]
   return S;
 }
 function flick(T) { const s = Math.floor(T * 9), r = hash(s), r2 = hash(Math.floor(T * 1.3) + 7); if (r2 > .78) return .03; return r > .38 ? 1 : (r > .2 ? .35 : .04); }
@@ -109,11 +111,13 @@ function applyLight(S) {
   if (m === 'red') { off = 0; cor = .05; red = .55; hemi = .22; key = .2; moon = .25; fog = .035; scr = .25; }
   if (m === 'dark') { off = .0; cor = .15; red = .25; hemi = .2; key = .1; moon = .9; fog = .045; scr = .15; }
   if (m === 'shadow') { off = 0; cor = .06; red = .16; hemi = .16; key = 0; moon = 1.4; fog = .05; scr = .1; }
+  if (m === 'night') { off = 0; cor = .22; red = .02; hemi = .8; key = .12; moon = 1.5; fog = .02; scr = 1; }
+  if (m === 'alarm') { off = 0; cor = .12; red = .55; hemi = .42; key = .22; moon = .5; fog = .02; scr = .8; }
   if (m === 'black') { off = 0; cor = 0; red = .1; hemi = .08; key = 0; moon = .8; fog = .08; scr = .05; }
   SET.lights.forEach(l => l.intensity = 30 * off); SET.panels.forEach(p => p.material.color.setScalar(.05 + .95 * off).multiply(new THREE.Color('#fff6e0')));
   SET.clights.forEach((l, j) => l.intensity = 26 * cor * (m === 'flicker' ? flick(T + j * .37) : 1)); SET.cpanels.forEach((p, j) => p.material.color.setScalar(.04 + .96 * cor * (m === 'flicker' ? flick(T + j * .37) : 1)));
   SET.red.forEach(l => l.intensity = 60 * red * (m === 'red' ? .8 + .2 * Math.sin(T * 6) : 1));
-  SET.hemi.intensity = hemi; SET.hemi.color.set(m === 'red' ? '#ffc4c4' : '#dfe6ff'); SET.key.intensity = key; SET.moon.intensity = moon; scene.fog.density = fog;
+  SET.hemi.intensity = hemi; SET.hemi.color.set(m === 'red' || m === 'alarm' ? '#ffc4c4' : m === 'night' ? '#6f92ff' : '#dfe6ff'); SET.key.intensity = key; SET.moon.intensity = moon; scene.fog.density = fog;
   SET.screens.forEach(s => s.material.color.set('#6fb6ff').multiplyScalar(scr));
   // นาฬิกา
   const t = S.clock || '23:58', blinkOn = !(t === '00:00' && Math.floor(T * 2) % 2), g = SET.clockC.getContext('2d');
@@ -218,14 +222,14 @@ function qAt3(st, mo, u, wi, T, walk) {
   return [Q, isClip];
 }
 function applyCharsV3(S) {
-  const blend = M3.ease(S.u / .4), cur = S.cur, act = cur.lines.find(l => S.u >= l.a && S.u <= l.b), acts = (S.v.act || []);
+  const snap = !!S.v.snap, blend = snap ? 1 : M3.ease(S.u / .4), cur = S.cur, act = cur.lines.find(l => S.u >= l.a && S.u <= l.b), acts = (S.v.act || []);
   const POS = {}, W = {};
   WHO.forEach(w => {                                   // รอบที่ 1: ตำแหน่ง/ทิศทุกคนก่อน (ให้ระบบมองรู้ว่าใครอยู่ไหน)
     const st = S.ch[w] || {hide: true}, pv = S.prevCh[w] || st;
     let X = st.x ?? 0, Z = st.z ?? 0; const pX = pv.x ?? X, pZ = pv.z ?? Z; let walk = null;
     if (st.to) { const L = Math.hypot(st.to[0] - X, st.to[1] - Z), Tm = Math.max(1, cur.D * .8), kk = M3.ease((S.u - .4) / (Tm - .4));   // หันตัวก่อน 0.4 วิ แล้วค่อยออกเดิน
       walk = {on: S.u > .4 && S.u < Tm, dist: L * kk, stop: S.u - Tm, dir: Math.atan2(st.to[0] - X, st.to[1] - Z), ws: .4, we: Tm}; X += (st.to[0] - X) * kk; Z += (st.to[1] - Z) * kk; }
-    else if ((pX !== X || pZ !== Z) && !pv.hide && !pv.to) { const L = Math.hypot(X - pX, Z - pZ), wb = M3.ease((S.u - .4) / 1.4);
+    else if (!snap && (pX !== X || pZ !== Z) && !pv.hide && !pv.to) { const L = Math.hypot(X - pX, Z - pZ), wb = M3.ease((S.u - .4) / 1.4);
       walk = {on: S.u > .4 && S.u < 1.8, dist: L * wb, stop: S.u - 1.8, dir: Math.atan2(X - pX, Z - pZ), ws: .4, we: 1.8}; X = pX + (X - pX) * wb; Z = pZ + (Z - pZ) * wb; }
     if (pv.to && !st.to && st.x == null) { X = pv.to[0]; Z = pv.to[1]; }
     const ry0 = st.ry ?? 0, pry = pv.ry ?? ry0; let ry = pry + (ry0 - pry) * blend;
@@ -241,7 +245,7 @@ function applyCharsV3(S) {
     let [Q, isClip] = qAt3(st, mo, S.u, wi, T, walk);
     if (blend < 1 && S.i > 0 && !pv.hide) { const pd = TL.shots[S.i - 1].D; const [Qp] = qAt3(pv, shotMo(S.i - 1, w), pd, wi, T, null); Q = mMix(Qp, Q, blend); }
     Q = M3.layer(Q, {w, T, u: S.u, wi, moving, lines: cur.lines, acts, R15: true});
-    if (!st.hold && !moving) { let [gh, gw] = M3.gaze(w, S.u, cur.lines, acts, POS);
+    if (!st.hold && !moving && !st.nogaze) { let [gh, gw] = M3.gaze(w, S.u, cur.lines, acts, POS);
       if (S.camPos && w !== 'SHADE') { const cy = Math.atan2(S.camPos.x - POS[w].x, S.camPos.z - POS[w].z) - POS[w].ry, d = Math.atan2(Math.sin(gh + gw - cy), Math.cos(gh + gw - cy));
         const lim = w === 'PLOY' ? 1.05 : 1.35; if (Math.abs(d) > lim) { const ex = d - Math.sign(d) * lim; gh -= ex * .7; gw -= ex * .3; } }   // หน้าไม่หันเกิน 60° จากกล้อง (ผมทรงบล็อกบังหน้าเมื่อมองด้านข้าง)
       Q.hd = [Q.hd[0], Q.hd[1] * .3 + gh, Q.hd[2]]; Q.waist = [Q.waist[0], Q.waist[1] + gw]; }
@@ -266,6 +270,7 @@ function applyCharsV3(S) {
 function hideNear(S) {
   cam.updateMatrixWorld(); cam.updateProjectionMatrix();
   const [kind, A] = (S.v.cam || '').split(':');
+  if (kind === 'doorv') { WHO.forEach(w => { AV[w].visible = false; }); return; }
   if (kind === 'fit') { const subs = A.split('+').filter(w => AV[w] && AV[w].visible); if (!subs.length) return; const dmin = Math.min(...subs.map(w => cam.position.distanceTo(head(w))));
     WHO.forEach(w => { if (subs.includes(w) || !AV[w].visible || (S.v.keep || []).includes(w)) return; const h = head(w), n = h.clone().project(cam); const d = cam.position.distanceTo(h); if ((d < dmin * .9 && Math.abs(n.x) < 6 && n.z < 1) || (Math.abs(n.x) > .62 && Math.abs(n.x) < 1.6 && d < dmin * 1.3)) AV[w].visible = false; }); return; }
   if (!['close', 'mcu', 'low', 'ots', 'paper', 'back', 'pov'].includes(kind) || !AV[A]) return;
@@ -275,18 +280,22 @@ function hideNear(S) {
     if (d < ds * .85 || (Math.abs(n.x) > .55 && d < ds * 1.4)) AV[w].visible = false; });
 }
 // มือถือ: วาดหน้าจอไลฟ์ (ใช้ทั้งบนจอมือถือ 3D และภาพแทรกเต็มจอ)
-const PH = document.createElement('canvas'); PH.width = 470; PH.height = 760; let PHT = null, PHK = '';
+const PIMG = {}; const PH = document.createElement('canvas'); PH.width = 470; PH.height = 760; let PHT = null, PHK = '';
 function t2(g, s, X, Y, z, col, al = 'center', w = 800) { g.font = `${w} ${z}px ${F}`; g.textAlign = al; g.fillStyle = col; g.fillText(s, X, Y); }
 function drawPhone(P, u) {
-  const nChat = (P.chat || []).filter((c, j) => u - .3 - j * .55 > 0).length, key = P.view + '|' + nChat; if (key === PHK) return; PHK = key;
+  const nChat = (P.chat || []).filter((c, j) => u - .3 - j * .55 > 0).length, key = P.view + '|' + nChat + '|' + (P.img || ''); if (key === PHK) return; PHK = key;
   const g = PH.getContext('2d'); g.fillStyle = '#15151b'; g.fillRect(0, 0, 470, 760); g.fillStyle = '#0c0c12'; g.beginPath(); g.roundRect(18, 18, 434, 724, 40); g.fill();
+  const im = P.img && PIMG[P.img]; if (im) { g.save(); g.clip(); const k = Math.max(434 / im.width, 724 / im.height); g.drawImage(im, 235 - im.width * k / 2, 380 - im.height * k / 2, im.width * k, im.height * k); g.restore(); }
   g.fillStyle = '#ff2d4a'; g.beginPath(); g.roundRect(44, 52, 120, 50, 12); g.fill(); t2(g, '🔴 LIVE', 104, 88, 28, '#fff'); t2(g, '👁 ' + P.view, 420, 88, 32, '#fff', 'right');
-  (P.chat || []).slice(0, nChat).forEach((c, j) => { const yy = 520 + j * 70 - (P.chat.length - 1) * 35; g.fillStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.roundRect(40, yy - 44, 390, 60, 18); g.fill();
+  (P.chat || []).slice(0, nChat).forEach((c, j) => { const yy = 520 + j * 70 - (P.chat.length - 1) * 35; g.fillStyle = im ? 'rgba(0,0,0,.6)' : 'rgba(255,255,255,.12)'; g.beginPath(); g.roundRect(40, yy - 44, 390, 60, 18); g.fill();
     t2(g, c[0] + ':', 60, yy - 2, 26, '#ff5a6a', 'left'); t2(g, c[1], 216, yy - 2, 28, '#ffffff', 'left', 700); });
   if (PHT) PHT.needsUpdate = true;
 }
 function noteTex(lines) { return ctex(512, 400, (g, w, h) => { g.fillStyle = '#efe6cf'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(120,90,60,.3)'; g.lineWidth = 2; for (let y = 90; y < h; y += 62) { g.beginPath(); g.moveTo(24, y + 14); g.lineTo(w - 24, y + 14); g.stroke(); }
-  lines.forEach((l, j) => t2(g, l, w / 2, 62 + j * 72, j < 2 ? 46 : 40, j === 0 ? '#7a1010' : '#2a1a12')); g.fillStyle = 'rgba(140,20,20,.5)'; g.beginPath(); g.arc(w - 50, h - 44, 18, 0, 7); g.fill(); }); }
+  lines.forEach((l, j) => { let z = j < 2 ? 46 : 40; g.font = `800 ${z}px ${F}`; const mw = g.measureText(l).width; if (mw > w - 70) z = Math.floor(z * (w - 70) / mw); t2(g, l, w / 2, 62 + j * Math.min(72, 310 / (lines.length - 1)), z, j === 0 ? '#7a1010' : '#2a1a12'); }); g.fillStyle = 'rgba(140,20,20,.5)'; g.beginPath(); g.arc(w - 50, h - 44, 18, 0, 7); g.fill(); }); }
+function bigRoom() {   // ต่อพื้น/เพดานมาด้านหน้า กล้องถอยไกลแล้วไม่เห็นขอบดำ
+  const mk = (y, rx, col) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(44, 26), mat(col, {roughness: .95})); m.rotation.x = rx; m.position.set(0, y, 28.9); m.receiveShadow = y < 1; scene.add(m); };
+  mk(-.005, -Math.PI / 2, '#464f62'); mk(10, Math.PI / 2, '#e8e4dc'); }
 function initV2() {
   WHO.forEach(w => { scene.remove(AV[w]); AV[w] = mRig(w, {rig: 'R15', pose: 'stand'}); scene.add(AV[w]); AV[w].traverse(o => { if (o.isMesh) o.castShadow = true; }); });
   PHT = new THREE.CanvasTexture(PH); PHT.colorSpace = THREE.SRGBColorSpace;
@@ -326,6 +335,8 @@ function camBase(spec, S) {
   if (kind === 'clock2') return {p: SET.clockPos.clone().add(V(-.5, -1.3, 12.5)), l: SET.clockPos.clone().add(V(0, -.35, 0)), f: 30};
   if (kind === 'back') { const h = head(A, S); return {p: h.clone().add(offsetFacing(A, 1.4, 1.8, -9.5)), l: h.clone().add(offsetFacing(A, 0, -1.2, 4)), f: 36}; }
   if (kind === 'paper') { const pw = AV[A].userData.paper.getWorldPosition(V(0, 0, 0)), h = head(A, S); return {p: h.clone().add(offsetFacing(A, .15, .25, .9)), l: pw.clone().add(V(0, -.25, 0)), f: 66}; }
+  if (kind === 'doorv') return {p: V(-5, 5, 10.5), l: V(9.6, 4.1, 6.6), f: 38};
+  if (kind === 'floor2') return {p: V(5.8, 2.2, 10.2), l: V(8.9, .1, 6.8), f: 34};
   if (kind === 'floor') return {p: V(6.6, .7, 9.6), l: V(9.4, .2, 6.9), f: 34};
   if (kind === 'pov') { const s = AV[A].position; return {p: V(s.x, 4.72 * CAST[A].s + .4, s.z), l: V(0, 3.4, 7), f: 40}; }
   return {p: V(0, 5, 20), l: V(0, 4, 5), f: 34};
@@ -361,7 +372,7 @@ function overlay(S) {
   if (gl > .02) { for (let j = 0; j < 9; j++) { const yy = hash(Math.floor(T * 20) + j) * H, hh = 30 + hash(j + T) * 120, dx = (hash(j * 3 + Math.floor(T * 24)) - .5) * 160 * gl; x.drawImage(ui, 0, yy, W, hh, dx, yy, W, hh); }
     x.globalCompositeOperation = 'screen'; x.fillStyle = `rgba(255,0,60,${.18 * gl})`; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; }
   // ขอบมืด + เกรน
-  const vg = x.createRadialGradient(W / 2, H * .45, H * .2, W / 2, H * .5, H * .72); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.72)'); x.fillStyle = vg; x.fillRect(0, 0, W, H);
+  const vg = x.createRadialGradient(W / 2, H * .45, H * .2, W / 2, H * .5, H * .72); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${v.vig ?? .72})`); x.fillStyle = vg; x.fillRect(0, 0, W, H);
   x.save(); x.globalAlpha = .9; const go = Math.floor(T * 24); x.translate(-(go * 37) % 256, -(go * 59) % 256); x.fillStyle = x.createPattern(grain, 'repeat'); x.fillRect(0, 0, W + 256, H + 256); x.restore();
   if (S.light === 'black') { x.fillStyle = 'rgba(0,0,0,.3)'; x.fillRect(0, 0, W, H); }
   // ไตเติล
@@ -391,6 +402,7 @@ function overlay(S) {
   if (v.end) { const a = ease(cl((u - .3) / .8)); x.fillStyle = `rgba(0,0,0,${.55 * a})`; x.fillRect(0, 0, W, H); x.globalAlpha = a;
     txt(v.end[0], W / 2, 700, 110, '#ffd34a', 'center', 900, 12); txt(v.end[1], W / 2, 830, 90, '#ffffff', 'center', 900, 12); txt(v.end[2], W / 2, 920, 52, '#ff6a6a', 'center', 800, 8);
     txt('👍 กดติดตาม ไม่พลาดกฎข้อต่อไป', W / 2, 1110, 50, '#ffffff', 'center', 800, 8); x.globalAlpha = 1; }
+  (v.cap || []).forEach(([a, b, t]) => { if (u < a || u > b) return; const k = ease(cl((u - a) / .18)), ls = t.split('\n'); x.globalAlpha = k * cl((b - u) / .2); ls.forEach((q, j) => txt(q, W / 2, 330 + j * 135, 112 + 24 * (1 - k), '#ff4b4b', 'center', 900, 18)); x.globalAlpha = 1; });   // v.cap = [[เริ่ม, จบ, คำ]]
   // ซับไตเติล
   const L = S.cur.lines.find(l => u >= l.a - .1 && u <= (S.cur.lines[S.cur.lines.indexOf(l) + 1]?.a ?? S.cur.D) - .15);
   if (!window.NOSUB && L && L.txt && !(S.note && L.spk === 'PLOY' && !L.txt)) { const lines = wrapText(L.txt), Y0 = 1500 - (lines.length - 1) * 40;
@@ -402,7 +414,7 @@ function overlay(S) {
 }
 window.seek = T => { const S = stateAt(T); applyLight(S); applyChars(S); applyCam(S); if (V3) { S.camPos = cam.position.clone(); applyChars(S); applyCam(S); } if (V2) hideNear(S); R.render(scene, cam); overlay(S); };   // v3: รอบสองรู้ตำแหน่งกล้อง -> คนฟังหันหาผู้พูดแบบไม่หันหลังให้กล้อง
 window.grab = (T, q) => { window.seek(T); return ui.toDataURL('image/jpeg', q || .9); };
-window.load = async tl => { TL = tl; V2 = !!(tl.shots[0].v || {}).v2; V3 = !!(tl.shots[0].v || {}).v3; if (V3) V2 = true; if (V2) initV2(); await document.fonts.load('800 40px "Noto Sans Thai"'); return 'ok'; };
+window.load = async tl => { TL = tl; V2 = !!(tl.shots[0].v || {}).v2; V3 = !!(tl.shots[0].v || {}).v3; if (V3) V2 = true; if (V2) initV2(); if (tl.shots[0].v.bigroom) bigRoom(); for (const q of tl.shots) { const f = q.v && q.v.phone && q.v.phone.img; if (f && !PIMG[f]) { const im = new Image(); im.src = f; try { await im.decode(); PIMG[f] = im; } catch (e) { console.error('no phone img', f); } } } await document.fonts.load('800 40px "Noto Sans Thai"'); return 'ok'; };
 window.AV = AV; window.CAM = cam;
 document.title = 'ready';
 </script></body></html>
