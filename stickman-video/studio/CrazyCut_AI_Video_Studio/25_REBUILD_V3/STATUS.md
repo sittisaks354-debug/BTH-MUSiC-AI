@@ -95,3 +95,8 @@ v1 บอกว่าผ่านเร็วเกินไป: ดูช็อ
 - 23 ธ.ค.: ทดลองภาพ HD ในไฟล์ใหม่ lift3d/movie_hd.html (แสงสะท้อนรอบห้อง, เงาตามซอก GTAO, เงานุ่ม, สปอตเพดาน) ไม่แตะ movie.html; เทียบภาพ output/compare/ep13_before_after.jpg; ช้ากว่าเดิม ~1.8 เท่า/เฟรม; รอผู้ใช้อนุมัติก่อนใช้กับ EP03. ปลั๊กอิน Motion Reel ยังไม่โหลดใน session นี้
 - 23 ธ.ค.: ตรวจคลิปยาว 21 คลิป สรุปใน studio/CLIP_REVIEW_GUIDE.md; ปลั๊กอิน 4 ตัว (motion-reel, director-mode, zsky, animation-studio) โหลดแล้ว
 - 23 ธ.ค.: แก้ซับล้นจอ duo_full4 3 จุด (duo.tsx ย่อซับอัตโนมัติ) TikTok ลงไฟล์แก้แล้ว / Facebook ลงไฟล์เดิม (เปลี่ยนไม่ทัน) / เริ่มทำ ชั้น 13 EP03
+
+## EP03 "ตัวปลอม" (กฎข้อที่ 3) — ปริศนา 3 ด่าน
+- เสร็จแล้ว รอผู้ใช้ดูและอนุมัติก่อนตั้งเวลาโพสต์: `output/covers/midnight03_cover.mp4` (126.9 วิ, -14.6 LUFS, ยอด -1.1 dB, QC ผ่าน)
+- บท/เสียง: `episodes/midnight03.py` · ภาพ: `PAGE=movie_hd node lift3d/render3d.js midnight03` (4 ส่วนขนาน T0/T1/PART ใช้ ~45 นาที)
+- ตัวปลอม = XX2 (กลับซ้ายขวา); มิ้นถูกสลับที่วินาที ~53 (ไฟดับ)
