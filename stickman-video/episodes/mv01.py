@@ -61,16 +61,16 @@ S(56.8, None, None, dict(SHADE=dict(SHD(0, -20), mo=GRV)), "corridor", move="sta
 S(58.8, None, None, dict(WORK=P2(0, 6.2, "smug", RAP)), "fit:WORK:12:2:1.1", scene="Break", **NIGHT)
 S(60.8, "WORK", "เฮ้ย ใครโทรมา", dict(WORK=P2(0, 6.6, "doubt", RAP)), "fit:WORK:-10:2:.85", until=62.4, scene="V2", **NIGHT)
 S(63.2, "WORK", "บอกว่าได้โบนัส", dict(WORK=P2(0, 6.6, "happy", RAP)), "fit:WORK:8:3:.65", scene="V2", **NIGHT)
-S(64.8, "WORK", "หกเดือนเต็มๆ ฟังแล้วมันชัด", dict(WORK=P2(-1.25, 6.6, "happy", RAP, .1), BOSS=P2(1.35, 6.6, "doubt", None, -.2)), "fit:WORK+BOSS:0:3:.95", cap=[[0, 9, "6 เดือน!"]], scene="V2", **NIGHT)
+S(64.8, "WORK", "หกเดือนเต็มๆ ฟังแล้วมันชัด", dict(WORK=P2(-1.75, 5.4, "happy", RAP, .1), BOSS=P2(1.5, 7.4, "doubt", None, -.15)), "fit:WORK+BOSS:0:3:.95", cap=[[0, 9, "6 เดือน!"]], scene="V2", **NIGHT)
 S(66.5, "WORK", "แต่พี่บอสยืนตรงนี้\nยังไม่เซ็นสักนัด", dict(WORK=P2(-1.25, 6.6, "smug", RAP, .2), BOSS=dict(P2(1.35, 6.6, "smug", None, -.1), pose="cross")), "fit:WORK+BOSS:8:3:.85", scene="V2", **NIGHT)
 S(68.9, "WORK", "ปลอมทั้งนั้น วางสายให้มันชะงัด", dict(WORK=P2(0, 6.2, "angry", RAP)), "fit:WORK:10:2:.8", scene="V2", **RED)
 BA(70.7, "WORK", "เงาในกระจก ทำไมมันยิ้ม", dict(PLOY=B(0, 3.0, "scared")), "mir:3.4:5.8:9.6:-.4:4.4:-2:44", mx=dict(PLOY=[[0, "smug"]]), scene="V2", **NIGHT)
-S(72.7, "WORK", "เพื่อนข้างๆ ทำไมมันนิ่ม", dict(WORK=P2(-1.3, 6.6, "doubt", RAP, .1), PLOY2=P2(1.3, 6.6, "smug")), "fit:WORK+PLOY2:0:3:.85", scene="V2", **NIGHT)
+S(72.7, "WORK", "เพื่อนข้างๆ ทำไมมันนิ่ม", dict(WORK=P2(-1.75, 5.4, "doubt", RAP, .1), PLOY2=P2(1.4, 7.4, "smug")), "fit:WORK+PLOY2:0:3:.85", scene="V2", **NIGHT)
 FIVE = dict(shade=(0, 1.6))
 S(74.7, "WORK", "นับหนึ่งถึงสี่ เอ๊ะ ทำไมมีห้า", team(GRV, "doubt", **FIVE), T4 + ":0:9:1.15", move="static", scene="V2", **NIGHT)
 S(76.7, "WORK", "ใครเกินมา ยกมือหน่อยจ้า!", team("wave", "shock", **FIVE), T4 + ":0:9:1.05", move="push", scene="V2", **RED)
 # 6 PRE 2: โทรศัพท์ใกล้เข้ามาทุกสาย
-for i, (at, l, e, c) in enumerate([(78.9, "สายที่หนึ่ง ใครไม่รู้", "doubt", "desk:1.2:6.4:9.0:3.9:44"), (80.9, "สายที่สอง อย่าไปฟัง", "scared", "desk:-.8:5.8:7.0:3.5:40"), (82.9, "สายที่สาม ถ้ามันดัง", "shock", "desk:.4:5.0:5.4:3.0:36")]):
+for i, (at, l, e, c) in enumerate([(78.9, "สายที่หนึ่ง ใครไม่รู้", "doubt", "desk:1.2:6.4:9.0:3.9:44"), (80.9, "สายที่สอง อย่าไปฟัง", "scared", "desk:-.8:5.8:7.0:3.5:40"), (82.9, "สายที่สาม ถ้ามันดัง", "shock", "desk:.4:5.8:6.6:4.0:46")]):
     S(at, "PLOY2", l, team(None, e, z=-2), c, choir=ALL, cap=[[0, 9, str(i + 1)]], scene="Pre2", **D_ON, **(RED if i == 2 else NIGHT))
 S(85.3, "PLOY2", "หยุดก่อน!", team(STOP, "shock", **FIVE), T4 + ":0:5:1.0", choir=ALL, until=86.8, move="static", scene="Pre2", **RED)
 S(87.8, None, None, dict(SHADE=dict(SHD(0, 4.6), mo=GRV)), "fit:SHADE:0:2:1.1", scene="Pre2", **RED)
