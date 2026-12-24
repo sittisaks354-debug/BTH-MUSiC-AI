@@ -112,6 +112,7 @@ def setup(O):
             for L, A in zip(S["L"], S["L3"]):
                 c = np.asarray(L["clip"], float)
                 if S["v"].get("phone") and L["spk"] == "MINT": c = bp(c, 420, 3000)          # เสียงจากโทรศัพท์
+                if S["v"].get("muffle") == L["spk"]: c = bp(c, 150, 1700)                           # เสียงอู้จากหลังกระจก (EP04)
                 c = c * (.158 if A["emo"].split("@")[0] != "whisper" else .142) / rms(c[np.abs(c) > .02 * np.abs(c).max() / .5])
                 pan = {"BOSS2": .3, "BOSS": -.3, "PLOY2": -.3, "PLOY": .2, "WORK2": .3, "WORK": -.25}.get(L["spk"], 0) if S["v"].get("ch") else 0
                 put(vo, c, S["start"] + L["a"], pan * .5); put(send, c, S["start"] + L["a"], -pan, .14 if L["spk"] == "SHADE" else .025)

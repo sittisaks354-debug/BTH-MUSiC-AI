@@ -88,6 +88,43 @@ const SET = {panels: [], cpanels: [], lights: [], clights: [], red: []};
   SET.rim = new THREE.DirectionalLight('#8fc8ff', .9); SET.rim.position.set(4, 8, -20); scene.add(SET.rim);
   scene.fog = new THREE.FogExp2('#0a0a12', .01);
 })();
+// ---------------- ห้องน้ำ + กระจก (EP04): ห้องจริง z>0, ห้องในกระจก = สำเนากลับด้าน z<0 (จุดศูนย์กลาง x=BX) ----------------
+const BX = 60, BATH = {};
+function buildBath() {
+  const tileT = ctex(256, 256, (g, w) => { g.fillStyle = '#7fb3ad'; g.fillRect(0, 0, w, w); for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) { g.fillStyle = (a + b) % 2 ? '#8fc2bb' : '#87bab3'; g.fillRect(a * 64 + 2, b * 64 + 2, 60, 60); } }, [5, 3]);
+  const floorT = ctex(256, 256, (g, w) => { g.fillStyle = '#d8d6cf'; g.fillRect(0, 0, w, w); g.fillStyle = '#9fa7ab'; g.fillRect(0, 0, w / 2, w / 2); g.fillRect(w / 2, w / 2, w / 2, w / 2); }, [6, 5]);
+  const wT = mat('#ffffff', {map: tileT, roughness: .45}), fT = mat('#ffffff', {map: floorT, roughness: .5}), wh = mat('#f4f4f0', {roughness: .3}), dk = mat('#23303a'), met = mat('#c8ccd2', {metalness: .7, roughness: .25}), door = mat('#2f6f78'), cei = mat('#dfe6e4');
+  const signT = ctex(640, 200, (g, w, h) => { g.fillStyle = '#12324a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffd34a'; g.lineWidth = 10; g.strokeRect(12, 12, w - 24, h - 24); g.font = `900 104px ${F}`; g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.fillText('ห้องน้ำ 13', w / 2, 138); });
+  const mk = mirror => { const G = new THREE.Group(); G.position.x = BX; if (mirror) G.scale.z = -1; scene.add(G);
+    const b = (w, h, d, m, p, rr = 0) => { const o = new THREE.Mesh(rr ? RB(w, h, d, rr) : new THREE.BoxGeometry(w, h, d), m); o.position.set(...p); o.receiveShadow = true; G.add(o); return o; };
+    b(18, .2, 15, fT, [0, -.1, 7.5]); b(18, .3, 15, cei, [0, 11.4, 7.5]); b(.4, 11.4, 15, wT, [-9, 5.7, 7.5]); b(.4, 11.4, 15, wT, [9, 5.7, 7.5]); b(18, 11.4, .4, wT, [0, 5.7, 14.6]);
+    for (let i = 0; i < 4; i++) [-1, 1].forEach(q => { b(.25, 6.4, 2.6, door, [q * 8.7, 3.6, 3.4 + i * 3], .05); b(.3, .3, .3, met, [q * 8.5, 3.6, 4.3 + i * 3]); });
+    [[-4, 4], [4, 4], [0, 10]].forEach(([X, Z]) => { const o = new THREE.Mesh(new THREE.BoxGeometry(3.2, .1, 1), new THREE.MeshBasicMaterial({color: '#f2fbff'})); o.position.set(X, 11.2, Z); G.add(o); (BATH.pan = BATH.pan || []).push(o); });
+    b(6.6, 2.2, .2, dk, [0, 8.2, 14.35], .05); const sg = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 1.94), new THREE.MeshBasicMaterial({map: signT})); sg.rotation.y = Math.PI; sg.position.set(0, 8.2, 14.2); G.add(sg);
+    b(13, .35, 1.5, wh, [0, 2.3, .95], .08); b(13, .8, 1.2, dk, [0, 1.7, .8]);
+    [-4, 0, 4].forEach(X => { b(2, .16, .9, met, [X, 2.5, 1.05], .06); b(.16, .7, .16, met, [X, 2.8, .45]); b(.16, .14, .6, met, [X, 3.1, .7]); });
+    return sg; };
+  mk(false); BATH.sign = mk(true);
+  const w1 = (w, h, X, Y, m = wT, d = .3, z = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(BX + X, Y, z); scene.add(o); return o; };   // ผนังกระจก เจาะช่อง 13 x 7.4
+  w1(18, 2.4, 0, 1.2); w1(18, 1.2, 0, 10.8); w1(2.5, 11.4, -7.75, 5.7); w1(2.5, 11.4, 7.75, 5.7);
+  const led = new THREE.MeshBasicMaterial({color: '#cfeaf2'}); BATH.led = led; w1(13.2, .16, 0, 10.2, led, .5); w1(13.2, .16, 0, 2.55, led, .5); w1(.16, 7.7, -6.5, 6.35, led, .5); w1(.16, 7.7, 6.5, 6.35, led, .5);
+}
+function placeRoom(S) {   // ย้ายไฟชุดเดิมไปห้องที่กำลังถ่าย (ไม่เพิ่มจำนวนไฟ = ไม่ช้าลง)
+  if (!BATH.sign) return; const B = S.v.room === 'bath', put = (l, a, b) => l.position.set(...(B ? a : b));
+  [[[BX - 4, 9.6, 5], [-4, 9.2, 3]], [[BX + 4, 9.6, 5], [4, 9.2, 3]], [[BX, 9.6, -5], [0, 9.2, 11]]].forEach(([a, b], i) => put(SET.lights[i], a, b));
+  [[[BX, 9.8, 4], [0, 9.4, 2]], [[BX, 9.8, -6], [0, 8.4, -14]], [[BX + 5, 9.8, 9], [6, 9.4, 11]]].forEach(([a, b], i) => put(SET.red[i], a, b));
+  put(SET.key, [BX - 6, 16, 18], [-6, 16, 18]); SET.key.target.position.set(B ? BX : 0, 0, B ? 2 : 4);
+  if (HD.spot) { put(HD.spot, [BX - 5, 10.6, 11], [-6, 9.6, 12]); HD.spot.target.position.set(B ? BX : 0, 2, B ? 2 : 5); }
+  const lv = {office: 1, flicker: flick(S.T), night: .25, alarm: .12}[S.light] ?? 1; BATH.pan.forEach(o => o.material.color.set('#f2fbff').multiplyScalar(lv)); BATH.led.color.set(S.light === 'alarm' ? '#ff5a5a' : '#cfeaf2').multiplyScalar(.25 + .75 * lv);
+  BATH.sign.scale.x = S.v.signOdd ? -1 : 1;
+}
+function mirrorClones(S) {   // เงาในกระจก: คัดลอกท่าตัวจริงทุกข้อต่อ แล้วสะท้อนผ่านระนาบ z=0
+  const cp = (a, b) => b.children.forEach((c, i) => { const q = a.children[i]; if (!q) return; c.position.copy(q.position); c.quaternion.copy(q.quaternion); c.scale.copy(q.scale); c.visible = q.visible; cp(q, c); });
+  const M = new THREE.Matrix4(), Z = new THREE.Matrix4().makeScale(1, 1, -1), Xm = new THREE.Matrix4().makeScale(-1, 1, 1);
+  WHO.forEach(w => { const st = S.ch[w]; if (!st || st.hide || !st.mir) return; const o = AV[w], b = AV[baseOf(w)]; o.visible = b.visible; cp(b, o);
+    M.makeRotationFromQuaternion(b.quaternion); M.premultiply(Z).multiply(Xm); o.quaternion.setFromRotationMatrix(M); o.position.set(b.position.x, b.position.y, -b.position.z); o.scale.set(-b.scale.x, b.scale.y, b.scale.z);
+    const f = b.userData.fa || ['normal', 0, 0]; let e = f[0]; if (st.mx) for (const [t0, x0] of st.mx) if (S.u >= t0) e = x0; setFace(o, e, f[1], f[2]); });
+}
 // ---------------- ตัวละคร ----------------
 const WHO = ['WORK', 'PLOY', 'BOSS', 'MINT', 'SHADE', 'WORK2', 'PLOY2', 'BOSS2', 'MINT2'], AV = {}, baseOf = w => w.replace('2', '');   // XX2 = ตัวปลอม (เงาในกระจก: กลับซ้ายขวา)
 WHO.forEach(w => { if (w !== baseOf(w)) CAST[w] = CAST[baseOf(w)]; });
@@ -103,7 +140,7 @@ function stateAt(T) {
   for (let k = 0; k <= i; k++) { const v = sh[k].v || {};
     if (k === i) S.prevCh = JSON.parse(JSON.stringify(S.ch));
     PERSIST.forEach(p => { if (p in v) S[p] = v[p]; });
-    if (v.ch) for (const c in v.ch) S.ch[c] = Object.assign({}, S.ch[c] || {}, v.ch[c]);
+    if (v.ch) for (const c in v.ch) S.ch[c] = Object.assign({}, S.ch[c] || {}, {mir: false, mx: null}, v.ch[c]);
     if ('phone' in v) S.phone = v.phone; if ('note' in v) S.note = v.note; }
   S.cur = sh[i]; S.v = S.cur.v || {}; S.u = T - S.cur.start; S.k = S.u / S.cur.D;
   for (const c in S.ch) { const e = S.ch[c].exprs; if (e) for (const [t0, x0] of e) if (S.u >= t0) S.ch[c].expr = x0; }   // สีหน้าเปลี่ยนกลางช็อต
@@ -247,7 +284,8 @@ function applyCharsV3(S) {
   });
   WHO.forEach((w, wi) => {
     const a = AV[w], st = S.ch[w] || {hide: true}, pv = S.prevCh[w] || st;
-    a.visible = !st.hide; if (st.hide) return;
+    a.visible = !st.hide; if (st.hide || st.mir) return;
+    a.rotation.set(0, 0, 0);   // ล้างมุมที่ค้างจากการเป็นเงาในกระจกช็อตก่อน
     const T = S.T, mo = shotMo(S.i, w), walk = W[w], moving = !!(walk && walk.on);
     let [Q, isClip] = qAt3(st, mo, S.u, wi, T, walk);
     if (blend < 1 && S.i > 0 && !pv.hide) { const pd = TL.shots[S.i - 1].D; const [Qp] = qAt3(pv, shotMo(S.i - 1, w), pd, wi, T, null); Q = mMix(Qp, Q, blend); }
@@ -268,7 +306,9 @@ function applyCharsV3(S) {
     let talk = 0; if (act && act.spk === w) { const j = Math.floor((S.u - act.a) * 30), e = act.env; const lv = e.length ? (e[Math.max(0, j - 1)] + 2 * e[Math.min(e.length - 1, j)] + e[Math.min(e.length - 1, j + 1)]) / 4 : 0; talk = lv > .6 ? 3 : lv > .35 ? 2 : lv > .14 ? 1 : 0; }
     const bp = (T + wi * 1.13) % 3.6, blink = bp < .13 ? 1 : 0;
     setFace(a, expr || 'normal', w === 'SHADE' ? 0 : talk, w === 'SHADE' ? 0 : blink);
+    a.userData.fa = [expr || 'normal', talk, blink];
   });
+  mirrorClones(S);
   if (SET.floorPaper) { const ps = S.v.paperSlide; SET.floorPaper.visible = ps === 'rest' ? S.u < (S.v.pickAt || 1.2) : !!ps; if (ps) SET.floorPaper.position.x = ps === 'rest' ? 8.3 : 10.2 - 1.9 * ease(cl((S.u - .4) / 2.2)); }
   if (SET.door) { let k = 0; (S.v.doorShake || []).forEach(t0 => { const d = S.u - t0; if (d >= 0 && d < .45) k += Math.sin(d * 55) * Math.exp(-d * 7); });   // ประตูสั่นตอนถูกดึง (ฉากตอบสนอง)
     SET.door.position.x = 9.8 - .07 * Math.abs(k); SET.door.rotation.z = .012 * k; SET.knob.position.x = 9.6 - .12 * Math.abs(k); SET.knob.rotation.x = .25 * k; }
@@ -324,6 +364,7 @@ function facing(w) { const r = AV[w].rotation.y; return [Math.sin(r), Math.cos(r
 function offsetFacing(w, dx, dy, dz) { const [s, c] = facing(w); return V(dx * c + dz * s, dy, -dx * s + dz * c); }
 function camBase(spec, S) {
   const [kind, A, B] = (spec || 'group').split(':');
+  if (kind === 'mir') { const q = spec.split(':').slice(1).map(Number); return {p: V(BX + q[0], q[1], q[2]), l: V(BX + q[3], q[4], q[5]), f: q[6] || 50}; }   // mir:กล้องx:y:z:มองx:y:z:เลนส์
   if (kind === 'wide') return {p: V(0, 13, 31), l: V(0, 3.5, 2), f: 40};
   if (kind === 'group') return {p: V(.3, 5.4, 21), l: V(.3, 3.8, 5), f: 34};
   if (kind === 'close') { const h = head(A, S); return {p: h.clone().add((A === 'SHADE' ? offsetFacing(A, -1.9, 1.6, 7.8) : offsetFacing(A, .5, .15, 5.8))), l: h.clone().add(V(0, -.15, 0)), f: 30}; }
@@ -431,6 +472,8 @@ function overlay(S) {
   (v.mark || []).forEach(([t0, w, ok]) => { if (u < t0 || !AV[w].visible) return; const k = 1 + 1.2 * (1 - ease(cl((u - t0) / .18))), h = head(w).add(V(0, 1.7, 0)).project(cam), X = (h.x + 1) / 2 * W, Y = (1 - h.y) / 2 * H; x.fillStyle = ok ? '#1faa55' : '#e0202e'; x.beginPath(); x.arc(X, Y, 78 * k, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 16 * k; x.lineCap = 'round'; x.beginPath(); const q = 34 * k;
     if (ok) { x.moveTo(X - q, Y); x.lineTo(X - q * .25, Y + q * .75); x.lineTo(X + q, Y - q * .7); } else { x.moveTo(X - q, Y - q); x.lineTo(X + q, Y + q); x.moveTo(X + q, Y - q); x.lineTo(X - q, Y + q); } x.stroke(); });   // v.mark = [[วินาที, ใคร, ถูก?]]
   (v.ring || []).forEach(([a, b, w, dx, dy, r]) => { if (u < a || u > b || !AV[w].visible) return; const o = AV[w], sgn = Math.sign(o.scale.x), [s, c] = facing(w), h = V(o.position.x + dx * sgn * c + .6 * s, dy * CAST[w].s, o.position.z - dx * sgn * s + .6 * c).project(cam); x.strokeStyle = '#ffe14a'; x.lineWidth = 14; x.beginPath(); x.arc((h.x + 1) / 2 * W, (1 - h.y) / 2 * H, r * (1 + .06 * Math.sin(T * 9)) * ease(cl((u - a) / .2)), 0, 7); x.stroke(); });   // v.ring = วงเหลืองชี้จุดผิด
+  (v.pt || []).forEach(([a, b, X, Y, Z, rr]) => { if (u < a || u > b) return; const h = V(BX + X, Y, Z).project(cam); x.strokeStyle = '#ffe14a'; x.lineWidth = 16; x.beginPath(); x.ellipse((h.x + 1) / 2 * W, (1 - h.y) / 2 * H, (Array.isArray(rr) ? rr[0] : rr) * (1 + .05 * Math.sin(T * 9)) * ease(cl((u - a) / .2)), (Array.isArray(rr) ? rr[1] : rr) * ease(cl((u - a) / .2)), 0, 0, 7); x.stroke(); });   // v.pt = วงเหลืองที่จุดในห้องน้ำ
+  if (v.score) { const [t0, n] = v.score; for (let q = 0; q < 3; q++) { const on = q < n - 1 || (q === n - 1 && u >= t0), k = q === n - 1 ? 1 + .8 * (1 - ease(cl((u - t0) / .25))) : 1; x.beginPath(); x.arc(W / 2 + (q - 1) * 130, 200, 48 * (on ? k : 1), 0, 7); x.fillStyle = on ? '#1faa55' : 'rgba(0,0,0,.55)'; x.fill(); x.lineWidth = 7; x.strokeStyle = '#fff'; x.stroke(); txt(on ? '✓' : String(q + 1), W / 2 + (q - 1) * 130, 222, 60, '#fff', 'center', 900, 0); } }   // v.score = [วินาที, ข้อที่]
   // ซับไตเติล
   const L = S.cur.lines.find(l => u >= l.a - .1 && u <= (S.cur.lines[S.cur.lines.indexOf(l) + 1]?.a ?? S.cur.D) - .15);
   if (!window.NOSUB && L && L.txt && !(S.note && L.spk === 'PLOY' && !L.txt)) { const lines = wrapText(L.txt), Y0 = 1500 - (lines.length - 1) * 40;
@@ -462,11 +505,11 @@ function drawHD(S) {
   if (m === 'night') { SET.hemi.intensity = .85; SET.moon.intensity = 1.8; }
   if (m === 'alarm') { SET.hemi.intensity = .25; }
   HD.spot.intensity = paper ? 0 : m === 'office' ? 26 : m === 'flicker' ? 30 * flick(S.T) : 0;
-  HD.comp.render();
+  placeRoom(S); HD.comp.render();
 }
 window.seek = T => { const S = stateAt(T); applyLight(S); applyChars(S); applyCam(S); if (V3) { S.camPos = cam.position.clone(); applyChars(S); applyCam(S); } if (V2) hideNear(S); window.PLAIN ? R.render(scene, cam) : drawHD(S); overlay(S); };   // v3: รอบสองรู้ตำแหน่งกล้อง -> คนฟังหันหาผู้พูดแบบไม่หันหลังให้กล้อง
 window.grab = (T, q) => { window.seek(T); return ui.toDataURL('image/jpeg', q || .9); };
-window.load = async tl => { TL = tl; V2 = !!(tl.shots[0].v || {}).v2; V3 = !!(tl.shots[0].v || {}).v3; if (V3) V2 = true; if (V2) initV2(); if (tl.shots[0].v.bigroom) bigRoom(); for (const q of tl.shots) { const f = q.v && q.v.phone && q.v.phone.img; if (f && !PIMG[f]) { const im = new Image(); im.src = f; try { await im.decode(); PIMG[f] = im; } catch (e) { console.error('no phone img', f); } } } await document.fonts.load('800 40px "Noto Sans Thai"'); return 'ok'; };
+window.load = async tl => { TL = tl; V2 = !!(tl.shots[0].v || {}).v2; V3 = !!(tl.shots[0].v || {}).v3; if (V3) V2 = true; if (V2) initV2(); if (tl.shots[0].v.bigroom) bigRoom(); if (tl.shots.some(q => q.v && q.v.room === 'bath')) buildBath(); for (const q of tl.shots) { const f = q.v && q.v.phone && q.v.phone.img; if (f && !PIMG[f]) { const im = new Image(); im.src = f; try { await im.decode(); PIMG[f] = im; } catch (e) { console.error('no phone img', f); } } } await document.fonts.load('800 40px "Noto Sans Thai"'); return 'ok'; };
 window.AV = AV; window.CAM = cam;
 document.title = 'ready';
 </script></body></html>
