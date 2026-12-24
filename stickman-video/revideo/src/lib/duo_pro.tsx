@@ -8,7 +8,7 @@ import {FONT, P, Shot} from './engine';
 import {Pose, Stick} from './stick';
 
 export type Cam = 'W' | 'T' | 'P' | 'TT' | 'PP';            // W = สองคน, T/P = ซูมหน้า, TT/PP = ซูมแน่น (โมโห)
-export type Cut = {cam: Cam; t?: string; p?: string; tp?: string; pp?: string; shake?: number; fx?: string; tag?: string; pExit?: boolean};
+export type Cut = {cam: Cam; t?: string; p?: string; tp?: string; pp?: string; shake?: number; fx?: string; tag?: string; pExit?: boolean; scene?: string};
 
 const SIT: Pose = {la: [30, 40], ra: [-20, -30], ll: [90, -90], rl: [84, -84]};
 export const DUO_POSES: Record<string, Pose> = {
@@ -39,6 +39,63 @@ function scenery(c: CanvasRenderingContext2D) {           // ตึกลาย�
   fs(c, new PB().rect(110, FY - 200, 860, 34), '#b07a45', 6, INK);                         // ที่นั่ง
   for (const x of [150, 920]) fs(c, new PB().rect(x, FY - 166, 26, 82), '#8d5f33', 5, INK);
 }
+
+function seat(c: CanvasRenderingContext2D, col: string, dark: string) {   // ที่นั่งฉากอื่น (ความสูงเท่าม้านั่งเดิม ท่านั่งจึงตรง)
+  fs(c, new PB().rect(130, FY - 300, 820, 75), col, 5, INK);
+  fs(c, new PB().rect(110, FY - 200, 860, 34), col, 6, INK);
+  for (const x of [150, 920]) fs(c, new PB().rect(x, FY - 166, 26, 82), dark, 5, INK);
+}
+const EDGE = '#9a9aa2';
+const SCENES: Record<string, (c: CanvasRenderingContext2D) => void> = {
+  bench: scenery,
+  bus: c => {                                              // ป้ายรถเมล์: ศาลา เสาป้าย ถนน
+    const g = FY - 88;
+    fs(c, new PB().rect(-200, g, 1480, 500), '#d5d8de', 5, EDGE);
+    for (const x of [-120, 180, 480, 780, 1080]) fs(c, new PB().rect(x, g + 210, 170, 22), '#ffffff', 0, '#ffffff');
+    fs(c, new PB().rect(90, 640, 900, 60), '#4f9bd9', 6, INK);
+    for (const x of [120, 930]) fs(c, new PB().rect(x, 700, 30, g - 700), '#c3cad3', 5, INK);
+    fs(c, new PB().rect(190, 760, 300, 250), '#ffffff', 5, EDGE); fs(c, new PB().rect(590, 760, 300, 250), '#ffffff', 5, EDGE);
+    line(c, [[230, 830], [450, 830]], 6, '#c8c8c8'); line(c, [[230, 890], [400, 890]], 6, '#c8c8c8');
+    line(c, [[630, 830], [850, 830]], 6, '#c8c8c8'); line(c, [[630, 890], [800, 890]], 6, '#c8c8c8');
+    seat(c, '#7fb7e6', '#5c87ab');
+  },
+  train: c => {                                            // ในรถไฟฟ้า: หน้าต่างเห็นเมือง ราวจับ
+    const g = FY - 88;
+    fs(c, new PB().rect(-200, 420, 1480, g - 420), '#eef1f5', 5, EDGE);
+    fs(c, new PB().rect(-200, g, 1480, 500), '#c9ced6', 5, EDGE);
+    for (const x of [-60, 330, 720, 1110]) {
+      fs(c, new PB().rect(x, 720, 330, 330), '#bfe3f7', 7, INK);
+      for (const [dx, h] of [[30, 120], [110, 190], [210, 90]]) fs(c, new PB().rect(x + dx, 1046 - h, 70, h), '#93b9d0', 0, EDGE);
+    }
+    line(c, [[-200, 560], [1280, 560]], 14, '#a4acb8');
+    for (const x of [110, 300, 540, 780, 970]) { line(c, [[x, 566], [x, 630]], 8, '#a4acb8'); fs(c, new PB().rect(x - 28, 630, 56, 44), '#ffd41a', 5, INK); }
+    seat(c, '#6cc3a5', '#4a8e78');
+  },
+  sea: c => {                                              // ชายหาด: ทะเล พระอาทิตย์ ร่ม
+    const g = FY - 88;
+    c.save(); c.beginPath(); c.arc(800, 640, 95, 0, Math.PI * 2); c.fillStyle = '#ffcf3f'; c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.stroke(); c.restore();
+    fs(c, new PB().rect(-200, 900, 1480, 260), '#7ccdf0', 5, '#4aa3cc');
+    for (const [x, y] of [[40, 960], [360, 1000], [700, 955], [930, 1040], [180, 1070]]) line(c, [[x, y], [x + 110, y]], 7, '#ffffff');
+    fs(c, new PB().rect(-200, 1150, 1480, 900), '#f7dfa6', 5, '#d9bb75');
+    line(c, [[170, 640], [170, g]], 16, '#8d5f33');
+    c.save(); c.beginPath(); c.moveTo(-90, 700); c.quadraticCurveTo(170, 440, 430, 700); c.closePath(); c.fillStyle = '#ef6a5b'; c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.stroke(); c.restore();
+    seat(c, '#fff3d0', '#b07a45');
+  },
+  airport: c => {                                          // สนามบิน: กระจกใหญ่ เครื่องบิน จอเที่ยวบิน
+    const g = FY - 88;
+    fs(c, new PB().rect(-200, g, 1480, 500), '#dfe3ea', 5, EDGE);
+    fs(c, new PB().rect(-200, 640, 1480, 500), '#cfeafb', 6, INK);
+    fs(c, new PB().rect(230, 890, 560, 90), '#ffffff', 6, INK);
+    c.save(); c.lineWidth = 6; c.strokeStyle = INK; c.fillStyle = '#ffffff';
+    c.beginPath(); c.moveTo(790, 890); c.quadraticCurveTo(880, 920, 790, 980); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#ef6a5b'; c.beginPath(); c.moveTo(230, 890); c.lineTo(180, 770); c.lineTo(250, 770); c.lineTo(330, 890); c.closePath(); c.fill(); c.stroke(); c.restore();
+    for (const x of [360, 430, 500, 570, 640, 710]) fs(c, new PB().rect(x, 918, 30, 30), '#9bd0ee', 4, INK);
+    for (const x of [110, 540, 970]) line(c, [[x, 640], [x, 1140]], 12, INK);
+    fs(c, new PB().rect(330, 470, 420, 130), '#2b3550', 6, INK);
+    for (const y of [510, 555]) line(c, [[365, y], [715, y]], 9, '#ffd41a');
+    seat(c, '#8a94c8', '#5a628f');
+  },
+};
 
 export const PAL = ['#fdf3dc', '#e3f1fb', '#fde6ee', '#e6f5e1', '#efe9fb', '#fff0d6', '#e0f4f1'];
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -80,7 +137,7 @@ export function makeDuoPro(name: string, tl: any, CUTS: Cut[], opts: {tShirt?: s
       };
       mk(TX + 40, curC.t, 1); mk(PX - 40, curC.p, -1);
     }});
-    const world = new Node({children: [P(scenery), ton, ploy, marks]});
+    const world = new Node({children: [new Paint({painter: c => (SCENES[curC.scene ?? 'bench'] ?? scenery)(c)}), ton, ploy, marks]});
     const bgCol = createSignal(PAL[0]);
     view.add(new Rect({width: 1080, height: 1920, fill: bgCol}));
     view.add(new Node({position: () => [-540 + sx(), -960 + sy()], children: [
