@@ -120,4 +120,6 @@ for tag, scene, lines in BITS:
         LINES.append((spk, say, txt, sfx))
 SHOTS = D.shots(LINES)
 SHOTS[-1]["hold"] = 1.6
+for S_ in SHOTS:                                           # เว้นจังหวะให้คนดูคิดตามหลังคำถามสำคัญ
+    if S_["lines"][0][1].startswith(("แล้วคันหน้าสุดล่ะ", "ปริศนาใหม่ อะไรเอ่ย")): S_["hold"] = 1.4
 json.dump(CUTS, open(os.path.join(os.path.dirname(__file__), "..", "revideo", "src", "timelines", "duo_full6_cuts.json"), "w"), ensure_ascii=False)

@@ -186,8 +186,10 @@ export function makeDuoPro(name: string, tl: any, CUTS: Cut[], opts: {tShirt?: s
           if (tagNow) {                                         // ทรานสิชัน: ปาดสีเหลือง + ป้ายใหญ่กลางจอแล้วเลื่อนขึ้นไปมุมบน
             if (!first) { bit++; wipe.x(-1800); tasks.push(wipe.x(1800, 0.42)); }
             tasks.push(bgCol(PAL[bit % PAL.length], 0.35));
-            tag.position([0, -330]);
-            tasks.push((function* () { yield* tag.scale(1.55, 0.22, easeOutBack); yield* delay(0.3, all(tag.scale(1, 0.3), tag.position([0, -800], 0.3))); })());
+            const tight = C.cam === 'TT' || C.cam === 'PP';                       // ซูมแน่น: ป้ายกลางจอจะบังหน้า ให้ขึ้นมุมบนเลย
+            tag.position([0, tight ? -800 : -330]);
+            if (tight) tasks.push(tag.scale(1, 0.22, easeOutBack));
+            else tasks.push((function* () { yield* tag.scale(1.55, 0.22, easeOutBack); yield* delay(0.3, all(tag.scale(1, 0.3), tag.position([0, -800], 0.3))); })());
           }
         }
         if (C.pExit) {                                          // พลอยลุกเดินหนีออกจากจอ
