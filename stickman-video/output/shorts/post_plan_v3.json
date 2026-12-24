@@ -1,5 +1,5 @@
 {
- "note": "ผู้ใช้สั่ง 19 ธ.ค.: ไม่เอาคลิปสั้น ไม่เอาคลิปเก่า (ห้ามตัดคลิปเก่า/ห้ามลงซ้ำ) ลงเฉพาะคลิปยาวใหม่ 2-5 นาที ทุกวันไม่ข้ามวัน FB/TikTok/YouTube. โพสต์คลิปเก่า/คลิปสั้น 8 โพสต์ถูกย้ายเป็น draft ใน Buffer แล้ว (กู้ได้). | 21 Dec: 4 posts/day FB+TT at 08:00 12:00 17:00 20:00 (+YT 12:00). Long new clips only.",
+ "note": "ผู้ใช้สั่ง 19 ธ.ค.: ไม่เอาคลิปสั้น ไม่เอาคลิปเก่า (ห้ามตัดคลิปเก่า/ห้ามลงซ้ำ) ลงเฉพาะคลิปยาวใหม่ 2-5 นาที ทุกวันไม่ข้ามวัน FB/TikTok/YouTube. โพสต์คลิปเก่า/คลิปสั้น 8 โพสต์ถูกย้ายเป็น draft ใน Buffer แล้ว (กู้ได้). | 21 Dec: 4 posts/day FB+TT at 08:00 12:00 17:00 20:00 (+YT 12:00). Long new clips only. | 24 Dec (user, replaces the 08/12/17/20 slots): FB+TT+YT post the SAME clip at the SAME time; clips 5 hours apart, slots 07:00 12:00 17:00 22:00; new long clips only. YouTube stays max 1/day until a second daily post is shown to work.",
  "already_scheduled_long": [
   "of_full FB+TT 20 Dec 22:00",
   "ns_yt YT 20 Dec 12:00",
@@ -70,21 +70,21 @@
    "id": "df5_fb",
    "channelId": "6b1d1a235ead0a865da6cc6d",
    "asset": "6b274b15437a3cfb8ff86e3a",
-   "dueAt": "2026-12-24T20:00:00+07:00",
+   "dueAt": "2026-12-24T22:00:00+07:00",
    "post": "6b277061ba690c34a123c0e6"
   },
   {
    "id": "df5_tt",
    "channelId": "6b1d1a935ead0a865da6cf53",
    "asset": "6b274b15437a3cfb8ff86e3a",
-   "dueAt": "2026-12-24T20:00:00+07:00",
+   "dueAt": "2026-12-24T22:00:00+07:00",
    "post": "6b277064ba690c34a123c242"
   },
   {
    "id": "lift1_yt",
    "channelId": "6b1d1a385ead0a865da6cd02",
    "asset": "6b28b353cbd811272168e8b1",
-   "dueAt": "2026-12-25T12:00:00+07:00",
+   "dueAt": "2026-12-27T17:00:00+07:00",
    "post": "6b27a739425e7504c4973e66"
   },
   {
@@ -204,8 +204,29 @@
    "id": "midnight03_yt",
    "channelId": "6b1d1a385ead0a865da6cd02",
    "asset": "6b2c770ba058d7495b45ffd7",
-   "dueAt": "2026-12-26T12:00:00+07:00",
+   "dueAt": "2026-12-25T17:00:00+07:00",
    "post": "6b2c775c2880381f19281f89"
+  },
+  {
+   "id": "midnight04_fb",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b2cb6a82549fc126c0d1838",
+   "dueAt": "2026-12-26T17:00:00+07:00",
+   "post": "6b2cb6bcf3f624c49fc00f77"
+  },
+  {
+   "id": "midnight04_tt",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b2cb6a82549fc126c0d1838",
+   "dueAt": "2026-12-26T17:00:00+07:00",
+   "post": "6b2cb6bfb187c1e57ca081b3"
+  },
+  {
+   "id": "midnight04_yt",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b2cb6a82549fc126c0d1838",
+   "dueAt": "2026-12-26T17:00:00+07:00",
+   "post": "6b2cb6c3fbf01ead73f39c45"
   }
  ],
  "cliffhanger": "duo_full5 ends with riddle 'อะไรเอ่ย ยิ่งตาก ยิ่งเปียก' -> next clip (25 Dec) must open with answer: ผ้าเช็ดตัว"
