@@ -185,6 +185,27 @@
    "asset": "6b2b5e28d8fc4154ec30ec6d",
    "dueAt": "2026-12-24T17:00:00+07:00",
    "post": "6b2b44b0e4cc67a486e2f0b8"
+  },
+  {
+   "id": "midnight03_fb",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b2c770ba058d7495b45ffd7",
+   "dueAt": "2026-12-25T17:00:00+07:00",
+   "post": "6b2c7757cf4001168b47fbff"
+  },
+  {
+   "id": "midnight03_tt",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b2c770ba058d7495b45ffd7",
+   "dueAt": "2026-12-25T17:00:00+07:00",
+   "post": "6b2c77592880381f19281f78"
+  },
+  {
+   "id": "midnight03_yt",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b2c770ba058d7495b45ffd7",
+   "dueAt": "2026-12-26T12:00:00+07:00",
+   "post": "6b2c775c2880381f19281f89"
   }
  ],
  "cliffhanger": "duo_full5 ends with riddle 'อะไรเอ่ย ยิ่งตาก ยิ่งเปียก' -> next clip (25 Dec) must open with answer: ผ้าเช็ดตัว"
