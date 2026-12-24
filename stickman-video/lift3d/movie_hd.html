@@ -269,10 +269,12 @@ function applyCharsV2(S) {
   if (SET.floorPaper) { const ps = S.v.paperSlide; SET.floorPaper.visible = ps === 'rest' ? S.u < (S.v.pickAt || 1.2) : !!ps; if (ps) SET.floorPaper.position.x = ps === 'rest' ? 8.3 : 10.2 - 1.9 * ease(cl((S.u - .4) / 2.2)); }
 }
 // ===== V3: ชั้นการแสดงธรรมชาติ (motion3.js) =====
+const c0 = id => (CLIP[id] || {}).cat === 'dance';
 function qAt3(st, mo, u, wi, T, walk) {
   if (walk && walk.on) { const run = st.pose === 'run'; return [Object.assign({}, MBASE, M3.walkPose(walk.dist / M3.STRIDE[run ? 'run' : 'walk'], run)), 1]; }
   const segs = mo ? (Array.isArray(mo) ? mo : [[0, mo]]) : null;
   const one = (id, t) => { if (!id) return Object.assign({}, MBASE, poseOf(st.pose || 'stand'));
+    if (c0(id)) t = ((T - (TL.bar0 || 0)) % 2 + 2) % 2;   // ท่าเต้น MV ล็อกกับจังหวะเพลงทั้งเรื่อง ไม่ใช่เวลาในช็อต
     const c = CLIP[id], Q = mSample(c, t * (c.timeScale || 1), 'R15').A; if (LOCO[id]) { Q.x = 0; Q.z = 0; } return Q; };
   let Q, isClip = 0;
   if (!segs) { Q = (st.pose && st.pose !== 'stand') ? one(null) : one('idle', T + wi * 1.7); }
@@ -480,7 +482,7 @@ function overlay(S) {
   if (v.end) { const a = ease(cl((u - .3) / .8)); x.fillStyle = `rgba(0,0,0,${.55 * a})`; x.fillRect(0, 0, W, H); x.globalAlpha = a;
     txt(v.end[0], W / 2, 700, 110, '#ffd34a', 'center', 900, 12); txt(v.end[1], W / 2, 830, 90, '#ffffff', 'center', 900, 12); txt(v.end[2], W / 2, 920, 52, '#ff6a6a', 'center', 800, 8);
     txt('👍 กดติดตาม ไม่พลาดกฎข้อต่อไป', W / 2, 1110, 50, '#ffffff', 'center', 800, 8); x.globalAlpha = 1; }
-  (v.lyr || []).forEach(([a, b, t]) => { if (u < a || u > b) return; const k = ease(cl((u - a) / .15)), n = t.split('\n'), p = cl((u - a) / Math.max(.4, (b - a) * .85)) * n.length, z = 84, X = W / 2;   // v.lyr = [[เริ่ม, จบ, เนื้อเพลง]] คาราโอเกะ
+  (v.lyr || []).forEach(([a, b, t, e = b]) => { if (u < a || u > b) return; const k = ease(cl((u - a) / .15)), n = t.split('\n'), p = cl((u - a) / Math.max(.4, (e - a) * .92)) * n.length, X = W / 2; x.font = `900 84px ${F}`; const z = Math.min(84, 84 * 960 / Math.max(...n.map(q => x.measureText(q).width)));   // v.lyr = [[เริ่ม, จบ, เนื้อเพลง]] คาราโอเกะ
     x.globalAlpha = k; n.forEach((q, j) => { const Y = 1440 + (j - (n.length - 1) / 2) * 116 + 20 * (1 - k); txt(q, X, Y, z, '#ffffff', 'center', 900, 16); const w = x.measureText(q).width; x.save(); x.beginPath(); x.rect(X - w / 2, Y - z * 1.5, w * cl(p - j), z * 2.2); x.clip(); x.fillStyle = '#ffd34a'; x.fillText(q, X, Y); x.restore(); }); x.globalAlpha = 1; });
   (v.cap || []).forEach(([a, b, t]) => { if (u < a || u > b) return; const k = ease(cl((u - a) / .18)), ls = t.split('\n'); x.globalAlpha = k * cl((b - u) / .2); ls.forEach((q, j) => txt(q, W / 2, 330 + j * 135, 112 + 24 * (1 - k), '#ff4b4b', 'center', 900, 18)); x.globalAlpha = 1; });   // v.cap = [[เริ่ม, จบ, คำ]]
   if (v.quiz) { const z = v.quiz, n = z.t0 + z.sec - u, a = ease(cl((u - (z.show ?? 0)) / .25)); x.globalAlpha = a;   // v.quiz = {t0, sec, lab: {BOSS: 'A'}, q, lv}

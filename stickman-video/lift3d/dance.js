@@ -12,7 +12,7 @@ export const DANCES = [
   D('mv_hook', 2, t => { const u = t % 2, k = es((u - .85) / .2) * (1 - es((u - 1.85) / .15)), wag = Math.sin(u / B * TAU) * .22;
     return Object.assign(groove(t), CALL, {la: mixv(REST.la, [NO.la[0], NO.la[1] + wag], k), le: mixv(REST.le, NO.le, k), hd: [0, .28 * Math.sin(u / B * TAU) * k, .16 * (1 - k)]}); }),
   // กริ๊ง กริ๊ง กริ๊ง: กระโดดชูมือสั่น 3 ครั้ง แล้วกดลง
-  D('mv_ring', 2, t => { const u = t % 2, n = Math.floor(u / B), f = (u % B) / B, up = n < 3 ? 1 : 1 - es(f * 2), sh = n < 3 ? .16 * Math.sin(t * 44) : 0, hop = n < 3 ? Math.sin(f * Math.PI) : 0;
+  D('mv_ring', 2, t => { const u = t % 2, n = Math.floor(u / B), f = (u % B) / B, up = n === 0 ? es(u / .13) : n < 3 ? 1 : 1 - es(f * 2), sh = n < 3 ? .16 * Math.sin(t * 44) : 0, hop = n < 3 ? Math.sin(f * Math.PI) : 0;
     return Object.assign(groove(t, .5), {la: mixv([-.3, .3], [-.1, 2.75 + sh], up), ra: mixv([-.3, .3], [-.1, 2.75 - sh], up), le: .35, re: .35, air: .42 * hop, lk: .5 * (1 - hop), rk: .5 * (1 - hop), ll: [-.25 * (1 - hop), .14], rl: [-.25 * (1 - hop), .14]}); }),
   D('mv_stop', 2, () => ({la: [-1.5, .25], ra: [-1.5, .25], le: .1, re: .1, ll: [0, .16], rl: [0, .16], lean: -.06, ground: 1})),   // หยุดก่อน! ยื่นสองมือ นิ่งทั้งตัว
   D('mv_rap', 2, t => { const b = t / B, s = Math.sin(b * Math.PI); return Object.assign(groove(t, 1.2), {ra: [-1.0 - .3 * s, .6 + .2 * s], re: .75 + .4 * s, la: [-.6 + .4 * s, .35], le: 1.0, lean: .06}); }),
