@@ -16,4 +16,12 @@ export const DANCES = [
     return Object.assign(groove(t, .5), {la: mixv([-.3, .3], [-.1, 2.75 + sh], up), ra: mixv([-.3, .3], [-.1, 2.75 - sh], up), le: .35, re: .35, air: .42 * hop, lk: .5 * (1 - hop), rk: .5 * (1 - hop), ll: [-.25 * (1 - hop), .14], rl: [-.25 * (1 - hop), .14]}); }),
   D('mv_stop', 2, () => ({la: [-1.5, .25], ra: [-1.5, .25], le: .1, re: .1, ll: [0, .16], rl: [0, .16], lean: -.06, ground: 1})),   // หยุดก่อน! ยื่นสองมือ นิ่งทั้งตัว
   D('mv_rap', 2, t => { const b = t / B, s = Math.sin(b * Math.PI); return Object.assign(groove(t, 1.2), {ra: [-1.0 - .3 * s, .6 + .2 * s], re: .75 + .4 * s, la: [-.6 + .4 * s, .35], le: 1.0, lean: .06}); }),
+  // MV02: จิ้มจอ 2 ครั้ง (จังหวะ 1-2) แล้วกุมอก 2 จังหวะ
+  D('mv_tap', 2, t => { const u = t % 2, k = es((u - .92) / .16) * (1 - es((u - 1.86) / .14)), f = (u % B) / B, poke = u < 1 ? Math.sin(Math.min(1, f * 1.6) * Math.PI) : 0;
+    return Object.assign(groove(t), {ra: mixv([-1.3 - .12 * poke, .16], [-.5, -.34], k), re: mixv(1.15 - .95 * poke, 1.75, k), la: mixv([-.3, .5], [-.55, -.34], k), le: mixv(1.1, 1.68, k), hd: [.05 + .06 * k, .1 * (1 - k), -.12 * k]}); }),
+  // เคาะกระจกหาคนดู
+  D('mv_knock', 1, t => { const f = (t % B) / B, q = Math.sin(Math.min(1, f * 1.7) * Math.PI); return {ra: [-1.75 - .1 * q, .3], re: .9 - .6 * q, la: [-.5, .3], le: .9, ll: [0, .1], rl: [0, .1], lean: .08 + .03 * q, ground: 1}; }),
+  D('mv_heart', 1, t => { const q = Math.pow(.5 + .5 * Math.cos(t / B * TAU), 3); return {la: [-.55, -.34], ra: [-.5, -.34], le: 1.68, re: 1.75, lk: .12 * q, rk: .12 * q, ll: [-.06 * q, .06], rl: [-.06 * q, .06], lean: -.03 * q, hd: [-.05, 0, .06 * Math.sin(t * Math.PI)], ground: 1}; }),
+  D('mv_beg', 2, t => { const w = .05 * Math.sin(t * 14); return {ra: [-1.35 + w, -.3], la: [-1.35 + w, -.3], re: .5, le: .5, lk: .5, rk: .5, ll: [-.28, .1], rl: [-.28, .1], lean: .1, hd: [-.12, .08 * Math.sin(t * Math.PI), 0], ground: 1}; }),
+  D('mv_fall', 1, t => ({la: [-.3, 2.2 + .25 * Math.sin(t * 20)], ra: [-.3, 2.2 - .25 * Math.sin(t * 20)], le: .4, re: .4, ll: [-.5 + .3 * Math.sin(t * 13), .15], rl: [.2 - .3 * Math.sin(t * 13), .15], lk: .5, rk: .6, hd: [-.1, 0, 0]})),
 ];
