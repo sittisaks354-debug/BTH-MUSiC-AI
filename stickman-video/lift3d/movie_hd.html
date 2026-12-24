@@ -7,8 +7,9 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {CAST, avatar, setPose, setFace, poseOf, mixPose, faceTex} from './avatar.js';
 import {rig as mRig, apply as mApply, sample as mSample, CLIPS, BASE as MBASE, mix as mMix} from './motion.js';
-const CLIP = Object.fromEntries(CLIPS.map(c => [c.id, c]));
+const CLIP = Object.fromEntries([...CLIPS, ...DANCES].map(c => [c.id, c]));
 import * as M3 from './motion3.js';
+import {DANCES} from './dance.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
@@ -312,7 +313,7 @@ function applyCharsV3(S) {
         const lim = w === 'PLOY' ? 1.05 : 1.35; if (Math.abs(d) > lim) { const ex = d - Math.sign(d) * lim; gh -= ex * .7; gw -= ex * .3; } }   // หน้าไม่หันเกิน 60° จากกล้อง (ผมทรงบล็อกบังหน้าเมื่อมองด้านข้าง)
       Q.hd = [Q.hd[0], Q.hd[1] * .3 + gh, Q.hd[2]]; Q.waist = [Q.waist[0], Q.waist[1] + gw]; }
     if (st.hold && HOLD[st.hold]) HOLD[st.hold](Q);
-    if (w === 'SHADE') { Q.hd = [.08, .06 * Math.sin(T * .4), .14 + .1 * Math.sin(T * .3)]; Q.la = [0, .03]; Q.ra = [0, .03]; }
+    if (w === 'SHADE' && !mo) { Q.hd = [.08, .06 * Math.sin(T * .4), .14 + .1 * Math.sin(T * .3)]; Q.la = [0, .03]; Q.ra = [0, .03]; }
     const ry = POS[w].ry, ox = Q.x || 0, oz = Q.z || 0;
     Q.x = POS[w].x + ox * Math.cos(ry) + oz * Math.sin(ry); Q.z = POS[w].z - ox * Math.sin(ry) + oz * Math.cos(ry); Q.ry = ry + (Q.ry || 0);
     const expr = (shotExpr(S.i, w) || !isClip) ? (st.expr || Q.expr) : Q.expr;
@@ -320,7 +321,7 @@ function applyCharsV3(S) {
     if (/scared|shock/.test(expr || '') && !moving) a.position.x += Math.sin(T * 40 + wi) * .008;
     a.userData.phone.visible = st.hold === 'phone';
     if (a.userData.paper) a.userData.paper.visible = st.hold === 'paper';
-    let talk = 0; if (act && act.spk === w) { const j = Math.floor((S.u - act.a) * 30), e = act.env; const lv = e.length ? (e[Math.max(0, j - 1)] + 2 * e[Math.min(e.length - 1, j)] + e[Math.min(e.length - 1, j + 1)]) / 4 : 0; talk = lv > .6 ? 3 : lv > .35 ? 2 : lv > .14 ? 1 : 0; }
+    let talk = 0; if (act && (act.spk === w || (S.v.choir || []).includes(w))) { const j = Math.floor((S.u - act.a) * 30), e = act.env; const lv = e.length ? (e[Math.max(0, j - 1)] + 2 * e[Math.min(e.length - 1, j)] + e[Math.min(e.length - 1, j + 1)]) / 4 : 0; talk = lv > .6 ? 3 : lv > .35 ? 2 : lv > .14 ? 1 : 0; }
     const bp = (T + wi * 1.13) % 3.6, blink = bp < .13 ? 1 : 0;
     setFace(a, expr || 'normal', w === 'SHADE' ? 0 : talk, w === 'SHADE' ? 0 : blink);
     a.userData.fa = [expr || 'normal', talk, blink];
@@ -479,6 +480,8 @@ function overlay(S) {
   if (v.end) { const a = ease(cl((u - .3) / .8)); x.fillStyle = `rgba(0,0,0,${.55 * a})`; x.fillRect(0, 0, W, H); x.globalAlpha = a;
     txt(v.end[0], W / 2, 700, 110, '#ffd34a', 'center', 900, 12); txt(v.end[1], W / 2, 830, 90, '#ffffff', 'center', 900, 12); txt(v.end[2], W / 2, 920, 52, '#ff6a6a', 'center', 800, 8);
     txt('👍 กดติดตาม ไม่พลาดกฎข้อต่อไป', W / 2, 1110, 50, '#ffffff', 'center', 800, 8); x.globalAlpha = 1; }
+  (v.lyr || []).forEach(([a, b, t]) => { if (u < a || u > b) return; const k = ease(cl((u - a) / .15)), n = t.split('\n'), p = cl((u - a) / Math.max(.4, (b - a) * .85)) * n.length, z = 84, X = W / 2;   // v.lyr = [[เริ่ม, จบ, เนื้อเพลง]] คาราโอเกะ
+    x.globalAlpha = k; n.forEach((q, j) => { const Y = 1440 + (j - (n.length - 1) / 2) * 116 + 20 * (1 - k); txt(q, X, Y, z, '#ffffff', 'center', 900, 16); const w = x.measureText(q).width; x.save(); x.beginPath(); x.rect(X - w / 2, Y - z * 1.5, w * cl(p - j), z * 2.2); x.clip(); x.fillStyle = '#ffd34a'; x.fillText(q, X, Y); x.restore(); }); x.globalAlpha = 1; });
   (v.cap || []).forEach(([a, b, t]) => { if (u < a || u > b) return; const k = ease(cl((u - a) / .18)), ls = t.split('\n'); x.globalAlpha = k * cl((b - u) / .2); ls.forEach((q, j) => txt(q, W / 2, 330 + j * 135, 112 + 24 * (1 - k), '#ff4b4b', 'center', 900, 18)); x.globalAlpha = 1; });   // v.cap = [[เริ่ม, จบ, คำ]]
   if (v.quiz) { const z = v.quiz, n = z.t0 + z.sec - u, a = ease(cl((u - (z.show ?? 0)) / .25)); x.globalAlpha = a;   // v.quiz = {t0, sec, lab: {BOSS: 'A'}, q, lv}
     if (z.lv) { x.font = `900 46px ${F}`; const w = x.measureText(z.lv).width + 70; x.fillStyle = '#e0202e'; x.beginPath(); x.roundRect(W / 2 - w / 2, 150, w, 78, 39); x.fill(); txt(z.lv, W / 2, 205, 46, '#fff', 'center', 900, 0); }
