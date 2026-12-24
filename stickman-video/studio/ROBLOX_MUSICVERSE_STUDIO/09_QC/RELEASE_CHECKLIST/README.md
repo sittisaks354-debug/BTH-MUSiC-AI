@@ -1,0 +1,2 @@
+# RELEASE_CHECKLIST
+RELEASE_CHECKLIST.md ในโฟลเดอร์นี้

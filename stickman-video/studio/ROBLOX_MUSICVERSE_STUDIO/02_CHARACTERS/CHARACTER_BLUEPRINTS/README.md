@@ -1,0 +1,2 @@
+# CHARACTER_BLUEPRINTS
+studio/CrazyCut_AI_Video_Studio/03_CHARACTERS

@@ -13,7 +13,7 @@ for i, s in enumerate(M.SHOTS):
     if mv["lyr"]:
         e = min((mv["until"] or b - .1) - a, D); v["lyr"] = [[0, D if D - e < 1.2 else e + .3, mv["lyr"], e]]
         if mv["spk"]: f0 = round(a * FPS); L = [dict(spk=mv["spk"], a=0, b=e, txt="", env=[float(q) for q in voc[f0:f0 + int(e * FPS)]])]; v["act"] = [dict(emo="calm", to="VIEWER")]
-    out.append(dict(name=s["name"], start=a, D=D, v=v, lines=L))
+    out.append(dict(name=s.get("scene") or s["name"], start=a, D=D, v=v, lines=L))
 json.dump(dict(total=fr(M.END), bar0=1.0, shots=out), open("lift/out/mv01.json", "w"), ensure_ascii=False)
 mix = np.zeros((int(M.END * SR), 2), np.float32); n = min(len(mix), len(song)); mix[:n] = song[:n]
 f = int(.25 * SR); k = int(146.55 * SR); mix[k - f:k] *= np.linspace(1, 0, f)[:, None]; mix[k:] = 0
