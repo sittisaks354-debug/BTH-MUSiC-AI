@@ -47,7 +47,7 @@ shot([], dict(WORK=RUN(-1.7, -14), PLOY=RUN(0, -16.5), BOSS=RUN(1.7, -14)), "cor
 # ---- ในห้องน้ำ ----
 bath([ln("WORK", "BOSS", "ทึ่ง", "suspicious", "ห้องน้ำบริษัท / *สวยกว่าคอนโด*ผมอีก"), ln("BOSS", "WORK", "สารภาพ", "smug", "โบนัสพวกเธอ // *อยู่ในนี้แหละ*")],
      dict(WORK=F(-1.5, 5.0, "doubt", .25), BOSS=F(1.5, 5.0, "smug", -.2)), [[0, "mir:-.6:5.4:13.8:0:3.4:5:52"], [2.9, "mir:.2:5.4:13:1.4:4.0:5:40", "snap"]], sfx=[(2.9, "ding")], scene="SC03 ห้องน้ำ", light="office")
-bath([ln("SHADE", "ALL", "ตั้งเกม", "eerie", "หาที่ผิดในเงา // ให้ครบ*สามจุด* // แล้วเอาเพื่อนคืนไป")], dict(SHADE=SHD(0, -4.4)), "mir:.8:5.6:9:0:4.3:-3:42", light="alarm", fill=45, glitch=.7, sfx=[(0.0, "sting")], scene="SC03 ห้องน้ำ")
+bath([ln("SHADE", "ALL", "ตั้งเกม", "eerie", "หาที่ผิดในเงา // ให้ครบ*สามจุด* // แล้วเอาเพื่อนคืนไป")], dict(SHADE=SHD(0, -4.4)), [[0, "mir:.8:5.6:9:0:4.3:-3:42"], [3.6, "mir:-1.6:4.4:5:0:4.9:-4.4:38", "push"]], light="alarm", fill=45, glitch=.7, sfx=[(0.0, "sting")], scene="SC03 ห้องน้ำ")
 bath([ln("PLOY", "ALL", "เตือน", "whisper", "มองได้ครั้งละ / *สามวินาที*เท่านั้นนะ")], THREE("scared"), "mir:0:5.6:-6.6:0:5.2:6:52", no=("WORK", "PLOY", "BOSS"), sfx=[(0.3, "heart")], scene="SC03 ห้องน้ำ", fill=20, cap=[[.2, 9, "ครั้งละ 3 วิ"]], move="static")
 bath([ln("PLOY", "ALL", "อ่านกฎ", "fear", "ในกฎบอกว่า... // ใครมองเกินสามวินาที / จะถูก*สลับตัว*", sub="")], dict(PLOY=dict(F(0, 6.0, "scared"), hold="paper")), "paper:PLOY", note=NOTE, fill=30, move="static", sfx=[(0.0, "paper"), (3.4, "boom")], scene="SC03 ห้องน้ำ")
 # ---- จุดที่ 1: คนเกิน ----
@@ -69,7 +69,7 @@ bath([ln("SHADE", "ALL", "ใบ้หักมุม", "eerie", "เก่ง�
 # ---- มิ้นกลับมา ----
 bath([ln("MINT", "ALL", "ดีใจ", "sad", "พี่! // *หนูอยู่นี่!*"), ln("BOSS", "MINT", "ช่วย", "angry", "จับมือพี่ไว้!")], dict(MINT=F(.5, -2.6, "cry"), BOSS=B(-1.1, 3.0, "shock")), "mir:3.4:6.2:10.4:.1:4.0:-2:46", muffle="MINT", no=("BOSS",), sfx=[(0.0, "whoosh"), (2.0, "heart")], scene="SC07 มิ้นกลับมา", light="night", fill=45)
 bath([ln("WORK", "MINT", "พิสูจน์", "suspicious", "พิสูจน์ก่อน // โบนัสกี่เดือน"), ln("MINT", "WORK", "ตอบทันที", "angry", "*ไม่มีค่ะ!*"), ln("BOSS", "ALL", "โล่ง", "relief", "ตัวจริง!")],
-     dict(WORK=F(-2.2, 7.2, "doubt", .25), MINT=dict(F(.5, 6.8, "angry"), hold="phone"), BOSS=F(2.4, 7.4, "happy", -.25), PLOY=B(-.8, 2.6, "normal")), "mir:0:8.6:14:0:3.0:3:58", mx=dict(PLOY=[[0, "smug"]]), sfx=[(0.0, "whoosh")], move="static", scene="SC07 มิ้นกลับมา")
+     dict(WORK=F(-1.5, 7.3, "doubt", .6), MINT=dict(F(1.1, 6.3, "angry", .46), hold="phone"), BOSS=F(3.9, 5.2, "happy", .3), PLOY=B(-2.2, 2.4, "normal")), "mir:5:8.6:14:-.6:3.2:3:58", mx=dict(PLOY=[[0, "smug"]]), sfx=[(0.0, "whoosh")], move="static", scene="SC07 มิ้นกลับมา")
 bath([ln("MINT", "ALL", "เล่า", "fear", "ในนั้น... // หนูเห็นอีกคน // หน้าเหมือน*พี่พลอย*เลย")], dict(MINT=dict(F(0, 6.4, "scared"), hold="phone")), "mir:1.0:5.2:14:0:3.7:6:46", sfx=[(2.6, "heart")], scene="SC07 มิ้นกลับมา")
 bath([ln("BOSS", "PLOY", "ชวนออก", "calm", "พลอย / *ไปกันได้แล้ว*"), ln("PLOY2", "BOSS", "ตอบแปลกๆ", "eerie@PLOY", "ค่ะ... // ไปกันเถอะ")], dict(BOSS=F(-1.4, 6.0, "happy", .3), PLOY2=F(1.4, 6.0, "smug", -.2)), [[0, "mir:0:5.2:14:0:3.6:6:54"], [1.9, "mir:.6:5:13.8:1.4:3.8:6:42", "push"]], no=("BOSS",), sfx=[(1.9, "heart")], hold=.3, scene="SC08 หักมุม")
 bath([ln("PLOY", "ALL", "ทุบกระจก", "panic", "อย่าไป! // นั่น*ไม่ใช่ฉัน!*")], dict(PLOY=F(0, -2.4, "cry")), "mir:.6:5.4:8.6:0:4.3:-2.4:42", muffle="PLOY", light="alarm", fill=45, sfx=[(0.0, "knock"), (1.7, "knock")], scene="SC08 หักมุม", move="handheld")
