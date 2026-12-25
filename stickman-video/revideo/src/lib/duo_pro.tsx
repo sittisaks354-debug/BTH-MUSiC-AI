@@ -95,6 +95,37 @@ const SCENES: Record<string, (c: CanvasRenderingContext2D) => void> = {
     for (const y of [510, 555]) line(c, [[365, y], [715, y]], 9, '#ffd41a');
     seat(c, '#8a94c8', '#5a628f');
   },
+  clinic: c => {                                           // ห้องรอตรวจ: เคาน์เตอร์ จอเรียกคิว กากบาท
+    const g = FY - 88;
+    fs(c, new PB().rect(-200, 420, 1480, g - 420), '#e8f6f3', 5, EDGE); fs(c, new PB().rect(-200, g, 1480, 500), '#d3e2df', 5, EDGE);
+    fs(c, new PB().rect(-200, 1080, 1480, 26), '#9fd3c7', 0, EDGE);
+    fs(c, new PB().rect(200, 660, 300, 200), '#2b3550', 7, INK);
+    c.save(); c.font = '900 110px Waree'; c.textAlign = 'center'; c.fillStyle = '#ffd41a'; c.fillText('A13', 350, 800); c.restore();
+    fs(c, new PB().rect(610, 640, 260, 420), '#ffffff', 7, INK);                               // ประตูห้องตรวจ
+    fs(c, new PB().rect(715, 700, 50, 150), '#3bb08f', 0, INK); fs(c, new PB().rect(665, 750, 150, 50), '#3bb08f', 0, INK);
+    seat(c, '#8ad0c2', '#4f9486');
+  },
+  pharmacy: c => {                                         // ร้านขายยา: ชั้นวางขวดยา
+    const g = FY - 88, col = ['#ef6a5b', '#4f9bd9', '#ffd41a', '#6cc3a5', '#b58ae0'];
+    fs(c, new PB().rect(-200, 420, 1480, g - 420), '#fff6e6', 5, EDGE); fs(c, new PB().rect(-200, g, 1480, 500), '#e6d9c3', 5, EDGE);
+    for (const [k, y] of [[0, 760], [1, 930], [2, 1100]] as [number, number][]) {
+      for (let i = 0; i < 11; i++) { const x = 60 + i * 90, h = 70 + ((i * 7 + k * 5) % 4) * 12;
+        fs(c, new PB().rect(x, y - h, 54, h), col[(i + k * 2) % 5], 4, INK); fs(c, new PB().rect(x + 12, y - h - 16, 30, 16), '#ffffff', 4, INK); }
+      fs(c, new PB().rect(20, y, 1040, 20), '#b07a45', 5, INK);
+    }
+    seat(c, '#f2b36b', '#a8713a');
+  },
+  home: c => {                                             // ห้องนั่งเล่น: หน้าต่าง นาฬิกาแขวน ต้นไม้
+    const g = FY - 88;
+    fs(c, new PB().rect(-200, 420, 1480, g - 420), '#f6ecdf', 5, EDGE); fs(c, new PB().rect(-200, g, 1480, 500), '#d9b48a', 5, EDGE);
+    fs(c, new PB().rect(170, 640, 280, 330), '#bfe3f7', 8, INK); line(c, [[310, 640], [310, 970]], 7, INK); line(c, [[170, 805], [450, 805]], 7, INK);
+    c.save(); c.beginPath(); c.arc(720, 760, 110, 0, Math.PI * 2); c.fillStyle = '#ffffff'; c.fill(); c.lineWidth = 9; c.strokeStyle = INK; c.stroke(); c.restore();
+    const a = T() * 1.2;
+    line(c, [[720, 760], [720, 690]], 10, INK); line(c, [[720, 760], [720 + 82 * Math.sin(a), 760 - 82 * Math.cos(a)]], 6, '#e0403c');
+    fs(c, new PB().rect(930, 1240, 110, 110), '#c4714a', 5, INK);
+    for (const [x, y] of [[985, 1090], [935, 1130], [1035, 1130]]) line(c, [[985, 1240], [x, y]], 22, '#5aa653');
+    seat(c, '#e79a8b', '#9c5a4e');
+  },
 };
 
 export const PAL = ['#fdf3dc', '#e3f1fb', '#fde6ee', '#e6f5e1', '#efe9fb', '#fff0d6', '#e0f4f1'];

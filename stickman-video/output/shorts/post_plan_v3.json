@@ -1,5 +1,5 @@
 {
-  "note": "ผู้ใช้สั่ง 19 ธ.ค.: ไม่เอาคลิปสั้น ไม่เอาคลิปเก่า (ห้ามตัดคลิปเก่า/ห้ามลงซ้ำ) ลงเฉพาะคลิปยาวใหม่ 2-5 นาที ทุกวันไม่ข้ามวัน FB/TikTok/YouTube. โพสต์คลิปเก่า/คลิปสั้น 8 โพสต์ถูกย้ายเป็น draft ใน Buffer แล้ว (กู้ได้). | 21 Dec: 4 posts/day FB+TT at 08:00 12:00 17:00 20:00 (+YT 12:00). Long new clips only. | 24 Dec (user, replaces the 08/12/17/20 slots): FB+TT+YT post the SAME clip at the SAME time; clips 5 hours apart, slots 07:00 12:00 17:00 22:00; new long clips only. YouTube stays max 1/day until a second daily post is shown to work. | 25 Dec (user): ยกเลิกซีรีส์ชั้น 13 (midnightNN) - never schedule it, never propose new episodes.",
+  "note": "ผู้ใช้สั่ง 19 ธ.ค.: ไม่เอาคลิปสั้น ไม่เอาคลิปเก่า (ห้ามตัดคลิปเก่า/ห้ามลงซ้ำ) ลงเฉพาะคลิปยาวใหม่ 2-5 นาที ทุกวันไม่ข้ามวัน FB/TikTok/YouTube. โพสต์คลิปเก่า/คลิปสั้น 8 โพสต์ถูกย้ายเป็น draft ใน Buffer แล้ว (กู้ได้). | 21 Dec: 4 posts/day FB+TT at 08:00 12:00 17:00 20:00 (+YT 12:00). Long new clips only. | 24 Dec (user, replaces the 08/12/17/20 slots): FB+TT+YT post the SAME clip at the SAME time; clips 5 hours apart, slots 07:00 12:00 17:00 22:00; new long clips only. YouTube stays max 1/day until a second daily post is shown to work. | 25 Dec (user): ยกเลิกซีรีส์ชั้น 13 (midnightNN) - never schedule it, never propose new episodes. | 25 Dec (user): 'ห้ามว่าง' - every day must have a new long clip.",
   "already_scheduled_long": [
     "of_full FB+TT 20 Dec 22:00",
     "ns_yt YT 20 Dec 12:00",
@@ -274,12 +274,36 @@
       "asset": "6b2e182bc7a957245201e78c",
       "dueAt": "2026-12-28T17:00:00+07:00",
       "post": "6b2e1f521444d0e1aa33b5fc"
+    },
+    {
+      "id": "duo6_fb",
+      "channelId": "6b1d1a235ead0a865da6cc6d",
+      "asset": "6b2e73021f019993af95fd70",
+      "dueAt": "2026-12-26T17:00:00+07:00",
+      "post": "6b2e733e3b7750b7ea90ac4f",
+      "pin": "ใบ้ให้: มันอยู่บนผนัง 👀 ใครตอบถูกคนแรก?"
+    },
+    {
+      "id": "duo6_tt",
+      "channelId": "6b1d1a935ead0a865da6cf53",
+      "asset": "6b2e73021f019993af95fd70",
+      "dueAt": "2026-12-26T17:00:00+07:00",
+      "post": "6b2e73416a8dfd2bf7ca2a11",
+      "pin": "ใบ้ให้: มันอยู่บนผนัง 👀 ใครตอบถูกคนแรก?"
+    },
+    {
+      "id": "duo6_yt",
+      "channelId": "6b1d1a385ead0a865da6cd02",
+      "asset": "6b2e73021f019993af95fd70",
+      "dueAt": "2026-12-26T17:00:00+07:00",
+      "post": "6b2e73442b0a871074d40ae6",
+      "pin": "ใบ้ให้: มันอยู่บนผนัง 👀 ใครตอบถูกคนแรก?"
     }
   ],
   "cliffhanger": "duo_full5 ends with riddle 'อะไรเอ่ย ยิ่งตาก ยิ่งเปียก' -> next clip (25 Dec) must open with answer: ผ้าเช็ดตัว",
   "ready_captions": {
     "duo_full6": {
-      "status": "รอคลิปเสร็จ + ผู้ใช้ดูแล้วอนุมัติก่อนตั้งเวลา",
+      "status": "ตั้งเวลาแล้ว 26 ธ.ค. 17:00 (ผู้ใช้สั่ง 'ห้ามว่าง')",
       "fb": "รถติด... มันติดอะไร? 🚗🤔\nต้นถามเรื่องเดินทาง 10 ข้อ จนพลอยอยากกลับบ้าน! 🤬\n\nปริศนาใหม่: อะไรเอ่ย เดินทั้งวัน แต่ไม่เคยออกจากบ้าน?\nตอบคำเดียวในคอมเมนต์ 👇 กดติดตาม รอเฉลยคลิปหน้า!\n\n#คำถามกวนๆ #ตลก #อะไรเอ่ย #เที่ยวปีใหม่ #การ์ตูน",
       "tt": "รถติด... มันติดอะไร? 🚗🤔 ปริศนาใหม่: อะไรเอ่ย เดินทั้งวัน แต่ไม่เคยออกจากบ้าน? ตอบคำเดียวเลย 👇 #คำถามกวนๆ #ตลก #อะไรเอ่ย #เที่ยวปีใหม่ #fyp",
       "yt_title": "รถติด มันติดอะไร? 🚗 คำถามกวนๆ ภาค 6",
