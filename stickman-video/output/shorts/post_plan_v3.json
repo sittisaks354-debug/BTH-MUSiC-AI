@@ -84,7 +84,7 @@
    "id": "lift1_yt",
    "channelId": "6b1d1a385ead0a865da6cd02",
    "asset": "6b28b353cbd811272168e8b1",
-   "dueAt": "2026-12-28T17:00:00+07:00",
+   "dueAt": "2026-12-31T17:00:00+07:00",
    "post": "6b27a739425e7504c4973e66"
   },
   {
@@ -295,6 +295,27 @@
    "asset": "6b2dbfbec7a957245201905f",
    "dueAt": "2026-12-30T17:00:00+07:00",
    "post": "6b2dc5846a8dfd2bf79481d2"
+  },
+  {
+   "id": "mv03_fb",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b2e182bc7a957245201e78c",
+   "dueAt": "2026-12-28T17:00:00+07:00",
+   "post": "6b2e1c9a6a8dfd2bf7ad7dd0"
+  },
+  {
+   "id": "mv03_tt",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b2e182bc7a957245201e78c",
+   "dueAt": "2026-12-28T17:00:00+07:00",
+   "post": "6b2e1f493b7750b7ea75f98e"
+  },
+  {
+   "id": "mv03_yt",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b2e182bc7a957245201e78c",
+   "dueAt": "2026-12-28T17:00:00+07:00",
+   "post": "6b2e1f521444d0e1aa33b5fc"
   }
  ],
  "cliffhanger": "duo_full5 ends with riddle 'อะไรเอ่ย ยิ่งตาก ยิ่งเปียก' -> next clip (25 Dec) must open with answer: ผ้าเช็ดตัว",
