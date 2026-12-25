@@ -132,5 +132,5 @@ Thai electro pop, 120 bpm, bright bouncy, coin and cash register sound accents, 
 ภาพปกทำด้วย Blender Cycles (ดู studio/blender/README.md) ตัวคลิปเหมือน v2 ทุกอย่าง ไฟล์ output/covers/mv03v3_cover.mp4 · QC ผ่าน · ยังไม่ได้ใส่ในโพสต์ 28 ธ.ค. รออนุมัติ
 
 ## v4 (25 ธ.ค.)
-เรื่อง/เพลงเดิม · หน้าใหม่ lift3d/story_mv4.html: ชัดลึก เงาสะท้อนพื้น/ถนนเปียก แสงขอบ ไฟเวที คนเดินและรถฉากหลัง · episodes/mv03v4.py เพิ่ม 30 มุมกล้องในช็อต + ทรานสิชันแพน/ซูม 23 จุด
+เรื่อง/เพลงเดิม · หน้าใหม่ lift3d/story_mv4.html: ชัดลึก เงาสะท้อนพื้น/ถนนเปียก แสงขอบ ไฟเวที คนเดินและรถฉากหลัง · episodes/mv03v4.py เพิ่ม 28 มุมกล้องในช็อต + ทรานสิชันแพน/ซูม 23 จุด
 ทำซ้ำ: `python3 studio/mv/make_mv03.py mv03v4` -> render3d.js PAGE=story_mv4 4 ส่วน -> `studio.py finalize mv03v4` · ปก = cover_mv03v3 (Blender)
