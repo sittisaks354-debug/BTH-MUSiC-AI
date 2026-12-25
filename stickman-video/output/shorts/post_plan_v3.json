@@ -253,15 +253,17 @@
    "id": "mv01_fb",
    "channelId": "6b1d1a235ead0a865da6cc6d",
    "asset": "6b2dbfbe514d5c2662e27c19",
-   "dueAt": "2026-12-28T17:00:00+07:00",
-   "post": "6b2dc577b153ef714df97936"
+   "dueAt": "2026-12-25T08:25:00+07:00",
+   "post": "6b2dc577b153ef714df97936",
+   "note": "shareNow ตามคำสั่งผู้ใช้"
   },
   {
    "id": "mv01_tt",
    "channelId": "6b1d1a935ead0a865da6cf53",
    "asset": "6b2dbfbe514d5c2662e27c19",
-   "dueAt": "2026-12-28T17:00:00+07:00",
-   "post": "6b2dc57a3b7750b7ea5ca4b2"
+   "dueAt": "2026-12-25T08:25:00+07:00",
+   "post": "6b2dc57a3b7750b7ea5ca4b2",
+   "note": "shareNow ตามคำสั่งผู้ใช้"
   },
   {
    "id": "mv01_yt",
@@ -274,15 +276,17 @@
    "id": "mv02_fb",
    "channelId": "6b1d1a235ead0a865da6cc6d",
    "asset": "6b2dbfbec7a957245201905f",
-   "dueAt": "2026-12-29T17:00:00+07:00",
-   "post": "6b2dc57f2b0a871074a0629d"
+   "dueAt": "2026-12-25T08:25:00+07:00",
+   "post": "6b2dc57f2b0a871074a0629d",
+   "note": "shareNow ตามคำสั่งผู้ใช้"
   },
   {
    "id": "mv02_tt",
    "channelId": "6b1d1a935ead0a865da6cf53",
    "asset": "6b2dbfbec7a957245201905f",
-   "dueAt": "2026-12-29T17:00:00+07:00",
-   "post": "6b2dc5829150bd720a0e80c7"
+   "dueAt": "2026-12-25T08:25:00+07:00",
+   "post": "6b2dc5829150bd720a0e80c7",
+   "note": "shareNow ตามคำสั่งผู้ใช้"
   },
   {
    "id": "mv02_yt",
