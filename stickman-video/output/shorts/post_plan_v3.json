@@ -204,7 +204,7 @@
    "id": "midnight03_yt",
    "channelId": "6b1d1a385ead0a865da6cd02",
    "asset": "6b2c770ba058d7495b45ffd7",
-   "dueAt": "2026-12-25T17:00:00+07:00",
+   "dueAt": "2026-12-29T17:00:00+07:00",
    "post": "6b2c775c2880381f19281f89"
   },
   {
@@ -269,8 +269,9 @@
    "id": "mv01_yt",
    "channelId": "6b1d1a385ead0a865da6cd02",
    "asset": "6b2dbfbe514d5c2662e27c19",
-   "dueAt": "2026-12-29T17:00:00+07:00",
-   "post": "6b2dc57c9150bd720a0e80c0"
+   "dueAt": "2026-12-25T08:35:00+07:00",
+   "post": "6b2dc57c9150bd720a0e80c0",
+   "note": "shareNow ตามคำสั่งผู้ใช้"
   },
   {
    "id": "mv02_fb",
