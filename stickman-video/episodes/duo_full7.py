@@ -119,7 +119,7 @@ for tag, scene, lines in BITS:
         sfx = [("a0", "impact")] if rage else ([(0.0, "whoosh")] if k == 0 else [])
         LINES.append((spk, say, txt, sfx))
 SHOTS = D.shots(LINES)
-SHOTS[-1]["hold"] = 1.6
+SHOTS[-1]["hold"] = 2.0
 for S_ in SHOTS:                                           # เว้นจังหวะให้คนดูคิดตามหลังคำถามสำคัญ
-    if S_["lines"][0][1].startswith(("แล้วหมอเข้าใจว่า", "ปริศนาใหม่ อะไรเอ่ย")): S_["hold"] = 1.4
+    if S_["lines"][0][1].startswith(("แล้วหมอเข้าใจว่า", "ปริศนาใหม่ อะไรเอ่ย")): S_["hold"] = 2.2
 json.dump(CUTS, open(os.path.join(os.path.dirname(__file__), "..", "revideo", "src", "timelines", "duo_full7_cuts.json"), "w"), ensure_ascii=False)

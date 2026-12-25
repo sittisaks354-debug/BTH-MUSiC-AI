@@ -100,7 +100,7 @@ const SCENES: Record<string, (c: CanvasRenderingContext2D) => void> = {
     fs(c, new PB().rect(-200, 420, 1480, g - 420), '#e8f6f3', 5, EDGE); fs(c, new PB().rect(-200, g, 1480, 500), '#d3e2df', 5, EDGE);
     fs(c, new PB().rect(-200, 1080, 1480, 26), '#9fd3c7', 0, EDGE);
     fs(c, new PB().rect(200, 660, 300, 200), '#2b3550', 7, INK);
-    c.save(); c.font = '900 110px Waree'; c.textAlign = 'center'; c.fillStyle = '#ffd41a'; c.fillText('A13', 350, 800); c.restore();
+    c.save(); c.font = '900 110px Waree'; c.textAlign = 'center'; c.fillStyle = '#ffd41a'; c.fillText('A27', 350, 800); c.restore();
     fs(c, new PB().rect(610, 640, 260, 420), '#ffffff', 7, INK);                               // ประตูห้องตรวจ
     fs(c, new PB().rect(715, 700, 50, 150), '#3bb08f', 0, INK); fs(c, new PB().rect(665, 750, 150, 50), '#3bb08f', 0, INK);
     seat(c, '#8ad0c2', '#4f9486');
