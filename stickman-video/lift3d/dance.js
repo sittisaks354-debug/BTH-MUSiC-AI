@@ -24,4 +24,10 @@ export const DANCES = [
   D('mv_heart', 1, t => { const q = Math.pow(.5 + .5 * Math.cos(t / B * TAU), 3); return {la: [-.55, -.34], ra: [-.5, -.34], le: 1.68, re: 1.75, lk: .12 * q, rk: .12 * q, ll: [-.06 * q, .06], rl: [-.06 * q, .06], lean: -.03 * q, hd: [-.05, 0, .06 * Math.sin(t * Math.PI)], ground: 1}; }),
   D('mv_beg', 2, t => { const w = .05 * Math.sin(t * 14); return {ra: [-1.35 + w, -.3], la: [-1.35 + w, -.3], re: .5, le: .5, lk: .5, rk: .5, ll: [-.28, .1], rl: [-.28, .1], lean: .1, hd: [-.12, .08 * Math.sin(t * Math.PI), 0], ground: 1}; }),
   D('mv_fall', 1, t => ({la: [-.3, 2.2 + .25 * Math.sin(t * 20)], ra: [-.3, 2.2 - .25 * Math.sin(t * 20)], le: .4, re: .4, ll: [-.5 + .3 * Math.sin(t * 13), .15], rl: [.2 - .3 * Math.sin(t * 13), .15], lk: .5, rk: .6, hd: [-.1, 0, 0]})),
+  // MV03 ท่าฮุก "เธอมา-แค่วันเดียว": อ้าแขนรับ 2 จังหวะ แล้วชูหนึ่งนิ้วสูงกระแทก 2 จังหวะ
+  D('mv_oneday', 2, t => { const u = t % 2, k = es((u - .9) / .16) * (1 - es((u - 1.88) / .12)), f = (u % B) / B, hit = Math.exp(-f * 5);
+    return Object.assign(groove(t), {la: mixv([-.75, 1.25 + .12 * hit], [-.35, .45], k), le: mixv(.3, 1.5, k), ra: mixv([-.75, 1.25 + .12 * hit], [-.2, 2.8 + .1 * hit], k), re: mixv(.3, .1, k), hd: [-.06, .12 * (1 - k), .1 * k]}); }),
+  D('mv_bye', 2, t => { const w = Math.sin(t / B * Math.PI * 2) * .32; return Object.assign(groove(t, .7), {ra: [-.25, 2.35 + w], re: .35, la: [-.2, .3], le: .5, hd: [0, .1, .1]}); }),
+  D('mv_hug', 1, t => { const q = Math.pow(.5 + .5 * Math.cos(t / B * TAU), 2); return {la: [-1.35, -.25 - .12 * q], ra: [-1.35, -.25 - .12 * q], le: .75 + .2 * q, re: .75 + .2 * q, hd: [.02, 0, .14], lean: .05 + .03 * q, ll: [0, .08], rl: [0, .08], ground: 1}; }),
+  D('mv_run', 1, t => { const s = Math.sin(t / B * TAU); return {la: [.9 * s - .3, .15], ra: [-.9 * s - .3, .15], le: 1.4, re: 1.4, ll: [-.8 * s, .05], rl: [.8 * s, .05], lk: .5 + .5 * s, rk: .5 - .5 * s, lean: .16, air: .12 * Math.abs(s)}; }),
 ];
