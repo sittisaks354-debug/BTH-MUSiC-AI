@@ -127,3 +127,6 @@ Thai electro pop, 120 bpm, bright bouncy, coin and cash register sound accents, 
 - เหตุผล: ผู้ใช้บอกว่าภาพ v1 ไม่เวิร์ก (ฉากเดียว ไม่มีเรื่อง) และขอหลายสถานที่ หลายฉาก หลายตัวละคร
 - `episodes/mv03v2.py` 61 ช็อต · ฉาก/ตัวประกอบ `lift3d/storysets.js` (9 สถานที่ 5 ตัวละครใหม่) · PAGE=story_mv · `python3 studio/mv/make_mv03.py mv03v2`
 - ไฟล์ `output/covers/mv03v2_cover.mp4` 140.3 วิ QC ผ่าน -14.22 LUFS · รอผู้ใช้อนุมัติก่อนแทนวิดีโอในโพสต์ 28 ธ.ค. 17:00
+
+## ปก v3 (Blender)
+ภาพปกทำด้วย Blender Cycles (ดู studio/blender/README.md) ตัวคลิปเหมือน v2 ทุกอย่าง ไฟล์ output/covers/mv03v3_cover.mp4 · QC ผ่าน · ยังไม่ได้ใส่ในโพสต์ 28 ธ.ค. รออนุมัติ
