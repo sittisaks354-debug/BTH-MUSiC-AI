@@ -11,9 +11,9 @@
   "file_under_250MB": true
  },
  "duration": 121.5,
- "lufs": -12.07,
+ "lufs": -14.09,
  "black_segments_over_1.5s": 0,
  "frozen_over_4s": 0,
- "size_MB": 46.6,
+ "size_MB": 45.7,
  "pass": true
 }
