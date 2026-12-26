@@ -47,7 +47,7 @@ Cute 3D toy block characters in a bright living room. The father in the green ja
 ## ฉาก 9 ค่ายหมอน พ่อหายไปไหน
 ภาพ: mv09_scene09_pillow_fort.jpg · เนื้อเพลง: คนที่สองเริ่มหาใคร
 
-Cute 3D toy block characters in a cozy living room at night. The father in the green jacket peeks out from inside a pillow fort with glowing string lights, looking around for help. Three small babies in front bounce happily and wave their arms. The pillow walls wobble softly and the string lights twinkle. The camera slowly pushes in toward the father's face. Keep the same characters, same number of characters, same faces, same clothes, same blocky toy design, smooth playful motion.
+Cute 3D toy block characters in a cozy living room at night. The father in the green jacket peeks out from inside a pillow fort with glowing string lights, looking around for help. Two small babies in front bounce happily and wave their arms. The pillow walls wobble softly and the string lights twinkle. The camera slowly pushes in toward the father's face. Keep the same characters, same number of characters, same faces, same clothes, same blocky toy design, smooth playful motion.
 
 ## ฉาก 10 พ่อกลัวกว่าลูก
 ภาพ: mv09_scene10_scared_dad.jpg · เนื้อเพลง: คนที่สามพ่อร้องไห้
