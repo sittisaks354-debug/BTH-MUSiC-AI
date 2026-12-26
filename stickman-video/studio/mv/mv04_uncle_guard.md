@@ -65,3 +65,4 @@ Thai acoustic pop, 120 bpm, warm touching storytelling song, acoustic guitar and
 - เพลง ACE-Step 2 แบบ (A seed 41, B seed 77) ความยาว 145 วิ · เลือก B: ถอดคำได้ครบกว่า ประโยคครบทุกท่อน จังหวะ 120
 - `python3 studio/mv/make_mv04s.py` -> PAGE=story_mv4 เรนเดอร์ 4 ส่วน -> `studio.py finalize mv04s` · 48 ช็อต 140 วิ
 - เลือกเพลงจากการวัดและถอดคำ ไม่ได้ฟังด้วยหู
+- เรนเดอร์ครบ 4200 เฟรม · QC ผ่าน (140 วิ, -13.69 LUFS, 64.5 MB) · output/covers/mv04s_cover.mp4 · ส่งผู้ใช้ดูแล้ว รออนุมัติโพสต์ 31 ธ.ค. 17:00 FB+TT
