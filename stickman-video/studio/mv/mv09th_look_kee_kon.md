@@ -59,3 +59,6 @@ Thai happy family pop, 120 bpm, funny warm playful mood, bright ukulele and pian
 [Outro]
 บ้านนี้มีลูกกี่คน
 นับใหม่อีกที
+
+## สถานะ MV
+ฉากครบ 56 ช็อต 13 สถานที่ (episodes/mv09th.py) ตรวจภาพแล้ว เวลาใน mv09th_lines.json, beats และ env เป็นค่าร่าง (draft) ต้องแทนด้วยค่าที่วัดจากเพลงจริง (studio/mv/audio/song_mv09th_A.mp3) ก่อนเรนเดอร์ · ลองสร้างเพลง 26 ธ.ค. 21:18 น. โควตาผู้ใช้ทั่วไปหมด
