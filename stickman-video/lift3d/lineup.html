@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="out"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import {CAST, person, studio} from './chars.js';
+const OW = 2400, OH = 1350, out = document.getElementById('out'); out.width = OW; out.height = OH;
+const R = new THREE.WebGLRenderer({canvas: out, antialias: true, preserveDrawingBuffer: true}); R.setSize(OW, OH, false);
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); studio(sc, '#f3f4f8');
+const pose = {WORK: ['panic', 'scared'], PLOY: ['think', 'smug'], BOSS: ['point', 'determined'], MINT: ['phone', 'happy']};
+['WORK', 'PLOY', 'BOSS', 'MINT'].forEach((w, i) => { const p = person(w, {pose: pose[w][0], expr: pose[w][1]}); p.position.x = -3.3 + i * 2.2; p.rotation.y = (i - 1.5) * -.12; sc.add(p); });
+const g = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.ShadowMaterial({opacity: .2})); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; sc.add(g);
+const cam = new THREE.PerspectiveCamera(30, OW / OH, .1, 100); cam.position.set(0, 2.2, 13); cam.lookAt(0, 1.5, 0); R.render(sc, cam);
+// ป้ายชื่อทับ (2D)
+const c2 = document.createElement('canvas'); c2.width = OW; c2.height = OH; const x = c2.getContext('2d'); x.drawImage(out, 0, 0);
+const F = '"Noto Sans Thai","DejaVu Sans"'; x.textAlign = 'center';
+x.font = `800 76px ${F}`; x.fillStyle = '#26212e'; x.fillText('ใครจะรอด? · ตัวละครหลัก (เวอร์ชันเกมบล็อก 3D)', OW / 2, 110);
+['WORK', 'PLOY', 'BOSS', 'MINT'].forEach((w, i) => { const C = CAST[w], X = OW / 2 + (-3.3 + i * 2.2) * 172;
+  x.fillStyle = C.shirt; x.beginPath(); x.roundRect(X - 160, 1150, 320, 70, 35); x.fill(); x.font = `800 44px ${F}`; x.fillStyle = '#fff'; x.fillText(C.name, X, 1200);
+  x.font = `700 32px ${F}`; x.fillStyle = '#6a6478'; x.fillText(C.tag, X, 1270); });
+out.replaceWith(c2); c2.id = 'out'; document.title = 'done';
+</script></body></html>

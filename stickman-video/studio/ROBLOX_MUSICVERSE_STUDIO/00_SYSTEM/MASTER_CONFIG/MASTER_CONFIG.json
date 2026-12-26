@@ -1,0 +1,22 @@
+{
+ "mode": "AUTO",
+ "approval_needed": [
+  "เงิน/เครดิต",
+  "โควตา GPU ฟรีของ Hugging Face",
+  "โพสต์หรือตั้งเวลาโพสต์",
+  "แก้ lift3d/avatar.js"
+ ],
+ "budget_thb": 0,
+ "formats": {
+  "main": "1080x1920 30fps",
+  "wide": "1920x1080 (คลิปตั้งกลางจอ พื้นหลังเบลอ)"
+ },
+ "length_sec": [
+  120,
+  300
+ ],
+ "loudness_lufs": -14,
+ "peak_db": -1,
+ "bpm_grid": "ท่าเต้นล็อก 1 ห้อง = 2 วิ ที่ 120 BPM",
+ "brand": "ห้ามใส่ชื่อ/โลโก้ Roblox ในงานที่เผยแพร่"
+}

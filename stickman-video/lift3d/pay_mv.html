@@ -1,0 +1,109 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body><canvas id="ui" width="1080" height="1920"></canvas>
+<script type="module">
+// MV03 โลกปฏิทิน (ต่อยอดจาก chat_mv.html): อ่าน lift/out/<ชื่อ>.json แล้ววาดทุกเฟรมจากเวลา T (ไม่มีสุ่ม) ใช้กับ render3d.js : PAGE=pay_mv
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js'; import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'; import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js'; import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {setFace} from './avatar.js'; import {rig, apply, sample, CLIPS, BASE} from './motion.js'; import {DANCES} from './dance.js'; import * as C from './chatworld.js'; import * as P from './payworld.js';
+const CLIP = Object.fromEntries([...CLIPS, ...DANCES].map(c => [c.id, c]));
+const W = 1080, H = 1920, R = new THREE.WebGLRenderer({antialias: false, preserveDrawingBuffer: true}); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping;
+const sc = new THREE.Scene(); sc.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const cam = new THREE.PerspectiveCamera(32, W / H, .1, 400), x = document.getElementById('ui').getContext('2d');
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), es = k => { k = cl(k); return k * k * (3 - 2 * k); }, back = k => { k = cl(k); return 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2); }, hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const phone = C.phoneWorld(sc); phone.children.forEach((m, i) => { if (i) m.visible = false; }); phone.userData.scr.scale.set(1.55, 1.3, 1); const RAY = P.rays(sc); const L = C.chatLights(sc);
+const MOOD = {   // สีผนัง, แสงฟ้า, แสงหลัก, แสงนีออน, พื้นหลังนอกจอ
+  dusk: [['#2a1c66', '#4b2a8c', '#a43f86'], .5, 1.75, 1, '#0d0818'], hot: [['#5a1458', '#b02a78', '#f0774e'], .5, 1.6, .8, '#180818'], blue: [['#0b1440', '#1f3f86', '#4a86b8'], .45, 1.5, .9, '#060a18'],
+  dark: [['#07060f', '#120d26', '#251640'], .16, .28, 1.5, '#030207'], red: [['#3a0a1c', '#9a1a34', '#f05a3a'], .45, 1.7, 1.2, '#140408'], sad: [['#080d2a', '#141f55', '#3a3f86'], .3, .9, .6, '#04060f'], office: [['#2a1c66', '#4b2a8c', '#a43f86'], .5, 1.9, .5, '#241f38']};
+const WALL = {}; const wall = (k, d) => WALL[k + d] || (WALL[k + d] = P.calTex(MOOD[k][0], d)); MOOD.gold = [['#5a2410', '#c8641e', '#ffc24a'], .5, 1.5, .5, '#2a1006']; MOOD.party = [['#3a1a8c', '#d0367e', '#ffb03a'], .55, 1.8, 1, '#1a0a30'];
+const HT = C.tex(512, 512, g => C.heart(g, 256, 236, 150, '#ff4f86')), GLOW = v => new THREE.Color(v, v, v);
+const hplane = (par, p, s, r = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({map: HT, transparent: true, color: GLOW(1.8), depthWrite: false})); m.position.set(...p); m.rotation.z = r; par.add(m); return m; };
+function heart3(par, p, s, col = '#ff2f6e') { const h = new THREE.Shape(); h.moveTo(0, -1); h.bezierCurveTo(-1.9, .2, -.9, 1.5, 0, .55); h.bezierCurveTo(.9, 1.5, 1.9, .2, 0, -1); const m = new THREE.Mesh(new THREE.ExtrudeGeometry(h, {depth: .5, bevelSize: .16, bevelThickness: .16, bevelSegments: 5, curveSegments: 20}), C.mat(col, {emissive: col, emissiveIntensity: .25})); m.castShadow = true; const G = new THREE.Group(); G.position.set(...p); G.scale.setScalar(s); m.position.z = -.25; G.add(m); par.add(G); return G; }
+// ---------- หัวแชต ----------
+const HEAD = new THREE.Group(); sc.add(HEAD); C.mesh(C.RB(12.6, 1.9, 1.6, .4), C.mat('#5b35b8'), [0, 0, 0], HEAD);
+const hTeam = C.label('ทีม', 2.4, 1.3, '#fff', HEAD, [-4.2, 0, .83]), hN = {}; [1, 4, 9, 23].forEach(n => hN[n] = C.label('(23)', 2.2, 1.1, '#ffd84a', HEAD, [4.7, 0, .83]));
+const hReal = C.label('ทีมขาย ชั้น 13', 8, 1.5, '#fff', HEAD, [-1.6, 0, .84]); const hH = [-2.2, -.1, 2.0].map((X, i) => { const h = heart3(HEAD, [X, 0, 1.3], .85); h.userData.x = X; return h; }); HEAD.position.set(0, 10.9, -.5);
+// ---------- ตาที่แอบอ่าน 23 คู่ ----------
+const EYES = [...Array(23)].map((_, i) => { const G = new THREE.Group(), side = i % 2 ? 1 : -1, w = C.mat('#fff', {roughness: .2}), k = C.mat('#15101c', {roughness: .15}); G.userData.pu = [-1, 1].map(q => { C.mesh(new THREE.SphereGeometry(.42, 24, 18), w, [q * .46, 0, 0], G); return C.mesh(new THREE.SphereGeometry(.2, 18, 14), k, [q * .46, 0, .3], G); });
+  G.position.set(side * (3.1 + hash(i) * 1.5), 8.4 - i * .78, -1.1); G.scale.setScalar(.85 + .5 * hash(i + 40)); sc.add(G); return G; });
+// ---------- ละอองดาว ----------
+const DUST = [...Array(54)].map((_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(.11, .11, .11), new THREE.MeshBasicMaterial({color: GLOW(1.5)})); m.material.color.multiply(new THREE.Color(['#ffe27a', '#ff8fc0', '#8fe6ff'][i % 3])); sc.add(m); return m; });
+// ---------- ตัวละคร ----------
+const AV = {}, HOLD = {}; ['WORK', 'PLOY', 'MINT', 'BOSS'].forEach((w, i) => { const a = rig(w, {rig: 'R15'}); a.traverse(o => { if (o.isMesh) { o.receiveShadow = true; [].concat(o.material).forEach(m => { if (m.isMeshStandardMaterial && !m.transparent) m.roughness = Math.min(m.roughness, .42); }); } }); const h = new THREE.Group(); h.add(a); sc.add(h); AV[w] = a; HOLD[w] = h; a.userData.s0 = a.scale.x; });
+const BMOB = new THREE.Group(); { C.mesh(C.RB(.62, 1.05, .12, .06), C.mat('#17131f'), [0, 0, 0], BMOB); sc.add(BMOB); }   // (สำรอง) มือถือ
+let TL = null;
+// ---------- ของในช็อต ----------
+function build(it, G) {
+  const g = new THREE.Group(); G.add(g); g.userData.it = it; const k = it.k, p = it.p || [0, 0, 0];
+  if (k === 'bubble') { const b = C.bubble(g, it.text, Object.assign({}, it, {x: 0, y: 0})); g.position.set(it.x, it.y, it.z || 0); }
+  if (k === 'dots') { const b = C.dots(g, {}); g.userData.dots = b.userData.dots; g.position.set(it.x, it.y, it.z || 0); g.scale.setScalar(it.s || 1); }
+  if (k === 'bear') { C.bear(g, [0, 0, 0], 1); g.position.set(...p); g.userData.s = it.s || 1; }
+  if (k === 'heart') { heart3(g, [0, 0, 0], 1, it.col); g.position.set(...p); g.userData.s = it.s || 1; }
+  if (k === 'label') { C.label(it.text, it.w, it.h, it.col || '#ffd84a', g, [0, 0, 0], {stroke: it.stroke || '#3b1c5e'}); g.position.set(...p); }
+  if (k === 'key') { const c = it.col || '#ece8fb'; C.mesh(C.RB(it.w || 2.6, .9, 2.4, .3), C.mat(c), [0, -.45, 0], g); C.label(it.text, (it.w || 2.6) * .8, 1.3, it.tc || '#3a2a5c', g, [0, .02, .1]).rotation.x = -Math.PI / 2; C.label(it.text, (it.w || 2.6) * .7, .75, it.tc || '#3a2a5c', g, [0, -.46, 1.22]); g.position.set(...p); }
+  if (k === 'battery') { C.mesh(C.RB(7, 3.6, 1.6, .5), C.mat('#2b2638'), [0, 0, 0], g); C.mesh(C.RB(.6, 1.6, 1.2, .2), C.mat('#2b2638'), [3.75, 0, 0], g); C.mesh(C.RB(6.3, 2.9, 1.5, .35), C.mat('#0d0a14'), [0, 0, .12], g); g.userData.fill = C.mesh(new THREE.BoxGeometry(1, 2.4, .4), C.mat('#ff3b4a', {emissive: '#ff2030', emissiveIntensity: .9}), [0, 0, .75], g); g.userData.pc = ['9%', '5%', '1%'].map(t => C.label(t, 3.4, 1.8, '#fff', g, [.4, 0, 1.0], {stroke: '#2a0a14'})); g.position.set(...p); }
+  if (k === 'paper') { C.mesh(new THREE.BoxGeometry(it.w || 3.4, it.h || 4.4, .1), C.mat('#fffdf4'), [0, 0, 0], g); C.label(it.text, (it.w || 3.4) * .86, 1.2, '#c21f3a', g, [0, 1.2, .07]); for (let i = 0; i < 4; i++) C.mesh(new THREE.BoxGeometry(2.4, .1, .03), C.mat('#b9b4c8'), [0, .2 - i * .5, .06], g); g.position.set(...p); }
+  if (P.has(k)) { P.build(it, g); g.position.set(...p); g.userData.s = it.s || 1; }
+  if (k === 'spot') { const m = new THREE.Mesh(new THREE.ConeGeometry(3.6, 17, 40, 1, true), new THREE.MeshBasicMaterial({color: '#cfe0ff', transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending})); g.add(m); g.position.set(...p); const s = new THREE.SpotLight('#e6ecff', 900, 40, .32, .6, 1.6); s.position.set(0, 9, 5); s.target.position.set(0, -8, 0); g.add(s, s.target); }
+  g.userData.base = g.position.clone(); return g;
+}
+function animItem(g, S) {
+  const it = g.userData.it, u = S.u - (it.t || 0); g.visible = u >= 0 && !(it.off && S.u >= it.off); if (!g.visible) return;
+  let s = it.t ? back(u / .32) : 1; s *= g.userData.s || it.sc || 1; const b = g.userData.base, bt = S.beat; g.position.copy(b); g.rotation.set(0, 0, it.rz || 0);
+  if (it.k === 'bubble' && it.bob !== 0) g.position.y += S.standOn(it) ? 0 : .07 * Math.sin(S.T * Math.PI + b.x);
+  if (it.from) { const k = es(u / (it.dur || .5)); g.position.lerpVectors(new THREE.Vector3(...it.from), b, k); }
+  if (it.to) { const k = es((S.u - it.t1) / (it.dur || .6)); g.position.lerp(new THREE.Vector3(...it.to), k); g.rotation.z += (it.spin || 0) * k; }
+  if (it.k === 'heart') { s *= 1 + .13 * S.pulse; g.rotation.y = .3 * Math.sin(S.T * 1.6 + b.x); }
+  if (it.k === 'bear') { g.rotation.z = .12 * Math.sin(S.T * Math.PI + b.x); g.position.y += .22 * Math.abs(Math.sin(S.T * Math.PI)); }
+  if (it.k === 'key' && it.hit) { const n = it.hit.filter(h => S.u >= h).pop(); if (n !== undefined) g.position.y -= .35 * Math.exp(-(S.u - n) * 7); }
+  if (it.k === 'dots') g.userData.dots.forEach((d, i) => d.position.y = -.8 + .32 * Math.max(0, Math.sin(S.T * Math.PI * 2 - i * .9)));
+  if (it.k === 'battery') { const lv = cl(1 - S.u / (it.dur || 1.4)), w = .12 + 1.2 * lv; g.userData.fill.scale.x = w; g.userData.fill.position.x = -3 + w / 2; const n = lv > .6 ? 0 : lv > .05 ? 1 : 2; g.userData.pc.forEach((l, i) => l.visible = i === n); g.userData.fill.material.emissiveIntensity = n === 2 ? .3 + .9 * S.pulse : .9; }
+  if (P.has(it.k)) P.anim(g, it, S);
+  g.scale.setScalar(Math.max(.001, s));
+}
+// ---------- สถานะ ณ เวลา T ----------
+function stateAt(T) { let i = 0; while (i < TL.shots.length - 1 && T >= TL.shots[i + 1].start - 1e-6) i++; const s = TL.shots[i], u = T - s.start, ph = TL.ph || 0, bp = ((T - ph + 10) % .5) / .5; return {T, u, i, s, v: s.v, D: s.D, pulse: Math.exp(-bp * 5), beat: (T - ph) / .5, standOn: it => Object.values(s.v.ch || {}).some(c => Math.abs(c.p[1] - it.y) < .02 && !c.p2)}; }
+const at = (a, b, k) => a.map((q, i) => q + (b[i] - q) * k);
+function chars(S) {
+  for (const w in AV) { const c = (S.v.ch || {})[w], a = AV[w], h = HOLD[w]; h.visible = !!c && S.u >= (c.t || 0); if (!h.visible) continue;
+    const cc = CLIP[c.mo || 'idle'], dance = cc.cat === 'dance', t = dance ? S.T + 2 - (TL.ph || 0) + (c.ph || 0) : c.freeze !== undefined ? c.freeze : Math.min(S.u * (c.sp || 1) + (c.t0 || 0), cc.loop ? 1e9 : cc.dur); const Q = Object.assign({}, sample(cc, cc.loop ? t % cc.dur : t, 'R15').A, {x: 0, z: 0, ry: 0}, c.q || {});
+    h.position.set(0, 0, 0); h.scale.setScalar(1); h.rotation.set(0, 0, 0); h.updateMatrixWorld(true); apply(a, Q); if (!Q.ground && c.p2) a.position.y = 0;
+    const k = c.p2 ? (c.ease === 'fall' ? Math.pow(cl(S.u / (c.dur || S.D)), 1.6) : es(S.u / (c.dur || S.D))) : 0, p = c.p2 ? at(c.p, c.p2, k) : c.p; h.position.set(...p); if (c.hop) { const n = c.hop.findIndex(z => S.u < z[0]), j = n < 0 ? c.hop.length - 1 : n; if (j > 0) { const [t0, X0] = c.hop[j - 1], [t1, X1] = c.hop[j], q = cl((S.u - t0) / (t1 - t0)), e = cl((q - .35) / .65); h.position.x = X0 + (X1 - X0) * es(e); h.position.y = p[1] + 1.5 * Math.sin(e * Math.PI); } }
+    h.scale.setScalar(c.s || .9); h.rotation.set(0, c.ry || 0, (c.rz || 0) + (c.spin || 0) * k);
+    let e = c.expr || 'normal'; (c.mx || []).forEach(m => { if (S.u >= m[0]) e = m[1]; });
+    let talk = 0; if (c.sing && S.s.env) { const v = S.s.env[Math.min(S.s.env.length - 1, Math.floor(S.u * 30))] || 0; talk = v > .5 ? 2 : v > .16 ? 1 : 0; }
+    setFace(a, e, talk, (S.T + w.charCodeAt(0) * .37) % 3.4 < .13 ? 1 : 0); }
+}
+function world(S) {
+  const v = S.v, MD = (v.mood2 && S.u >= v.mood2[0] ? v.mood2[1] : v.mood) || 'dusk', M = MOOD[MD]; phone.userData.scr.material.map = phone.userData.scr.material.emissiveMap = wall(MD, (v.stamp || []).reduce((d, q) => S.u >= q[0] ? q[1] : d, v.day || 0)); phone.userData.scr.material.emissiveIntensity = MD === 'dark' ? .12 : .2 + .1 * S.pulse; sc.background.set(M[4]);
+  L.hemi.intensity = M[1]; L.key.intensity = M[2]; L.neon.forEach((q, i) => q.intensity = 70 * M[3] * (.75 + .6 * (Math.floor(S.beat) % 2 === i ? S.pulse : 0))); sc.environmentIntensity = MD === 'dark' ? .06 : MD === 'sad' ? .12 : .2;
+  TL.shots.forEach((s, i) => { s.G.visible = i === S.i; }); S.s.G.children.forEach(g => animItem(g, S));
+  HEAD.visible = false; RAY.visible = !!v.ray && !(S.u >= v.rayoff); if (v.ray) { RAY.position.set(v.ray[0], v.ray[1], -1.3); RAY.rotation.z = S.T * .12; RAY.scale.setScalar(S.u < (v.rayt || 0) ? .001 : back((S.u - (v.rayt || 0)) / .4) * (1 + .06 * S.pulse)); } const hs = v.hearts || 'on', real = hs === 'off' || (hs === 'fall' && S.u > (v.ht || .6) + .2); hReal.visible = real; hTeam.visible = !real;
+  hH.forEach((h, i) => { const q = hs === 'fall' ? Math.max(0, S.u - (v.ht || .6) - i * .16) : 0; h.visible = hs !== 'off' && q < 2; h.position.set(h.userData.x, -14 * q * q + 1.5 * q, 1.3 + q * 3); h.rotation.set(0, .25 * Math.sin(S.T * 2 + i), q * 4 * (i - 1) + (hs === 'wob' ? .3 * Math.sin(S.T * 13 + i) : 0)); h.scale.setScalar(.85 * (1 + .12 * S.pulse)); });
+  EYES.forEach((g, i) => { const n = v.eyes || 0; g.visible = i < n; if (!g.visible) return; const k = v.pop ? back((S.u - .1 - i * (v.pop / n)) / .25) : 1; const bl = (S.T + hash(i) * 4) % 3.1 < .12 ? .12 : 1, z = (.85 + .5 * hash(i + 40)) * (v.es || 1); g.scale.set(z * k, Math.max(.001, z * k * bl), z * k); const tx = v.look ? v.look[0] : 0, ty = v.look ? v.look[1] : 0, dx = tx - g.position.x, dy = ty - g.position.y, d = Math.hypot(dx, dy) || 1; g.userData.pu.forEach((p, j) => p.position.set((j ? .46 : -.46) + .16 * dx / d, .16 * dy / d, .31)); });
+  DUST.forEach((m, i) => { const q = i * 2.399; m.visible = v.dust !== 0; m.position.set(Math.sin(q + S.T * .15) * (2.6 + i % 5), ((i * .62 + S.T * (.5 + hash(i) * .7)) % 25) - 12.4, -1.3 + (i % 4) * .35); m.rotation.set(q + S.T, q, S.T * .7); if (v.conf !== undefined) { const c = S.u - v.conf; m.visible = c > 0; m.position.set(Math.sin(q) * 5.5 + .5 * Math.sin(S.T * 3 + i), 9 - ((c * (3 + hash(i) * 3) + hash(i + 9) * (c > 1.5 ? 16 : 3)) % 17), -.6 + (i % 5) * .7); m.scale.setScalar(2.6); } else m.scale.setScalar(1); });
+}
+function camera(S) {
+  const c = S.v.cam, k = c.lin ? cl(S.u / S.D) : es(S.u / (c.dur || S.D)), p = at(c.p, c.p2 || c.p, k), t = at(c.t, c.t2 || c.t, k), sh = (S.v.shake || 0) * Math.exp(-Math.max(0, S.u - (S.v.st || 0)) * 3) * (S.u >= (S.v.st || 0) ? 1 : 0), d = Math.hypot(p[0] - t[0], p[1] - t[1], p[2] - t[2]);
+  cam.position.set(p[0] + d * .006 * Math.sin(S.T * .9) + sh * Math.sin(S.T * 61), p[1] + d * .005 * Math.sin(S.T * 1.27) + sh * Math.sin(S.T * 53), p[2]); cam.fov = (c.fov || 32) * (1 - .012 * S.pulse * (S.v.punch ?? 1)); cam.updateProjectionMatrix(); cam.lookAt(...t); cam.rotateZ((c.roll || 0) + .004 * Math.sin(S.T * .8));
+}
+const comp = new EffectComposer(R, new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: 4})); comp.setPixelRatio(1); comp.setSize(W, H); comp.addPass(new RenderPass(sc, cam)); const ao = new GTAOPass(sc, cam, W, H); ao.updateGtaoMaterial({radius: .7, thickness: 1.2, scale: 1.2, samples: 10}); comp.addPass(ao); comp.addPass(new OutputPass());
+// ---------- เนื้อเพลงบนจอ + ข้อความ ----------
+const F = C.F; function fit(s, z, max) { x.font = `800 ${z}px ${F}`; const w = x.measureText(s).width; return w > max ? z * max / w : z; }
+function karaoke(l, S) {
+  const [a, b, text, e] = l; if (S.u < a || S.u > b) return; const lines = text.split('\n'), tot = lines.join('').length, v0 = l[4] ?? a, k = cl((S.u - v0) / (e - v0)); let done = 0; x.save(); x.globalAlpha = Math.min(1, (S.u - a) / .1); x.textAlign = 'left'; x.lineJoin = 'round';
+  lines.forEach((s, j) => { const z = fit(s, 92, 960), w = x.measureText(s).width, X = W / 2 - w / 2, Y = 1580 + (j - (lines.length - 1)) * 108, q = cl((k * tot - done) / s.length); done += s.length; x.font = `800 ${z}px ${F}`; x.lineWidth = 20; x.strokeStyle = '#1b1030'; x.strokeText(s, X, Y); x.fillStyle = '#ffffff'; x.fillText(s, X, Y); x.save(); x.beginPath(); x.rect(X - 10, Y - 130, (w + 20) * q, 190); x.clip(); x.fillStyle = '#ffd84a'; x.fillText(s, X, Y); x.restore(); }); x.restore();
+}
+function overlay(S) {
+  x.drawImage(R.domElement, 0, 0); const v = S.v; const vg = x.createRadialGradient(W / 2, H / 2, 700, W / 2, H / 2, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(6,0,18,.45)'); x.fillStyle = vg; x.fillRect(0, 0, W, H);
+  (v.lyr || []).forEach(l => karaoke(l, S));
+  (v.txt || []).forEach(([a, s, Y, z, col]) => { if (S.u < a) return; const k = back((S.u - a) / .3), q = fit(s, z, 980); x.save(); x.translate(W / 2, Y); x.scale(Math.max(.01, k), Math.max(.01, k)); x.font = `800 ${q}px ${F}`; x.textAlign = 'center'; x.lineJoin = 'round'; x.lineWidth = q * .2; x.strokeStyle = '#1b1030'; x.strokeText(s, 0, 0); x.fillStyle = col || '#fff'; x.fillText(s, 0, 0); x.restore(); });
+  if (v.count) { const [a, b, A, B, Y, z] = v.count, k = cl((S.u - a) / (b - a)), n = Math.round(A + (B - A) * (1 - Math.pow(1 - k, 2))), s = n.toLocaleString('en-US') + '.-', q = z * (k >= 1 ? 1 + .25 * Math.exp(-(S.u - b) * 6) : 1); if (S.u >= a - .4) { x.font = `800 ${q}px ${F}`; x.textAlign = 'center'; x.lineJoin = 'round'; x.lineWidth = q * .2; x.strokeStyle = '#1b1030'; x.strokeText(s, W / 2, Y); x.fillStyle = k >= 1 ? '#ff5a6e' : '#ffd84a'; x.fillText(s, W / 2, Y); } }
+  if (v.stop !== undefined && S.u >= v.stop && S.u < v.stop + .25) { x.fillStyle = `rgba(255,255,255,${.7 * (1 - (S.u - v.stop) / .25)})`; x.fillRect(0, 0, W, H); }
+  if (v.flash && S.u < .22) { x.fillStyle = `rgba(255,255,255,${.55 * (1 - S.u / .22)})`; x.fillRect(0, 0, W, H); }
+  const f = cl((S.T - (TL.total - .7)) / .7); if (f > 0) { x.fillStyle = `rgba(0,0,0,${f})`; x.fillRect(0, 0, W, H); }
+}
+window.seek = T => { const S = stateAt(T); world(S); chars(S); camera(S); comp.render(); overlay(S); };
+window.grab = (T, q) => { window.seek(T); return document.getElementById('ui').toDataURL('image/jpeg', q || .9); };
+window.load = async tl => { TL = tl; sc.background = new THREE.Color(); TL.shots.forEach(s => { s.G = new THREE.Group(); sc.add(s.G); (s.v.items || []).forEach(it => build(it, s.G)); }); return 'ok'; };
+await document.fonts.load('800 40px "Noto Sans Thai"'); BMOB.visible = false; document.title = 'ready';
+</script></body></html>
