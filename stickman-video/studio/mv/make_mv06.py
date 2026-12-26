@@ -33,6 +33,25 @@ for i, q in enumerate(M.VO):
     if q[2].startswith("พ่อคะ") or "ติดเวร" in q[2]: pass
     e = envs.setdefault(q[1], np.zeros(int(END * FPS) + 2)); 
     for f in range(int(q[0] * FPS), min(len(e), int((q[0] + len(y) / SR) * FPS) + 1)): a = int((f / FPS - q[0]) * SR); s = y[max(0, a):max(0, a) + 1600]; e[f] = max(e[f], float(np.sqrt((s ** 2).mean())) / .2 if len(s) else 0)
+# ---------- เสียงหมู่ร้องรับ ----------
+cq = {(w, c): (0, "*", w, c[0], c[1], c[2] + 12, 1) for _, p in M.CHANT for _, _, w in p for c in M.CR}
+with ThreadPoolExecutor(4) as ex: list(ex.map(tts, cq.values()))
+chv = np.zeros((n, 2), np.float32); clip = {}; miss = 0
+for (w, c), q in cq.items():
+    if not os.path.exists(path(q)): miss += 1; continue
+    y = dec(path(q), "silenceremove=start_periods=1:start_threshold=-38dB,areverse,silenceremove=start_periods=1:start_threshold=-38dB,areverse,highpass=f=120"); clip[w, c] = (y, len(y) / SR)
+fit = {}
+for t0, p in M.CHANT:
+    for b, wd, w in p:
+        for k, c in enumerate(M.CR):
+            if (w, c) not in clip: continue
+            room = wd * .5 * .92
+            if (w, c, wd) not in fit:   # บีบให้จบก่อนคำถัดไป
+                y, d = clip[w, c]; y = dec(path(cq[w, c]), "silenceremove=start_periods=1:start_threshold=-38dB,areverse,silenceremove=start_periods=1:start_threshold=-38dB,areverse,highpass=f=120,atempo=%.3f" % max(.7, min(1.9, d / (room * .85))))
+                fit[w, c, wd] = y / (np.abs(y).max() + 1e-6) * .32
+            y = fit[w, c, wd]; pan = (k - 2.5) / 3; j = int((t0 + b * .5 + k * .006) * SR); m = min(len(y), n - j); chv[j:j + m] += y[:m] * np.array([1 - max(0, pan), 1 + min(0, pan)], np.float32)
+for dl, g in ((.11, .22), (.19, .14)): z = int(dl * SR); chv[z:] += chv[:-z][:, ::-1] * g   # ก้องแบบห้อง
+print("ร้องรับ %d ชุด ขาดเสียง %d/%d" % (len(M.CHANT), miss, len(cq)), "ยาวหลังบีบ", sorted({(w, round(len(y) / SR, 2)) for (w, c, _), y in fit.items() if c == M.CR[0]}))
 # ---------- ไทม์ไลน์ ----------
 at = [s["at"] for s in M.SHOTS] + [END]; assert all(b > a + .8 for a, b in zip(at, at[1:])), at; out = []
 for i, s in enumerate(M.SHOTS):
@@ -41,7 +60,7 @@ for i, s in enumerate(M.SHOTS):
     o = dict(name="s%d" % i, start=a, D=D, v=v); who = [w for w, c in v["ch"].items() if c.get("sing")]
     if who: f0, nf = round(a * FPS), round(D * FPS) + 1; o["env"] = [round(float(max(envs.get(w, np.zeros(9999))[f0 + k] for w in who + ["*"])), 2) for k in range(nf)]
     out.append(o)
-json.dump(dict(total=END, bar0=0, ph=0, shots=out), open("lift/out/%s.json" % (NAME + ("d" if DRY else "")), "w"), ensure_ascii=False)
+"chantonly" in sys.argv or json.dump(dict(total=END, bar0=0, ph=0, shots=out), open("lift/out/%s.json" % (NAME + ("d" if DRY else "")), "w"), ensure_ascii=False)
 if DRY: print('dry', len(out), 'ช็อต'); raise SystemExit
 # ---------- เสียงประกอบ ----------
 fx = np.zeros((n, 2), np.float32); T = lambda d: np.arange(int(d * SR)) / SR
@@ -59,9 +78,10 @@ t = T(.16); [add(x, np.sin(2 * np.pi * f * t) * np.exp(-t * 16) * .3) for x, f i
 t = T(1.2); add(129.15, bp(NS.standard_normal(len(t)), 80, 900) * np.exp(-t * 5) * 1.6, .5)   # ตกใจ
 # ---------- รวม ----------
 x = dec("studio/mv/audio/song_mv06.mp3")[:n]; x = np.vstack([x, np.zeros((n - len(x), 2), np.float32)])
-k = np.convolve(np.abs(vo).max(1)[::48], np.ones(260) / 260, "same"); duck = 1 - .5 * np.clip(np.interp(np.arange(n) / SR, np.arange(len(k)) / 1000, k) / .06, 0, 1)
-mix = x * (duck * .62)[:, None].astype(np.float32) + vo * 1.05 + fx * .85; r = int(1.2 * SR); mix[-r:] *= np.linspace(1, 0, r)[:, None]; mix = np.tanh(mix * .8) / .8 * .9
+va = vo + chv; k = np.convolve(np.abs(va).max(1)[::48], np.ones(260) / 260, "same"); duck = 1 - .42 * np.clip(np.interp(np.arange(n) / SR, np.arange(len(k)) / 1000, k) / .06, 0, 1)
+mix = x * (duck * .62)[:, None].astype(np.float32) + vo * 1.05 + chv * 1.0 + fx * .85; r = int(1.2 * SR); mix[-r:] *= np.linspace(1, 0, r)[:, None]; mix = np.tanh(mix * .8) / .8 * .9
 w = wave.open("lift/out/_mv06.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+rm = lambda z, a, b: round(20 * np.log10(np.sqrt((z[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9), 1); print("ร้องรับ/ดนตรี dB", [(t, rm(chv, t, t + 3.5), rm(x * (duck * .62)[:, None], t, t + 3.5)) for t, _ in M.CHANT])
 lufs = lambda f: float(subprocess.run(["ffmpeg", "-nostats", "-i", f, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr.split("I:")[-1].split("LUFS")[0])
 out_ = "lift/out/%s_mix.wav" % NAME; gain = -14.4 - lufs("lift/out/_mv06.wav")   # เกนคงที่ + ลิมิต (ไม่ใช้ loudnorm: จะบี้ช่วงเงียบ/ช่วงพลุให้ดังเท่ากัน)
 for _ in range(2): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "lift/out/_mv06.wav", "-af", "volume=%.2fdB,alimiter=limit=.8:attack=4:release=90:level=0" % gain, "-ar", "48000", out_], check=True); L_ = lufs(out_); gain += -14.4 - L_
