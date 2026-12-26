@@ -42,7 +42,9 @@ if DRY: raise SystemExit
 z = dec("studio/mv/audio/song_mv06s_A.mp3"); z = np.vstack([z, np.zeros((SR * 20, 2), np.float32)]); x = np.zeros((n, 2), np.float32); xf = int(.03 * SR)
 def put(t, s, d, fi=.03, fo=.03):   # วางช่วงเพลง s..s+d ที่เวลา t
     j, k, m = int(t * SR), int(s * SR), min(int(d * SR), n - int(t * SR)); g = np.ones(m, np.float32); a, b = int(fi * SR), int(fo * SR); g[:a] = np.linspace(0, 1, a) ** .5; g[-b:] = np.linspace(1, 0, b) ** .5; x[j:j + m] += z[k:k + m] * g[:, None]
-put(0, H0, CUT + .03, .005); put(CUT, S0, 141.3 - CUT, .03, .5); put(148.5, 124.032, END - 148.5, .25, 1.6)
-tt = np.arange(n) / SR; g = np.interp(tt, [0, 148.4, 148.6, 150.7, 151, END], [1, 1, .4, .4, .8, .8]); mix = x * (g * .7)[:, None].astype(np.float32) + vo
+put(0, H0, CUT + .03, .005); put(CUT, S0, 141.3 - CUT, .03, .5); put(141.4, 124.132, 7.1, .3, .1); put(148.5, 124.032, END - 148.5, .25, 1.6)
+tt = np.arange(n) / SR; g = np.interp(tt, [0, 141.3, 141.4, 148.5, 148.9, 150.9, 151.2, END], [1, 1, .16, .16, .4, .4, .8, .8]); mix = x * (g * .7)[:, None].astype(np.float32) + vo
+q = np.arange(int(.22 * SR)) / SR   # เสียงมือถือบอสดัง + กดรับ
+for t0, f0 in [(145.45 + k * .13, (1175, 1568)[k % 2]) for k in range(8)] + [(146.75, 1318)]: j = int(t0 * SR); mix[j:j + len(q)] += (np.sin(2 * np.pi * f0 * q) * np.exp(-q * 14) * .22)[:, None].astype(np.float32)
 w = wave.open("lift/out/_mv06s.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "lift/out/_mv06s.wav", "-af", "loudnorm=I=-14.4:TP=-1.5:LRA=11", "-ar", "48000", "lift/out/mv06s_mix.wav"], check=True); os.remove("lift/out/_mv06s.wav"); print("เสียงเสร็จ")
