@@ -36,16 +36,30 @@ def at(p): # p = fractional 1-based frame
     wa=cv2.remap(A,gx-u[...,0]*f,gy-u[...,1]*f,1,borderMode=cv2.BORDER_REPLICATE).astype('f4')
     wb=cv2.remap(B,gx-v[...,0]*(1-f),gy-v[...,1]*(1-f),1,borderMode=cv2.BORDER_REPLICATE).astype('f4')
     return (wa*(1-f)+wb*f)/255
+# mouth moves with the loudness of the recorded line
+LN,LO=e[9],e[10];AMP=None
+if sid in(2,6):
+    raw=subprocess.run(['ffmpeg','-v','error','-i',f'../EP1_V2/voice/{LN}.wav','-ar','48000','-ac','1','-f','f32le','-'],capture_output=True).stdout
+    v=np.frombuffer(raw,'f4');m=len(v)//1600;a_=np.sqrt((v[:m*1600].reshape(m,1600)**2).mean(1));a_/=np.percentile(a_,92);AMP=np.clip(np.convolve(np.pad(a_,1,mode='edge'),[.2,.6,.2],'valid'),0,1.15)
+MX=([122,124,126,128,130,136,140,144],[608,608,606,606,605,604,604,604],[1014,1000,985,978,976,976,977,978])
+def mouth(im,p,t):
+    if AMP is None or p<122:return im
+    i=(t-LO)*FPS;a1=float(np.interp(i,np.arange(len(AMP)),AMP,left=0,right=0));s_=.34+1.0*a1
+    if sid==2 and i<0:s_=1
+    if sid==2 and i>=len(AMP):s_=.6
+    x0,y0=np.interp(p,MX[0],MX[1]),np.interp(p,MX[0],MX[2]);x,y,X,Y=int(x0)-150,int(y0)-80,int(x0)+150,int(y0)+80
+    gy_,gx_=np.mgrid[y:Y,x:X].astype('f4');dx,dy=gx_-x0,gy_-y0;w=np.exp(-(dx/95)**4-(dy/34)**2)
+    im=im.copy();im[y:Y,x:X]=cv2.remap(im,(x0+dx*(1+.10*(a1-.5)*w)).astype('f4'),(y0+dy*(1+(1/s_-1)*w)).astype('f4'),1);return im
 def flash(t):
     s=0
     for f in FL:
         d=t-f
-        if 0<=d<.6:s=max(s,np.exp(-d*14)+.75*np.exp(-abs(d-.17)*22))
+        if 0<=d<1.2:s=max(s,.62*min(1,(d+1/30)/.1)*np.exp(-max(0,d-.07)*4.2))  # one soft pulse, never a strobe
     return s
 def frame(k):
     t=k/FPS;q=t/dur;g=T0+t
     if sid==10:return np.zeros((H,W,3),'f4')
-    im=at(1+24*(a+(b-a)*q));s=q*q*(3-2*q)*.5+q*.5;z=(z0+(z1-z0)*s)*H/2240
+    p_=1+24*(a+(b-a)*q);im=mouth(at(p_),p_,t);s=q*q*(3-2*q)*.5+q*.5;z=(z0+(z1-z0)*s)*H/2240
     hx=4*np.sin(g*1.7)+2.5*np.sin(g*3.9+1);hy=3.5*np.sin(g*1.3+2)+2*np.sin(g*4.3)
     if sid in(8,9):r=.5+q*1.3;hx+=r*3*np.sin(g*47);hy+=r*3*np.sin(g*53+1)
     ox=np.clip(cx*1280*z-W/2+hx,0,1280*z-W);oy=np.clip(cy*2240*z-H/2+hy,0,2240*z-H)
@@ -68,11 +82,11 @@ def frame(k):
     im=im+cv2.resize(cv2.GaussianBlur(d,(0,0),4),(W,H))*.28+cv2.resize(cv2.GaussianBlur(d,(0,0),18),(W,H))*np.array([.36,.33,.46],'f4')
     im*=vig
     G=np.random.default_rng(k+sid*1000).standard_normal((H//2,W//2)).astype('f4');im+=cv2.resize(G,(W,H))[...,None]*.009
-    if sid==1:im*=min(1,t/.7)
+    if sid==1:im*=min(1,.35+t/.45)
     if sid==9 and t>dur-.75:
-        x=(t-dur+.75)/.75;im=im*(1-x)+np.array([1,.86,.95],'f4')*min(1,x*1.6)*(1 if x<.8 else (1-x)/.2)
+        x=(t-dur+.75)/.75;x=x*x*(3-2*x);im=im*(1-x)+np.array([.62,.30,.46],'f4')*np.sin(np.pi*x)*.75  # violet swell that sinks to black
     return im
-if still is not None:cv2.imwrite(f'/tmp/claude-0/s/924393148190/scratchpad/sr/st{sid}.jpg',np.clip(frame(int(still*n))*255,0,255).astype('u1'));sys.exit()
+if still is not None:cv2.imwrite(f'/tmp/claude-0/s/924393148190/scratchpad/sr/st{sid}_{still}.jpg',np.clip(frame(int(still*n))*255,0,255).astype('u1'));sys.exit()
 p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','12','-pix_fmt','yuv420p',f'/tmp/claude-0/s/924393148190/scratchpad/sr/seg{sid}.mp4'],stdin=subprocess.PIPE)
 for k in range(n):p.stdin.write(np.clip(frame(k)*255+.5,0,255).astype('u1').tobytes())
 p.stdin.close();p.wait();print('seg',sid,n)
