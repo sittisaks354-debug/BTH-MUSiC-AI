@@ -1,0 +1,32 @@
+// ของประกอบคลิปพากย์ (ออกแบบเอง): ส้อม แว่นขยาย เค้ก ตู้เย็น บอร์ดสืบ หมวกนักสืบ + เศษเค้ก · ใช้กับ story_dub.html
+import * as THREE from 'three';
+import * as C from './chatworld.js';
+const {RB, mat, label} = C, TAU = Math.PI * 2, h1 = n => { const s = Math.sin(n * 91.7 + 47.3) * 43758.5453; return s - Math.floor(s); };
+const M = (g, m, p, G) => C.mesh(g, m.isMaterial ? m : mat(m, {roughness: .6}), p, G), bx = (G, w, h, d, c, p, r = 0) => M(r ? RB(w, h, d, r) : new THREE.BoxGeometry(w, h, d), c, p, G), cy = (G, a, b, h, c, p, n = 32) => M(new THREE.CylinderGeometry(a, b, h, n), c, p, G);
+const glow = (c, k = 1.4) => new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(k)});
+const steel = () => mat('#dfe5f2', {metalness: .75, roughness: .25});
+const ITEMS = {
+  fork(G) { const s = steel(); bx(G, .2, 1.7, .12, s, [0, .2, 0], .05); bx(G, .74, .26, .14, s, [0, 1.12, 0], .06); [-.28, -.09, .1, .29].forEach(X => bx(G, .1, .8, .12, s, [X, 1.6, 0], .04)); },
+  magn(G) { const t = M(new THREE.TorusGeometry(.85, .13, 14, 40), '#ffc53a', [0, 1.7, 0], G); t.castShadow = true; const l = M(new THREE.CircleGeometry(.8, 40), new THREE.MeshBasicMaterial({color: '#bfe8ff', transparent: true, opacity: .35, side: THREE.DoubleSide, depthWrite: false}), [0, 1.7, 0], G); l.castShadow = false; bx(G, .26, 1.5, .26, '#7a3f22', [0, .1, 0], .1); },
+  cake11(G, it) { const n = it.left ?? 1; cy(G, 2.0, 1.7, .16, '#ffffff', [0, .08, 0], 48); if (n > .02) { const a = TAU * n, st = -a / 2; const cyl = (r, h, c, y) => M(new THREE.CylinderGeometry(r, r, h, 48, 1, false, st, a), mat(c, {roughness: .7, side: THREE.DoubleSide}), [0, y, 0], G); cyl(1.45, .5, '#e9b25a', .42); cyl(1.46, .16, '#fff4d6', .74); cyl(1.45, .5, '#e9b25a', 1.06); cyl(1.52, .2, '#fff4d6', 1.4);
+      if (n < .99) [st, st + a].forEach(q => { const w = new THREE.Group(); w.rotation.y = q; G.add(w); bx(w, .02, 1.3, 1.45, '#f3c878', [0, .82, .73]); bx(w, .04, .16, 1.45, '#fff4d6', [0, .74, .73]); });
+      for (let i = 0; i < 8; i++) { const q = st + (i + .5) / 8 * a; const b = cy(G, .24, .24, .16, '#ffe06a', [Math.sin(q) * 1.1, 1.56, Math.cos(q) * 1.1], 20); b.rotation.x = .2; } }
+    else for (let i = 0; i < 16; i++) bx(G, .16 + .14 * h1(i), .12, .16, i % 3 ? '#e9b25a' : '#fff4d6', [(h1(i + 5) - .5) * 2.2, .22, (h1(i + 9) - .5) * 2.2], .03);
+    if (it.sign) { const q = new THREE.Group(); q.position.set(-1.0, 0, 2.05); q.rotation.x = -.28; G.add(q); bx(q, 3.0, 1.1, .1, '#e9e6de', [0, .56, 0], .06); label(it.sign, 2.8, .9, '#d81e46', q, [0, .56, .07], {glow: 1}); } },
+  fridge(G, it) { bx(G, 4.0, 8.2, 3, '#e9f2fb', [0, 4.1, 0], .25); if (it.open) { M(new THREE.PlaneGeometry(3.4, 7.4), glow('#fff6d8', 1.25), [0, 4.1, 1.52], G); [2.2, 4.3, 6.3].forEach(Y => bx(G, 3.4, .1, .5, '#b8d4ea', [0, Y, 1.7])); bx(G, .6, 1.2, .5, '#5ac36a', [-1, 2.9, 1.8], .15); bx(G, 1.2, .5, .5, '#ff7a5a', [.7, 2.55, 1.8], .1); const d = new THREE.Group(); d.position.set(2, 0, 1.5); d.rotation.y = 1.9; G.add(d); bx(d, 4.0, 8.2, .4, '#dbe8f5', [-2, 4.1, 0], .15); } else { bx(G, 3.9, .08, .1, '#a9bccf', [0, 5.4, 1.5]); [[6.4, 1.2], [3.6, 2]].forEach(([Y, h]) => bx(G, .2, h, .25, steel(), [-1.5, Y, 1.62], .08)); } },
+  sheet(G, it) { bx(G, 3.4, 4.6, .06, '#e6e1d2', [0, 0, 0], .02); const t = (n, z, ry) => { const g = new THREE.Group(); g.position.z = z; g.rotation.y = ry; G.add(g); label(n, 2.6, 2.4, '#d81e46', g, [0, .5, 0], {glow: 1}); for (let i = 0; i < 4; i++) bx(g, 2.5, .1, .02, '#a8a294', [0, -.9 - i * .32, 0]); }; t(it.text || '99', .05, 0); t(it.back || '100', -.05, Math.PI); },
+  book(G, it) { [-1, 1].forEach(q => { const g = new THREE.Group(); g.rotation.y = -q * .22; G.add(g); bx(g, 2.5, 3.5, .3, '#c23a4a', [q * 1.25, 0, -.12], .06); bx(g, 2.3, 3.3, .3, '#ece6d6', [q * 1.18, 0, .06], .03); for (let i = 0; i < 6; i++) bx(g, 1.7, .08, .02, '#b0a998', [q * 1.18, 1.1 - i * .36, .22]); }); if (it.bill) bx(G, 1.9, .95, .06, '#b9a7d8', [.3, .1, .42], .02); },
+  tag5(G, it) { const w = it.w || 2.6; bx(G, w, 1.0, .16, it.col || '#ffd84a', [0, 0, 0], .16); label(it.text, w * .92, .85, it.tc || '#2a1c40', G, [0, 0, .1], {glow: 1}); },
+  egg(G) { const e = M(new THREE.SphereGeometry(.42, 24, 18), '#ffe9cf', [0, .5, 0], G); e.scale.y = 1.25; cy(G, .5, .4, .16, '#8fd0ff', [0, .06, 0], 24); },
+  sun6(G, it) { const m = M(new THREE.SphereGeometry(1.3, 28, 20), glow(it.col || '#ffd23f', 1.6), [0, 0, 0], G); m.castShadow = false; },
+  evid(G, it) { bx(G, 11.4, 7.6, .3, '#8a5530', [0, 0, 0], .15); bx(G, 10.8, 7.0, .34, '#b98549', [0, 0, .02], .08); const R = it.rows || [], P = [[-3.4, 1.5], [3.4, 1.5], [-3.4, -1.9], [3.4, -1.9]]; const red = '#e8203a'; bx(G, 2.5, 2.0, .1, '#d8d2bc', [0, -.1, .24], .05); label(it.mid || '?', 2.2, 1.8, red, G, [0, -.1, .34], {glow: 1.1});
+    R.forEach(([t, c, hr], i) => { const [X, Y] = P[i], g = new THREE.Group(); g.position.set(X, Y, .26); g.rotation.z = (h1(i) - .5) * .14; G.add(g); bx(g, 2.9, 2.9, .08, '#cfcabd', [0, 0, 0], .05); bx(g, 2.5, 1.85, .1, '#a9d4f0', [0, .35, .02]); bx(g, 1.5, .6, .14, c, [0, -.28, .05], .08); bx(g, .95, .95, .16, '#ffd9b0', [0, .4, .06], .15); bx(g, 1.05, .35, .2, hr, [0, .88, .07], .1); [-.2, .2].forEach(q => bx(g, .1, .2, .05, '#201520', [q, .42, .17])); label(t, 2.6, .75, '#30203a', g, [0, -.98, .08], {glow: 1});
+      const L = Math.hypot(X * .62, Y * .7), s = bx(G, L, .07, .07, red, [X * .44, Y * .48, .46]); s.rotation.z = Math.atan2(Y, X); s.castShadow = false; const p = M(new THREE.SphereGeometry(.16, 12, 10), red, [X * .8, Y * .84 + .3, .5], G); p.castShadow = false; });
+    [-4.6, 4.6].forEach(X => bx(G, .35, 9, .35, '#6d4326', [X, -2.4, -.3], .08)); },
+};
+export const has = k => k in ITEMS, build = (it, g) => ITEMS[it.k](g, it);
+export function costume(w, a) {
+  const W = a.userData.wear, hd = a.userData.head, K = k => { const g = new THREE.Group(); hd.add(g); (W[k] = W[k] || []).push(g); g.visible = false; return g; };
+  if (w === 'WORK') { const c = K('det'); const b = '#a9713d', d = '#7c4d27'; const br = cy(c, 1.22, 1.3, .14, b, [0, .66, .06], 40); br.scale.z = 1.12; cy(c, .82, .98, .62, b, [0, 1.02, 0], 36); cy(c, 1.0, 1.0, .2, d, [0, .82, 0], 36); M(new THREE.SphereGeometry(.82, 28, 14, 0, TAU, 0, Math.PI / 2), b, [0, 1.3, 0], c).scale.y = .45;
+    const k = K('crumb'); [[-.75, .78, .85], [-.45, .76, 1.05], [-.95, .78, .5], [-.62, .84, .72], [.3, .77, 1.12]].forEach(([X, Y, Z], i) => bx(k, .2, .16, .2, i % 2 ? '#fff4d6' : '#ffd256', [X, Y, Z], .04)); }
+}
