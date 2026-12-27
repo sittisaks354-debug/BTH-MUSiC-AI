@@ -1,9 +1,9 @@
 # MV13 "เดี๋ยวโอนให้"
-สถานะ: เนื้อเสร็จ รออนุมัติสร้างเพลง (โควตาฟรี HF) · โพสต์ต้องให้ผู้ใช้ดูก่อน
+สถานะ: เนื้อเสร็จ ผู้ใช้ 27 ธ.ค. ตอบคำขอสร้างเพลงว่า "เปลี่ยนสไตล์เพลงให้ด้วย" -> แนวใหม่: ฮิปฮอปแทร็ป · โพสต์ต้องให้ผู้ใช้ดูก่อน
 เรื่อง: ต้นตามทวงเงินร้อยเดียวจากพลอยไปทุกที่ พลอยมีข้ออ้างใหม่ทุกฉาก หักมุม: เปิดแชตเก่าดู คนที่ค้างเงินคือต้นเอง ค้างพลอยห้าร้อย
 
 ## Tags A
-Thai upbeat city funk pop duet, 114 bpm, cheeky playful chase mood, wah guitar, slap bass, tight drums, cowbell, brass stabs, clear young male Thai lead vocal, sassy female Thai answer vocal, group shout vocals, short Thai rap, sudden quiet bridge, very catchy call and response chorus, polished modern pop production
+Thai hip hop trap pop duet, 96 bpm, cheeky swagger, deep 808 bass, crisp trap hi-hats, plucky marimba hook, finger snaps, melodic male Thai rap verses, sassy female Thai answer vocal, group shout vocals, sudden quiet piano bridge, very catchy call and response chorus, polished modern production
 
 ## Lyrics
 [Intro - chant]

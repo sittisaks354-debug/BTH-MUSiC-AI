@@ -1,9 +1,9 @@
 # MV12 "พรุ่งนี้ทำงานแล้วเหรอ"
-สถานะ: ผู้ใช้สั่ง 27 ธ.ค. 2026 "เน้นใช้แต่แนว music video mv" · เนื้อเสร็จ รออนุมัติสร้างเพลง (โควตาฟรี HF) · โพสต์ต้องให้ผู้ใช้ดูก่อน
+สถานะ: ผู้ใช้สั่ง 27 ธ.ค. 2026 "เน้นใช้แต่แนว music video mv" · เนื้อเสร็จ ผู้ใช้ 27 ธ.ค. ตอบคำขอสร้างเพลงว่า "เปลี่ยนสไตล์เพลงให้ด้วย" -> แนวใหม่: หมอลำซิ่ง EDM · โพสต์ต้องให้ผู้ใช้ดูก่อน
 เรื่อง: เย็นวันอาทิตย์ที่ทะเล ของรอบตัวกลายเป็นออฟฟิศทีละอย่าง (ร่ม→พัดลม ปู→เครื่องเย็บกระดาษ คลื่น→กองเอกสาร) ต้นวิ่งหนีข้ามสถานที่ หักมุม: วิ่งถึงออฟฟิศแล้วพบว่าวันนี้วันหยุด บอสก็มาผิดวันเหมือนกัน เลยได้กลับทะเลด้วยกัน
 
 ## Tags A
-Thai funky synth pop, 118 bpm, sunny beach groove turning into panic, slap bass, bright synth brass, rhythm guitar, handclaps, clear young male Thai lead vocal, group shout answer vocals, short male Thai rap, soft bridge with electric piano, very catchy singalong chorus, polished modern pop production
+Thai modern luk thung mor lam dance, 132 bpm, festive Isan party energy, fast phin lute riff, khaen reed organ, electronic dance beat, thumping bass, handclaps, whistles, powerful playful young male Thai country lead vocal, group shout answer vocals, fast Thai rap, short soft bridge with khaen, very catchy singalong chorus, polished modern production
 
 ## Lyrics
 [Intro - chant]
