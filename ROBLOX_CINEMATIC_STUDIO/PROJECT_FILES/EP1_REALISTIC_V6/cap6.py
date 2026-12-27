@@ -24,12 +24,13 @@ PlayResY: 1920
 WrapStyle: 2
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
-Style: a,KanitX,104,&H00FFFFFF,&H00130B0B,&H90000000,-1,8,4,2,40,40,350
+Style: a,KanitX,116,&H00FFFFFF,&H00130B0B,&H90000000,-1,8,4,2,40,40,350
 [Events]
-Format: Layer,Start,End,Style,Text
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 '''
+MV=dict(label=130,phone=130,sad=150)
 for e in E:
     for k,t0 in e[2]:
         b=segs(k,len(C[k]))
-        for i,x in enumerate(C[k]):s+=f'Dialogue: 0,{tm(ST[e[0]]+t0+b[i])},{tm(ST[e[0]]+t0+b[i+1]-(.02 if i<len(C[k])-1 else 0))},a,{{\\fad(50,60)\\fscx90\\fscy90\\t(0,110,\\fscx100\\fscy100)}}{x}\n'
+        for i,x in enumerate(C[k]):s+=f'Dialogue: 0,{tm(ST[e[0]]+t0+b[i])},{tm(ST[e[0]]+t0+b[i+1]-(.02 if i<len(C[k])-1 else 0))},a,,0,0,{MV.get(e[0],0)},,{{\\fad(50,60)\\fscx90\\fscy90\\t(0,110,\\fscx100\\fscy100)}}{x}\n'
 open('cap6.ass','w').write(s)

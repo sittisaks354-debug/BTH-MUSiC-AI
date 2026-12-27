@@ -17,7 +17,7 @@ nz=cv2.resize(R.random((14,18)).astype('f4'),(W*2,H),interpolation=cv2.INTER_CUB
 vig=1-.24*np.clip((((xx/W-.5)/.62)**2+((yy/H-.48)/.62)**2)-.35,0,1)[...,None];ground=np.clip((yy/H-.5)/.4,0,1)**1.4
 # water beads on the lens: small refracting blobs
 LENS=None
-if sid in('ride2','tower','fall'):
+if sid in('ride2',):
     dx=np.zeros((H,W),'f4');dy=dx.copy();br=dx.copy()
     for _ in range(46):
         cx,cy,r=R.uniform(0,W),R.uniform(0,H),R.uniform(7,30)*(1 if R.random()<.8 else 1.5)
@@ -52,22 +52,26 @@ def rays(im,cx,cy,g,tint,th=.62):
     return cv2.resize(cv2.GaussianBlur(a,(0,0),1.5),(W,H))*g*np.array(tint,'f4')
 UIs=[]  # name,start,end,cx,cy,anim
 ui=lambda *a:UIs.append(a)
-if sid=='ride':ui('title',.15,3.25,540,430,'z')
+if sid=='ride':ui('title',.15,3.25,540,285,'z')
 if sid=='ride2':ui('back',.15,2.1,540,330,'f')
-if sid=='jump':ui('order',.05,2.95,540,400,'p')
+if sid=='jump':ui('order',.9,2.95,540,250,'p')
 v0=T0-ST['void1']
 if VOID:
     if sid!='void3':
-        for nm,a,b in(('p1',.35,1.55),('p2',1.55,3.7),('p3',3.7,4.95),('p4',4.95,5.5)):ui(nm,a-v0,b-v0,540,410,'s' if nm=='p1' else 'g' if nm=='p4' else 'n')
+        for nm,a,b in(('p1',.35,1.55),('p2',1.55,4.5),('p3',4.5,4.95),('p4',4.95,5.5)):ui(nm,a-v0,b-v0,540,325,'s' if nm=='p1' else 'g' if nm=='p4' else 'n')
+if sid=='void3':ui('p4',-9,.95,540,325,'o')
 PNG={u[0]:cv2.imread(B+f'ui/{u[0]}.png',-1).astype('f4')/255 for u in UIs}
 SP=[(R.uniform(0,W),R.uniform(0,H),R.uniform(20,150),R.uniform(1.2,5),R.uniform(0,6)) for _ in range(70)]
 SPC={'wake':(.75,1,1),'dragon':(.7,.95,1),'kil2':(1,.35,.7),'open':(1,.7,.35)}.get(sid,(1,.8,.5) if VOID else None)
+PUNCH={'phone':(1.6,1.22,.5,.42),'sad':(1.35,1.24,.5,.5),'kan1':(1.98,1.28,.5,.38),'beg':(2.8,1.26,.55,.40),'kil1':(1.86,1.3,.5,.40),'kil2':(2.24,1.2,.55,.42)}
 def frame(k):
-    t=k/FPS;q=t/dur;g=T0+t;im=at(min(t*12,NK-1e-3))
+    t=k/FPS;q=t/dur;g=T0+t;R30=B+f'sr30/{sid}_{k:03d}.jpg';im=cv2.imread(R30).astype('f4')/255 if os.path.exists(R30) else at(min(t*12,NK-1e-3))
     amp_=1.0 if sid in('ride','ride2') else .6;z=1.022+.05*np.exp(-t*12)*(sid in('jump','behind','kil1','fall','open'))
     sh=np.exp(-t*7)*14*(sid in('fall','kil1','behind'))+(9*np.exp(-abs(t-1.15)*4) if sid=='kil2' else 0)+(6*min(1,max(0,t-.8)) if sid=='dragon' else 0)
     hx=amp_*(4*np.sin(g*1.7)+2.2*np.sin(g*3.9+1))+sh*np.sin(g*47)*.6;hy=amp_*(3.5*np.sin(g*1.3+2)+2*np.sin(g*4.3))+sh*np.sin(g*53+1)*.6
-    im=cv2.warpAffine(im,np.array([[z,0,W/2*(1-z)+hx],[0,z,H/2*(1-z)+hy]],'f4'),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    px,py=.5,.5
+    if sid in PUNCH and t>=PUNCH[sid][0]:_,pz,px,py=PUNCH[sid];z*=pz+.03*np.exp(-(t-PUNCH[sid][0])*10)
+    im=cv2.warpAffine(im,np.array([[z,0,W*px*(1-z)+hx],[0,z,H*py*(1-z)+hy]],'f4'),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
     if LENS:im=cv2.remap(im,xx+LENS[0],yy+LENS[1],1,borderMode=cv2.BORDER_REFLECT)+LENS[2]*(.3+im.mean())
     lum=im@np.array([.11,.59,.30],'f4');sm=cv2.resize(lum,(135,240),interpolation=cv2.INTER_AREA);amb=cv2.resize(cv2.GaussianBlur(sm,(0,0),9),(W,H))
     mist=e[3]
@@ -79,6 +83,7 @@ def frame(k):
     if sid=='kil2':im=im+rays(im,W*.32,H*.55,.35*min(1,max(0,t-.8)*2),(1.2,.4,.8))
     if sid=='open':im=im+rays(im,W*.5,H*.62,.55*min(1,max(0,t-.6)*2),(1.3,.8,.4))
     if sid in('wake','dragon'):im=im+rays(im,W*.8,-80,.22,(.6,.9,1.1),.72)
+    if sid in('wake','dragon'):im=im*1.12;l_=im.mean(2,keepdims=True);im=l_+(im-l_)*1.12
     im=im*vig
     if sid in('void1','void2','kil2','fall'):  # colour fringing towards the edge of the lens
         c=1.0022+.004*np.exp(-t*3);M=lambda s:np.array([[s,0,W/2*(1-s)],[0,s,H/2*(1-s)]],'f4');im=np.stack([cv2.warpAffine(im[...,0],M(c),(W,H),borderMode=cv2.BORDER_REFLECT),im[...,1],cv2.warpAffine(im[...,2],M(1/c),(W,H),borderMode=cv2.BORDER_REFLECT)],2)
@@ -105,6 +110,7 @@ def frame(k):
         if not a_<=t<b_:continue
         P=PNG[nm];u=min(1,(t-a_)/.28);u=1-(1-u)**3;al=1;sc=1;ox=0
         if en in'zfp':al=min(1,(t-a_)/.15,(b_-t)/.15)
+        if en=='o':al=min(1,(b_-t)/.2)
         if en=='s':al=min(1,(t-a_)/.18)
         if en=='z':sc=1.18-.18*u+.02*(t-a_)
         if en in'ps':sc=.86+.14*u
