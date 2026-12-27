@@ -124,7 +124,7 @@ function chars(S) {
     for (const q in a.userData.wear) { const on = (c.wear || []).includes(q); a.userData.wear[q].forEach(g => g.visible = on); }
     const md = c.sil ? 1 : c.stone !== undefined && S.u < c.stone ? 2 : c.zom !== undefined && S.u >= c.zom ? 3 : 0; if (md !== (h.userData.sil || 0)) { h.userData.sil = md; h.traverse(o => { if (!o.isMesh) return; if (o.userData.m0) { o.material = o.userData.m0; o.userData.m0 = null; } if (md && !(md >= 2 && o === a.userData.faceMesh)) { o.userData.m0 = o.material; o.material = md === 3 ? W8.ZOMB(o.userData.m0) : md === 2 ? W7.STONE : o === a.userData.faceMesh ? NOMAT : SIL; } }); }
     let e = c.expr || 'normal'; (c.mx || []).forEach(m => { if (S.u >= m[0]) e = m[1]; });
-    let talk = 0; const EV = (S.s.envs || {})[w]; if (EV) { const v = EV[Math.min(EV.length - 1, Math.floor(S.u * 30))] || 0; talk = v > .5 ? 2 : v > .16 ? 1 : 0; }
+    let talk = 0; const EV = (S.s.envs || {})[w] || (c.sing ? S.s.env : null); if (EV) { const v = EV[Math.min(EV.length - 1, Math.floor(S.u * 30))] || 0; talk = v > .5 ? 2 : v > .16 ? 1 : 0; }
     setFace(a, e, talk, (S.T + w.charCodeAt(0) * .37) % 3.4 < .13 ? 1 : 0); }
 }
 function world(S) {
