@@ -1,0 +1,2 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:3600}});await p.goto('file://'+__dirname+'/ui6.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+for(const i of['title','back','order','p1','p2','p3','p4'])await p.locator('#'+i).screenshot({path:__dirname+'/ui/'+i+'.png',omitBackground:true});await p.screenshot({path:__dirname+'/ui/all.png'});await b.close()})()
