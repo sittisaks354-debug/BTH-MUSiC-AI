@@ -1,0 +1,9 @@
+--!strict
+-- id ว่างไว้โดยตั้งใจ: ต้องอัปโหลดเสียงที่มีสิทธิ์ใช้ก่อน ห้ามใส่ id เพลงของคนอื่น
+local function s(desc, vol, pitch) return { desc = desc, volume = vol, pitch = pitch or 1, assetId = "" } end
+return {
+	SN_FIRE = s("ไฟพรึ่บ", .7), SN_WATER = s("คลื่นซัด", .6), SN_ICE = s("น้ำแข็งแตก", .6, 1.1), SN_BOLT = s("ฟ้าผ่าสั้น", .8), SN_WIND = s("ลมตัด", .5), SN_ROCK = s("หินกระแทก", .8, .8), SN_CHOIR = s("ประสานเสียงสั้น", .5), SN_WHISPER = s("กระซิบ", .4), SN_RUNE = s("ระฆังแก้ว", .5), SN_PULSE = s("พัลส์ต่ำ", .7, .9), SN_LEAF = s("ใบไม้ไหว", .4), SN_VOID = s("เสียงดูดกลับ", .7, .7), SN_ZERO = s("เงียบหนึ่งจังหวะ แล้วทุ้มลึก", .9, .6),
+	SN_ATTACK = s("ลมและปะทะ", .7), SN_DEFEND = s("โล่ก้อง", .6), SN_MOVE = s("ผ้าสะบัด", .4), SN_SUPPORT = s("กระดิ่งอุ่น", .5), SN_CONTROL = s("สายตึง", .5),
+	SN_SWORD = s("เหล็กฟัน", .6), SN_EDGE = s("ชักดาบสั้น", .6, 1.1), SN_HOLY = s("ดาบหนักก้อง", .7, .8), SN_KATANA = s("ชักจากฝัก", .6, 1.2), SN_BEAM = s("หึ่งพลังงาน", .5), SN_WOOD = s("ไม้กระทบ", .6), SN_DUAL = s("มีดสองจังหวะ", .5, 1.2), SN_DAGGER = s("แทงสั้น", .5, 1.3), SN_SPEAR = s("แทงยาว", .6), SN_AXE = s("จามไม้", .7, .9), SN_HAMMER = s("ทุบพื้น", .9, .7), SN_ROLLER = s("ไม้โป๊ก", .6, 1.1), SN_SCYTHE = s("ลมเกี่ยว", .7, .8), SN_FIST = s("หมัดแน่น", .6), SN_GAUNTLET = s("ไฟช็อต", .6), SN_SHIELD = s("โล่ชน", .8, .8), SN_BOW = s("สายดีด", .5), SN_CROSSBOW = s("ลั่นไก", .6), SN_GUN = s("พัลส์ยิง", .6), SN_THROWN = s("วืดสั้น", .4, 1.3), SN_PARCEL = s("กล่องกระแทก", .6), SN_STAFF = s("ไม้เท้าปัก", .6), SN_WAND = s("ปลายแก้วติ๊ง", .4, 1.3), SN_MACE = s("ระฆังน้ำ", .6), SN_LADLE = s("โป๊กหม้อ", .6, 1.1), SN_ORB = s("แก้วหมุน", .4), SN_DRONE = s("ใบพัดเล็ก", .4),
+	SN_UI_OPEN = s("เปิดเมนู", .3), SN_UI_PICK = s("เลือก", .3, 1.2), SN_UI_NO = s("ทำไม่ได้", .3, .7), SN_UI_EQUIP = s("สวมใส่", .4),
+}
