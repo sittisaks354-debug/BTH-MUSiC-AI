@@ -1,0 +1,42 @@
+{
+ "shared_world": "บริษัทเดียวกัน ตึกเดียวกัน ทีมเดียวกัน (ต้น พลอย พี่บอส น้องมิ้น) — แต่ละซีรีส์คือ 'แนว' ที่ต่างกัน ข้ามมาเจอกันได้",
+ "series": {
+  "ชั้น 13 : 00:00": {
+   "genre": "สยองขวัญ เอาชีวิตรอด",
+   "style": "block3d cinematic",
+   "episodes": "midnight01..24",
+   "engine": "lift3d/movie.html",
+   "status": "EP01 รออนุมัติ"
+  },
+  "ถ้า... ใครจะรอด?": {
+   "genre": "เอาชีวิตรอด ตลก",
+   "style": "block 2.5D",
+   "episodes": "lift1 blackout1 flood1 forest1 obby1",
+   "engine": "lift/video.html",
+   "status": "ลงแล้ว/อยู่ในคิว"
+  },
+  "ปัญหาเชาว์ ต้น-พลอย": {
+   "genre": "ปัญหาเชาว์ โต้ตอบ",
+   "style": "2D revideo",
+   "episodes": "riddles..riddles5 duo*",
+   "engine": "revideo",
+   "status": "ลงแล้ว"
+  },
+  "ผีออฟฟิศ": {
+   "genre": "ตลกปนผี",
+   "style": "2D revideo",
+   "episodes": "ghost01..04 ep02..ep05",
+   "engine": "revideo",
+   "status": "ลงแล้ว"
+  }
+ },
+ "crossover_ideas": [
+  "EP12 ชั้น 13: บันไดหนีไฟพาไปฉาก 'ลิฟต์ค้าง' ของ ใครจะรอด?",
+  "ตอนพิเศษปัญหาเชาว์: 'กฎข้อไหนหลอกคุณ' ใช้กฎจากชั้น 13",
+  "ผีออฟฟิศรู้จักผู้ไร้หน้า (ปูเรื่อง EP18)"
+ ],
+ "rules": [
+  "ตัวละครหลักใช้ Character Lock เดียวกันทุกซีรีส์ (BX-01..04)",
+  "เหตุการณ์ในซีรีส์หนึ่งไม่ขัดกับอีกซีรีส์ (ตรวจใน universe.json ก่อนเขียนบท)"
+ ]
+}

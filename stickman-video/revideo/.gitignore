@@ -1,0 +1,5 @@
+node_modules/
+out/
+public/*_mix.wav
+public/bg/
+src/timelines/

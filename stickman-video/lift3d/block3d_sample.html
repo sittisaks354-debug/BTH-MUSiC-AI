@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const W=1080,H=1920;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.setPixelRatio(1);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(R.domElement);
+const scene=new THREE.Scene();
+// ฟ้าไล่สี
+const bg=document.createElement('canvas');bg.width=4;bg.height=512;{const g=bg.getContext('2d'),gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#7cc6ff');gr.addColorStop(.6,'#cfeaff');gr.addColorStop(1,'#ffe2c4');g.fillStyle=gr;g.fillRect(0,0,4,512);}
+const bgt=new THREE.CanvasTexture(bg);bgt.colorSpace=THREE.SRGBColorSpace;scene.background=bgt;
+scene.fog=new THREE.Fog('#d6ecff',14,34);
+// เนื้อดิน: bump จาก noise + รอยนิ้ว
+function noiseTex(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const id=g.createImageData(256,256);
+ for(let i=0;i<id.data.length;i+=4){const v=128+(Math.random()-.5)*60;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255;}g.putImageData(id,0,0);
+ g.strokeStyle='rgba(90,90,90,.35)';g.lineWidth=2;for(let k=0;k<14;k++){const x=Math.random()*256,y=Math.random()*256;for(let r=4;r<26;r+=4){g.beginPath();g.arc(x,y,r,Math.random()*3,Math.random()*3+2.2);g.stroke();}}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);return t;}
+const BUMP=noiseTex();
+const clay=(col,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:col,roughness:.78,metalness:0,bumpMap:BUMP,bumpScale:.9},o));
+function M(geo,mat,p,s,parent){const m=new THREE.Mesh(geo,mat);if(p)m.position.set(...p);if(s)m.scale.set(...s);m.castShadow=m.receiveShadow=true;(parent||scene).add(m);return m;}
+const SPH=new THREE.SphereGeometry(1,48,32),CAP=(r,l)=>new THREE.CapsuleGeometry(r,l,12,24);
+// ไฟสตูดิโอ
+scene.add(new THREE.HemisphereLight('#ffffff','#ffb38a',.9));
+const key=new THREE.DirectionalLight('#fff1dd',2.2);key.position.set(-5,9,8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:40});key.shadow.radius=6;key.shadow.bias=-.0005;scene.add(key);
+const rim=new THREE.DirectionalLight('#9fd4ff',1.0);rim.position.set(6,5,-6);scene.add(rim);
+const lavaL=new THREE.PointLight('#ff7a2a',40,14,1.6);lavaL.position.set(0,-1.2,2.5);scene.add(lavaL);
+// ลาวา
+const lava=M(new THREE.PlaneGeometry(60,40,80,60),new THREE.MeshStandardMaterial({color:'#e8360c',emissive:'#ff3a00',emissiveIntensity:.9,roughness:.55,bumpMap:BUMP,bumpScale:3,fog:false}),[0,-1.6,0]);lava.rotation.x=-Math.PI/2;lava.receiveShadow=false;
+for(let i=0;i<14;i++){const b=M(SPH,new THREE.MeshStandardMaterial({color:'#ffb347',emissive:'#ff7a00',emissiveIntensity:1}),[(Math.random()-.5)*14,-1.55,Math.random()*5-1],[.18+Math.random()*.2,.12,.18+Math.random()*.2]);b.castShadow=false;}
+// พื้นตัวต่อดินปั้น
+const cols=['#e8504f','#56b85c','#4a90e2','#f5c842','#a463d8'];
+for(let i=0;i<7;i++){const c=cols[i%5];const x=-4.2+i*1.4;M(new RoundedBoxGeometry(1.34,.8,2.2,6,.22),clay(c),[x,-1.1,0]);
+ for(let s=0;s<2;s++)for(let t=0;t<3;t++)M(new THREE.CylinderGeometry(.16,.17,.14,24),clay(c),[x-.32+s*.64,-.64,-.7+t*.7]);}
+// เกาะลอยไกลๆ
+[[-4.5,3.2,-9,'#7bc96f'],[5,4.5,-12,'#7bc96f'],[1.5,6.5,-16,'#f5a742'],[-2,1.5,-6.5,'#4a90e2']].forEach(([x,y,z,c])=>{M(SPH,clay('#a86b40'),[x,y-.6,z],[1.4,.9,1.2]);M(SPH,clay(c),[x,y,z],[1.7,.55,1.4]);});
+// เมฆ
+[[-3,8,-10],[3.5,9.5,-14],[0,7,-8]].forEach(([x,y,z])=>{[[0,0,1],[.9,.25,.8],[-.9,.1,.75],[.4,.6,.7]].forEach(([a,b,s])=>M(SPH,clay('#ffffff',{roughness:.9}),[x+a,y+b,z],[s,s*.8,s]));});
+// เหรียญ
+for(let i=0;i<5;i++){const c=M(new THREE.CylinderGeometry(.22,.22,.07,32),clay('#ffcf3a',{roughness:.45,metalness:.2}),[-3.6+i*1.8,1.9+Math.sin(i)*.3,-1.2]);c.rotation.set(Math.PI/2,0,i*.6);}
+// ---------- ตัวละครดินปั้น ----------
+const SKIN={WORK:'#ffd2a6',PLOY:'#ffdcbc',BOSS:'#f0c294',MINT:'#ffe0bf'};
+const SHIRT={WORK:'#3f9e72',PLOY:'#e0668c',BOSS:'#34477a',MINT:'#f2bd3e'},PANTS={WORK:'#384560',PLOY:'#4a3c66',BOSS:'#22283b',MINT:'#5a82bf'};
+const HAIR='#4a3128';
+function eye(g,x,y,z,ex){M(SPH,clay('#ffffff',{roughness:.35,bumpScale:0}),[x,y,z],[.13,ex==='shock'?.17:.14,.06],g);
+ M(SPH,clay('#1c1418',{roughness:.3,bumpScale:0}),[x,y-.01,z+.05],[.07,.08,.04],g);M(SPH,new THREE.MeshBasicMaterial({color:'#fff'}),[x-.025,y+.03,z+.08],[.022,.022,.01],g);}
+function person(who,x,pose,ex){
+ const g=new THREE.Group();g.position.set(x,-.57,0);scene.add(g);
+ const RB=(w,h,d,r)=>new RoundedBoxGeometry(w,h,d,5,r);
+ const pl=(c)=>clay(c,{roughness:.42,bumpScale:.25});
+ const sk=pl(SKIN[who]),sh=pl(SHIRT[who]),pa=pl(PANTS[who]),hr=pl(HAIR);
+ // ขาเป็นบล็อก
+ [-.21,.21].forEach(d=>{M(RB(.4,.95,.42,.08),pa,[d,.5,0],null,g);M(RB(.44,.18,.5,.07),pl('#33303a'),[d,.09,.04],null,g);});
+ // ลำตัวบล็อก
+ M(RB(.86,.95,.48,.1),sh,[0,1.45,0],null,g);
+ // แขนบล็อก หมุนที่ไหล่
+ const arm=(side,rz)=>{const a=new THREE.Group();a.position.set(side*.64,1.85,0);a.rotation.z=rz;g.add(a);M(RB(.38,.82,.4,.08),sh,[0,-.38,0],null,a);M(RB(.36,.2,.38,.08),sk,[0,-.86,0],null,a);};
+ const P={stand:[.08,-.08],panic:[2.6,-2.6],point:[.08,-1.5],cheer:[2.8,-2.8],phone:[.08,-2.5]}[pose]||[.08,-.08];
+ arm(-1,-P[0]);arm(1,-P[1]);
+ if(who==='BOSS'){M(RB(.12,.55,.04,.02),pl('#c23a44'),[0,1.55,.26],null,g);M(RB(.5,.12,.04,.02),pl('#f6efe6'),[0,1.88,.25],null,g);}
+ if(who==='MINT'){M(RB(.4,.24,.04,.03),pl('#d9a52f'),[0,1.25,.25],null,g);}
+ // หัวเหลี่ยมมน
+ const hd=new THREE.Group();hd.position.set(0,2.36,0);g.add(hd);
+ M(RB(.82,.78,.74,.2),sk,[0,0,0],null,hd);
+ eye(hd,-.18,.04,.37,ex);eye(hd,.18,.04,.37,ex);
+ [-.28,.28].forEach(d=>M(SPH,clay('#ff8f9c',{bumpScale:0}),[d,-.14,.37],[.09,.05,.02],hd));
+ if(ex==='shock'){M(SPH,clay('#7a1e2a',{bumpScale:0}),[0,-.22,.38],[.08,.1,.03],hd);}
+ else{const mo=M(new THREE.TorusGeometry(.11,.024,12,24,Math.PI),clay('#7a1e2a',{bumpScale:0}),[0,-.15,.38],null,hd);mo.rotation.z=Math.PI;}
+ const br=ex==='determined'?.25:0;[-1,1].forEach(s=>{const b=M(RB(.16,.04,.03,.01),hr,[s*.18,.22,.38],null,hd);b.rotation.z=-s*br;});
+ // ผมเป็นบล็อก
+ if(who==='WORK'){M(RB(.88,.2,.8,.05),hr,[0,.44,0],null,hd);for(let i=0;i<4;i++)M(RB(.18,.22,.5,.04),hr,[-.3+i*.2,.62+(i%2)*.06,-.05],null,hd);}
+ if(who==='PLOY'){M(RB(.92,.24,.82,.06),hr,[0,.44,0],null,hd);[-1,1].forEach(s=>M(RB(.14,.74,.8,.05),hr,[s*.47,.02,-.02],null,hd));M(RB(.92,.7,.12,.05),hr,[0,.05,-.4],null,hd);}
+ if(who==='BOSS'){M(RB(.88,.2,.8,.05),hr,[0,.45,0],null,hd);M(RB(.3,.12,.8,.04),hr,[-.25,.58,0],null,hd);[-1,1].forEach(s=>M(new THREE.TorusGeometry(.13,.022,10,4),pl('#2a2a33'),[s*.18,.04,.39],null,hd).rotation.z=Math.PI/4);}
+ if(who==='MINT'){M(RB(.88,.2,.8,.05),hr,[0,.44,0],null,hd);M(RB(.3,.3,.3,.08),hr,[.3,.7,-.2],null,hd);M(RB(.2,.3,.2,.06),hr,[.42,.92,-.3],null,hd);}
+ if(pose==='phone'){M(RB(.26,.44,.06,.04),pl('#2a2730'),[.55,2.25,.3],null,g);}
+ g.rotation.y=(x>0?-1:1)*.12;return g;}
+person('WORK',-2.0,'panic','shock');person('PLOY',-.68,'stand','normal');person('BOSS',.68,'point','determined');person('MINT',2.0,'phone','happy');
+// ป้ายลอย
+const sc=document.createElement('canvas');sc.width=1024;sc.height=360;{const g=sc.getContext('2d');g.fillStyle='#ffeaa6';g.fillRect(0,0,1024,360);g.textAlign='center';g.font='800 92px "Noto Sans Thai","DejaVu Sans"';g.fillStyle='#d6336c';g.fillText('🎁 รับเพชรฟรี 10,000!',512,150);g.font='700 66px "Noto Sans Thai","DejaVu Sans"';g.fillStyle='#333';g.fillText('กรอกรหัสผ่านที่นี่ 👉',512,268);}
+const st=new THREE.CanvasTexture(sc);st.colorSpace=THREE.SRGBColorSpace;
+M(new RoundedBoxGeometry(4.4,1.65,.35,6,.16),clay('#ff7aa0'),[0,4.6,-1.2]);
+M(new THREE.PlaneGeometry(4.0,1.4),new THREE.MeshStandardMaterial({map:st,roughness:.8}),[0,4.6,-1.01]);
+M(CAP(.1,1.2),clay('#a86b40'),[0,3.3,-1.3]);
+// กล้อง
+const cam=new THREE.PerspectiveCamera(32,W/H,.1,100);cam.position.set(0,3.4,17.5);cam.lookAt(0,1.7,0);
+R.render(scene,cam);document.title='done';
+</script></body></html>

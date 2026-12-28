@@ -1,0 +1,5 @@
+{"window": "2026-12-12 .. 2026-12-22 14:00 (+07)", "source": "Buffer get_aggregated_post_metrics (อัปเดตวันละครั้ง ช้าได้ ~24 ชม.)",
+ "all": {"posts": 68, "reactions": 448, "comments": 11, "engagement_rate_pct": 1.47},
+ "youtube": {"posts": 9, "views": 12339, "reactions": 147, "comments": 6, "engagement_rate_pct": 1.24, "views_per_post": 1371},
+ "facebook": {"posts": 30, "reach": 18286, "impressions": 20138, "reactions": 203, "comments": 1, "shares": 2, "clicks": 60, "engagement_rate_pct": 1.32, "reach_per_post": 610},
+ "tiktok": {"posts": 29, "views": 2906, "reach": 2388, "reactions": 98, "comments": 4, "shares": 0, "engagement_rate_pct": 3.51, "avg_watch_sec": 14.97, "watch_min": 901, "views_per_post": 100}}

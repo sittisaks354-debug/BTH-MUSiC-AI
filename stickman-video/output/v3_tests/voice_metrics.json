@@ -1,0 +1,18 @@
+{
+ "midnight01v2": {
+  "lines": 30,
+  "pitch_std_semitone": 3.93,
+  "pitch_range_p10_p90_semitone": 10.19,
+  "pauses_per_line": 0.03,
+  "avg_line_s": 2.14,
+  "total_s": 131.10331065759638
+ },
+ "midnight01v3": {
+  "lines": 33,
+  "pitch_std_semitone": 4.63,
+  "pitch_range_p10_p90_semitone": 11.92,
+  "pauses_per_line": 1.91,
+  "avg_line_s": 3.29,
+  "total_s": 151.78104308390022
+ }
+}

@@ -1,0 +1,24 @@
+{"checked": "2026-12-22", "note": "ตรวจจริงด้วยคำสั่ง/การเรียกใช้ ไม่ใช่สมมติ",
+ "connected": {
+  "claude_code_cloud": {"ok": true, "cpu": 4, "ram_gb": 15, "gpu": false},
+  "ffmpeg": {"ok": true, "version": "6.1.1"},
+  "node_threejs_chromium": {"ok": true, "node": "22", "test": "render3d stills 2s/frame"},
+  "edge_tts": {"ok": true, "voices": ["th-TH-NiwatNeural", "th-TH-PremwadeeNeural"], "note": "ต้องผ่าน --proxy; หลุดเป็นครั้งคราว neural_voice.py retry 10 ครั้ง"},
+  "buffer": {"ok": true, "channels": ["facebook", "tiktok", "youtube"], "api_credits": 0, "limits": "YT 1/day, queue 10/channel"},
+  "github": {"ok": true},
+  "huggingface": {"ok": true, "plan": "free", "spaces_reachable": true},
+  "pollinations_image": {"ok": true, "http": 200, "note": "คุณภาพไม่ผ่านผู้ใช้"},
+  "gmail": {"ok": true, "used": false}
+ },
+ "not_connected": {
+  "crazycut": "ไม่พบในเครื่อง/ไม่มี API",
+  "comfyui": "ไม่ติดตั้ง, ไม่มี GPU — ต้องใช้คอมผู้ใช้",
+  "roblox_studio": "Higgsfield rbx adapter offline (read-only)",
+  "n8n": "ไม่ติดตั้ง — ใช้ scheduled task แทน",
+  "google_flow": "ไม่มี API, ใช้เครดิต",
+  "meta_ai": "ไม่มี API",
+  "audacity": "ไม่ติดตั้ง — ffmpeg แทน",
+  "user_computer": "ไม่มีโฟลเดอร์ Remote Control",
+  "higgsfield_ae_premiere_blender": "offline; generation ใช้เครดิต",
+  "tubealfred_youtube": "network blocked"
+ }}

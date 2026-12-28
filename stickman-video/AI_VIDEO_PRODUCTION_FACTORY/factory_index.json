@@ -1,0 +1,2308 @@
+{
+"00_MASTER_CONTROL": [
+{
+"path": "studio/system/SYSTEM.md",
+"bytes": 17957,
+"in_git": true
+},
+{
+"path": "studio/system/REPORT.md",
+"bytes": 3049,
+"in_git": true
+},
+{
+"path": "studio/system/pipeline_midnight01.md",
+"bytes": 5466,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/STATUS.md",
+"bytes": 4745,
+"in_git": true
+},
+{
+"path": "vec/STATUS.md",
+"bytes": 2662,
+"in_git": true
+},
+{
+"path": "output/pipeline_midnight01.png",
+"bytes": 313498,
+"in_git": true
+}
+],
+"02_STORY_DATABASE": [
+{
+"path": "episodes/blackout1.py",
+"bytes": 20701,
+"in_git": true
+},
+{
+"path": "episodes/duo1.py",
+"bytes": 1923,
+"in_git": true
+},
+{
+"path": "episodes/duo2.py",
+"bytes": 2089,
+"in_git": true
+},
+{
+"path": "episodes/duo3.py",
+"bytes": 2114,
+"in_git": true
+},
+{
+"path": "episodes/duo_common.py",
+"bytes": 1659,
+"in_git": true
+},
+{
+"path": "episodes/duo_full.py",
+"bytes": 17624,
+"in_git": true
+},
+{
+"path": "episodes/duo_full2.py",
+"bytes": 17253,
+"in_git": true
+},
+{
+"path": "episodes/duo_full3.py",
+"bytes": 16677,
+"in_git": true
+},
+{
+"path": "episodes/duo_full4.py",
+"bytes": 18183,
+"in_git": true
+},
+{
+"path": "episodes/duo_full5.py",
+"bytes": 17149,
+"in_git": true
+},
+{
+"path": "episodes/ep02_meeting.py",
+"bytes": 2705,
+"in_git": true
+},
+{
+"path": "episodes/ep03_payday.py",
+"bytes": 2419,
+"in_git": true
+},
+{
+"path": "episodes/ep04_raise.py",
+"bytes": 2415,
+"in_git": true
+},
+{
+"path": "episodes/ep05_mic.py",
+"bytes": 2333,
+"in_git": true
+},
+{
+"path": "episodes/flood1.py",
+"bytes": 18606,
+"in_git": true
+},
+{
+"path": "episodes/forest1.py",
+"bytes": 18620,
+"in_git": true
+},
+{
+"path": "episodes/ghost01_ot.py",
+"bytes": 19348,
+"in_git": true
+},
+{
+"path": "episodes/ghost02_meeting.py",
+"bytes": 14127,
+"in_git": true
+},
+{
+"path": "episodes/ghost03_training.py",
+"bytes": 13164,
+"in_git": true
+},
+{
+"path": "episodes/ghost04_shifts.py",
+"bytes": 13803,
+"in_git": true
+},
+{
+"path": "episodes/lift1.py",
+"bytes": 20167,
+"in_git": true
+},
+{
+"path": "episodes/midnight01.py",
+"bytes": 19215,
+"in_git": true
+},
+{
+"path": "episodes/no_sleep.py",
+"bytes": 14619,
+"in_git": true
+},
+{
+"path": "episodes/obby1.py",
+"bytes": 18554,
+"in_git": true
+},
+{
+"path": "episodes/office_ep02_meeting.py",
+"bytes": 3608,
+"in_git": true
+},
+{
+"path": "episodes/office_types.py",
+"bytes": 12833,
+"in_git": true
+},
+{
+"path": "episodes/riddles.py",
+"bytes": 11404,
+"in_git": true
+},
+{
+"path": "episodes/riddles2.py",
+"bytes": 13077,
+"in_git": true
+},
+{
+"path": "episodes/riddles3.py",
+"bytes": 18725,
+"in_git": true
+},
+{
+"path": "episodes/riddles4.py",
+"bytes": 20411,
+"in_git": true
+},
+{
+"path": "episodes/riddles5.py",
+"bytes": 19910,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/01_STORY/story.md",
+"bytes": 3764,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/07_SCRIPTS/EP01_script.md",
+"bytes": 19923,
+"in_git": true
+}
+],
+"03_SERIES_BIBLE": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/02_SERIES_BIBLE/series_bible.md",
+"bytes": 11077,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/series.py",
+"bytes": 49492,
+"in_git": true
+},
+{
+"path": "studio/system/data/universe.json",
+"bytes": 2118,
+"in_git": true
+}
+],
+"04_CHARACTER_LIBRARY": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/03_CHARACTERS/characters.md",
+"bytes": 7455,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/03_CHARACTERS/reference_and_expressions.md",
+"bytes": 4196,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/04_CHARACTER_LOCK/character_lock.md",
+"bytes": 3288,
+"in_git": true
+},
+{
+"path": "lift3d/avatar.js",
+"bytes": 30635,
+"in_git": true
+},
+{
+"path": "output/model_sheets_block/BOSS.jpg",
+"bytes": 668898,
+"in_git": true
+},
+{
+"path": "output/model_sheets_block/MINT.jpg",
+"bytes": 693754,
+"in_git": true
+},
+{
+"path": "output/model_sheets_block/PLOY.jpg",
+"bytes": 636447,
+"in_git": true
+},
+{
+"path": "output/model_sheets_block/WORK.jpg",
+"bytes": 705279,
+"in_git": true
+},
+{
+"path": "output/model_sheets_vec/BOSS.jpg",
+"bytes": 568472,
+"in_git": true
+},
+{
+"path": "output/model_sheets_vec/MINT.jpg",
+"bytes": 544384,
+"in_git": true
+},
+{
+"path": "output/model_sheets_vec/PLOY.jpg",
+"bytes": 492339,
+"in_git": true
+},
+{
+"path": "output/model_sheets_vec/WORK.jpg",
+"bytes": 509060,
+"in_git": true
+},
+{
+"path": "output/model_sheets/BOSS.jpg",
+"bytes": 449295,
+"in_git": true
+},
+{
+"path": "output/model_sheets/MINT.jpg",
+"bytes": 436310,
+"in_git": true
+},
+{
+"path": "output/model_sheets/PLOY.jpg",
+"bytes": 412964,
+"in_git": true
+},
+{
+"path": "output/model_sheets/WORK.jpg",
+"bytes": 422388,
+"in_git": true
+},
+{
+"path": "output/model_sheets/lineup.jpg",
+"bytes": 248364,
+"in_git": true
+},
+{
+"path": "vec/chars_vec.js",
+"bytes": 14228,
+"in_git": true
+}
+],
+"05_CHARACTER_RIGS": [
+{
+"path": "lift3d/motion.js",
+"bytes": 47244,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/23_MOTION/rig_R6_vs_R15.md",
+"bytes": 3919,
+"in_git": true
+},
+{
+"path": "output/motion/rig_WORK.jpg",
+"bytes": 307855,
+"in_git": true
+}
+],
+"06_ANIMATION_LIBRARY": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/23_MOTION/motion_continuity.md",
+"bytes": 2902,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/23_MOTION/motion_image_prompts.md",
+"bytes": 31381,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/23_MOTION/motion_library.md",
+"bytes": 62090,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/23_MOTION/motion_storyboard.md",
+"bytes": 3666,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/23_MOTION/motion_video_prompts.md",
+"bytes": 40971,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/23_MOTION/negative_prompt.md",
+"bytes": 518,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/23_MOTION/rig_R6_vs_R15.md",
+"bytes": 3919,
+"in_git": true
+},
+{
+"path": "output/motion/pose_body_R15.jpg",
+"bytes": 568285,
+"in_git": true
+},
+{
+"path": "output/motion/pose_body_R6.jpg",
+"bytes": 564832,
+"in_git": true
+},
+{
+"path": "output/motion/pose_cine_R15.jpg",
+"bytes": 322560,
+"in_git": true
+},
+{
+"path": "output/motion/pose_cine_R6.jpg",
+"bytes": 320158,
+"in_git": true
+},
+{
+"path": "output/motion/pose_emotion_R15.jpg",
+"bytes": 393290,
+"in_git": true
+},
+{
+"path": "output/motion/pose_emotion_R6.jpg",
+"bytes": 390696,
+"in_git": true
+},
+{
+"path": "output/motion/pose_interact_R15.jpg",
+"bytes": 370897,
+"in_git": true
+},
+{
+"path": "output/motion/pose_interact_R6.jpg",
+"bytes": 368450,
+"in_git": true
+},
+{
+"path": "output/motion/strip_body_R15_p1.jpg",
+"bytes": 716292,
+"in_git": true
+},
+{
+"path": "output/motion/strip_body_R15_p2.jpg",
+"bytes": 718953,
+"in_git": true
+},
+{
+"path": "output/motion/strip_body_R15_p3.jpg",
+"bytes": 710277,
+"in_git": true
+},
+{
+"path": "output/motion/strip_body_R15_p4.jpg",
+"bytes": 302955,
+"in_git": true
+},
+{
+"path": "output/motion/strip_cine_R15_p1.jpg",
+"bytes": 726362,
+"in_git": true
+},
+{
+"path": "output/motion/strip_cine_R15_p2.jpg",
+"bytes": 538591,
+"in_git": true
+},
+{
+"path": "output/motion/strip_emotion_R15_p1.jpg",
+"bytes": 700650,
+"in_git": true
+},
+{
+"path": "output/motion/strip_emotion_R15_p2.jpg",
+"bytes": 708763,
+"in_git": true
+},
+{
+"path": "output/motion/strip_emotion_R15_p3.jpg",
+"bytes": 306901,
+"in_git": true
+},
+{
+"path": "output/motion/strip_interact_R15_p1.jpg",
+"bytes": 745421,
+"in_git": true
+},
+{
+"path": "output/motion/strip_interact_R15_p2.jpg",
+"bytes": 724889,
+"in_git": true
+},
+{
+"path": "lift3d/motion_sheet.html",
+"bytes": 7887,
+"in_git": true
+}
+],
+"07_ENVIRONMENT_LIBRARY": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/05_ENVIRONMENTS/environments.md",
+"bytes": 2599,
+"in_git": true
+},
+{
+"path": "lift3d/movie.html",
+"bytes": 24465,
+"in_git": true
+},
+{
+"path": "lift/video.html",
+"bytes": 6679,
+"in_git": true
+},
+{
+"path": "office_bg/ai/desk_day.jpg",
+"bytes": 163728,
+"in_git": true
+},
+{
+"path": "office_bg/ai/desk_day_raw.jpg",
+"bytes": 56373,
+"in_git": false
+},
+{
+"path": "office_bg/ai/desk_night.jpg",
+"bytes": 138950,
+"in_git": true
+},
+{
+"path": "office_bg/ai/desk_night_raw.jpg",
+"bytes": 46907,
+"in_git": false
+},
+{
+"path": "office_bg/ai/desk_sunset.jpg",
+"bytes": 130917,
+"in_git": true
+},
+{
+"path": "office_bg/ai/desk_sunset_raw.jpg",
+"bytes": 43797,
+"in_git": false
+},
+{
+"path": "office_bg/ai/home_night_raw.jpg",
+"bytes": 45366,
+"in_git": false
+},
+{
+"path": "office_bg/ai/meeting_day.jpg",
+"bytes": 129965,
+"in_git": true
+},
+{
+"path": "office_bg/ai/meeting_day_raw.jpg",
+"bytes": 44123,
+"in_git": false
+},
+{
+"path": "office_bg/ai/meeting_sunset.jpg",
+"bytes": 129574,
+"in_git": true
+},
+{
+"path": "office_bg/ai/meeting_sunset_raw.jpg",
+"bytes": 47893,
+"in_git": false
+},
+{
+"path": "office_bg/ai/office_day.jpg",
+"bytes": 151811,
+"in_git": true
+},
+{
+"path": "office_bg/ai/office_day_raw.jpg",
+"bytes": 45850,
+"in_git": false
+},
+{
+"path": "office_bg/ai/office_night.jpg",
+"bytes": 144818,
+"in_git": true
+},
+{
+"path": "office_bg/ai/office_night_raw.jpg",
+"bytes": 49820,
+"in_git": false
+},
+{
+"path": "office_bg/ai/party_stage_raw.jpg",
+"bytes": 48667,
+"in_git": false
+},
+{
+"path": "office_bg/day.jpg",
+"bytes": 53426,
+"in_git": true
+},
+{
+"path": "office_bg/desk.jpg",
+"bytes": 50064,
+"in_git": true
+},
+{
+"path": "office_bg/night.jpg",
+"bytes": 46375,
+"in_git": true
+}
+],
+"08_PROPS_LIBRARY": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/06_PROPS/props.md",
+"bytes": 1859,
+"in_git": true
+}
+],
+"09_STORYBOARD": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/08_STORYBOARDS/EP01_storyboard.md",
+"bytes": 7649,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/23_MOTION/motion_storyboard.md",
+"bytes": 3666,
+"in_git": true
+}
+],
+"10_CAMERA_SHOTS": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/09_CAMERA/EP01_camera.md",
+"bytes": 7526,
+"in_git": true
+}
+],
+"11_FRAME_REFERENCES": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/10_FRAMES/EP01_frames.md",
+"bytes": 32647,
+"in_git": true
+},
+{
+"path": "lift/out/midnight01_100.jpg",
+"bytes": 477563,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_102.8.jpg",
+"bytes": 465921,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_104.5.jpg",
+"bytes": 477122,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_105.5.jpg",
+"bytes": 463993,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_106.jpg",
+"bytes": 461613,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_108.2.jpg",
+"bytes": 464905,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_108.jpg",
+"bytes": 477746,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_111.4.jpg",
+"bytes": 480082,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_117.3.jpg",
+"bytes": 438433,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_124.1.jpg",
+"bytes": 307314,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_124.jpg",
+"bytes": 297419,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_129.9.jpg",
+"bytes": 476995,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_135.5.jpg",
+"bytes": 443993,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_14.2.jpg",
+"bytes": 501421,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_140.5.jpg",
+"bytes": 454844,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_141.7.jpg",
+"bytes": 461952,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_151.2.jpg",
+"bytes": 266542,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_19.2.jpg",
+"bytes": 499318,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_24.2.jpg",
+"bytes": 500082,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_29.8.jpg",
+"bytes": 506621,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_3.jpg",
+"bytes": 472809,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_30.jpg",
+"bytes": 506642,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_35.2.jpg",
+"bytes": 440765,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_40.8.jpg",
+"bytes": 451604,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_46.2.jpg",
+"bytes": 477469,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_51.2.jpg",
+"bytes": 473241,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_56.2.jpg",
+"bytes": 465497,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_61.2.jpg",
+"bytes": 473012,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_66.2.jpg",
+"bytes": 493392,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_71.2.jpg",
+"bytes": 409562,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_76.2.jpg",
+"bytes": 475364,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_8.7.jpg",
+"bytes": 505027,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_81.2.jpg",
+"bytes": 437988,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_87.1.jpg",
+"bytes": 450819,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_93.6.jpg",
+"bytes": 479165,
+"in_git": false
+}
+],
+"12_IMAGE_ASSETS": [
+{
+"path": "output/covers/bg_blackout1.png",
+"bytes": 2872629,
+"in_git": true
+},
+{
+"path": "output/covers/bg_duo_full3.png",
+"bytes": 630138,
+"in_git": true
+},
+{
+"path": "output/covers/bg_duo_full4.png",
+"bytes": 644681,
+"in_git": true
+},
+{
+"path": "output/covers/bg_duo_full5.png",
+"bytes": 713879,
+"in_git": true
+},
+{
+"path": "output/covers/bg_flood1.png",
+"bytes": 2618132,
+"in_git": true
+},
+{
+"path": "output/covers/bg_forest1.png",
+"bytes": 2847819,
+"in_git": true
+},
+{
+"path": "output/covers/bg_lift1.png",
+"bytes": 2756460,
+"in_git": true
+},
+{
+"path": "output/covers/bg_riddles5_upload.png",
+"bytes": 1508186,
+"in_git": true
+},
+{
+"path": "output/covers/cover_blackout1.png",
+"bytes": 2514831,
+"in_git": true
+},
+{
+"path": "output/covers/cover_duo_full2.png",
+"bytes": 971546,
+"in_git": true
+},
+{
+"path": "output/covers/cover_duo_full3.png",
+"bytes": 883659,
+"in_git": true
+},
+{
+"path": "output/covers/cover_duo_full4.png",
+"bytes": 949628,
+"in_git": true
+},
+{
+"path": "output/covers/cover_duo_full5.png",
+"bytes": 1018259,
+"in_git": true
+},
+{
+"path": "output/covers/cover_flood1.png",
+"bytes": 2351716,
+"in_git": true
+},
+{
+"path": "output/covers/cover_forest1.png",
+"bytes": 2486631,
+"in_git": true
+},
+{
+"path": "output/covers/cover_ghost04.png",
+"bytes": 1737490,
+"in_git": true
+},
+{
+"path": "output/covers/cover_lift1.png",
+"bytes": 2426393,
+"in_git": true
+},
+{
+"path": "output/covers/cover_midnight01.png",
+"bytes": 2471908,
+"in_git": true
+},
+{
+"path": "output/covers/cover_no_sleep.png",
+"bytes": 1813738,
+"in_git": true
+},
+{
+"path": "output/covers/cover_office_types.png",
+"bytes": 1725299,
+"in_git": true
+},
+{
+"path": "output/covers/cover_riddles2.png",
+"bytes": 1576256,
+"in_git": true
+},
+{
+"path": "output/covers/cover_riddles3.png",
+"bytes": 1536278,
+"in_git": true
+},
+{
+"path": "output/covers/cover_riddles4.png",
+"bytes": 1541758,
+"in_git": true
+},
+{
+"path": "output/covers/cover_riddles5.png",
+"bytes": 1535938,
+"in_git": true
+},
+{
+"path": "output/covers/all_covers_preview.jpg",
+"bytes": 315419,
+"in_git": true
+},
+{
+"path": "output/covers/bg_midnight01.jpg",
+"bytes": 464905,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/11_IMAGE_PROMPTS/EP01_image_prompts.md",
+"bytes": 43250,
+"in_git": true
+},
+{
+"path": "output/all_works_gallery.jpg",
+"bytes": 866344,
+"in_git": true
+},
+{
+"path": "output/block3d_sample.jpg",
+"bytes": 231977,
+"in_git": true
+},
+{
+"path": "output/clay3d_sample.jpg",
+"bytes": 232062,
+"in_git": true
+},
+{
+"path": "output/style_choices.jpg",
+"bytes": 484862,
+"in_git": true
+},
+{
+"path": "output/style_options_v2.jpg",
+"bytes": 460876,
+"in_git": true
+}
+],
+"13_VIDEO_ASSETS": [
+{
+"path": "lift/out/blackout1_9x16.mp4",
+"bytes": 109510907,
+"in_git": false
+},
+{
+"path": "lift/out/flood1_9x16.mp4",
+"bytes": 100117884,
+"in_git": false
+},
+{
+"path": "lift/out/forest1_9x16.mp4",
+"bytes": 99908569,
+"in_git": false
+},
+{
+"path": "lift/out/lift1_9x16.mp4",
+"bytes": 101178218,
+"in_git": false
+},
+{
+"path": "lift/out/lift1_clip_9x16.mp4",
+"bytes": 7630863,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_9x16.mp4",
+"bytes": 1016798539,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_fix_9x16.mp4",
+"bytes": 39972098,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_p1_9x16.mp4",
+"bytes": 333518077,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_p2_9x16.mp4",
+"bytes": 341498039,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_p3_9x16.mp4",
+"bytes": 292978327,
+"in_git": false
+},
+{
+"path": "output/comic_office_9x16.mp4",
+"bytes": 5799885,
+"in_git": false
+},
+{
+"path": "output/compilation_ep1-5_9x16.mp4",
+"bytes": 38556827,
+"in_git": true
+},
+{
+"path": "output/duo1_revideo_9x16.mp4",
+"bytes": 9926951,
+"in_git": true
+},
+{
+"path": "output/duo2_revideo_9x16.mp4",
+"bytes": 11167945,
+"in_git": true
+},
+{
+"path": "output/duo3_revideo_9x16.mp4",
+"bytes": 11636585,
+"in_git": true
+},
+{
+"path": "output/duo_full2_revideo_9x16.mp4",
+"bytes": 75822228,
+"in_git": true
+},
+{
+"path": "output/duo_full3_revideo_9x16.mp4",
+"bytes": 73886448,
+"in_git": true
+},
+{
+"path": "output/duo_full4_revideo_9x16.mp4",
+"bytes": 81795410,
+"in_git": true
+},
+{
+"path": "output/duo_full5_revideo_9x16.mp4",
+"bytes": 82968468,
+"in_git": true
+},
+{
+"path": "output/duo_full_revideo_9x16.mp4",
+"bytes": 79596171,
+"in_git": true
+},
+{
+"path": "output/ep01_full_9x16.mp4",
+"bytes": 38940870,
+"in_git": true
+},
+{
+"path": "output/ep02_final_9x16.mp4",
+"bytes": 27014442,
+"in_git": true
+},
+{
+"path": "output/ep03_final_9x16.mp4",
+"bytes": 20721457,
+"in_git": true
+},
+{
+"path": "output/ep04_final_9x16.mp4",
+"bytes": 19041441,
+"in_git": true
+},
+{
+"path": "output/from_drawing_demo_9x16.mp4",
+"bytes": 5212991,
+"in_git": false
+},
+{
+"path": "output/ghost01_revideo_9x16.mp4",
+"bytes": 32966227,
+"in_git": true
+},
+{
+"path": "output/ghost02_revideo_9x16.mp4",
+"bytes": 28941469,
+"in_git": true
+},
+{
+"path": "output/ghost03_revideo_9x16.mp4",
+"bytes": 28460949,
+"in_git": true
+},
+{
+"path": "output/ghost04_revideo_9x16.mp4",
+"bytes": 26865211,
+"in_git": true
+},
+{
+"path": "output/kan_monday_shorts_9x16.mp4",
+"bytes": 18751830,
+"in_git": true
+},
+{
+"path": "output/kan_monday_vertical_9x16.mp4",
+"bytes": 27443984,
+"in_git": true
+},
+{
+"path": "output/manga_anime_v2_9x16.mp4",
+"bytes": 15508837,
+"in_git": true
+},
+{
+"path": "output/manga_ink_9x16.mp4",
+"bytes": 22694728,
+"in_git": true
+},
+{
+"path": "output/manga_slide_9x16.mp4",
+"bytes": 23229256,
+"in_git": true
+},
+{
+"path": "output/meeting_revideo_9x16.mp4",
+"bytes": 4927377,
+"in_git": true
+},
+{
+"path": "output/mic_revideo_9x16.mp4",
+"bytes": 4012193,
+"in_git": true
+},
+{
+"path": "output/no_sleep_revideo_9x16.mp4",
+"bytes": 26207422,
+"in_git": true
+},
+{
+"path": "output/office_comic_panels_9x16.mp4",
+"bytes": 7759107,
+"in_git": true
+},
+{
+"path": "output/office_ep02_meeting_9x16.mp4",
+"bytes": 2632383,
+"in_git": true
+},
+{
+"path": "output/office_ref_9x16.mp4",
+"bytes": 10822101,
+"in_git": false
+},
+{
+"path": "output/office_rush_9x16.mp4",
+"bytes": 6242592,
+"in_git": true
+},
+{
+"path": "output/office_rush_revideo_9x16.mp4",
+"bytes": 7396126,
+"in_git": true
+},
+{
+"path": "output/office_rush_v2_9x16.mp4",
+"bytes": 6776490,
+"in_git": true
+},
+{
+"path": "output/office_rush_v3_9x16.mp4",
+"bytes": 6180791,
+"in_git": true
+},
+{
+"path": "output/office_types_revideo_9x16.mp4",
+"bytes": 28169834,
+"in_git": true
+},
+{
+"path": "output/payday_revideo_9x16.mp4",
+"bytes": 4779153,
+"in_git": true
+},
+{
+"path": "output/pro_manga_9x16.mp4",
+"bytes": 9435389,
+"in_git": true
+},
+{
+"path": "output/pun_multiverse_9x16.mp4",
+"bytes": 14716761,
+"in_git": true
+},
+{
+"path": "output/raise_revideo_9x16.mp4",
+"bytes": 4826340,
+"in_git": true
+},
+{
+"path": "output/ref_comic_9x16.mp4",
+"bytes": 5182736,
+"in_git": false
+},
+{
+"path": "output/remotion_demo_riddle_9x16.mp4",
+"bytes": 12435279,
+"in_git": true
+},
+{
+"path": "output/riddles2_revideo_9x16.mp4",
+"bytes": 52398933,
+"in_git": true
+},
+{
+"path": "output/riddles3_revideo_9x16.mp4",
+"bytes": 162654128,
+"in_git": true
+},
+{
+"path": "output/riddles4_revideo_9x16.mp4",
+"bytes": 181857775,
+"in_git": false
+},
+{
+"path": "output/riddles5_revideo_9x16.mp4",
+"bytes": 179505804,
+"in_git": false
+},
+{
+"path": "output/riddles_revideo_9x16.mp4",
+"bytes": 33284060,
+"in_git": true
+},
+{
+"path": "output/showreel_all_works_9x16.mp4",
+"bytes": 26033256,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/12_VIDEO_PROMPTS/EP01_video_prompts.md",
+"bytes": 59517,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/12_VIDEO_PROMPTS/negative.md",
+"bytes": 584,
+"in_git": true
+}
+],
+"14_VOICE_LIBRARY": [
+{
+"path": "neural_voice.py",
+"bytes": 3124,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/13_VOICE/EP01_voice.md",
+"bytes": 8742,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/14_LIP_SYNC/EP01_lipsync.md",
+"bytes": 4580,
+"in_git": true
+},
+{
+"path": "lift/out/blackout1_mix.wav",
+"bytes": 12536548,
+"in_git": false
+},
+{
+"path": "lift/out/flood1_mix.wav",
+"bytes": 11442972,
+"in_git": false
+},
+{
+"path": "lift/out/forest1_mix.wav",
+"bytes": 11472992,
+"in_git": false
+},
+{
+"path": "lift/out/lift1_mix.wav",
+"bytes": 11586184,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01_mix.wav",
+"bytes": 13829942,
+"in_git": false
+},
+{
+"path": "lift/out/obby1_mix.wav",
+"bytes": 10944710,
+"in_git": false
+}
+],
+"15_SOUND_EFFECTS": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/15_SOUND_EFFECTS/EP01_sfx.md",
+"bytes": 9067,
+"in_git": true
+},
+{
+"path": "make_office_v3.py",
+"bytes": 50619,
+"in_git": true
+}
+],
+"16_MUSIC_LIBRARY": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/16_MUSIC/EP01_music.md",
+"bytes": 883,
+"in_git": true
+}
+],
+"17_VFX_LIBRARY": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/17_VFX/EP01_vfx_lighting.md",
+"bytes": 7479,
+"in_git": true
+}
+],
+"18_SUBTITLES": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/18_SUBTITLES/EP01_en.srt",
+"bytes": 2435,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/18_SUBTITLES/EP01_th.srt",
+"bytes": 4010,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/18_SUBTITLES/EP01_th.vtt",
+"bytes": 3937,
+"in_git": true
+}
+],
+"19_EDITING_PROJECTS": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/19_EDITING/EP01_edit_timeline.md",
+"bytes": 3095,
+"in_git": true
+},
+{
+"path": "lift/out/blackout1.json",
+"bytes": 38829,
+"in_git": false
+},
+{
+"path": "lift/out/flood1.json",
+"bytes": 35355,
+"in_git": false
+},
+{
+"path": "lift/out/forest1.json",
+"bytes": 35390,
+"in_git": false
+},
+{
+"path": "lift/out/lift1.json",
+"bytes": 36464,
+"in_git": false
+},
+{
+"path": "lift/out/midnight01.json",
+"bytes": 23437,
+"in_git": false
+},
+{
+"path": "lift/out/obby1.json",
+"bytes": 33609,
+"in_git": false
+},
+{
+"path": "revideo/src/scenes/duo1.tsx",
+"bytes": 702,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/duo2.tsx",
+"bytes": 777,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/duo3.tsx",
+"bytes": 789,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/duo_full.tsx",
+"bytes": 402,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/duo_full2.tsx",
+"bytes": 418,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/duo_full3.tsx",
+"bytes": 418,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/duo_full4.tsx",
+"bytes": 418,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/duo_full5.tsx",
+"bytes": 450,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/ghost01.tsx",
+"bytes": 30837,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/ghost02.tsx",
+"bytes": 34557,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/ghost03.tsx",
+"bytes": 28622,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/ghost04.tsx",
+"bytes": 28933,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/meeting.tsx",
+"bytes": 11297,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/mic.tsx",
+"bytes": 9689,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/no_sleep.tsx",
+"bytes": 22700,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/office.tsx",
+"bytes": 11057,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/office_types.tsx",
+"bytes": 28768,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/payday.tsx",
+"bytes": 13564,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/raise.tsx",
+"bytes": 11593,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/riddles.tsx",
+"bytes": 13326,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/riddles2.tsx",
+"bytes": 21137,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/riddles3.tsx",
+"bytes": 28185,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/riddles4.tsx",
+"bytes": 29605,
+"in_git": true
+},
+{
+"path": "revideo/src/scenes/riddles5.tsx",
+"bytes": 29554,
+"in_git": true
+}
+],
+"20_FINAL_EXPORTS": [
+{
+"path": "output/covers/blackout1_cover.mp4",
+"bytes": 70220698,
+"in_git": false
+},
+{
+"path": "output/covers/duo_full2_cover.mp4",
+"bytes": 62105253,
+"in_git": true
+},
+{
+"path": "output/covers/duo_full3_cover.mp4",
+"bytes": 60447847,
+"in_git": true
+},
+{
+"path": "output/covers/duo_full4_cover.mp4",
+"bytes": 66974981,
+"in_git": true
+},
+{
+"path": "output/covers/duo_full5_cover.mp4",
+"bytes": 67352227,
+"in_git": true
+},
+{
+"path": "output/covers/flood1_cover.mp4",
+"bytes": 68299249,
+"in_git": false
+},
+{
+"path": "output/covers/forest1_cover.mp4",
+"bytes": 65594155,
+"in_git": false
+},
+{
+"path": "output/covers/ghost04_cover.mp4",
+"bytes": 50646874,
+"in_git": true
+},
+{
+"path": "output/covers/lift1_cover.mp4",
+"bytes": 83609904,
+"in_git": true
+},
+{
+"path": "output/covers/lift1_cover_v2.mp4",
+"bytes": 63497939,
+"in_git": false
+},
+{
+"path": "output/covers/midnight01_cover.mp4",
+"bytes": 89318584,
+"in_git": false
+},
+{
+"path": "output/covers/no_sleep_cover.mp4",
+"bytes": 48750107,
+"in_git": true
+},
+{
+"path": "output/covers/office_types_cover.mp4",
+"bytes": 53738292,
+"in_git": true
+},
+{
+"path": "output/covers/riddles2_cover.mp4",
+"bytes": 96053466,
+"in_git": true
+},
+{
+"path": "output/covers/riddles3_cover.mp4",
+"bytes": 85620808,
+"in_git": true
+},
+{
+"path": "output/covers/riddles4_cover.mp4",
+"bytes": 95256315,
+"in_git": true
+},
+{
+"path": "output/covers/riddles5_cover.mp4",
+"bytes": 86867688,
+"in_git": false
+},
+{
+"path": "output/riddles3_v3_upload.mp4",
+"bytes": 92991737,
+"in_git": true
+},
+{
+"path": "output/riddles4_upload.mp4",
+"bytes": 94849692,
+"in_git": true
+},
+{
+"path": "studio/CrazyCut_AI_Video_Studio/21_EXPORT/EP01_export.md",
+"bytes": 714,
+"in_git": true
+}
+],
+"21_SOCIAL_MEDIA": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/20_SOCIAL_MEDIA/EP01_social.md",
+"bytes": 3266,
+"in_git": true
+},
+{
+"path": "output/shorts/post_plan.json",
+"bytes": 9839,
+"in_git": true
+},
+{
+"path": "output/shorts/post_plan_v2.json",
+"bytes": 51783,
+"in_git": true
+},
+{
+"path": "output/shorts/post_plan_v3.json",
+"bytes": 5166,
+"in_git": true
+},
+{
+"path": "output/shorts/riddles_post_plan.json",
+"bytes": 2660,
+"in_git": true
+}
+],
+"22_ANALYTICS": [
+{
+"path": "studio/system/data/metrics/2026-12-22.json",
+"bytes": 768,
+"in_git": true
+},
+{
+"path": "studio/system/data/production_board.json",
+"bytes": 6694,
+"in_git": true
+}
+],
+"23_QUALITY_CONTROL": [
+{
+"path": "studio/CrazyCut_AI_Video_Studio/22_QUALITY_CHECK/EP01_qc.md",
+"bytes": 2848,
+"in_git": true
+},
+{
+"path": "studio/system/data/qc/blackout1.json",
+"bytes": 402,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/duo_full2.json",
+"bytes": 404,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/duo_full3.json",
+"bytes": 404,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/duo_full4.json",
+"bytes": 404,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/duo_full5.json",
+"bytes": 404,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/flood1.json",
+"bytes": 399,
+"in_git": true
+},
+{
+"path": "studio/system/data/qc/forest1.json",
+"bytes": 400,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/ghost04_shifts.json",
+"bytes": 400,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/lift1.json",
+"bytes": 398,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/midnight01.json",
+"bytes": 403,
+"in_git": true
+},
+{
+"path": "studio/system/data/qc/no_sleep.json",
+"bytes": 401,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/office_types.json",
+"bytes": 405,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/riddles2.json",
+"bytes": 401,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/riddles3.json",
+"bytes": 403,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/riddles4.json",
+"bytes": 403,
+"in_git": false
+},
+{
+"path": "studio/system/data/qc/riddles5.json",
+"bytes": 403,
+"in_git": false
+},
+{
+"path": "studio/system/data/fixes/midnight01.json",
+"bytes": 587,
+"in_git": true
+}
+],
+"24_AUTOMATION": [
+{
+"path": "studio/system/factory.py",
+"bytes": 15232,
+"in_git": true
+},
+{
+"path": "studio/system/pipeline.py",
+"bytes": 7843,
+"in_git": true
+},
+{
+"path": "studio/system/studio.py",
+"bytes": 13674,
+"in_git": true
+},
+{
+"path": "studio/make_docs.py",
+"bytes": 18781,
+"in_git": true
+},
+{
+"path": "studio/make_motion_docs.py",
+"bytes": 17194,
+"in_git": true
+},
+{
+"path": "lift/make_lift.py",
+"bytes": 1549,
+"in_git": true
+},
+{
+"path": "lift3d/render3d.js",
+"bytes": 2507,
+"in_git": true
+},
+{
+"path": "lift3d/motion_shot.js",
+"bytes": 1517,
+"in_git": true
+},
+{
+"path": "lift3d/sheetshot2.js",
+"bytes": 769,
+"in_git": true
+},
+{
+"path": "output/covers/cover.js",
+"bytes": 1656,
+"in_git": true
+},
+{
+"path": "mcp_server.py",
+"bytes": 2236,
+"in_git": true
+},
+{
+"path": "../.claude/skills/ai-motion-acting-director/SKILL.md",
+"bytes": 4667,
+"in_git": false
+},
+{
+"path": "../.claude/skills/algorithmic-art/SKILL.md",
+"bytes": 19769,
+"in_git": false
+},
+{
+"path": "../.claude/skills/blocky/SKILL.md",
+"bytes": 12848,
+"in_git": false
+},
+{
+"path": "../.claude/skills/canvas-design/SKILL.md",
+"bytes": 11939,
+"in_git": false
+},
+{
+"path": "../.claude/skills/flat-explainer/SKILL.md",
+"bytes": 12788,
+"in_git": false
+},
+{
+"path": "../.claude/skills/idea-generator/SKILL.md",
+"bytes": 3213,
+"in_git": false
+},
+{
+"path": "../.claude/skills/life-sim/SKILL.md",
+"bytes": 15299,
+"in_git": false
+},
+{
+"path": "../.claude/skills/long-clip-pro/SKILL.md",
+"bytes": 8896,
+"in_git": false
+},
+{
+"path": "../.claude/skills/low-poly/SKILL.md",
+"bytes": 14825,
+"in_git": false
+},
+{
+"path": "../.claude/skills/macro-3d/SKILL.md",
+"bytes": 12806,
+"in_git": false
+},
+{
+"path": "../.claude/skills/manga-bw-slide/SKILL.md",
+"bytes": 11202,
+"in_git": false
+},
+{
+"path": "../.claude/skills/motion-graphics/SKILL.md",
+"bytes": 3575,
+"in_git": false
+},
+{
+"path": "../.claude/skills/paper-pixar-2d/SKILL.md",
+"bytes": 3332,
+"in_git": false
+},
+{
+"path": "../.claude/skills/ps2/SKILL.md",
+"bytes": 12729,
+"in_git": false
+},
+{
+"path": "../.claude/skills/remotion-best-practices/SKILL.md",
+"bytes": 4791,
+"in_git": false
+},
+{
+"path": "../.claude/skills/roblox-ai-movie-studio/SKILL.md",
+"bytes": 17781,
+"in_git": false
+},
+{
+"path": "../.claude/skills/roblox-character-creator/SKILL.md",
+"bytes": 7324,
+"in_git": false
+},
+{
+"path": "../.claude/skills/stick-figure/SKILL.md",
+"bytes": 13185,
+"in_git": false
+},
+{
+"path": "../.claude/skills/stickman-designer/SKILL.md",
+"bytes": 1802,
+"in_git": false
+},
+{
+"path": "../.claude/skills/stickman-scriptwriter/SKILL.md",
+"bytes": 2842,
+"in_git": false
+},
+{
+"path": "../.claude/skills/style-library/SKILL.md",
+"bytes": 22995,
+"in_git": false
+},
+{
+"path": "../.claude/skills/style-multiverse/SKILL.md",
+"bytes": 4366,
+"in_git": false
+},
+{
+"path": "../.claude/skills/thai-voice-actor/SKILL.md",
+"bytes": 3486,
+"in_git": false
+},
+{
+"path": "../.claude/skills/video-director/SKILL.md",
+"bytes": 1647,
+"in_git": false
+},
+{
+"path": "../.claude/skills/voxel/SKILL.md",
+"bytes": 14830,
+"in_git": false
+},
+{
+"path": "../.claude/skills/who-survives/SKILL.md",
+"bytes": 6263,
+"in_git": false
+}
+],
+"01_PROJECTS/ROBLOX": [
+{
+"path": "episodes/blackout1.py",
+"bytes": 20701,
+"in_git": true
+},
+{
+"path": "episodes/flood1.py",
+"bytes": 18606,
+"in_git": true
+},
+{
+"path": "episodes/forest1.py",
+"bytes": 18620,
+"in_git": true
+},
+{
+"path": "episodes/lift1.py",
+"bytes": 20167,
+"in_git": true
+},
+{
+"path": "episodes/midnight01.py",
+"bytes": 19215,
+"in_git": true
+},
+{
+"path": "episodes/obby1.py",
+"bytes": 18554,
+"in_git": true
+}
+],
+"01_PROJECTS/ANIMATION": [
+{
+"path": "episodes/duo1.py",
+"bytes": 1923,
+"in_git": true
+},
+{
+"path": "episodes/duo2.py",
+"bytes": 2089,
+"in_git": true
+},
+{
+"path": "episodes/duo3.py",
+"bytes": 2114,
+"in_git": true
+},
+{
+"path": "episodes/duo_full.py",
+"bytes": 17624,
+"in_git": true
+},
+{
+"path": "episodes/duo_full2.py",
+"bytes": 17253,
+"in_git": true
+},
+{
+"path": "episodes/duo_full3.py",
+"bytes": 16677,
+"in_git": true
+},
+{
+"path": "episodes/duo_full4.py",
+"bytes": 18183,
+"in_git": true
+},
+{
+"path": "episodes/duo_full5.py",
+"bytes": 17149,
+"in_git": true
+},
+{
+"path": "episodes/ep02_meeting.py",
+"bytes": 2705,
+"in_git": true
+},
+{
+"path": "episodes/ep03_payday.py",
+"bytes": 2419,
+"in_git": true
+},
+{
+"path": "episodes/ep04_raise.py",
+"bytes": 2415,
+"in_git": true
+},
+{
+"path": "episodes/ep05_mic.py",
+"bytes": 2333,
+"in_git": true
+},
+{
+"path": "episodes/ghost01_ot.py",
+"bytes": 19348,
+"in_git": true
+},
+{
+"path": "episodes/ghost02_meeting.py",
+"bytes": 14127,
+"in_git": true
+},
+{
+"path": "episodes/ghost03_training.py",
+"bytes": 13164,
+"in_git": true
+},
+{
+"path": "episodes/ghost04_shifts.py",
+"bytes": 13803,
+"in_git": true
+},
+{
+"path": "episodes/no_sleep.py",
+"bytes": 14619,
+"in_git": true
+},
+{
+"path": "episodes/office_ep02_meeting.py",
+"bytes": 3608,
+"in_git": true
+},
+{
+"path": "episodes/office_types.py",
+"bytes": 12833,
+"in_git": true
+},
+{
+"path": "episodes/riddles.py",
+"bytes": 11404,
+"in_git": true
+},
+{
+"path": "episodes/riddles2.py",
+"bytes": 13077,
+"in_git": true
+},
+{
+"path": "episodes/riddles3.py",
+"bytes": 18725,
+"in_git": true
+},
+{
+"path": "episodes/riddles4.py",
+"bytes": 20411,
+"in_git": true
+},
+{
+"path": "episodes/riddles5.py",
+"bytes": 19910,
+"in_git": true
+}
+],
+"01_PROJECTS/AI_MOVIES": [
+{
+"path": "make_manga.py",
+"bytes": 49423,
+"in_git": true
+},
+{
+"path": "make_manga_images.py",
+"bytes": 3860,
+"in_git": true
+},
+{
+"path": "make_manga_ink.py",
+"bytes": 47459,
+"in_git": true
+},
+{
+"path": "make_manga_v2.py",
+"bytes": 43300,
+"in_git": true
+},
+{
+"path": "make_ai_panels.py",
+"bytes": 2836,
+"in_git": true
+},
+{
+"path": "make_office_ai.py",
+"bytes": 3565,
+"in_git": true
+},
+{
+"path": "upscale_panels.py",
+"bytes": 2193,
+"in_git": true
+},
+{
+"path": "output/manga_anime_v2_9x16.mp4",
+"bytes": 15508837,
+"in_git": true
+},
+{
+"path": "output/manga_ink_9x16.mp4",
+"bytes": 22694728,
+"in_git": true
+},
+{
+"path": "output/manga_slide_9x16.mp4",
+"bytes": 23229256,
+"in_git": true
+},
+{
+"path": "output/pro_manga_9x16.mp4",
+"bytes": 9435389,
+"in_git": true
+},
+{
+"path": "output/model_sheets_film/WORK_ton.jpg",
+"bytes": 70635,
+"in_git": true
+}
+],
+"01_PROJECTS/SHORT_CONTENT": [
+{
+"path": "output/shorts/short_ep1.mp4",
+"bytes": 12843972,
+"in_git": true
+},
+{
+"path": "output/shorts/short_ep2.mp4",
+"bytes": 15645276,
+"in_git": true
+},
+{
+"path": "output/shorts/short_ep3.mp4",
+"bytes": 14837084,
+"in_git": true
+},
+{
+"path": "output/shorts/short_ep4a.mp4",
+"bytes": 12283058,
+"in_git": true
+},
+{
+"path": "output/shorts/short_ep4b.mp4",
+"bytes": 11095966,
+"in_git": true
+},
+{
+"path": "output/shorts/short_ns1.mp4",
+"bytes": 12417663,
+"in_git": true
+},
+{
+"path": "output/shorts/short_ns2.mp4",
+"bytes": 14341823,
+"in_git": true
+},
+{
+"path": "output/shorts/short_ns3.mp4",
+"bytes": 11858247,
+"in_git": true
+},
+{
+"path": "output/shorts/short_of1.mp4",
+"bytes": 11969215,
+"in_git": true
+},
+{
+"path": "output/shorts/short_of2.mp4",
+"bytes": 15955211,
+"in_git": true
+},
+{
+"path": "output/shorts/short_of3.mp4",
+"bytes": 12695325,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r3q1.mp4",
+"bytes": 9221683,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r3q10.mp4",
+"bytes": 12318558,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r3q2.mp4",
+"bytes": 10252558,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r3q3.mp4",
+"bytes": 10972748,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r3q4.mp4",
+"bytes": 10708437,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r3q5.mp4",
+"bytes": 10542683,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r3q6.mp4",
+"bytes": 9311123,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r3q7.mp4",
+"bytes": 10700232,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r3q8.mp4",
+"bytes": 11608090,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r3q9.mp4",
+"bytes": 9836681,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r4q1.mp4",
+"bytes": 11054896,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r4q10.mp4",
+"bytes": 13688072,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r4q2.mp4",
+"bytes": 10980551,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r4q3.mp4",
+"bytes": 12239692,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r4q4.mp4",
+"bytes": 11726694,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r4q5.mp4",
+"bytes": 10927440,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r4q6.mp4",
+"bytes": 11558187,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r4q7.mp4",
+"bytes": 10003798,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r4q8.mp4",
+"bytes": 12941441,
+"in_git": true
+},
+{
+"path": "output/shorts/short_r4q9.mp4",
+"bytes": 11600203,
+"in_git": true
+},
+{
+"path": "output/shorts/short_rd1.mp4",
+"bytes": 22888165,
+"in_git": true
+},
+{
+"path": "output/shorts/short_rd2.mp4",
+"bytes": 22855207,
+"in_git": true
+},
+{
+"path": "output/shorts/short_rd3.mp4",
+"bytes": 22398472,
+"in_git": true
+},
+{
+"path": "make_short.py",
+"bytes": 69424,
+"in_git": true
+},
+{
+"path": "output/kan_monday_shorts_9x16.mp4",
+"bytes": 18751830,
+"in_git": true
+}
+]
+}

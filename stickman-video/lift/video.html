@@ -1,0 +1,79 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="engine.js"></script>
+<script>
+const ctx=document.getElementById('c').getContext('2d');
+let TL=null;
+const PERSIST=['banner','light','mode','alarmBtn','torch','set','city','candle','fire','smoke','stove','fridge','buckets','campfire','sos','mush','stream','water','rain','spark','breaker','lava','bridge','sign','chat','flag','portal','clay'];
+function stateAt(T){
+  const sh=TL.shots; let i=sh.findIndex(s=>T<s.start+s.D); if(i<0)i=sh.length-1;
+  const S={T,ch:{},light:1,mode:'normal',cabY:0,shaftY:0,progress:T/TL.total};
+  let doorAt=null, dropAt=null;
+  for(let k=0;k<=i;k++){const v=sh[k].v||{};
+    PERSIST.forEach(p=>{if(p in v)S[p]=v[p];});
+    if(v.ch)for(const c in v.ch)S.ch[c]=Object.assign({},S.ch[c]||{},v.ch[c]);
+    if(v.doorOpen)doorAt=sh[k].start; if(v.drop)dropAt=sh[k].start;}
+  const cur=sh[i],v=cur.v||{},u=T-cur.start;
+  if(dropAt!=null){const d=T-dropAt;S.cabY=60*ease(d/0.5);if(d<0.6)S.shaftY=-d*900;}
+  if(doorAt!=null){S.doorOpen=cl((T-doorAt)/0.8);S.cabY=0;}
+  if(v.title){S.title=v.title;S.titleK=u;}
+  if(v.prev){S.prev=v.prev;S.prevK=u;}
+  if(v.card){S.card=v.card;S.cardCol=v.cardCol;S.cardK=u;}
+  if(v.clock){const k=cl(u/1.2);const mins=Math.round(180*k);S.clock=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');}
+  if(v.day)S.day=v.day;
+  if(v.heli)S.heli=cl(u/2.5);
+  if(v.shake)S.shake=v.shake*Math.max(0,1-u/0.9);
+  if(v.flash)S.flash=v.flash*Math.max(0,1-u/0.25);
+  if(v.stamp){S.stamp={who:v.stamp,k:u,win:v.win};}
+  // ใครพูด
+  const L=cur.lines.find(l=>u>=l.a-0.1&&u<=cur.D)||null;
+  const act=cur.lines.find(l=>u>=l.a&&u<=l.b);
+  if(act&&S.ch[act.spk]){const e=act.env;const j=Math.floor((u-act.a)*30);S.ch[act.spk]=Object.assign({},S.ch[act.spk],{talk:e.length?(e[Math.max(0,j-1)]+e[Math.min(e.length-1,j)]+e[Math.min(e.length-1,j+1)])/3:0});}
+  if(L&&L.txt&&!v.card){S.sub=L.txt;S.spk=L.spk;}
+  if(v.count){const lastB=Math.max(...cur.lines.map(l=>l.b));if(u>lastB){S.count=Math.max(0.01,Math.min(3,(cur.D-u)/(cur.D-lastB)*3));S.countLabel=v.countLabel;S.sub=null;}}
+  // กล้องแบบภาพยนตร์: ตัดชอตหลายมุม (กว้าง / กลาง / ใกล้ / ข้ามไหล่ / มุมต่ำ / มุมเอียง) + ดันกล้องช้าๆ ในชอต
+  Object.assign(S,cinema(i,cur,v,u,S));
+  return S;
+}
+const ORD=['WORK','PLOY','BOSS','MINT'];
+function headOf(c,S){const st=S.ch[c]||{};const x0=st.x!=null?st.x:CAST[c].x;const p=st.pose||'stand';const big=CAST[c].big||1;
+  if(p==='faint')return{x:x0-150,y:1370};if(p==='sit'||p==='sitout')return{x:x0,y:1092};return{x:x0,y:1410-422*big};}
+function clampX(x,z){const hw=540/z;return Math.max(hw,Math.min(1080-hw,x));}
+function frame(c,S,z,headScreenY,dx){const h=headOf(c,S);return{z,zx:clampX(h.x+(dx||0)/z,z),zy:h.y+(1100-headScreenY)/z};}
+function listenerOf(spk,S){const h=headOf(spk,S);let best=null,bd=1e9;ORD.forEach(c=>{if(c===spk)return;const st=S.ch[c]||{};if(st.hide)return;const d=Math.abs(headOf(c,S).x-h.x);if(d<bd){bd=d;best=c;}});return best;}
+function cinema(i,cur,v,u,S){
+  const D=cur.D, k=u/Math.max(D,.1), spk=(cur.lines[0]||{}).spk, st=S.ch[spk]||{}, ex=st.expr||'', R={rot:0,ots:null,zoom:1,zx:540,zy:1100};
+  const push=(z0,z1)=>z0+(z1-z0)*ease(k);
+  const alive=c=>c&&CAST[c]&&!(S.ch[c]||{}).hide;
+  if(v.count){R.zoom=push(1,1.12);return R;}                       // นับถอยหลัง: กว้าง ดันเข้าช้าๆ
+  if(v.stamp&&alive(v.stamp)){const z=1.9+0.6*Math.max(0,1-u/0.25);const f=frame(v.stamp,S,z,880);Object.assign(R,{zoom:z,zx:f.zx,zy:f.zy});R.rot=v.win?0:-.06;return R;}  // เฉลย: ซูมกระแทกใกล้
+  if(v.title&&i===0){R.zoom=push(1.04,1.18);R.rot=-.025*(1-k);return R;}                           // เปิดเรื่อง
+  if(v.card){R.zoom=push(1.05,1);R.zy=1060;return R;}                                          // การ์ดความรู้: กว้าง ถอยออก
+  if(v.banner&&('banner' in v)&&v.banner){R.zoom=push(1.25,1);R.rot=.02;return R;}              // เปิดด่าน: establishing ถอยออก
+  if(spk==='NARR'&&v.cam&&alive(v.cam)){const f=frame(v.cam,S,i%2?2.1:1.6,i%2?820:760);return Object.assign(R,{zoom:push(f.z,f.z*1.08),zx:f.zx,zy:f.zy});}
+  if(spk==='NARR'||!alive(spk)){                                                               // ผู้บรรยาย: สลับ กว้าง / ทูช็อต
+    const m=i%3;
+    if(m===0){R.zoom=push(1,1.06);return R;}
+    const a=ORD.filter(alive);const p=a[(i>>1)%Math.max(1,a.length-1)],q=a[((i>>1)%Math.max(1,a.length-1))+1]||p;
+    const ha=headOf(p,S),hb=headOf(q,S);const z=1.45;return Object.assign(R,{zoom:push(z,z*1.05),zx:clampX((ha.x+hb.x)/2,z),zy:(ha.y+hb.y)/2+(1100-760)/z});}
+  // ตัวละครพูด: เลือกมุมตามอารมณ์ + หมุนเวียน
+  const scared=/scared|shock|breath|dizzy/.test(ex)||/panic|breath/.test(st.pose||'');
+  const proud=/smug|determined/.test(ex)||st.pose==='cheer';
+  const L=listenerOf(spk,S);
+  let kind=['close','ots','medium','close','ots'][i%5];
+  if(scared)kind='dutch'; else if(proud&&i%2===0)kind='low';
+  if(kind==='ots'&&!L)kind='close';
+  if(kind==='close'){const f=frame(spk,S,2.15,800);f.z=push(2.15,2.3);return Object.assign(R,{zoom:f.z,zx:f.zx,zy:f.zy});}
+  if(kind==='medium'){const f=frame(spk,S,1.55,700);return Object.assign(R,{zoom:push(1.55,1.62),zx:f.zx,zy:f.zy});}
+  if(kind==='dutch'){const f=frame(spk,S,2.0,820);return Object.assign(R,{zoom:push(2.0,2.15),zx:f.zx,zy:f.zy,rot:(i%2?.1:-.1)});}
+  if(kind==='low'){const f=frame(spk,S,1.6,820);return Object.assign(R,{zoom:push(1.6,1.66),zx:f.zx,zy:f.zy,low:1});}
+  // ข้ามไหล่: ผู้พูดอยู่ข้างหนึ่ง ไหล่ผู้ฟังเบลอเป็นฉากหน้าอีกข้าง
+  const side=headOf(L,S).x<headOf(spk,S).x?-1:1;const f=frame(spk,S,1.9,800,side*150);
+  return Object.assign(R,{zoom:push(1.9,1.98),zx:f.zx,zy:f.zy,ots:{who:L,side}});
+}
+
+window.seek=T=>{drawFrame(ctx,stateAt(T));};
+window.grab=(T,q)=>{window.seek(T);return document.getElementById('c').toDataURL('image/jpeg',q||0.9);};
+window.load=tl=>{TL=tl;return document.fonts.load('800 40px "Noto Sans Thai"').then(()=>document.fonts.load('800 40px "DejaVu Sans"')).then(()=>'ok');};
+document.title='ready';
+</script></body></html>

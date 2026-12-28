@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="out"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import {CAST, avatar, lights} from './avatar.js';
+const who = new URLSearchParams(location.search).get('who') || 'WORK', C = CAST[who];
+const R = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true, alpha: true});
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = THREE.SRGBColorSpace; R.setPixelRatio(1);
+function shot(w, h, build, camPos, look, fov = 26) {
+  R.setSize(w, h); R.setClearColor(0, 0); const sc = new THREE.Scene(); lights(sc); sc.add(build());
+  const cam = new THREE.PerspectiveCamera(fov, w / h, .1, 100); cam.position.set(...camPos); cam.lookAt(...look); R.render(sc, cam);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(R.domElement, 0, 0); return c;
+}
+await document.fonts.load('800 40px "Noto Sans Thai"');
+const OW = 2400, OH = 1350, out = document.getElementById('out'); out.width = OW; out.height = OH; const x = out.getContext('2d'), F = '"Noto Sans Thai","DejaVu Sans"';
+// พื้นหลัง: น้ำเงินเข้ม + เมืองบล็อกเบลอ
+let g = x.createLinearGradient(0, 0, 0, OH); g.addColorStop(0, '#0c1f4a'); g.addColorStop(1, '#071230'); x.fillStyle = g; x.fillRect(0, 0, OW, OH);
+for (let i = 0; i < 40; i++) { const bx = (i * 137) % OW, bw = 60 + (i * 53) % 120, bh = 200 + (i * 97) % 500; x.fillStyle = `rgba(60,110,200,${.06 + (i % 5) * .02})`; x.fillRect(bx, OH - bh - 300, bw, bh); }
+const t = (s, X, Y, z, col = '#fff', al = 'left', w = 800) => { x.font = `${w} ${z}px ${F}`; x.fillStyle = col; x.textAlign = al; x.fillText(s, X, Y); };
+const panel = (X, Y, w, h, title) => {
+  x.save(); x.shadowColor = 'rgba(70,150,255,.6)'; x.shadowBlur = 22; x.strokeStyle = '#3e8dff'; x.lineWidth = 4; x.fillStyle = 'rgba(14,34,82,.88)';
+  x.beginPath(); x.roundRect(X, Y, w, h, 20); x.fill(); x.stroke(); x.restore();
+  if (title) t(title, X + 22, Y + 46, 34, '#ffffff', 'left', 800);
+};
+const cell = (X, Y, w, h, label) => {
+  const gg = x.createLinearGradient(0, Y, 0, Y + h); gg.addColorStop(0, '#c9dcff'); gg.addColorStop(1, '#8fb2ee'); x.fillStyle = gg; x.beginPath(); x.roundRect(X, Y, w, h, 12); x.fill();
+  if (label) { x.fillStyle = '#1b4bb8'; x.beginPath(); x.roundRect(X, Y + h - 40, w, 40, [0, 0, 12, 12]); x.fill(); t(label, X + w / 2, Y + h - 10, 26, '#fff', 'center', 800); }
+};
+// ชื่อเรื่อง
+t('CHARACTER', 44, 96, 76, '#ffffff', 'left', 900); t('SHEET', 44, 172, 76, '#5ec8ff', 'left', 900);
+x.fillStyle = C.shirt; x.beginPath(); x.roundRect(44, 196, 460, 64, 16); x.fill(); t(`${C.name} (${C.en})`, 64, 242, 40, '#fff', 'left', 800);
+// บลูปรินต์
+panel(40, 280, 470, 640, 'Character Blueprint');
+[['รหัส', C.id], ['ชื่อ', `${C.name} (${C.en})`], ['อายุ', C.age + ' ปี'], ['เพศ', C.sex], ['บทบาท', C.role], ['นิสัย', C.tag], ['บุคลิก', C.trait], ['ทรงผม', C.hairTxt], ['ชุด', C.outfit], ['อุปกรณ์', C.acc], ['เอกลักษณ์', C.mark]].forEach(([k, v], i) => {
+  t(k, 62, 380 + i * 50, 27, '#8fc4ff', 'left', 700); t(': ' + v, 190, 380 + i * 50, 27, '#ffffff', 'left', 600); });
+// ฮีโร่ช็อต
+x.drawImage(shot(560, 900, () => { const a = avatar(who, {pose: 'hero', expr: 'determined'}); a.rotation.y = -.55; return a; }, [-1.6, 2.2, 20], [0, 3.0, 0], 24), 500, 30);
+// ภาพอ้างอิงทุกมุม
+panel(1060, 26, 1310, 600, 'Character Reference Sheet');
+[['หน้า', 0, 'stand', 'normal'], ['หลัง', Math.PI, 'stand', 'normal'], ['ซ้าย', Math.PI / 2, 'stand', 'normal'], ['ขวา', -Math.PI / 2, 'stand', 'normal'], ['45°', -.78, 'stand', 'smile'], ['เต็มตัว', -.35, 'wave', 'happy']].forEach(([n, ry, p, e], i) => {
+  const X = 1080 + i * 214; cell(X, 86, 200, 520, n);
+  x.drawImage(shot(200, 480, () => { const a = avatar(who, {pose: p, expr: e}); a.rotation.y = ry; return a; }, [0, 3.1, 22.5], [0, 3.15, 0], 22), X, 88); });
+// สีหน้า
+panel(40, 940, 1000, 390, 'Facial Expressions');
+[['ยิ้ม', 'smile'], ['หัวเราะ', 'laugh'], ['โกรธ', 'angry'], ['เศร้า', 'sad'], ['ตกใจ', 'shock'], ['กลัว', 'scared'], ['สงสัย', 'doubt'], ['จริงจัง', 'determined'], ['ร้องไห้', 'cry'], ['มั่นใจ', 'smug']].forEach(([n, e], i) => {
+  const X = 60 + (i % 5) * 196, Y = 1000 + Math.floor(i / 5) * 162; cell(X, Y, 184, 152, n);
+  x.drawImage(shot(184, 112, () => avatar(who, {expr: e}), [0, 4.9 * C.s, 4.6], [0, 4.85 * C.s, 0], 24), X, Y); });
+// ล็อกตัวละคร + พาเลต
+panel(1060, 646, 640, 684, 'Character Lock');
+const pal = [['ผิว', C.skin], ['ผม', C.hair], ['ตา', C.eye], ['เสื้อ', C.shirt], ['กางเกง', C.pants], ['รองเท้า', C.shoe]];
+pal.forEach(([n, c], i) => { const X = 1086 + (i % 3) * 202, Y = 716 + Math.floor(i / 3) * 104;
+  x.fillStyle = c; x.beginPath(); x.roundRect(X, Y, 76, 76, 14); x.fill(); x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 2; x.stroke(); t(n, X + 88, Y + 34, 26, '#fff', 'left', 700); t(c.toUpperCase(), X + 88, Y + 66, 21, '#8fc4ff', 'left', 600); });
+t('ห้ามเปลี่ยนทุกฉาก:', 1086, 966, 28, '#ffd34a', 'left', 800);
+['หน้าตา ตา ทรงผม สีผม', 'ชุด สี และสัดส่วนตัว', 'อุปกรณ์ประจำตัว', `ความสูง: ${C.s >= 1.05 ? 'สูงสุดในทีม' : C.s <= .95 ? 'เล็กสุดในทีม' : 'มาตรฐาน'} (×${C.s})`].forEach((s, i) => t('🔒 ' + s, 1086, 1012 + i * 44, 26, '#ffffff', 'left', 600));
+t(`เสียงพากย์: ${{WORK: 'ชาย สดใส ตื่นเต้น', PLOY: 'หญิง นิ่ง ชัด', BOSS: 'ชาย ทุ้ม มั่นใจ', MINT: 'หญิง สูง ร่าเริง'}[who]}`, 1086, 1210, 26, '#8fc4ff', 'left', 700);
+t('ท่าประจำ: ' + {WORK: 'ชูมือตกใจ', PLOY: 'ท่าคิด', BOSS: 'ชี้นิ้วสั่ง', MINT: 'ถือมือถือ'}[who], 1086, 1254, 26, '#8fc4ff', 'left', 700);
+// ชุด/ท่า
+panel(1720, 646, 650, 684, 'Poses & Outfits');
+const V = {WORK: [['ตกใจ', 'panic', 'shock', {}], ['ชุดกันฝน', 'stand', 'smile', {shirt: '#f2c230', shoe: '#2b2b33', inner: '#f5f3ee'}], ['วิ่งหนี', 'run', 'scared', {}]],
+  PLOY: [['ท่าคิด', 'think', 'doubt', {}], ['ชุดเที่ยว', 'stand', 'smile', {shirt: '#7bc3b0', pants: '#f0ece2'}], ['กอดอก', 'cross', 'smug', {}]],
+  BOSS: [['ชี้สั่ง', 'point', 'angry', {}], ['ชุดสบาย', 'stand', 'smile', {shirt: '#8b2f3c', pants: '#3a3f4f'}], ['กอดอก', 'cross', 'smug', {}]],
+  MINT: [['มือถือ', 'phone', 'happy', {}], ['ชุดนอน', 'stand', 'smile', {shirt: '#f4a6c4', pants: '#f4a6c4', shoe: '#ffffff'}], ['ดีใจ', 'cheer', 'laugh', {}]]}[who];
+V.forEach(([n, p, e, col], i) => { const X = 1740 + i * 206; cell(X, 706, 196, 600, n);
+  x.drawImage(shot(196, 560, () => { const a = avatar(who, {pose: p, expr: e, colors: col}); a.rotation.y = -.4; return a; }, [0, 3.4, 23.5], [0, 3.4, 0], 22), X, 708); });
+document.title = 'done';
+</script></body></html>

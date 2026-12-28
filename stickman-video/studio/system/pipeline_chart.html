@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><style>body{margin:0;background:#0c1f4a;font-family:'Noto Sans Thai';width:1080px}
+h1{font-family:'Noto Sans Thai','DejaVu Sans',sans-serif;color:#fff;font-size:46px;margin:30px 40px 0} p{color:#9fd0ff;font-size:26px;margin:6px 40px 20px} #d{display:flex;justify-content:center}
+.nodeLabel,.edgeLabel,.nodeLabel p,.edgeLabel p{color:#fff!important;font-family:'Noto Sans Thai','DejaVu Sans',sans-serif!important;font-weight:600} .wait .nodeLabel,.wait .nodeLabel p{color:#1a1a1a!important} .leg span{display:inline-block;padding:6px 16px;border-radius:10px;margin-right:10px;font-size:24px}</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script></head><body>
+<h1>Production Pipeline · ชั้น 13 EP.01</h1><p class=leg><span style="background:#1f9d55;color:#fff">เสร็จแล้ว</span><span style="background:#f2b705">รอผู้ใช้อนุมัติ</span><span style="background:#5b6478;color:#fff">ยังไม่ทำ</span></p>
+<div id=d><pre class=mermaid>flowchart TD
+ A["เริ่มโปรเจกต์"] --> B["AI คิดเรื่องและเขียนบท"]
+ B --> C["สร้าง Series Bible"]
+ C --> D["สร้าง Character Blueprint"]
+ D --> E["สร้างฉากและ Asset"]
+ E --> F["สร้าง Storyboard"]
+ F --> G["สร้าง Camera & Frame Plan"]
+ G --> H["สร้างภาพอ้างอิง"]
+ H --> I["สร้างวิดีโอแต่ละ Shot"]
+ I --> J["สร้างเสียงพากย์และ SFX"]
+ J --> K["Lip Sync และ Animation"]
+ K --> L["ประกอบและตัดต่อ"]
+ L --> M["ตรวจสอบคุณภาพ"]
+ M --> N{"ผ่านหรือไม่"}
+ N -->|ไม่ผ่าน| O["แก้ไขเฉพาะจุด"]
+ O --> M
+ N -->|ผ่าน| P["Export วิดีโอ"]
+ P --> Q["สร้าง Caption และ Thumbnail"]
+ Q --> R["รออนุมัติเผยแพร่"]
+ R --> S["เก็บผลลัพธ์และสถิติ"]
+ classDef done fill:#1f9d55,stroke:#0d5c30,color:#fff
+ classDef wait fill:#f2b705,stroke:#8a6a00,color:#222
+ classDef todo fill:#5b6478,stroke:#333,color:#fff
+ classDef na fill:#2b3a5a,stroke:#556,color:#ccd
+ class A done
+ class B done
+ class C done
+ class D done
+ class E done
+ class F done
+ class G done
+ class H done
+ class I done
+ class J done
+ class K done
+ class L done
+ class M done
+ class N done
+ class O done
+ class P done
+ class Q done
+ class R wait
+ class S todo
+</pre></div>
+<script>mermaid.initialize({startOnLoad:false,theme:'dark',themeVariables:{fontFamily:"'Noto Sans Thai','DejaVu Sans',sans-serif",fontSize:'20px'},flowchart:{nodeSpacing:30,rankSpacing:34}});mermaid.run().then(()=>window.DONE=1)</script></body></html>

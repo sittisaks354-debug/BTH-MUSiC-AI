@@ -1,0 +1,43 @@
+flowchart TD
+ A["เริ่มโปรเจกต์"] --> B["AI คิดเรื่องและเขียนบท"]
+ B --> C["สร้าง Series Bible"]
+ C --> D["สร้าง Character Blueprint"]
+ D --> E["สร้างฉากและ Asset"]
+ E --> F["สร้าง Storyboard"]
+ F --> G["สร้าง Camera & Frame Plan"]
+ G --> H["สร้างภาพอ้างอิง"]
+ H --> I["สร้างวิดีโอแต่ละ Shot"]
+ I --> J["สร้างเสียงพากย์และ SFX"]
+ J --> K["Lip Sync และ Animation"]
+ K --> L["ประกอบและตัดต่อ"]
+ L --> M["ตรวจสอบคุณภาพ"]
+ M --> N{"ผ่านหรือไม่"}
+ N -->|ไม่ผ่าน| O["แก้ไขเฉพาะจุด"]
+ O --> M
+ N -->|ผ่าน| P["Export วิดีโอ"]
+ P --> Q["สร้าง Caption และ Thumbnail"]
+ Q --> R["รออนุมัติเผยแพร่"]
+ R --> S["เก็บผลลัพธ์และสถิติ"]
+ classDef done fill:#1f9d55,stroke:#0d5c30,color:#fff
+ classDef wait fill:#f2b705,stroke:#8a6a00,color:#222
+ classDef todo fill:#5b6478,stroke:#333,color:#fff
+ classDef na fill:#2b3a5a,stroke:#556,color:#ccd
+ class A done
+ class B done
+ class C done
+ class D done
+ class E done
+ class F done
+ class G done
+ class H done
+ class I done
+ class J done
+ class K done
+ class L done
+ class M done
+ class N done
+ class O done
+ class P done
+ class Q done
+ class R wait
+ class S todo

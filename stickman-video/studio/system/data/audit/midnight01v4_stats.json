@@ -1,0 +1,811 @@
+{
+ "summary": {
+  "name": "midnight01v4",
+  "video": "output/covers/midnight01v4_cover.mp4",
+  "total": 151.8,
+  "shots": 30,
+  "dur_counter": [
+   [
+    3.2,
+    2
+   ],
+   [
+    4.4,
+    2
+   ],
+   [
+    4.2,
+    2
+   ],
+   [
+    3.6,
+    2
+   ]
+  ],
+  "cam_counter": [
+   [
+    "fit",
+    18
+   ],
+   [
+    "clock2",
+    3
+   ],
+   [
+    "wide",
+    2
+   ],
+   [
+    "corridor",
+    2
+   ],
+   [
+    "back",
+    1
+   ],
+   [
+    "floor",
+    1
+   ],
+   [
+    "paper",
+    1
+   ],
+   [
+    "behind",
+    1
+   ],
+   [
+    "pov",
+    1
+   ]
+  ],
+  "move_counter": [
+   [
+    "push",
+    8
+   ],
+   [
+    "static",
+    6
+   ],
+   [
+    "dolly",
+    4
+   ],
+   [
+    "shake",
+    3
+   ],
+   [
+    "pull",
+    3
+   ],
+   [
+    "handheld",
+    2
+   ],
+   [
+    "crane",
+    1
+   ],
+   [
+    "tilt",
+    1
+   ],
+   [
+    "arc",
+    1
+   ],
+   [
+    "pan",
+    1
+   ]
+  ],
+  "pose_counter": [
+   [
+    "-",
+    54
+   ],
+   [
+    "stand",
+    7
+   ]
+  ],
+  "dark_shots": [],
+  "speaker_off_screen": []
+ },
+ "shots": [
+  {
+   "shot": "SH01",
+   "start": 0.0,
+   "dur": 7.02,
+   "cam": "clock2",
+   "move": "dolly",
+   "light": "office",
+   "chars": {
+    "WORK": "stand/normal",
+    "PLOY": "stand/normal",
+    "BOSS": "stand/smug",
+    "MINT": "stand/happy",
+    "SHADE": "stand/normal"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    55.2,
+    111.4,
+    106.9
+   ],
+   "dark": false,
+   "line": "ถ้าคืนนี้ นาฬิกาหยุดเดินที่เที่ยงคืน ตลอดไป... คุณจะรอดไหม?"
+  },
+  {
+   "shot": "SH02",
+   "start": 7.02,
+   "dur": 4.68,
+   "cam": "wide",
+   "move": "crane",
+   "light": "",
+   "chars": {
+    "BOSS": "-/-",
+    "WORK": "-/-",
+    "MINT": "-/-"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    93.6,
+    87.4,
+    82.5
+   ],
+   "dark": false,
+   "line": ""
+  },
+  {
+   "shot": "SH03",
+   "start": 11.71,
+   "dur": 3.2,
+   "cam": "fit:BOSS:-6:-6:.6",
+   "move": "tilt",
+   "light": "",
+   "chars": {
+    "BOSS": "-/smug"
+   },
+   "speakers": [
+    "BOSS"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    61.3,
+    74.6,
+    90.7
+   ],
+   "dark": false,
+   "line": "ใครกลับก่อนเที่ยงคืน ไม่ได้โบนัสนะ"
+  },
+  {
+   "shot": "SH04",
+   "start": 14.91,
+   "dur": 4.75,
+   "cam": "fit:MINT:-12:6:.6",
+   "move": "handheld",
+   "light": "",
+   "chars": {
+    "MINT": "-/happy"
+   },
+   "speakers": [
+    "MINT"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    90.2,
+    89.4,
+    88.9
+   ],
+   "dark": false,
+   "line": "เดี๋ยวหนูไลฟ์ก่อนนะคะ โอทีคืนวันศุกร์ ใครยังไม่นอน ยกมือ!"
+  },
+  {
+   "shot": "SH05",
+   "start": 19.66,
+   "dur": 5.2,
+   "cam": "fit:WORK:30:4:.45",
+   "move": "static",
+   "light": "",
+   "chars": {
+    "WORK": "-/scared"
+   },
+   "speakers": [
+    "WORK"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    83.2,
+    79.6,
+    80.2
+   ],
+   "dark": false,
+   "line": "พี่บอสครับ จะเที่ยงคืนแล้วนะ ชั้นนี้เขาลือกันว่า..."
+  },
+  {
+   "shot": "SH06",
+   "start": 24.86,
+   "dur": 10.02,
+   "cam": "fit:PLOY+WORK:0:6:.55",
+   "move": "arc",
+   "light": "",
+   "chars": {
+    "PLOY": "-/doubt",
+    "WORK": "-/scared"
+   },
+   "speakers": [
+    "PLOY",
+    "WORK"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    85.6,
+    83.3,
+    84.8
+   ],
+   "dark": false,
+   "line": "ลืออะไรอีกล่ะ ลิฟต์ขึ้นมาเองเหรอ?"
+  },
+  {
+   "shot": "SH07",
+   "start": 34.88,
+   "dur": 2.75,
+   "cam": "fit:WORK+PLOY+BOSS+MINT:-10:8",
+   "move": "pan",
+   "light": "",
+   "chars": {
+    "BOSS": "-/smug",
+    "WORK": "-/sad",
+    "PLOY": "-/-",
+    "MINT": "-/-"
+   },
+   "speakers": [
+    "BOSS"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    76.1,
+    75.0,
+    74.0
+   ],
+   "dark": false,
+   "line": "เรื่องผีอีกแล้ว ทำงานไป!"
+  },
+  {
+   "shot": "SH08",
+   "start": 37.63,
+   "dur": 4.48,
+   "cam": "fit:MINT:-12:6:.55",
+   "move": "push",
+   "light": "",
+   "chars": {
+    "MINT": "-/doubt",
+    "PLOY": "-/-",
+    "WORK": "-/-"
+   },
+   "speakers": [
+    "MINT"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    89.8,
+    24.8,
+    89.1
+   ],
+   "dark": false,
+   "line": "เอ๊ะ... มีคนดูแล้วหนึ่งคน ชื่อ... ผู้เฝ้าดู?"
+  },
+  {
+   "shot": "SH09",
+   "start": 42.11,
+   "dur": 4.4,
+   "cam": "clock2",
+   "move": "dolly",
+   "light": "",
+   "chars": {},
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    113.0,
+    112.1,
+    107.8
+   ],
+   "dark": false,
+   "line": "3... 2... 1..."
+  },
+  {
+   "shot": "SH10",
+   "start": 46.51,
+   "dur": 3.2,
+   "cam": "fit:WORK+PLOY+BOSS+MINT:0:6",
+   "move": "shake",
+   "light": "blackout",
+   "chars": {
+    "WORK": "-/shock",
+    "PLOY": "-/shock",
+    "BOSS": "-/scared",
+    "MINT": "-/scared"
+   },
+   "speakers": [
+    "WORK"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    52.3,
+    25.7,
+    26.5
+   ],
+   "dark": false,
+   "line": "ไฟดับ!"
+  },
+  {
+   "shot": "SH11",
+   "start": 49.71,
+   "dur": 4.24,
+   "cam": "clock2",
+   "move": "push",
+   "light": "red",
+   "chars": {
+    "WORK": "-/scared",
+    "PLOY": "-/scared",
+    "BOSS": "-/scared",
+    "MINT": "-/scared"
+   },
+   "speakers": [
+    "PLOY"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    41.2,
+    44.3,
+    48.7
+   ],
+   "dark": false,
+   "line": "ดูนาฬิกาสิ มันค้างอยู่ที่เที่ยงคืน"
+  },
+  {
+   "shot": "SH12",
+   "start": 53.95,
+   "dur": 4.2,
+   "cam": "back:BOSS",
+   "move": "static",
+   "light": "",
+   "chars": {
+    "BOSS": "stand/determined"
+   },
+   "speakers": [
+    "BOSS"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    39.5,
+    44.5,
+    49.7
+   ],
+   "dark": false,
+   "line": "ไม่ต้องตื่นเต้น เดี๋ยวพี่ลงไปเรียกยามเอง"
+  },
+  {
+   "shot": "SH13",
+   "start": 58.15,
+   "dur": 3.0,
+   "cam": "fit:BOSS:-55:8:1.05",
+   "move": "push",
+   "light": "",
+   "chars": {
+    "BOSS": "-/shock"
+   },
+   "speakers": [
+    "BOSS"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    39.9,
+    43.1,
+    44.8
+   ],
+   "dark": false,
+   "line": "ประตูล็อก!? ล็อกจากข้างนอก!"
+  },
+  {
+   "shot": "SH14",
+   "start": 61.15,
+   "dur": 4.39,
+   "cam": "floor",
+   "move": "dolly",
+   "light": "",
+   "chars": {
+    "BOSS": "-/scared",
+    "PLOY": "-/-"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    69.4,
+    66.4,
+    70.9
+   ],
+   "dark": false,
+   "line": "แล้วก็มีกระดาษแผ่นหนึ่ง ถูกสอดเข้ามาใต้ประตู"
+  },
+  {
+   "shot": "SH15",
+   "start": 65.55,
+   "dur": 2.4,
+   "cam": "fit:PLOY+BOSS:-20:12:1.3",
+   "move": "static",
+   "light": "",
+   "chars": {
+    "PLOY": "-/scared",
+    "BOSS": "-/-"
+   },
+   "speakers": [],
+   "speaker_off_screen": [],
+   "luma": [
+    35.5,
+    32.8,
+    32.7
+   ],
+   "dark": false,
+   "line": ""
+  },
+  {
+   "shot": "SH16",
+   "start": 67.95,
+   "dur": 9.34,
+   "cam": "paper:PLOY",
+   "move": "static",
+   "light": "",
+   "chars": {
+    "PLOY": "stand/scared"
+   },
+   "speakers": [
+    "PLOY"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    146.6,
+    144.0,
+    140.8
+   ],
+   "dark": false,
+   "line": ""
+  },
+  {
+   "shot": "SH17",
+   "start": 77.28,
+   "dur": 4.1,
+   "cam": "fit:WORK+PLOY:-55:8:.8",
+   "move": "handheld",
+   "light": "",
+   "chars": {
+    "MINT": "-/-",
+    "WORK": "-/scared",
+    "PLOY": "-/angry"
+   },
+   "speakers": [
+    "PLOY",
+    "WORK"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    40.3,
+    40.6,
+    41.1
+   ],
+   "dark": false,
+   "line": "ใครเขียน!? ข้างนอกมีคนอยู่เหรอ!?"
+  },
+  {
+   "shot": "SH18",
+   "start": 81.38,
+   "dur": 6.14,
+   "cam": "fit:MINT:-12:6:.55",
+   "move": "push",
+   "light": "",
+   "chars": {
+    "MINT": "-/scared",
+    "PLOY": "-/-",
+    "BOSS": "-/-",
+    "WORK": "-/-"
+   },
+   "speakers": [
+    "MINT"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    37.8,
+    24.7,
+    40.9
+   ],
+   "dark": false,
+   "line": "พี่ๆ... คนดูเพิ่มเป็นยี่สิบ แต่ทุกคน ชื่อผู้เฝ้าดู"
+  },
+  {
+   "shot": "SH19",
+   "start": 87.52,
+   "dur": 5.4,
+   "cam": "corridor",
+   "move": "dolly",
+   "light": "flicker",
+   "chars": {
+    "SHADE": "-/-"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    47.2,
+    49.3,
+    29.1
+   ],
+   "dark": false,
+   "line": "แล้ว... ไฟก็เริ่มกะพริบ"
+  },
+  {
+   "shot": "SH20",
+   "start": 92.92,
+   "dur": 3.6,
+   "cam": "fit:PLOY:0:4:.5",
+   "move": "static",
+   "light": "flicker",
+   "chars": {
+    "PLOY": "-/determined"
+   },
+   "speakers": [
+    "PLOY"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    34.5,
+    34.1,
+    60.7
+   ],
+   "dark": false,
+   "line": "อย่าขยับ"
+  },
+  {
+   "shot": "SH21",
+   "start": 96.52,
+   "dur": 3.6,
+   "cam": "fit:WORK:8:4:.42",
+   "move": "shake",
+   "light": "flicker",
+   "chars": {
+    "WORK": "-/scared"
+   },
+   "speakers": [
+    "WORK"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    70.4,
+    34.1,
+    51.9
+   ],
+   "dark": false,
+   "line": "อย่าขยับ... อย่าขยับ..."
+  },
+  {
+   "shot": "SH22",
+   "start": 100.12,
+   "dur": 5.1,
+   "cam": "behind",
+   "move": "push",
+   "light": "flicker",
+   "chars": {
+    "SHADE": "-/-"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    50.0,
+    64.2,
+    37.3
+   ],
+   "dark": false,
+   "line": "ทุกครั้งที่ไฟกะพริบ มันเข้ามาใกล้ขึ้น"
+  },
+  {
+   "shot": "SH23",
+   "start": 105.22,
+   "dur": 4.98,
+   "cam": "fit:BOSS+PLOY:15:-3:.75",
+   "move": "shake",
+   "light": "flicker",
+   "chars": {
+    "BOSS": "-/scared",
+    "PLOY": "-/angry"
+   },
+   "speakers": [
+    "BOSS",
+    "PLOY"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    45.3,
+    33.4,
+    57.7
+   ],
+   "dark": false,
+   "line": "พี่ไม่ไหวแล้ว พี่จะวิ่ง!"
+  },
+  {
+   "shot": "SH24",
+   "start": 110.2,
+   "dur": 3.8,
+   "cam": "pov:SHADE",
+   "move": "push",
+   "light": "shadow",
+   "chars": {
+    "SHADE": "-/-",
+    "BOSS": "-/scared",
+    "PLOY": "-/scared"
+   },
+   "speakers": [
+    "SHADE"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    24.0,
+    25.2,
+    26.4
+   ],
+   "dark": false,
+   "line": "ใคร... ขยับ"
+  },
+  {
+   "shot": "SH25",
+   "start": 114.0,
+   "dur": 3.07,
+   "cam": "fit:WORK+PLOY+BOSS+MINT:0:10",
+   "move": "static",
+   "light": "red",
+   "chars": {
+    "SHADE": "-/-"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    26.4,
+    26.3,
+    25.5
+   ],
+   "dark": false,
+   "line": "ทุกคน... กลั้นหายใจ"
+  },
+  {
+   "shot": "SH26",
+   "start": 117.07,
+   "dur": 6.68,
+   "cam": "fit:WORK+PLOY+BOSS+MINT:6:6",
+   "move": "pull",
+   "light": "office",
+   "chars": {
+    "WORK": "-/sad",
+    "BOSS": "-/cry",
+    "PLOY": "-/sad",
+    "MINT": "-/scared"
+   },
+   "speakers": [
+    "BOSS",
+    "WORK"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    78.8,
+    76.4,
+    74.3
+   ],
+   "dark": false,
+   "line": "ไฟติดแล้ว... มันไปแล้ว"
+  },
+  {
+   "shot": "SH27",
+   "start": 123.75,
+   "dur": 6.51,
+   "cam": "fit:MINT:-8:5:1.4",
+   "move": "push",
+   "light": "",
+   "chars": {
+    "MINT": "-/scared",
+    "SHADE": "-/normal"
+   },
+   "speakers": [
+    "MINT"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    75.4,
+    76.4,
+    74.9
+   ],
+   "dark": false,
+   "line": "พี่ๆ... ในไลฟ์ ข้างหลังหนู มีคนยืนอยู่"
+  },
+  {
+   "shot": "SH28",
+   "start": 130.26,
+   "dur": 4.0,
+   "cam": "fit:SHADE:0:2:.45",
+   "move": "push",
+   "light": "red",
+   "chars": {
+    "MINT": "-/shock",
+    "SHADE": "-/smile"
+   },
+   "speakers": [
+    "SHADE"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    35.3,
+    34.9,
+    33.0
+   ],
+   "dark": false,
+   "line": "เจอแล้ว"
+  },
+  {
+   "shot": "SH29",
+   "start": 134.26,
+   "dur": 7.78,
+   "cam": "corridor",
+   "move": "pull",
+   "light": "red",
+   "chars": {
+    "SHADE": "-/-"
+   },
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    33.2,
+    34.0,
+    35.1
+   ],
+   "dark": false,
+   "line": "กฎข้อแรกทำให้พวกเขารอด... แต่ชั้นนี้ยังมีกฎอีก 23 ข้อ"
+  },
+  {
+   "shot": "SH30",
+   "start": 142.04,
+   "dur": 9.74,
+   "cam": "wide",
+   "move": "pull",
+   "light": "red",
+   "chars": {},
+   "speakers": [
+    "NARR"
+   ],
+   "speaker_off_screen": [],
+   "luma": [
+    35.6,
+    21.9,
+    4.9
+   ],
+   "dark": false,
+   "line": "ถ้าเป็นคุณ ไฟกะพริบ... วิ่ง หรือ ยืนนิ่ง? คอมเมนต์เลย 👇 กดติดตาม รอกฎข้อที่ 2"
+  }
+ ]
+}

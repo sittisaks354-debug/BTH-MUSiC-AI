@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<canvas id="out"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import {CAST, person, studio} from './chars.js';
+const who = new URLSearchParams(location.search).get('who') || 'WORK';
+const R = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true, alpha: false});
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+function shot(w, h, build, camPos, look, fov = 28) {
+  R.setSize(w, h); const sc = new THREE.Scene(); studio(sc, '#f3f4f8'); const o = build(); sc.add(o);
+  const cam = new THREE.PerspectiveCamera(fov, w / h, .1, 100); cam.position.set(...camPos); cam.lookAt(...look); R.render(sc, cam);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(R.domElement, 0, 0); return c;
+}
+const OW = 2400, OH = 1800, out = document.getElementById('out'); out.width = OW; out.height = OH; const x = out.getContext('2d');
+const C = CAST[who], F = '"Noto Sans Thai","DejaVu Sans"';
+x.fillStyle = '#ffffff'; x.fillRect(0, 0, OW, OH);
+const head = (t, X, Y, s = 54) => { x.font = `800 ${s}px ${F}`; x.fillStyle = '#26212e'; x.textAlign = 'left'; x.fillText(t, X, Y); };
+const small = (t, X, Y, s = 30, col = '#6a6478', al = 'center') => { x.font = `700 ${s}px ${F}`; x.fillStyle = col; x.textAlign = al; x.fillText(t, X, Y); };
+const card = (X, Y, w, h) => { x.fillStyle = '#f3f4f8'; x.beginPath(); x.roundRect(X, Y, w, h, 24); x.fill(); };
+// หัวกระดาษ
+x.fillStyle = C.shirt; x.fillRect(0, 0, OW, 130);
+x.font = `800 72px ${F}`; x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText(`${C.name}  ·  MODEL SHEET`, 60, 92);
+x.font = `700 40px ${F}`; x.textAlign = 'right'; x.fillText(`นิสัย: ${C.tag}`, OW - 60, 88);
+// มุมหมุนรอบตัว
+head('มุมหมุนรอบตัว (Turnaround)', 60, 210, 44);
+const views = [['หน้า', 0], ['เฉียง ¾', -.75], ['ข้าง', -1.5708], ['หลัง', Math.PI]];
+views.forEach(([n, ry], i) => { const X = 60 + i * 380; card(X, 240, 350, 760);
+  x.drawImage(shot(350, 720, () => { const p = person(who); p.rotation.y = ry; return p; }, [0, 1.7, 10.5], [0, 1.45, 0]), X, 250);
+  small(n, X + 175, 985); });
+// ความสูงอ้างอิง
+x.strokeStyle = '#c9c4d6'; x.lineWidth = 3; x.setLineDash([10, 10]); x.beginPath(); x.moveTo(60, 300); x.lineTo(1570, 300); x.stroke(); x.setLineDash([]);
+// พาเลต
+head('พาเลตสี', 1640, 210, 44);
+[['ผิว', C.skin], ['เสื้อ', C.shirt], ['กางเกง', C.pants], ['ผม', C.hair]].forEach(([n, c], i) => { const X = 1640, Y = 250 + i * 120;
+  x.fillStyle = c; x.beginPath(); x.roundRect(X, Y, 96, 96, 20); x.fill(); small(n, X + 120, Y + 44, 34, '#26212e', 'left'); small(c.toUpperCase(), X + 120, Y + 84, 28, '#8a8496', 'left'); });
+head('จุดจำ', 1640, 780, 44);
+const notes = {WORK: ['ผมตั้งเป็นบล็อก 4 แท่ง', 'เสื้อเขียว เข็มขัดเขียวเข้ม', 'ตกใจง่าย ท่าประจำ: ชูมือ'],
+  PLOY: ['ผมบ็อบบล็อก ปิดข้างหู', 'เสื้อชมพู ป้ายชมพูอ่อนที่อก', 'นิ่ง ท่าประจำ: คิด'],
+  BOSS: ['ผมเสยข้าง แว่นเหลี่ยม', 'สูทกรม เนกไทแดง', 'ตัวสูงสุด ท่าประจำ: ชี้'],
+  MINT: ['ผมมัดจุกบล็อก กิ๊บส้ม', 'เสื้อเหลือง บัตรฝึกงาน', 'ตัวเล็กสุด ท่าประจำ: ถือมือถือ']}[who];
+notes.forEach((t, i) => small('• ' + t, 1640, 840 + i * 52, 32, '#3a3446', 'left'));
+// สีหน้า
+head('สีหน้า (Expressions)', 60, 1090, 44);
+const exs = [['ปกติ', 'normal'], ['ดีใจ', 'happy'], ['ตกใจ', 'shock'], ['เศร้า', 'sad'], ['มุ่งมั่น', 'determined'], ['มั่นใจ', 'smug'], ['มึน', 'dizzy']];
+exs.forEach(([n, e], i) => { const X = 60 + i * 330; card(X, 1120, 300, 330);
+  x.drawImage(shot(300, 290, () => person(who, {expr: e}), [0, 2.45 * C.h, 4.2], [0, 2.4 * C.h, 0], 24), X, 1125); small(n, X + 150, 1440); });
+// ท่าทาง
+head('ท่าทาง (Poses)', 60, 1530, 44);
+const ps = [['ยืน', 'stand', 'normal'], ['ตกใจ', 'panic', 'scared'], ['ชี้', 'point', 'determined'], ['ดีใจ', 'cheer', 'happy'], ['มือถือ', 'phone', 'happy'], ['กระโดด', 'jump', 'happy']];
+ps.forEach(([n, p, e], i) => { const X = 60 + i * 385; card(X, 1550, 360, 230);
+  x.drawImage(shot(360, 200, () => { const o = person(who, {pose: p, expr: e}); o.rotation.y = -.35; return o; }, [0, 1.5, 6.6], [0, 1.45, 0], 26), X, 1552); small(n, X + 300, 1600, 30, '#3a3446'); });
+document.title = 'done';
+</script></body></html>

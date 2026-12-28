@@ -1,0 +1,982 @@
+{
+ "note": "v2 plan approved by user 15 Dec 22:xx ('แก้แผนงานใหม่เริ่มตั้งแต่วันนี้เลย' after the 3-4 posts/day proposal). Old post_plan.json items ep4_*/s4* still pending are listed in from_v1 (use their metadata from post_plan.json channels block). UPDATE 16 Dec: Buffer allows only 1 YouTube post per day on this plan -> YouTube items moved to one per day at 12:00 (18-25 Dec; YouTube reschedules err_ep1 24 Dec, err_salary 25 Dec). of_full FB/TT missed 16 Dec 12:00 -> moved to 20 Dec 22:00. UPDATE 16 Dec (user: 'ทำตามที่แนะนำเลย'): riddles3 v3 full -> FB/TT 19 Dec 12:00 (s_rd3 moved to 21 Dec 12:00); 10 riddle shorts r3q1-10 -> YouTube 1/day 12:00 26 Dec-4 Jan.",
+ "already_scheduled": [
+  "rd_fb/rd_tt 16 Dec 07:00",
+  "plus all v1 items s2,s3,ep2,ep3"
+ ],
+ "items": [
+  {
+   "id": "of_full_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b240b2962f548951f43c2e6",
+   "dueAt": "2026-12-20T22:00:00+07:00",
+   "text": "คนแบบนี้... มีทุกออฟฟิศ! 😂\nสายอุ่นปลาร้า, สาย \"รับทราบครับ\", สายหูทิพย์ได้ยินเสียงขนม, หัวหน้าสาย \"ไม่รีบนะ\", สายแอร์ 18 องศา...\nแล้วคนสุดท้าย... ที่ไม่มีใครรู้ว่าอยู่แผนกไหน 👻 ดูให้จบ!\n\nออฟฟิศคุณมีแบบไหนบ้าง? แท็กเพื่อนที่เป็นแบบนี้มาเลย 👇\n\n#มนุษย์เงินเดือน #ชีวิตออฟฟิศ #คนทำงาน #ตลก #การ์ตูน #สติกแมน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "of_full_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b240b2962f548951f43c2e6",
+   "dueAt": "2026-12-20T22:00:00+07:00",
+   "text": "คนแบบนี้มีทุกออฟฟิศ! 😂 ออฟฟิศคุณมีแบบไหน? แท็กเพื่อนเลย 👇 #มนุษย์เงินเดือน #ชีวิตออฟฟิศ #ตลก #การ์ตูน #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "rd_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b240b2a83045758acd8bf70",
+   "dueAt": "2026-12-18T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ 10 ข้อ คิดได้ข้อละ 5 วินาที! 🧠⏱️ ข้อ 10 ยากสุด ไม่เฉลยในคลิป\nตอบถูกกี่ข้อ? พิมพ์คะแนน + คำตอบข้อ 10 ในคอมเมนต์ 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ 10 ข้อ ตอบทันไหม? ข้อ 10 ยากสุด! #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_rd1_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b2160940dd2838363497bab",
+   "dueAt": "2026-12-17T07:00:00+07:00",
+   "text": "ปัญหาเชาว์ 3 ข้อแรก ตอบทันไหม? ⏱️🧠 ข้อละ 5 วินาที!\nตอบถูกกี่ข้อ คอมเมนต์มาเลย 👇 (ดูครบ 10 ข้อได้ในหน้าเพจ)\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_rd1_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b2160940dd2838363497bab",
+   "dueAt": "2026-12-17T07:00:00+07:00",
+   "text": "ปัญหาเชาว์ 3 ข้อ ข้อละ 5 วิ ตอบทันไหม? ⏱️ ดูครบ 10 ข้อในโปรไฟล์ #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "ns_full_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b215fc9b672a6793516050f",
+   "dueAt": "2026-12-17T12:00:00+07:00",
+   "text": "ไม่นอน 3 วัน... ร่างกายจะเป็นยังไง? 😵 🧠\nตื่นครบ 24 ชม. สมองทำงานคล้ายคนเมาเหล้า, อดนอนแล้วหิวของหวาน, หลับในโดยไม่รู้ตัว...\nพร้อมวิธีนอนให้ดีขึ้นท้ายคลิป ✅\n\nคุณนอนวันละกี่ชั่วโมง? คอมเมนต์เลย 👇\n(คลิปนี้เพื่อความรู้ ไม่ใช่คำแนะนำทางการแพทย์)\n\n#รู้ไว้ใช่ว่า #การนอน #สุขภาพ #ความรู้ #การ์ตูน #สติกแมน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "ns_full_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b215fc9b672a6793516050f",
+   "dueAt": "2026-12-17T12:00:00+07:00",
+   "text": "ไม่นอน 3 วัน ร่างกายจะเป็นยังไง? 😵 คุณนอนกี่ชั่วโมง? 👇 #รู้ไว้ใช่ว่า #การนอน #สุขภาพ #ความรู้ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_of1_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b215fce20664b3477363c10",
+   "dueAt": "2026-12-17T22:00:00+07:00",
+   "text": "คนแบบนี้มีทุกออฟฟิศ! สายอุ่นปลาร้า 🐟 สาย \"รับทราบครับ\" สายหูทิพย์ได้ยินเสียงขนม 😂\nออฟฟิศคุณมีแบบไหน? 👇 ดูครบทุกแบบในหน้าเพจ\n\n#มนุษย์เงินเดือน #ชีวิตออฟฟิศ #คนทำงาน #ตลก #การ์ตูน #สติกแมน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_of1_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b215fce20664b3477363c10",
+   "dueAt": "2026-12-17T22:00:00+07:00",
+   "text": "คนแบบนี้มีทุกออฟฟิศ! 😂 ออฟฟิศคุณมีไหม? 👇 #มนุษย์เงินเดือน #ชีวิตออฟฟิศ #ตลก #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "of_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b240b2962f548951f43c2e6",
+   "dueAt": "2026-12-19T12:00:00+07:00",
+   "text": "คนแบบนี้... มีทุกออฟฟิศ! 😂 สายอุ่นปลาร้า หัวหน้าสาย \"ไม่รีบนะ\" สายแอร์ 18 องศา... แล้วคนสุดท้ายคือใคร? 👻\nออฟฟิศคุณมีแบบไหน? คอมเมนต์เลย 👇\n\n#มนุษย์เงินเดือน #ชีวิตออฟฟิศ #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "คนแบบนี้มีทุกออฟฟิศ! ออฟฟิศคุณมีแบบไหน? #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_ns1_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b216026472179448a1e8940",
+   "dueAt": "2026-12-18T07:00:00+07:00",
+   "text": "ไม่นอน 24 ชม. = สมองเหมือนคนเมาเหล้า?! 🍺🧠\nงานวิจัยบอกว่าตื่นนาน 17–19 ชม. สมองช้าลงพอๆ กับคนดื่ม! ดูต่อในคลิปเต็ม 👇\n\n#รู้ไว้ใช่ว่า #การนอน #สุขภาพ #ความรู้ #การ์ตูน #สติกแมน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_ns1_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b216026472179448a1e8940",
+   "dueAt": "2026-12-18T07:00:00+07:00",
+   "text": "ไม่นอน 24 ชม. สมองเหมือนคนเมาเหล้า?! 🍺 #รู้ไว้ใช่ว่า #การนอน #สุขภาพ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_rd2_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b21609ef2c88fb26c4a5dae",
+   "dueAt": "2026-12-18T12:00:00+07:00",
+   "text": "เหล็ก 1 กิโล กับสำลี 1 กิโล อะไรหนักกว่า? 🤔 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_rd2_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b21609ef2c88fb26c4a5dae",
+   "dueAt": "2026-12-18T12:00:00+07:00",
+   "text": "เหล็ก 1 กิโล vs สำลี 1 กิโล อะไรหนักกว่า? 🤔 #ปัญหาเชาว์ #เกมลับสมอง #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "ns_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b240b2abc952519484ecf23",
+   "dueAt": "2026-12-20T12:00:00+07:00",
+   "text": "ไม่นอน 3 วัน ร่างกายจะเป็นยังไง? 😵 24 ชม. = สมองเหมือนเมาเหล้า, อดนอนแล้วหิวของหวาน + วิธีนอนให้ดีขึ้น ✅\n(เพื่อความรู้ ไม่ใช่คำแนะนำทางการแพทย์)\n\n#การนอน #สุขภาพ #ความรู้ #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ไม่นอน 3 วัน ร่างกายจะเป็นยังไง? #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_of2_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b215fd061e3cea3274a825c",
+   "dueAt": "2026-12-18T17:00:00+07:00",
+   "text": "หัวหน้าบอก \"ไม่รีบนะ\"... แต่เอาภายในวันนี้! 😅 + สายกดตอบกลับทุกคน + สายแอร์ 18 องศา 🥶\nตรงกับออฟฟิศคุณไหม? 👇\n\n#มนุษย์เงินเดือน #ชีวิตออฟฟิศ #คนทำงาน #ตลก #การ์ตูน #สติกแมน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_of2_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b215fd061e3cea3274a825c",
+   "dueAt": "2026-12-18T17:00:00+07:00",
+   "text": "หัวหน้าบอก \"ไม่รีบนะ\"... 😅 ตรงไหม? #มนุษย์เงินเดือน #ชีวิตออฟฟิศ #ตลก #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_ns2_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b2160827c64319cc5d6d281",
+   "dueAt": "2026-12-19T07:00:00+07:00",
+   "text": "อดนอนแล้วหิวของหวาน เพราะอะไร? 🍰 ฮอร์โมนหิวพุ่ง ฮอร์โมนอิ่มลด!\nแถมหลับในโดยไม่รู้ตัว 😴 ดูต่อในคลิปเต็ม 👇\n\n#รู้ไว้ใช่ว่า #การนอน #สุขภาพ #ความรู้ #การ์ตูน #สติกแมน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_ns2_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b2160827c64319cc5d6d281",
+   "dueAt": "2026-12-19T07:00:00+07:00",
+   "text": "อดนอนแล้วหิวของหวาน เพราะอะไร? 🍰 #รู้ไว้ใช่ว่า #การนอน #สุขภาพ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_rd3_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b2160b0ae3159147c6b940a",
+   "dueAt": "2026-12-21T12:00:00+07:00",
+   "text": "ห้องมืด มีเทียน ตะเกียง เตาแก๊ส ไม้ขีด 1 ก้าน... จุดอะไรก่อน? 🔥 ข้อละ 5 วินาที!\nตอบทันไหม? 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_rd3_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b2160b0ae3159147c6b940a",
+   "dueAt": "2026-12-21T12:00:00+07:00",
+   "text": "ห้องมืด มีไม้ขีด 1 ก้าน จุดอะไรก่อน? 🔥 #ปัญหาเชาว์ #เกมลับสมอง #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_of3_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b216042472179448a1e896a",
+   "dueAt": "2026-12-19T22:00:00+07:00",
+   "text": "คนที่ไม่มีใครรู้ว่าอยู่แผนกไหน... เขาคือใคร? 👻 ตอนท้ายขนลุก!\nออฟฟิศคุณมีคนแบบนี้ไหม? 👇\n\n#มนุษย์เงินเดือน #ชีวิตออฟฟิศ #เรื่องผี #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_of3_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b216042472179448a1e896a",
+   "dueAt": "2026-12-19T22:00:00+07:00",
+   "text": "คนที่ไม่มีใครรู้ว่าอยู่แผนกไหน... 👻 #มนุษย์เงินเดือน #เรื่องผี #ตลก #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_ns3_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b21608b7c64319cc5d6d291",
+   "dueAt": "2026-12-20T07:00:00+07:00",
+   "text": "สถิติโลก! ไม่นอน 264 ชม. เกิดอะไรขึ้น? 😱 + วิธีนอนให้ดีขึ้น 5 ข้อ ✅\n(เพื่อความรู้ ไม่ใช่คำแนะนำทางการแพทย์)\n\n#รู้ไว้ใช่ว่า #การนอน #สุขภาพ #ความรู้ #การ์ตูน #สติกแมน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_ns3_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b21608b7c64319cc5d6d291",
+   "dueAt": "2026-12-20T07:00:00+07:00",
+   "text": "สถิติโลก ไม่นอน 264 ชม.! 😱 #รู้ไว้ใช่ว่า #การนอน #สุขภาพ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_of1_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b215fce20664b3477363c10",
+   "dueAt": "2026-12-22T12:00:00+07:00",
+   "text": "คนแบบนี้มีทุกออฟฟิศ! สายอุ่นปลาร้า สาย \"รับทราบครับ\" สายหูทิพย์ได้ยินเสียงขนม 😂 #มนุษย์เงินเดือน #ชีวิตออฟฟิศ #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "คนแบบนี้มีทุกออฟฟิศ! ออฟฟิศคุณมีไหม? #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_ns1_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b216026472179448a1e8940",
+   "dueAt": "2026-12-23T12:00:00+07:00",
+   "text": "ไม่นอน 24 ชม. สมองเหมือนคนเมาเหล้า?! 🍺🧠 #การนอน #สุขภาพ #ความรู้ #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ไม่นอน 24 ชม. = สมองเหมือนเมาเหล้า?! #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3_full_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b240b2abc952519484ecf25",
+   "dueAt": "2026-12-19T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ภาค 2 มาแล้ว! 🧠⏱️ 10 ข้อใหม่ คิดได้ข้อละ 5 วินาที\nตอบได้เกิน 1 ข้อ = ฉลาดกว่าต้นแล้ว 😂 ข้อ 10 ไม่เฉลยนะ!\n\nตอบถูกกี่ข้อ? พิมพ์คะแนน + คำตอบข้อ 10 ในคอมเมนต์ แล้วแท็กเพื่อนมาแข่งกัน 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel",
+     "firstComment": "เฉลยข้อ 10: 60 นาที 💊 (กินเม็ดแรกทันที แล้วนาทีที่ 30 กับ 60) ใครตอบถูกบ้าง? 👇"
+    }
+   },
+   "firstComment_fallback": "If Buffer refuses firstComment (paid feature), create the post without it and tell the user to comment the answer by hand."
+  },
+  {
+   "id": "r3_full_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b240b2abc952519484ecf25",
+   "dueAt": "2026-12-19T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ภาค 2 🧠 10 ข้อใหม่ ข้อละ 5 วิ ตอบได้กี่ข้อ? ข้อ 10 ไม่เฉลย ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q1_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4d686068fc8f83081cd",
+   "dueAt": "2026-12-26T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 1 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 1: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q2_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4d603301673a32ea490",
+   "dueAt": "2026-12-27T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 2 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 2: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q3_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4d703301673a32ea491",
+   "dueAt": "2026-12-28T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 3 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 3: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q4_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4d7e2e7b85fa9f2a6b4",
+   "dueAt": "2026-12-29T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 4 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 4: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q5_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4d7fec18a0efecc7323",
+   "dueAt": "2026-12-30T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 5 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 5: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q6_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4f884bbfdd0c1247af3",
+   "dueAt": "2026-12-31T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 6 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 6: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q7_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4f986068fc8f8308213",
+   "dueAt": "2027-01-01T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 7 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 7: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q8_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4f9d96aecbee06f7822",
+   "dueAt": "2027-01-02T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 8 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 8: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q9_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4f986068fc8f8308216",
+   "dueAt": "2027-01-03T12:00:00+07:00",
+   "text": "ปัญหาเชาว์ ข้อ 9 ⏱️ คิดได้ 5 วินาที ตอบทันไหม? ตอบในคอมเมนต์ก่อนดูเฉลย 👇\nดูครบ 10 ข้อ: ปัญหาเชาว์ ภาค 2 ในช่อง\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ ข้อ 9: ตอบทันใน 5 วิไหม? 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r3q10_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b22c4fad96aecbee06f7823",
+   "dueAt": "2027-01-04T12:00:00+07:00",
+   "text": "ข้อนี้ไม่เฉลย! 💊 ยา 3 เม็ด กินทุก 30 นาที กินหมดในกี่นาที? พิมพ์คำตอบในคอมเมนต์ 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #การ์ตูนตลก #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "ปัญหาเชาว์ข้อสุดท้าย ยากสุด! ไม่เฉลย ตอบในคอมเมนต์ 🧠 #shorts",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "r4_full_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b240b2b83045758acd8bf72",
+   "dueAt": "2026-12-21T22:00:00+07:00",
+   "text": "ปัญหาเชาว์ ภาค 3: ต้น vs พลอย แซวกันเดือด! 🔥 ใครแพ้ เลี้ยงหมูกระทะ 🥓\n10 ข้อใหม่ ข้อละ 5 วินาที จบเสมอ 2:2 ข้อ 10 คุณตัดสิน!\n\nตอบถูกกี่ข้อ? พิมพ์คะแนน + คำตอบข้อ 10 ในคอมเมนต์ แล้วแท็กเพื่อนมาแข่งกัน 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel",
+     "firstComment": "เฉลยข้อ 10: 11 วินาที ⏰ (ตี 6 ครั้งมี 5 ช่วง ช่วงละ 1 วิ → ตี 12 ครั้งมี 11 ช่วง) ใครตอบถูกบ้าง? 👇"
+    }
+   },
+   "firstComment_fallback": "If Buffer refuses firstComment (paid feature), create the post without it and tell the user to comment the answer by hand."
+  },
+  {
+   "id": "r4_full_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b240b2b83045758acd8bf72",
+   "dueAt": "2026-12-21T22:00:00+07:00",
+   "text": "ปัญหาเชาว์ ภาค 3 ต้น vs พลอย แซวกันเดือด 🔥 แพ้เลี้ยงหมูกระทะ! เสมอ 2:2 ข้อ 10 คุณตัดสิน ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q3_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238bf20b879de6f1804da8",
+   "dueAt": "2026-12-22T12:00:00+07:00",
+   "text": "แอปเปิ้ล 3 ลูก หยิบไป 2 คุณมีกี่ลูก? 🍎 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q3_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238bf20b879de6f1804da8",
+   "dueAt": "2026-12-22T12:00:00+07:00",
+   "text": "แอปเปิ้ล 3 ลูก หยิบไป 2 คุณมีกี่ลูก? 🍎 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q8_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238c1c161fdbf878362e0e",
+   "dueAt": "2026-12-22T22:00:00+07:00",
+   "text": "เช้า 4 ขา กลางวัน 2 ขา เย็น 3 ขา คืออะไร? 🚶 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q8_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238c1c161fdbf878362e0e",
+   "dueAt": "2026-12-22T22:00:00+07:00",
+   "text": "เช้า 4 ขา กลางวัน 2 ขา เย็น 3 ขา คืออะไร? 🚶 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q1_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238bf1a4a1a0822c6863a9",
+   "dueAt": "2026-12-23T12:00:00+07:00",
+   "text": "มีตา แต่มองไม่เห็น คืออะไร? 👀 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q1_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238bf1a4a1a0822c6863a9",
+   "dueAt": "2026-12-23T12:00:00+07:00",
+   "text": "มีตา แต่มองไม่เห็น คืออะไร? 👀 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q5_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238bf333370e5eb9cddd21",
+   "dueAt": "2026-12-23T22:00:00+07:00",
+   "text": "ทำยังไง ไข่ตกพื้นคอนกรีตแล้วไม่แตก? 🥚 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q5_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238bf333370e5eb9cddd21",
+   "dueAt": "2026-12-23T22:00:00+07:00",
+   "text": "ทำยังไง ไข่ตกพื้นคอนกรีตแล้วไม่แตก? 🥚 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q2_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238bf23cbe995058305d76",
+   "dueAt": "2026-12-24T12:00:00+07:00",
+   "text": "มีรูเต็มตัว แต่ยังเก็บน้ำได้? 💧 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q2_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238bf23cbe995058305d76",
+   "dueAt": "2026-12-24T12:00:00+07:00",
+   "text": "มีรูเต็มตัว แต่ยังเก็บน้ำได้? 💧 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q4_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238bf2161fdbf878362ddd",
+   "dueAt": "2026-12-24T22:00:00+07:00",
+   "text": "แมว 100 ตัว จับหนู 100 ตัว ใช้กี่นาที? 🐱 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q4_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238bf2161fdbf878362ddd",
+   "dueAt": "2026-12-24T22:00:00+07:00",
+   "text": "แมว 100 ตัว จับหนู 100 ตัว ใช้กี่นาที? 🐱 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q6_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238c1c161fdbf878362e0c",
+   "dueAt": "2026-12-25T12:00:00+07:00",
+   "text": "อะไรเป็นของเรา แต่คนอื่นใช้มากกว่า? 🤔 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q6_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238c1c161fdbf878362e0c",
+   "dueAt": "2026-12-25T12:00:00+07:00",
+   "text": "อะไรเป็นของเรา แต่คนอื่นใช้มากกว่า? 🤔 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q7_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238c1ca4a1a0822c6863d6",
+   "dueAt": "2026-12-25T22:00:00+07:00",
+   "text": "อะไรเอ่ย ยิ่งร้อน ยิ่งสั้น? 🔥 ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q7_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238c1ca4a1a0822c6863d6",
+   "dueAt": "2026-12-25T22:00:00+07:00",
+   "text": "อะไรเอ่ย ยิ่งร้อน ยิ่งสั้น? 🔥 ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q9_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238c1ca3b84fb78d721da1",
+   "dueAt": "2026-12-26T12:00:00+07:00",
+   "text": "อะไรพูดได้ทุกภาษา โดยไม่เคยเรียน? 🗣️ ข้อละ 5 วินาที!\nตอบทันไหม? คอมเมนต์เลย 👇 ดูครบ 10 ข้อในหน้าเพจ\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q9_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238c1ca3b84fb78d721da1",
+   "dueAt": "2026-12-26T12:00:00+07:00",
+   "text": "อะไรพูดได้ทุกภาษา โดยไม่เคยเรียน? 🗣️ ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "s_r4q10_fb",
+   "channel": "facebook",
+   "channelId": "6b1d1a235ead0a865da6cc6d",
+   "asset": "6b238c1d33370e5eb9cddd4e",
+   "dueAt": "2026-12-27T12:00:00+07:00",
+   "text": "ข้อตัดสิน! นาฬิกาตี 6 ครั้ง ใช้ 5 วินาที ตี 12 ครั้งใช้กี่วินาที? ⏰ ข้อละ 5 วินาที!\nตอบในคอมเมนต์เลย ใครแพ้เลี้ยงหมูกระทะ! 👇\n\n#ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #ทายปัญหา #ตลก #การ์ตูน",
+   "metadata": {
+    "facebook": {
+     "type": "reel"
+    }
+   }
+  },
+  {
+   "id": "s_r4q10_tt",
+   "channel": "tiktok",
+   "channelId": "6b1d1a935ead0a865da6cf53",
+   "asset": "6b238c1d33370e5eb9cddd4e",
+   "dueAt": "2026-12-27T12:00:00+07:00",
+   "text": "ข้อตัดสิน! นาฬิกาตี 6 ครั้ง ใช้ 5 วินาที ตี 12 ครั้งใช้กี่วินาที? ⏰ ต้น vs พลอย 🔥 ตอบในคอมเมนต์ 👇 #ปัญหาเชาว์ #เกมลับสมอง #คำถามกวนๆ #fyp #foryou",
+   "metadata": {
+    "tiktok": {
+     "isAiGenerated": true
+    }
+   }
+  },
+  {
+   "id": "duo_full_yt",
+   "channel": "youtube",
+   "channelId": "6b1d1a385ead0a865da6cd02",
+   "asset": "6b23ad54b57a3db428df6fbb",
+   "dueAt": "2027-01-06T12:00:00+07:00",
+   "text": "ต้นถามกวน 12 ข้อ จนพลอยระเบิด! 🤬 เข้างาน หักเงินเดือน ลาป่วย ประชุม โอที... ข้อไหนโดนสุด คอมเมนต์มา 👇 #คำถามกวนๆ #ตลก #มนุษย์เงินเดือน #shorts",
+   "metadata": {
+    "youtube": {
+     "type": "short",
+     "title": "คำถามกวนๆ ของต้น 12 ข้อ จนเพื่อนระเบิด! 🤬",
+     "categoryId": "23",
+     "madeForKids": false,
+     "privacy": "public",
+     "isAiGenerated": true
+    }
+   }
+  }
+ ],
+ "from_v1": [
+  {
+   "id": "ep4_fb",
+   "channel": "facebook",
+   "asset": "6b240b293044980c3f75f2d6",
+   "dueAt": "2026-12-18T22:00:00+07:00",
+   "text": "ออฟฟิศผีสิง EP.4 | ทำงานสองกะ... คนกลางวัน ผีกลางคืน 👻\nหัวหน้าให้ทำสองกะ แล้วจะนอนตอนไหน? \"ตอนประชุมไง\" 😂\nง่วงจนต้องให้พี่ศรีเข้าประชุมออนไลน์แทน... กล้องมืด เสียงก้อง ผมยาวคลุมหน้า \"ฟิลเตอร์วันจันทร์ครับ\"\nแล้วขอลาออกจากฝ่ายผี... ต้องแจ้งล่วงหน้ากี่ปี? ดูให้จบ!\n\nถ้าต้องทำงานสองกะ จะให้ผีช่วยทำอะไร? คอมเมนต์เลย 👇\nดู EP.1-3 ได้ในหน้าเพจ | กดติดตามไว้รอ EP.5\n\n#ออฟฟิศผีสิง #ผี #เรื่องผี #มนุษย์เงินเดือน #ทำงานสองกะ #ประชุมออนไลน์ #ชีวิตออฟฟิศ #ตลก #การ์ตูน",
+   "channelId": "6b1d1a235ead0a865da6cc6d"
+  },
+  {
+   "id": "ep4_tt",
+   "channel": "tiktok",
+   "asset": "6b240b293044980c3f75f2d6",
+   "dueAt": "2026-12-18T22:00:00+07:00",
+   "text": "ออฟฟิศผีสิง EP.4 ทำงานสองกะ 👻 ง่วงจนต้องให้ผีเข้าประชุมแทน \"ฟิลเตอร์วันจันทร์ครับ\" 😂 ลาออกจากฝ่ายผีต้องแจ้งล่วงหน้ากี่ปี? #ออฟฟิศผีสิง #เรื่องผี #มนุษย์เงินเดือน #ประชุมออนไลน์ #ตลก #การ์ตูน #fyp #foryou",
+   "channelId": "6b1d1a935ead0a865da6cf53"
+  },
+  {
+   "id": "ep4_yt",
+   "channel": "youtube",
+   "asset": "6b240b293044980c3f75f2d6",
+   "dueAt": "2026-12-21T12:00:00+07:00",
+   "title": "ออฟฟิศผีสิง EP.4 | ทำงานสองกะ... คนกลางวัน ผีกลางคืน 👻",
+   "text": "หัวหน้าให้ทำสองกะ กลางวันฝ่ายคน กลางคืนฝ่ายผี 👻 ง่วงจนต้องให้พี่ศรีเข้าประชุมออนไลน์แทน \"ฟิลเตอร์วันจันทร์ครับ\" 😂 แล้วขอลาออกจากฝ่ายผี... ต้องแจ้งล่วงหน้ากี่ปี?\nดูให้จบ ตอนท้ายหักมุม!\n\n#ออฟฟิศผีสิง #เรื่องผี #มนุษย์เงินเดือน #การ์ตูนตลก #shorts",
+   "channelId": "6b1d1a385ead0a865da6cd02"
+  },
+  {
+   "id": "s4a_fb",
+   "channel": "facebook",
+   "asset": "6b1fc965bb25bf279ca8afdf",
+   "dueAt": "2026-12-19T17:00:00+07:00",
+   "text": "ง่วงจนต้องให้ผีเข้าประชุมออนไลน์แทน! 😴👻\n\"ทำไมกล้องมืด?\" \"เน็ตช้าครับ...\" \"ผมยาวคลุมหน้านั่นฟิลเตอร์อะไร?\" \"ฟิลเตอร์วันจันทร์ครับ\" 😂\n\nดูเต็มๆ ออฟฟิศผีสิง EP.4 ในหน้าเพจ\nเคยแอบหลับตอนประชุมออนไลน์ไหม? 👇\n\n#ออฟฟิศผีสิง #ประชุมออนไลน์ #มนุษย์เงินเดือน #WFH #ตลก #การ์ตูน",
+   "channelId": "6b1d1a235ead0a865da6cc6d"
+  },
+  {
+   "id": "s4a_tt",
+   "channel": "tiktok",
+   "asset": "6b1fc965bb25bf279ca8afdf",
+   "dueAt": "2026-12-19T17:00:00+07:00",
+   "text": "ให้ผีเข้าประชุมออนไลน์แทน \"ฟิลเตอร์วันจันทร์ครับ\" 😂👻 ดูเต็มๆ EP.4 ในโปรไฟล์ #ออฟฟิศผีสิง #ประชุมออนไลน์ #มนุษย์เงินเดือน #WFH #ตลก #fyp",
+   "channelId": "6b1d1a935ead0a865da6cf53"
+  },
+  {
+   "id": "s4b_fb",
+   "channel": "facebook",
+   "asset": "6b1fc96566bda91599818844",
+   "dueAt": "2026-12-20T17:00:00+07:00",
+   "text": "ขอลาออกจากฝ่ายผี... ต้องแจ้งล่วงหน้า 100 ปี!? 😱\nขอขึ้นเงินเดือนแทน ได้ธูปเพิ่มวันละ 1 ดอก... ผีบัญชีหักเหลือครึ่งดอก 😂👻\n\nดูเต็มๆ ออฟฟิศผีสิง EP.4 ในหน้าเพจ\nขึ้นเงินเดือนครั้งล่าสุด ได้เท่าไหร่กัน? 👇\n\n#ออฟฟิศผีสิง #ลาออก #ขึ้นเงินเดือน #มนุษย์เงินเดือน #ตลก #การ์ตูน",
+   "channelId": "6b1d1a235ead0a865da6cc6d"
+  },
+  {
+   "id": "s4b_tt",
+   "channel": "tiktok",
+   "asset": "6b1fc96566bda91599818844",
+   "dueAt": "2026-12-20T17:00:00+07:00",
+   "text": "ลาออกจากฝ่ายผี ต้องแจ้งล่วงหน้า 100 ปี!? ขึ้นเงินเดือนเป็นธูปครึ่งดอก 😂👻 ดูเต็มๆ EP.4 ในโปรไฟล์ #ออฟฟิศผีสิง #ลาออก #ขึ้นเงินเดือน #มนุษย์เงินเดือน #ตลก #fyp",
+   "channelId": "6b1d1a935ead0a865da6cf53"
+  }
+ ],
+ "reschedule": [
+  {
+   "id": "err_ep1_yt",
+   "post_id": "6b1e6ee82efac0defc0c6e36",
+   "dueAt": "2026-12-24T12:00:00+07:00"
+  },
+  {
+   "id": "err_salary_yt",
+   "post_id": "6b1d2620e4127730e1565cd8",
+   "dueAt": "2026-12-25T12:00:00+07:00"
+  },
+  {
+   "id": "err_mic_fb",
+   "post_id": "6b1e52e674fb1334093d65cb",
+   "dueAt": "2026-12-20T12:00:00+07:00"
+  },
+  {
+   "id": "err_ep3_yt",
+   "post_id": "6b1fc0a4b16071c04eabf95c",
+   "dueAt": "2027-01-05T12:00:00+07:00"
+  }
+ ],
+ "covers_note": "17 Dec: long clips re-uploaded with a big-text cover baked into the first 0.4 s (output/covers/*). Assets above point to the cover versions. duo_full2 cover asset 6b240b2ba2b42edd6b8b1174 is uploaded but NOT approved for posting yet.",
+ "daily_note": "ผู้ใช้สั่ง 18 ธ.ค.: ลงทุกวันห้ามข้ามวัน และ 'ไม่เอาคลิปสั้น' -> เติมช่องว่างด้วยคลิปยาว 2-5 นาทีเท่านั้น (ยกเลิก dq1-12 แล้ว)"
+}
