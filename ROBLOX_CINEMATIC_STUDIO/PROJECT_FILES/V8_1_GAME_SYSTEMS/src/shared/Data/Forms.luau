@@ -1,6 +1,7 @@
 --!strict
 -- ร่างแปลงเปลี่ยนได้แค่ ชุด ออร่า สีตา สีปลายผม ส่วนหน้า ทรงผม เขา และสัดส่วนต้องเหมือนเดิม
-local F = {}
+local p, pi = require(script.Parent.Models).p, math.pi
+local F: any = {}
 local function f(id, name, who, kind, outfit, eyes, aura, tip, dur, cd, atk, def, speed, skill, cond, limit, after, anim, vfx, sfx)
 	F[id] = { id = id, name = name, who = who, kind = kind, outfit = outfit, eyes = eyes, aura = aura, hairTip = tip, duration = dur, cooldown = cd, mods = { attack = atk, defense = def, speed = speed }, skills = skill, cond = cond, limit = limit, after = after, anim = anim, vfx = vfx, sfx = sfx }
 end
@@ -12,4 +13,10 @@ f("FM_LIVIA", "น้ำพุร่างแท้", "CH10", "Elemental Form", 
 f("FM_GORK", "เลือดขึ้นหน้า", "CH11", "Power Up", "OF_CH11_A", 0xFF3A1A, 0xC8452E, 0xFF6A3A, 12, 80, 1.3, .85, 1.05, { "SK_CH11_A", "SK_CH11_S", "SK_CH11_U" }, { hpBelow = .6, level = 15 }, "ป้องกันลดลง 15%", { id = "ST_WEAK", mult = 1 }, "slam", "FX_ROCK", "SN_ROCK")
 f("FM_SERENA", "บทที่ห้ามอ่าน", "CH12", "Ultimate Form", "OF_CH12_A", 0xFF9AF0, 0xC45CFF, 0xFFC0FF, 12, 110, 1.35, .9, 1, { "SK_CH12_A", "SK_CH12_S", "SK_CH12_U" }, { level = 25 }, "ขยับช้าขณะร่าย", { id = "ST_SILENCE", mult = 1 }, "raise", "FX_RUNE", "SN_RUNE")
 f("FM_RIVAL", "ยกสุดท้าย", "BG05", "Super Mode", "OF_BG05_A", 0xFF6A3A, 0xFF7A1F, 0xD83A2A, 10, 90, 1.35, 1, 1.1, { "SK_BG05_A" }, { hpBelow = .35, level = 15 }, "หลังหมดเวลาหมดแรง", { id = "ST_WEAK", mult = 1 }, "bash", "FX_EMBER", "SN_FIRE")
+-- ของที่ปรากฏเฉพาะตอนแปลงร่าง ติดกับหัว ไม่ใช่การเปลี่ยนหน้า
+F.FM_SENDER.mask = {
+	p("box", .62, .05, .44, 0, -.50, .38, "gold", 0xE8B84A), p("box", .20, .05, .38, .37, -.47, .40, "gold", 0xD9A437, 0, 0, .35), p("box", .20, .05, .38, -.37, -.47, .40, "gold", 0xD9A437, 0, 0, -.35),
+	p("wedge", .34, .05, .16, 0, -.50, .10, "gold", 0xD9A437, pi), p("box", .22, .03, .05, .19, -.53, .46, "glow", 0xFFFFFF, 0, .25), p("box", .22, .03, .05, -.19, -.53, .46, "glow", 0xFFFFFF, 0, -.25),
+	p("box", .03, .03, .30, .05, -.53, .26, "glow", 0xC45CFF, 0, .3), p("box", .10, .05, .22, 0, -.50, .68, "gold", 0xFFD54A), p("box", .07, .05, .16, .18, -.50, .64, "gold", 0xFFD54A, 0, .3), p("box", .07, .05, .16, -.18, -.50, .64, "gold", 0xFFD54A, 0, -.3),
+}
 return F

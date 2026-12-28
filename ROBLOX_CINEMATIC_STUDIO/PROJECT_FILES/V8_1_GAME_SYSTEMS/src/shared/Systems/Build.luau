@@ -34,7 +34,7 @@ function B.attach(limb, parts, grip, name: string): any
 end
 local ZERO = { pos = { 0, 0, 0 }, rot = { 0, 0, 0 } }
 -- ถอดของเก่าทั้งหมดก่อนใส่ใหม่ เรียกซ้ำกี่ครั้งก็ได้ของชุดเดียว
-function B.dress(char, inv): number
+function B.dress(char, inv, form: string?): number
 	local old = char:FindFirstChild("V81Gear"); if old then old:Destroy() end
 	local f: any = Instance.new("Folder"); f.Name = "V81Gear"
 	local n = 0
@@ -48,6 +48,8 @@ function B.dress(char, inv): number
 			for _, j in B.Joint[e.joint] do local limb = char:FindFirstChild(j); if limb then B.attach(limb, e.model, ZERO, it.id).Parent = f; n += #e.model end end
 		end
 	end
+	local fm = form and R.Forms[form]
+	if fm and fm.mask then local h = char:FindFirstChild("Head"); if h then B.attach(h, fm.mask, ZERO, form :: string).Parent = f; n += #fm.mask end end
 	f.Parent = char
 	return n
 end

@@ -67,7 +67,7 @@ def main(kind,i,n):
             for j,yw in enumerate((.35,PI+.35)):p=idle(c,1);p.update(yaw=yw,face=face_('neutral'));c.pose(p);c.pose(p);c.apply(1.);shot(s,f'g81/_{id}{j}.jpg',240,400,4.6,1.95);im.append(cv2.imread(f'g81/_{id}{j}.jpg'))
             cv2.imwrite(f'g81/{id}.jpg',np.hstack(im),[1,94]);[os.remove(f'g81/_{id}{j}.jpg') for j in(0,1)];print(id,flush=True)
     if kind=='equip':
-        who=dict(EQ_HAT_01='CH04',EQ_HAT_02='CH04',EQ_MASK_01='CH02',EQ_MASK_02='BG06',EQ_GLASS_01='BG02',EQ_EAR_01='CH09',EQ_NECK_01='CH09',EQ_HAND_01='BG01',EQ_ARM_01='CH07',EQ_WAIST_01='CH04',EQ_BACK_01='CH04',EQ_CLOAK_01='CH04',EQ_FEET_01='CH01',EQ_TRINK_01='BG02',EQ_COMM_01='CH04',EQ_TECH_01='CH04',EQ_MAGIC_01='BG03',EQ_GUARD_01='BG04')
+        who=dict(EQ_HAT_01='CH04',EQ_HAT_02='CH04',EQ_MASK_01='CH02',EQ_MASK_02='CH12',EQ_GLASS_01='BG02',EQ_EAR_01='CH09',EQ_NECK_01='CH09',EQ_HAND_01='BG01',EQ_ARM_01='CH07',EQ_WAIST_01='CH04',EQ_BACK_01='CH04',EQ_CLOAK_01='CH04',EQ_FEET_01='CH01',EQ_TRINK_01='BG02',EQ_COMM_01='CH04',EQ_TECH_01='CH04',EQ_MAGIC_01='BG03',EQ_GUARD_01='BG04')
         for k,(id,e) in enumerate(sorted(DB['Equipment'].items())):
             if k%n!=i or os.path.exists(f'g81/{id}.jpg'):continue
             s=base();c=Char(who[id]);im=[];J=e['joint'];js=['head','neck','chest','hips'] ;sd=[J] if J in js else [J+'R',J+'L'] if J in('wr','ft','sh') else [J+'L']
@@ -97,6 +97,7 @@ def main(kind,i,n):
             im=[]
             for j in(0,1):
                 s=base();c=dress(f['who'],f['outfit'],id) if j else Char(f['who']);p=dict(DB['Clips']['staff']['Heavy'][22]) if 0 else None;t=idle(c,1);t.update(yaw=.25,face=face_('angry' if j else 'neutral'))
+                if j and f.get('mask'):model(f['mask'],c.J['head'])
                 if j:
                     t.update(armR=(-.35,.75,.2,.5),armL=(-.35,.75,.2,.5),spine=(-.10,0,0),head=(.02,0,0),curlL=1.,curlR=1.,**feet(c,0,0,.25,.16));bpy.context.scene.world.node_tree.nodes['Background'].inputs[0].default_value=rgb(mixc(0x30303c,f['aura'],.12));bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value=.35;point((-1.4,.9,1.3),260,rgb(f['aura'])[:3],.5);point((1.4,.9,2.4),260,rgb(f['aura'])[:3],.5);point((0,-1.2,.2),40,rgb(f['aura'])[:3],.3)
                     rr=random.Random(5)

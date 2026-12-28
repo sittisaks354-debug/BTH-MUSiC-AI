@@ -82,6 +82,7 @@ Run.Heartbeat:Connect(function(dt)
 				-- ตำแหน่งอ่านจากเซิร์ฟเวอร์ และตัดความเร็วที่เกินจริง
 				local dx, dz = r.Position.X - p.f.x, r.Position.Z - p.f.z; local d = math.sqrt(dx * dx + dz * dz); local lim = (p.f.stats.speed * 1.9 + 20) * dt + 2
 				if d > lim then p.far = (p.far or 0) + 1; if p.far > 4 then r.CFrame = CFrame.new(p.f.x, r.Position.Y, p.f.z); p.far = 0 end else p.far = 0; p.f.x, p.f.z = r.Position.X, r.Position.Z end
+				if p.f.form ~= p.look then p.look = p.f.form; Build.dress(pl.Character, p.s.inv, p.f.form) end -- เข้า/ออกร่างแปลง
 				local l = r.CFrame.LookVector; p.f.yaw = math.atan2(l.X, l.Z); table.insert(fs, p.f)
 			end
 		end

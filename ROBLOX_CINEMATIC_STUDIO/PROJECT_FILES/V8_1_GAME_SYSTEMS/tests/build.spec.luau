@@ -29,4 +29,23 @@ return function(t)
 	local s, c = S.new("CH02"), char(); local n1 = B.dress(c, s.inv); local n2 = B.dress(c, s.inv); t.check("เรียกซ้ำไม่ได้ของซ้อน", n1 == n2 and #c.kids.V81Gear.kids >= 1, n1 .. " ชิ้น")
 	bad = ""; for id, e in R.Equipment do if not B.Joint[e.joint] then bad ..= id .. e.joint .. " " end end; t.check("อุปกรณ์ทุกชิ้นมีข้อต่อปลายทาง", bad == "", bad)
 	for who, ch in R.Characters do local x = S.new(who); for _, e in ch.gear do I.grant(x.inv, e, { [e] = 1 }) end; for uid in x.inv.items do I.equip(x.inv, uid) end; local k = B.dress(char(), x.inv); mx = math.max(mx, k) end; t.check("ชิ้นส่วนต่อผู้เล่นไม่เกิน 80", mx <= 80, mx)
+	local a, b = B.dress(char(), S.new("CH05").inv), B.dress(char(), S.new("CH05").inv, "FM_SENDER"); t.check("หน้ากากทองขึ้นเฉพาะตอนแปลงร่าง", b - a == #R.Forms.FM_SENDER.mask, a .. " -> " .. b)
+	-- ชิ้นส่วนต้องต่อกัน ไม่มีด้ามหลุดหรือชิ้นลอย (กรอบชนกันในระยะ .012) ยกเว้นของที่ตั้งใจให้แยก
+	local SPLIT = { WP_12 = "มือคั่นกลาง", WP_24 = "ป้ายลอยด้วยเวท", EQ_EAR_01 = "สองข้าง" }
+	local function loose(parts): number
+		local box, comp = {}, {}
+		for i, q in parts do
+			local c, z = {}, {}; for k = 1, 3 do c[k] = cos(q[4][k] or 0); z[k] = sin(q[4][k] or 0) end
+			local M = mul(mul({ { c[3], -z[3], 0 }, { z[3], c[3], 0 }, { 0, 0, 1 } }, { { c[2], 0, z[2] }, { 0, 1, 0 }, { -z[2], 0, c[2] } }), { { 1, 0, 0 }, { 0, c[1], -z[1] }, { 0, z[1], c[1] } })
+			local lo, hi = {}, {}; for k = 1, 3 do local h = 0; for j = 1, 3 do h += math.abs(M[k][j]) * q[2][j] / 2 end; lo[k] = q[3][k] - h; hi[k] = q[3][k] + h end
+			box[i] = { lo, hi }; comp[i] = i
+		end
+		for i in box do for j = 1, i - 1 do
+			local hit = true; for k = 1, 3 do if box[i][1][k] > box[j][2][k] + .012 or box[j][1][k] > box[i][2][k] + .012 then hit = false end end
+			if hit and comp[i] ~= comp[j] then local x, y = comp[i], comp[j]; for q in comp do if comp[q] == x then comp[q] = y end end end
+		end end
+		local seen, n = {}, 0; for _, x in comp do if not seen[x] then seen[x] = true; n += 1 end end; return n
+	end
+	bad = ""; for _, L in { R.Weapons, R.Equipment } do for id, w in L do if not SPLIT[id] and loose(w.model) > 1 then bad ..= id .. " " end end end
+	t.check("ไม่มีชิ้นส่วนหลุดลอย", bad == "" and loose(R.Equipment.EQ_EAR_01.model) == 2, bad)
 end
