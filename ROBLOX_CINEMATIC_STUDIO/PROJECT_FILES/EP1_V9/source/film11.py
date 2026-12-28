@@ -308,7 +308,7 @@ def void1():
 def void2():
     s,A=halls('void2')
     def f(t,dt,u,R_):
-        k=ss(1.2,1.6,t);p=soul(A,t+2.8);p['head']=(.30-.36*k,.28*sin(max(0,t-1.6)*2.2),0);p['armR']=K(t,(1.7,(.10,.62,.2,.35)),(2.4,(1.0,.2,.3,1.2)));p['wrR']=(0,0,-1.*ss(1.8,2.4,t));e=mxe(ex('sad',.4),ex('shock',.55),k);e['eye']=k*1.12;e['open']=.12*k;p['face']=e;A.wind=np.array((0,0,7.));A.pose(p,dt);Look((-1.9+u*.9,1.15+u*.35,3.4-u*.7),(0,2.3,-2.4),44,-.04,focus=(0,2.7,-1.6),f=2)
+        k=ss(1.2,1.6,t);p=soul(A,t+2.8);p['head']=(.30-.36*k,.28*sin(max(0,t-1.6)*2.2),0);p['armR']=K(t,(1.7,(.10,.62,.2,.35)),(2.4,(1.0,.2,.3,1.2)));p['wrR']=(0,0,-1.*ss(1.8,2.4,t));e=mxe(ex('sad',.4),ex('shock',.55),k);e['eye']=k*1.12;e['open']=.12*k;p['face']=e;A.wind=np.array((0,0,7.));A.pose(p,dt);Look((-1.9+u*.9,1.15+u*.35,3.6-u*.5),(0,2.62,-2.4),46,-.04,focus=(0,2.7,-1.6),f=2)
     return [A],f
 def void3():
     s,A=halls('void3')
@@ -545,7 +545,7 @@ def main():
     F=sorted({min(n-1,round(float(x)*24)) for x in fr.split(',')}) if ':' not in fr else list(range(n))[slice(*[int(x) if x else None for x in fr.split(':')])]
     F=[k for k in F if not os.path.exists(f'{out}/{SID}_{k:03d}.jpg')]
     if not F:print('DONE',SID,'nothing');return
-    T0=time.time();C_,f=FN[SID]();D_=N_[SID]/24;s=bpy.context.scene;s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=96;s.render.resolution_x=W_;s.render.resolution_y=W_*16//9;print('build',round(time.time()-T0,1),flush=True);hx=getattr(ST_,'nofx',());T1=time.time()
+    T0=time.time();C_,f=FN[SID]();cy=bpy.context.scene.cycles;cy.max_bounces=3;cy.diffuse_bounces=1;cy.glossy_bounces=2;D_=N_[SID]/24;s=bpy.context.scene;s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=96;s.render.resolution_x=W_;s.render.resolution_y=W_*16//9;print('build',round(time.time()-T0,1),flush=True);hx=getattr(ST_,'nofx',());T1=time.time()
     f(0,None,0,0);f(0,None,0,0)
     for k in range(-10,max(F)+1):
         t=max(0,k)/24;ren=k in F
