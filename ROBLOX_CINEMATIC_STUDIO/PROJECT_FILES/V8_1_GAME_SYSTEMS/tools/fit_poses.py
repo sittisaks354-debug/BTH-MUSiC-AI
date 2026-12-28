@@ -19,7 +19,8 @@ for k in DB['Skills'].values():
     if st and k['kind']!='passive':
         for ph in 'whf':use.setdefault(f"Moves.{k['anim']}.{ph}",set()).add(st)
 LO=dict(head=(-.56,-.54,-.02),chest=(-.47,-.29,-.38));HI=dict(head=(.56,.52,1.06),chest=(.47,.29,.42))
-def cost(p,sts,face):
+SHP=('Guards.shield','Blocks.shield','Moves.bash.w','Moves.bash.h','Moves.bash.f')
+def cost(p,sts,face,sh=0):
     c.pose(topose(c,p));t=0;J={k:np.linalg.inv(np.array(c.JM[k])) for k in LO};H={k:np.array(c.JM['wr'+k]) for k in 'RL'}
     for st in sts:
         P,gs=WP[st]
@@ -27,6 +28,7 @@ def cost(p,sts,face):
             m=H[h]@g
             for k in LO:
                 x=(P@(J[k]@m).T)[:,:3];dd=np.minimum(x-LO[k],np.array(HI[k])-x).min(1);t+=np.clip(dd+.03,0,.3).sum()/len(P)*12/len(sts)**.5
+            if sh and st=='shield':n=m[:3,:3]/c.S;t+=1.6*(1-min(1,-(n@(0,-1,0))[1]*-1 if 0 else (n@np.array((0,-1,0)))@np.array((0,-1,0))))+.8*(1-(n@np.array((0,0,1)))[2])
             if face:x=P@(J['head']@m).T;t+=((x[:,1]<-.4)&(abs(x[:,0])<.44)&(x[:,2]>.06)&(x[:,2]<.84)).mean()*2/len(sts)**.5
     return t
 def fit(path):
@@ -40,7 +42,7 @@ def fit(path):
     def ev(v):
         q=dict(b);i=0
         for k in ks:n=len(b[k]);q[k]=list(v[i:i+n]);i+=n
-        return cost(q,sts,face)
+        return cost(q,sts,face,path in SHP)
     pen0=ev(v0)
     if pen0<.02:return None,pen0,pen0
     r=np.random.default_rng(3);f=lambda v:(e:=ev(v))+(wt*np.abs(v-v0)).sum()*.35
