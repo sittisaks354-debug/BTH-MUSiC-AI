@@ -4,6 +4,7 @@ import alley as AL
 from alley import *
 import sets9,film7,film,film9,blocky
 _rm=film7._rm
+film7.perf.KICK.clear()  # rule 52: no inherited camera shake
 NUM='000-417-0060'
 sets9.neon=lambda:()
 def roof(mp_=(9,15,-60,5.0),seed=5):
