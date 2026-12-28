@@ -48,5 +48,11 @@ def cue(f,a,b,g,o,fi,fo):m=rd(f)[int(o*SR):][:int((b-a)*SR)];m=flt(m,'high',60);
 D='/tmp/claude-0/s/924393148190/scratchpad/script/mus/dark.audio';H=D.replace('dark','home')
 cue(D,0,Z('cave')-.2,.50,24,.05,.6);cue(H,S('mila')+.1,Z('iriscu')+.2,.66,30,.2,.4);cue(D,S('alden')-.05,S('clash')+.70,.72,28,.1,.03);cue(D,S('clash')+1.0,Z('after')+.1,.6,48,.3,.2);cue(D,S('cast'),Z('cast'),.95,34,.03,.9)
 y=vo*1.5+mus*(1-.6*duck)[:,None]*.75+fx*(1-.42*duck)[:,None]*.8;y=np.tanh(y*1.9)
-subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar','48000','-ac','2','-i','-','-af','highpass=f=32,loudnorm=I=-14.3:TP=-2:LRA=11','-ar','48000','mix8.wav'],input=y.astype('f4').tobytes(),check=True)
+subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar','48000','-ac','2','-i','-','-af','highpass=f=32,loudnorm=I=-14.3:TP=-2:LRA=11','-ar','48000','mix8a.wav'],input=y.astype('f4').tobytes(),check=True)
 s=duck>.9;r=lambda z:20*np.log10(np.sqrt(np.mean(z**2))+1e-9);print('voice',round(r(vo[s]*1.5),1),'bed',round(r((mus*(1-.6*duck)[:,None]*.75+fx*(1-.42*duck)[:,None]*.8)[s]),1))
+# ปรับซ้ำจากค่าที่วัดได้จริง
+import re
+for _ in range(3):
+    m=subprocess.run(['ffmpeg','-i','mix8a.wav' if _==0 else 'mix8.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;I=float(re.findall(r'I:\s+(-[\d.]+) LUFS',m)[-1]);G_=(-14.-I) if _==0 else G_+(-14.-I)
+    subprocess.run(['ffmpeg','-y','-v','error','-i','mix8a.wav','-af',f'volume={G_}dB,alimiter=limit=.80:level=0:attack=3:release=60','-ar','48000','mix8.wav'],check=True)
+print('gain',round(G_,2),'before',I)

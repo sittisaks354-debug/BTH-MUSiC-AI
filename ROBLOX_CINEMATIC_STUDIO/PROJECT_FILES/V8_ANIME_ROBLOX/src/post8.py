@@ -3,7 +3,7 @@ import os,sys,cv2,time,glob,subprocess,numpy as np;B='/tmp/claude-0/s/9243931481
 from edl8 import *;import skia
 W,H=1080,1920;yy,xx=np.mgrid[0:H,0:W].astype('f4');vig=1-.22*np.clip((((xx/W-.5)/.62)**2+((yy/H-.48)/.62)**2)-.35,0,1)[...,None]
 PUN=dict(cave=(2.6,1.20,540,1040),offer=(2.35,1.26,560,860),after=(2.05,1.30,330,1050))   # cut in closer inside a shot
-GR=dict(city=(1.18,1.10,(1.02,1.,1.)),phone=(1.12,1.10,(1.02,1.,1.)),cave=(1.30,1.08,(1.05,1.,.98)),cast=(1.08,1.16,(.98,1.,1.03)));DAY=(1.13,1.16,(.97,1.,1.03));HALL=(1.02,1.18,(1.,.99,1.02))
+GR=dict(mila=(.96,1.12,(.97,1.,1.03)),city=(1.18,1.10,(1.02,1.,1.)),phone=(1.12,1.10,(1.02,1.,1.)),cave=(1.30,1.08,(1.05,1.,.98)),cast=(1.08,1.16,(.98,1.,1.03)));DAY=(1.13,1.16,(.97,1.,1.03));HALL=(1.02,1.18,(1.,.99,1.02))
 CARD=dict(city=('นที','เด็กส่งของ',0xff7a1f,.5,2.9),cave=('เรน','พระเอก · จอมโจรเลเวล -0',0xff8a30,1.9,3.95),mila=('มิล่า','ตัวสำรอง · ช่างขนมปัง',0xffb03a,1.5,2.65),iris=('ไอริส','นางเอก · ลูกครึ่งปีศาจ',0x2fcf98,.5,3.0),alden=('อัลเดน','ตัวร้าย · วีรบุรุษผู้ทรยศ',0x9a5cff,.5,3.3))
 def F(n):return skia.Font(skia.Typeface.MakeFromFile(B+'ai/fonts/KanitX.ttf'),n)
 def col(h,a=1.):return skia.Color(h>>16&255,h>>8&255,h&255,int(a*255))
