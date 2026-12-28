@@ -54,5 +54,5 @@ s=duck>.9;r=lambda z:20*np.log10(np.sqrt(np.mean(z**2))+1e-9);print('voice',roun
 import re
 for _ in range(3):
     m=subprocess.run(['ffmpeg','-i','mix8a.wav' if _==0 else 'mix8.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;I=float(re.findall(r'I:\s+(-[\d.]+) LUFS',m)[-1]);G_=(-14.-I) if _==0 else G_+(-14.-I)
-    subprocess.run(['ffmpeg','-y','-v','error','-i','mix8a.wav','-af',f'volume={G_}dB,alimiter=limit=.80:level=0:attack=3:release=60','-ar','48000','mix8.wav'],check=True)
+    subprocess.run(['ffmpeg','-y','-v','error','-i','mix8a.wav','-af',f'volume={G_}dB,alimiter=limit=.64:level=0:attack=3:release=60','-ar','48000','mix8.wav'],check=True)
 print('gain',round(G_,2),'before',I)
