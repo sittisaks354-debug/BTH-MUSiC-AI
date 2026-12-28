@@ -65,6 +65,7 @@ def rain7(x,z,rx=6,rz=6,n=800,H=8):return Rain(x,-z,rx,rz,n,H)
 def nrg(k,flt=None):
     for o in bpy.data.objects:
         if o.type=='LIGHT':o.data.energy*=k
+perf.KICK[:]=[]   # V7 camera hits belong to V7's timeline
 def shake(t,t0,a=.06,d=6):
     q=t-t0;return (0,0) if q<0 else (a*math.exp(-q*d)*sin(q*97),a*math.exp(-q*d)*sin(q*71+1))
 def mxe(a,b,w):return mx(a if isinstance(a,dict) else ex(a),b if isinstance(b,dict) else ex(b),clamp(w))
@@ -329,7 +330,7 @@ def lie(A,t,x,z,yaw,q):
 def wake():
     s=stage('wake');A=G8.dress('CH02','OF_CH02_B');Mi=Char('CH09')
     def f(t,dt,u,R_):
-        q=ss(1.15,1.9,t);sk=bump(.1,1.2,t);p=lie(A,t,.45,.2,.35,q);p['spine']=add3(p['spine'],(0,.05*sin(t*17)*sk,0));p['head']=(.10*(1-q)-.05,-.75*ss(1.9,2.4,t),.06*sin(t*17)*sk);p['armL']=tuple(lerp(a,b,q) for a,b in zip((.1,.45,.2,.3),(-.55,.35,.2,.15)));p['armR']=tuple(lerp(a,b,q) for a,b in zip((.1,.45,.2,.3),(-.55,.35,.2,.15)));e=mxe(ex('neutral'),ex('confused',.9),ss(1.8,2.3,t));e['eye']=max(.1,ss(.85,1.15,t)*1.05);e['noblink']=t<1.4;e['open']=0;e['lx']=-.6*ss(1.9,2.3,t);p['face']=e;A.pose(p,dt)
+        q=ss(1.15,1.9,t);sk=bump(.1,1.2,t);p=lie(A,t,.45,.2,.35,q);p['spine']=add3(p['spine'],(0,.05*sin(t*17)*sk,0));p['head']=(.10*(1-q)-.05,-.75*ss(1.9,2.4,t),.06*sin(t*17)*sk);p['armL']=tuple(lerp(a,b,q) for a,b in zip((.1,.45,.2,.3),(-.55,.35,.2,.15)));p['armR']=tuple(lerp(a,b,q) for a,b in zip((.1,.45,.2,.3),(-.55,.35,.2,.15)));e=mxe(ex('neutral'),ex('confused',.9),ss(1.8,2.3,t));e['eye']=max(.1,ss(.85,1.15,t)*1.05);e['noblink']=t<1.4;e['eyeR']=None if t>1.4 else e['eye'];e['open']=0;e['lx']=-.6*ss(1.9,2.3,t);p['face']=e;A.pose(p,dt)
         m=kneel(Mi,t,-.85,.35,1.15);a=1-ss(1.2,1.6,t);sh=JP(A,'chest',(-.36,-.12,-.10));reach(Mi,m,'L',sh+V((.06*sin(t*17)*sk,.02,.10)),a);reach(Mi,m,'R',sh+V((-.08+.06*sin(t*17)*sk,-.26,.0)),a);m['armL']=(.75,.05,.8,1.7);m['armR']=(.75,.05,.8,1.7);m['spine']=(.42-.30*q,0,0);m['head']=(.05+.05*ld(t),.12,.08*sin(t*3));e=mxe(ex('fear',.5),ex('happy',1.),q);e['open']=0;m['face']=talk(e,t,1.);Mi.pose(m,dt)
         if t<1.6:Look((1.7-u*.6,1.75,5.5-u*.6),(-.18,.95,.1),38,.03,focus=(-.6,1.6,.4),f=1.6)
         else:Look((1.75-u*.2,1.35,4.6-u*.4),(.02,1.28,.1),38,-.03,focus=(.2,1.6,.3),f=1.6)
@@ -346,15 +347,15 @@ def hands():
         else:Look((1.05-u*.25,1.42,3.9-u*.35),(.38,1.42,.2),38,-.03,focus=(.45,1.7,.5),f=1.1)
     return [A,Mi],f
 def dragon():
-    s=stage('dragon');A=G8.dress('CH02','OF_CH02_B');Mi=Char('CH09');k=area((-1.8,3.0,3.2),(-.3,0,2.2),50,(1,.9,.75),1.4);WD=[n.inputs[3] for n in s.sc.world.node_tree.nodes if n.type=='MIX' and n.data_type=='FLOAT']
+    s=stage('dragon');A=G8.dress('CH02','OF_CH02_B');Mi=Char('CH09');k=area((-1.8,3.0,3.2),(-.3,0,2.2),50,(1,.9,.75),1.4);area((2.6,3.9,3.4),(0,0,2.1),150,(1,.90,.76),2.);WD=[n.inputs[3] for n in s.sc.world.node_tree.nodes if n.type=='MIX' and n.data_type=='FLOAT']
     def f(t,dt,u,R_):
         q=ss(.4,1.1,t)
         if t<1.55:ya,ym=PI-.25,PI+.3
         else:ya,ym=PI-.25,PI+.25
-        xa,xm=(-1.0,1.0) if t<1.55 else (-.58,.62);WD[0].default_value=.9 if t<1.55 else .22;p=std(A,t,xa,.2,ya);p['head']=(-.38*q*(1-ss(1.6,1.9,t)),K(t,(1.5,.1),(1.9,.0),(2.9,.35)),.05);p['armL']=K(t,(.4,(.05,.12,.15,.25)),(1.0,(1.9,.45,.2,1.5)),(1.5,(.4,.2,.3,.8)));p['spine']=(-.10*q,0,0);e=mxe(ex('shock',.7),ex('confused',.95),ss(1.5,1.9,t));e['open']=0;e['smile']=-.35;p['face']=talk(e,t);A.pose(p,dt)
+        xa,xm=(-1.0,1.0) if t<1.55 else (-.58,.62);WD[0].default_value=.9 if t<1.55 else .60;p=std(A,t,xa,.2,ya);p['head']=(-.38*q*(1-ss(1.6,1.9,t)),K(t,(1.5,.1),(1.9,.0),(2.9,.35)),.05);p['armL']=K(t,(.4,(.05,.12,.15,.25)),(1.0,(1.9,.45,.2,1.5)),(1.5,(.4,.2,.3,.8)));p['spine']=(-.10*q,0,0);e=mxe(ex('shock',.7),ex('confused',.95),ss(1.5,1.9,t));e['open']=0;e['smile']=-.35;p['face']=talk(e,t);A.pose(p,dt)
         m=std(Mi,t,xm,0.,ym);m['head']=(-.32*q*(1-ss(1.6,1.9,t)),K(t,(1.5,0),(2.0,-.75)),.06);m['armR']=K(t,(.5,(.05,.1,.2,.3)),(1.1,(2.5,.25,.1,.2)),(1.6,(.8,.05,.8,1.7)));m['curlR']=.15;e=mxe(ex('happy',.9),ex('confused',.7),ss(2.6,3.2,t));e['open']=.3*(t<1.6);e['lx']=-.5*(t>1.8);m['face']=e;Mi.pose(m,dt)
         if t<1.55:Look((.3-u*.3,1.75+u*.5,6.4),(.05,5.2-u*.4,-9),60,.03,focus=(0,6,-14),f=9)
-        else:Look((.35-u*.65,1.95,-5.3+u*1.0),(-.12,1.98,0),42,.03,focus=(-.58,2.3,-.25),f=1.2)
+        else:Look((2.95-u*.45,1.75+u*.1,-4.5+u*.1),(.0,1.88,0),44,.03,focus=(-.58,2.3,-.25),f=1.2)
     return [A,Mi],f
 def note():
     """EP.1 ends on the page he must not lose"""
@@ -366,7 +367,7 @@ def note():
     pg=FV7.card(.62,.44,F7.painted('note',900,640,dr,rough=.85),0,0,0);pg.rotation_mode='XYZ';bd=bx((.66,.48,.03),(0,0,0),mat('bdn',0x6a4426,'leather'),r=.01);pc=tubem([(0,0,0),(0,0,.05),(0,0,.30)],[.004,.016,.016],mat('pcl',0x2a2420),8)
     def f(t,dt,u,R_):
         p=lie(A,t,.45,.2,.10,1.);p['head']=(.02 if t<1.7 else .36-.28*ss(1.9,2.5,t),0,.04);c=P7(.45,.98,1.08);Q=T(*c)@R('Z',PI+.05)@R('X',.55);bd.matrix_basis=Q;pg.matrix_basis=Q@T(0,0,.022)@R('X',-PI/2);w=min(1,t/1.5);tip=Q@V((-.20+.42*w,-.185+.008*sin(t*40)*(w<1),.03));lift=ss(1.5,1.8,t);tip=tip+V((-.12,.05,.02))*lift;pc.matrix_basis=T(*tip)@R('Y',-.5)@R('X',.35)
-        reach(A,p,'R',tip+V((-.09,.14,.17)));p['curlR']=.8;p['wrR']=(.3,0,.5);reach(A,p,'L',Q@V((-.42,-.24,-.02)));p['curlL']=.5;e=mxe(ex('sad',.9),ex('determined',1.),ss(1.8,2.5,t));e['open']=0;e['ly']=.9*(1-ss(1.8,2.3,t));e['tear']=.9;p['face']=e;pov(A,t<1.7);A.pose(p,dt)
+        reach(A,p,'R',tip+V((-.09,.14,.17)));p['curlR']=.8;p['wrR']=(.3,0,.5);reach(A,p,'L',Q@V((-.52,.10,-.03)));p['curlL']=.5;e=mxe(ex('sad',.9),ex('determined',1.),ss(1.8,2.5,t));e['open']=0;e['ly']=.9*(1-ss(1.8,2.3,t));e['tear']=.9;p['face']=e;pov(A,t<1.7);A.pose(p,dt)
         if t<1.7:Look((.47-u*.06,1.97-u*.12,.50),(.45,1.00,1.10),58,.05,focus=(.45,1.0,1.08),f=3.)
         else:Look((-.45+u*.2,1.45,4.0-u*.3),(.42,1.40,.2),38,.03,focus=(.45,1.7,.5),f=1.1)
     return [A],f
@@ -491,7 +492,7 @@ GR={}
 def tiris():
     mo=fight('tiris');I=Char('CH07');wi=G8.grab(I,'WP_03');C=[Crate(1.),Crate(.9)];St=Steps(.17,.13);S1=Sparks(50,0xff70a0,3);S2=Sparks(50,0xff70a0,6);A=[Arc(0xff5a90,3.),Arc(0x3aeeb0,3.)];G=[o for o in bpy.data.objects if o.type=='EMPTY' and len(o.children)==9][-2:]
     def f(t,dt,u,R_):
-        fr=t*24*.98;p=G8.topose(I,clip('dual','Combo',fr) if fr<40 else clip('dual','Recovery',fr-40),.80,0,-PI/2+.55);hp_=.34*bump(23/24,34/24,t);p=St(p,dt) if hp_==0 else p;p['root']=add3(p['root'],(0,0,hp_));p.update({k:(V(p[k][0])+V((0,0,hp_)),*p[k][1:]) for k in('footL','footR')} if hp_ else {});St.F={} if hp_ else St.F;p['armR']=abd(p['armR'],.3*bump(.18,.50,t));p['armL']=abd(p['armL'],.3*bump(.22,.52,t));p['face']=ex('angry',.7);p['face']['open']=.25;p['wag']=1.5;I.wind=np.array((2.,1,0));I.pose(p,dt);wi();hits=(.42,1.22)
+        fr=t*24*.98;cl=clip('dual','Combo',fr) if fr<40 else clip('dual','Recovery',fr-40);cl['yaw']=lerp(cl['yaw'],2*PI,ss(20.5,29.5,fr)) if fr<21 else lerp(-.17,2*PI,ss(20.5,29.5,fr)) if fr<30 else 0;p=G8.topose(I,cl,.80,0,-PI/2+.55);hp_=.34*bump(23/24,34/24,t);p=St(p,dt) if hp_==0 else p;p['root']=add3(p['root'],(0,0,hp_));p.update({k:(V(p[k][0])+V((0,0,hp_)),*p[k][1:]) for k in('footL','footR')} if hp_ else {});St.F={} if hp_ else St.F;p['armR']=abd(p['armR'],.3*bump(.18,.50,t));p['armL']=abd(p['armL'],.3*bump(.22,.52,t));p['face']=ex('angry',.7);p['face']['open']=.25;p['wag']=1.5;I.wind=np.array((2.,1,0));I.pose(p,dt);wi();hits=(.42,1.22)
         for a,g in zip(A,G):a.tick(g.matrix_basis,.78,1.0,.12<t<1.8)
         for i,(c,h,(x,z)) in enumerate(zip(C,hits,((-.62,.45),(-.85,-.5)))):q=max(0,t-h+.4)/.4;c.tick(t,lerp(x-1.7,x,min(1,q)),z,PI/2-.3,jaw=.9*abs(sin(t*9+i)),y=.5*sin(min(1,q)*PI*.8)*(q<1.25),dead=t-h)
         S1.tick(t-hits[0] if t>hits[0] else -1,P7(-.62,.8,.45));S2.tick(t-hits[1] if t>hits[1] else -1,P7(-.85,.8,-.5));lh=max([h for h in hits if h<=t]+[-9]);a,b=shake(t,lh,.05,8);mo(t);Look((-1.9+u*1.5+a,1.75-u*.7+b,5.7-u*.4),(.10,1.55,0),44,-.05+u*.08,focus=(1.0,2.,.2),f=3.)
@@ -501,7 +502,7 @@ def tgolem():
     def f(t,dt,u,R_):
         sl=.62;Gm.tick(t,1.9,-.3,-PI/2+.35,up=K(t,(0,2.4),(.35,2.5),(sl,.9),(1.2,.7),(IM,.7),(2.0,-.3)),lean=K(t,(0,-.15),(.35,-.2),(sl,.50),(1.3,.35),(IM,.2),(1.95,-.40)),k=.95)
         yaw=PI/2-.35
-        if t<.9:p=G8.topose(A,clip('edge','Dodge',(t-.35)*24),-.2,0,yaw);d=ss(.35,.75,t);dx=-1.1*d;p['root']=add3(p['root'],(dx,0,.16*sin(d*PI)));p['footL']=(V(p['footL'][0])+V((dx,0,.24*sin(d*PI))),*p['footL'][1:]);p['footR']=(V(p['footR'][0])+V((dx,0,.24*sin(d*PI))),*p['footR'][1:])
+        if t<.9:p=G8.topose(A,dict(clip('edge','Dodge',(t-.35)*24),mv=0),-.2,0,yaw);d=ss(.35,.75,t);dx=-1.1*d;p['root']=add3(p['root'],(dx,0,.16*sin(d*PI)));p['footL']=(V(p['footL'][0])+V((dx,0,.24*sin(d*PI))),*p['footL'][1:]);p['footR']=(V(p['footR'][0])+V((dx,0,.24*sin(d*PI))),*p['footR'][1:])
         else:
             q=clamp((t-.9)/.62);H=P7(lerp(-1.3,.35,q),1.15+2.3*sin(q*PI*.62)-.9*ss(.8,1.,q)+0,-.05);
             if t<IM+.05:p=free(A,H,yaw,lerp(-.25,.35,q),(.2,-.25+.3*q,-.85),(-.2,.35,-.80),pit=.6);w=ss(.60,1.,q);p['armR']=tuple(lerp(a,b,w) for a,b in zip((2.0,.55,.0,.1),(1.0,.05,.2,.1)));p['wrR']=(lerp(-.8,-.1,w),0,0);p['curlR']=1.;p['armL']=(1.0,.5,.2,.9);p['spine']=(lerp(-.25,.4,w),0,lerp(-.4,.3,w));p['head']=(-.1,-.2,0)
