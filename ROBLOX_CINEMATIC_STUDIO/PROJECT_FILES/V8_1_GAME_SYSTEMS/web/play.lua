@@ -93,6 +93,11 @@ function api.tick(dt: number, mx: number, keys: string): string
 	end
 	for _, e in C.step({ me, boss }, now, dt) do table.insert(ev, e) end
 	me.x = math.clamp(me.x, -20, 20); boss.x = math.clamp(boss.x, -20, 20); me.z = 0; boss.z = 0
+	-- เว้นระยะตัว ไม่ให้ภาพซ้อนกัน (หลบทะลุได้)
+	if me.state ~= "dodge" and math.abs(me.x - boss.x) < 3 then
+		local d = me.x <= boss.x and -1 or 1; local gap = 3 - math.abs(me.x - boss.x)
+		me.x = math.clamp(me.x + d * gap * .5, -20, 20); boss.x = math.clamp(boss.x - d * gap * .5, -20, 20)
+	end
 	local out: any = { p = view(me), b = view(boss), e = ev, no = no, n = now }
 	if not ended and (me.hp <= 0 or boss.hp <= 0) then
 		ended = true

@@ -139,7 +139,7 @@ function draw(dt) {
 }
 async function loop(t) {
   const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (saidAt && t > saidAt) { $('say').textContent = ''; saidAt = 0 }
-  if (live && !busy && $('menu').hidden) { if (stopT > 0) stopT -= dt; else acc += dt; if (acc >= 1 / 60) { busy = true; const d = Math.min(acc, .05); acc = 0; try { await step(d) } finally { busy = false } } }
+  if (live && !busy && $('menu').hidden) { if (stopT > 0) stopT -= dt; else acc += dt; if (acc >= 1 / 60) { busy = true; const d = Math.min(acc, .05); acc = 0; try { for (let i = 0; i < (window.__v81.speed || 1) && live; i++) { if (window.__v81.bot) window.__v81.bot(view); await step(d) } } finally { busy = false } } }
   draw(dt); requestAnimationFrame(loop)
 }
 

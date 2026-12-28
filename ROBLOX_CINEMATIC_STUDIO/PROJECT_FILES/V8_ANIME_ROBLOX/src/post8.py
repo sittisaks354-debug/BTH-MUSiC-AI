@@ -34,7 +34,7 @@ def mblur(im,a,b,sh=.5):
     g=[cv2.cvtColor(cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY) for x in(a,b)];v=cv2.GaussianBlur(dis.calc(*g,None),(0,0),3);v=cv2.resize(v,(W,H))*4/2*sh;m=np.hypot(v[...,0],v[...,1]);k=np.minimum(1,70/(m+1e-3))[...,None];v=v*k
     if m.max()<5:return im
     o=0
-    for q in np.linspace(-.5,.5,9):o=o+cv2.remap(im,xx+v[...,0]*q,yy+v[...,1]*q,1,borderMode=cv2.BORDER_REPLICATE)
+    for q in np.linspace(-.5,.5,9):o=o+cv2.remap(im,np.float32(xx+v[...,0]*q),np.float32(yy+v[...,1]*q),1,borderMode=cv2.BORDER_REPLICATE)
     return o/9
 def frame(sid,k,cd,tl):
     t=k/FPS;P=lambda j:f'fr/{sid}_{min(max(j,0),N_[sid]-1):03d}.jpg';im=up(P(k)).astype('f4')/255
