@@ -78,7 +78,7 @@ cut('A4',75,'S04',rate=.325,fx=[RAIN(.5)],faces=[dict(seed=9,noblink=[(0,30)],ex
 vo('01a','A1',.06,'inner');cap('c01a','A1',.06,2.12,'งานส่งชิ้นสุดท้าย<br>ใน<b>ชีวิตผม</b>',kind='inner',y=1560)
 vo('01b','A2',.28,'inner');cap('c01b','A2',.28,1.85,'ชื่อผู้รับ... คือ<b>ผมเอง</b>',kind='inner',y=1620)
 # ================================================================ B. the man who cannot say no
-cut('B1',96,'S05',rate=.52,faces=F(dict(ann='S05',seed=31,exp=look((0,.5,-.9,1.))),dict(ann='S05b',talk=[('02',.26)],seed=32,exp=look((0,-.4,.9,1.)))),fx=[DUST(2)],cam=lambda t,u:dict(z=1.10-.05*ease(u),cy=700),top=[hud.slide('t_5h',-88,64,.10,2.2,z=.76)],tin=('white',.05),grade=SUN)
+cut('B1',96,'S05',rate=.52,faces=F(dict(ann='S05',seed=31,exp=look((0,.5,-.9,1.))),dict(ann='S05b',talk=[('02',.26)],seed=32,exp=look((0,-.4,.9,1.)))),fx=[DUST(2)],cam=lambda t,u:dict(z=1.10-.05*ease(u),cy=700),top=[hud.slide('t_5h',-88,64,.10,2.2,z=.70)],tin=('white',.05),grade=SUN)
 cut('B2',39,'S06',rate=.80,faces=F(dict(ann='S06',talk=[('03',.28)],seed=33,c=.9,exp=look((0,.4,-.8,1.),(.75,0,0,1.)))),fx=[DUST(3,70)],cam=lambda t,u:dict(z=1.0+.05*u,cy=880),top=[hud.mission(0.,1.,t0=.45,enter=.05,num=1)],grade=SUN)
 cut('B3',32,'S07',rate=.9,faces=F(dict(ann='S07',seed=34,exp=look((0,.8,0,1.),(.35,.3,.9,.85))),dict(ann='S07b',seed=35)),fx=[DUST(4,60)],cam=lambda t,u:dict(z=1.0+.04*u,cy=900),top=[hud.mission(1.,3.,t0=.05),hud.pop('pl_plant',300,1500,.28,1.0,rise=40)],tin=('whip',1),grade=SUN)
 cut('B4',32,'S08',rate=.9,faces=F(dict(ann='S08',seed=36,exp=look((0,-.8,.3,1.),(.35,-.2,-.8,.85))),dict(ann='S08b',seed=37)),fx=[DUST(5,60)],cam=lambda t,u:dict(z=1.0+.04*u,cy=900),top=[hud.mission(3.,5.,t0=.05),hud.pop('pl_bear',240,1500,.28,1.0,rise=40)],tin=('whip',1),grade=SUN)
@@ -90,10 +90,10 @@ vo('03','B2',.28);cap('c03','B2',.28,.98,'<b>ได้</b>ครับ','nt',y=1
 vo('04','B5',.10,g=1.);cap('c04','B5',.12,2.6,'ขากลับ<br>ฝากทิ้ง<b>ขยะ</b>ด้วยสิจ๊ะ','auntie',y=1620)
 vo('05','B6',.38);cap('c05','B6',.38,1.45,'ได้... <b>ครับ...</b>','nt',y=1620)
 # ================================================================ C. the road
-cut('C1',90,'S13',rate=.58,lock=0,match=.4,under=[light.Streaks(n=30,vp=(560,700),keep=(540,1010,360,620),k=.62,v=1.25)],faces=F(dict(ann='S13',seed=42,exp=look((0,0,0,1.)))),fx=[RAIN(.45,.6)],cam=lambda t,u:dict(z=1.02+.05*u,dx=5*np.sin(t*9),dy=4*np.sin(t*13+1),rot=.3*np.sin(t*4)),top=[hud.pop('ct',0,80,.30,2.9),hud.Counter(3902,4213,.42,1.15,y=236),hud.pop('ct2',0,440,1.62,2.9)],tin=('whip',1),bloom=(.28,170),grade=dict(vig=.06,sat=1.04))
-cut('C2',108,'S14',rate=.445,faces=F(dict(ann='S14',seed=43,exp=look((0,0,.9,1.),(2.05,.2,-.3,1.),(2.9,0,.7,1.)))),fx=[RAIN(.40,.6)],top=[hud.choice(.95,2.02,y=1190)],cam=lambda t,u:dict(z=1.02+.08*ease(u),cy=840),bloom=(.28,170),grade=dict(vig=.06,sat=1.04))
+cut('C1',90,'S13',rate=.58,lock=0,match=.4,under=[light.Streaks(n=30,vp=(560,700),keep=(540,1010,360,620),k=.62,v=1.25)],faces=F(dict(ann='S13',seed=42,exp=look((0,0,0,1.)))),fx=[RAIN(.45,.6)],cam=lambda t,u:dict(z=1.02+.05*u,dx=5*np.sin(t*9),dy=4*np.sin(t*13+1),rot=.3*np.sin(t*4)),top=[hud.pop('ct',0,44,.30,2.9),hud.Counter(3902,4213,.42,1.15,y=168),hud.pop('ct2',0,352,1.62,2.9)],tin=('whip',1),bloom=(.28,170),grade=dict(veil=(.42,.42),vig=.06,sat=1.04))
+cut('C2',108,'S14',rate=.445,faces=F(dict(ann='S14',seed=43,exp=look((0,0,.9,1.),(2.05,.2,-.3,1.),(2.9,0,.7,1.)))),fx=[RAIN(.40,.6)],top=[hud.choice(.95,2.02,y=1352)],cam=lambda t,u:dict(z=1.02+.08*ease(u),cy=840),bloom=(.28,170),grade=dict(vig=.06,sat=1.04))
 vo('06a','C1',.15,'inner');cap('c06a','C1',.15,.84,'<b>สี่พันกว่า</b>เที่ยว',kind='inner',y=1640);cap('c06b','C1',1.0,1.92,'ผม<b>ไม่เคย</b>ส่งพลาดเลย',kind='inner',y=1640)
-vo('06b','C2',.25,'inner');cap('c06c','C2',.25,1.6,'แล้วก็<b>ไม่เคย</b>พูดว่า',kind='inner',y=1560);cap('c06d','C2',2.02,1.45,'<b>“ไม่”</b>',kind='shout',y=1560)
+vo('06b','C2',.25,'inner');cap('c06c','C2',.25,1.6,'แล้วก็<b>ไม่เคย</b>พูดว่า',kind='inner',y=1650);cap('c06d','C2',2.02,1.45,'<b>“ไม่”</b>',kind='shout',y=1640)
 # ================================================================ sound
 def sounds():
     fx('rain_heavy','A1',0,-15,fi=.01,fo=.02,dur=T('A4',.17));fx('rain_roof','A1',0,-19,fi=.01,fo=.02,ss=2,dur=T('A4',.17),hi=5000)
@@ -115,6 +115,11 @@ if os.environ.get('FULL'):        # the whole episode: scenes C to H follow the 
     _src=compile(open(E+'e13/edl_ch13.py').read(),'edl_ch13.py','exec');_n=(_t[0],len(ORDER),len(V),len(CAP),len(SFX),len(MUS));_T=T;T=lambda c,o=0.:(D[c]['t0'] if c in D else 0.)+o
     exec(_src);T=_T;_t[0]=_n[0];del ORDER[_n[1]:],V[_n[2]:],CAP[_n[3]:],SFX[_n[4]:],MUS[_n[5]:]     # first pass only learns where every cut lies
     exec(_src)
+# shots acted with the sharp puppet (fx/puppet.py) instead of an AI clip
+if not os.environ.get('NOPUP'):
+    import pup13;pup13.VF=vf
+    for _c in pup13.ACT:
+        if _c in D:D[_c].update(base=pup13.base(_c),clip0=D[_c].get('clip'),clip=None,faces=[])
 END=_t[0]/FPS
 def build():
     import capt;capt.make(CAP);print('cuts',len(ORDER),'length',round(END,2),'s','longest',max(D[c]['n'] for c in ORDER)/30,'mean',round(END/len(ORDER),2))
