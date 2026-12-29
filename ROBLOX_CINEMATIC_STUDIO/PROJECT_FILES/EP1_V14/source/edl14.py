@@ -1,6 +1,17 @@
 """edl14.py : the edit of V14. same story, voices and panels; every picture is now a frame rendered from the 3D scene"""
 import os,sys,json,cv2,numpy as np
 E='/tmp/claude-0/s/924393148190/scratchpad/ep60/';sys.path[:0]=[E+'e13',E+'fx'];os.environ['NOPUP']='1'
+import ui,cv2 as _c
+_spr=ui.spr;_sc={}
+def spr(f,*a,**k):
+    """soft shadows of the panels end softly instead of being cut by the edge of the picture"""
+    if f not in _sc:
+        o=_spr(f,*a,**k).copy();h,w=o.shape[:2];al=o[...,3]/(255. if o[...,3].max()>1.5 else 1.)
+        if h>60 and max(al[-1].max(),al[:,0].max(),al[:,-1].max(),al[0].max())>.01:
+            n=22;e=np.minimum(np.minimum(np.arange(h),np.arange(h)[::-1])[:,None],np.minimum(np.arange(w),np.arange(w)[::-1])[None]);r=np.clip(e/n,0,1);r=r*r*(3-2*r);so=np.clip((.75-al)/.2,0,1);o=(o*(1-so*(1-r))[...,None]).astype(o.dtype)
+        _sc[f]=o
+    return _sc[f]
+ui.spr=spr
 import edl,light,hud,fxl
 D=edl.D;FR=os.environ.get('FR','/tmp/claude-0/s/924393148190/scratchpad/v14/fr/')
 def base(c):
@@ -31,7 +42,7 @@ class Strike:
         def go(p,q,w,d):
             n=int(max(4,np.hypot(*(np.float64(q)-p))/36));L=np.linspace(p,q,n);L[1:-1]+=r.normal(0,13,(n-2,2));P.append((L,w))
             if d:
-                for j in r.integers(2,n-1,3):e=L[j]+np.float64([r.choice([-1,1])*r.uniform(70,190),r.uniform(90,230)]);go(L[j],e,w*.45,d-1)
+                for j in r.integers(2,n-1,3):e=L[j]+np.float64([r.choice([-1,1])*r.uniform(50,120),r.uniform(80,170)]);go(L[j],e,w*.45,d-1)
         x0=r.uniform(*s.x);go(np.float64([x0,s.y[0]]),np.float64([x0+r.uniform(-90,90),s.y[1]]),7.,2);m=np.zeros((1920,1080),np.float32)
         for L,w in P:cv2.polylines(m,[np.int32(L*8)],False,1.,max(1,int(round(w))),cv2.LINE_AA,3)
         q=cv2.resize(m,(270,480),interpolation=cv2.INTER_AREA);g=cv2.GaussianBlur(q,(0,0),4)*2.2+cv2.GaussianBlur(q,(0,0),16)*3.;return m,cv2.resize(g,(1080,1920))
@@ -48,10 +59,13 @@ Z=lambda a,b,cy=960,cx=540,**k:(lambda t,u:dict(z=a+(b-a)*float(u*u*(3-2*u)),cx=
 CAM=dict(B1=Z(1.0,1.03,900,330),B2=Z(1.0,1.06,800),B3=Z(1.02,1.07,1000),B4=Z(1.02,1.07,900),B5=Z(1.0,1.08,950),B6=lambda t,u:dict(z=1.03+.02*u,rot=.7*np.sin(t*3.9-.8),cy=1000),B7=Z(1.0,1.10,860))
 for c in edl.ORDER:
     d=D[c];d.update(base=base(c),clip0=d.get('clip'),clip=None,faces=[],locks=[],under=[]);d.pop('still',None);d['cam']=CAM.get(c);d['grade']=NIGHT if c[0]=='A' else SUN if c[0]=='B' else NEON
-D['A1']['under']=[Beam('A1',t0=.05,k=.75)];D['A4']['under']=[Strike([.17,1.30],x=(120,300),y=(-20,1010)),Beam('A4',k=.65),light.Sparks((610,900),n=70,R=620,seed=6,col=(255,150,230),v=.9)]+[g for g in [edl.Title()]]
+D['A1']['under']=[Beam('A1',t0=.05,k=.75)];D['A4']['under']=[Strike([.17,1.30],x=(90,210),y=(-20,640)),Beam('A4',k=.38,t0=.2),light.Sparks((800,860),n=45,R=620,seed=6,col=(255,150,230),v=.9)]+[g for g in [edl.Title()]]
 D['C1']['under']=[light.Streaks(n=26,vp=(560,860),keep=(540,980,330,760),k=.40,v=1.4)]
 D['C1']['fx']=[('rain',dict(k=.55,near=.7))];D['C2']['fx']=[('rain',dict(k=.42,near=.6))]
 for q in edl.SFX:
     r=[c for c in edl.ORDER if D[c]['t0']-.7<=q['t']]
     for c,f,o,n in(('B3','box2',.26,.34),('B4','box1',.26,.38),('B5','bag',.75,1.46)):
         if q['f']==f and abs(q['t']-(D[c]['t0']+o))<.012:q['t']=D[c]['t0']+n
+
+D['A4']['shake']=[(.17,15)]
+D['B5']['top']=[g for g in D['B5']['top'][:1]]+[hud.pop('pl_bag',60,330,1.55,2.75,rise=30)]
