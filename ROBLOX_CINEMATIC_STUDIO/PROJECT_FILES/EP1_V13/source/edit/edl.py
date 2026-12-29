@@ -52,10 +52,10 @@ class Title:
 RAIN=lambda k=.7,near=.7:('rain',dict(k=k,near=near));DUST=lambda s,n=80:('dust',dict(n=n,seed=s))
 SUN=dict(sat=1.03,con=1.02,vig=.08);NIGHT=dict(gam=.86,vig=.06,sat=1.04)
 # ================================================================ A. cold open on the roof
-cut('A1',66,'S01',rate=.62,fx=[RAIN(.6)],cam=lambda t,u:dict(z=1.02+.07*u,cx=430,cy=820),flash=[(1.28,.09,.55),(1.40,.16,.35)],grade=NIGHT,bloom=(.28,165))
+cut('A1',66,'S01',rate=.62,fx=[RAIN(.6)],faces=[dict(seed=5)],cam=lambda t,u:dict(z=1.02+.07*u,cx=430,cy=820),flash=[(1.28,.09,.55),(1.40,.16,.35)],grade=NIGHT,bloom=(.28,165))
 cut('A2',66,'S02',rate=.55,fx=[RAIN(.55)],cam=lambda t,u:dict(z=1.03+.13*ease(u),cx=540,cy=1000),grade=NIGHT,bloom=(.26,165),locks=[dict(name='label',quad=[(141,376),(443,366),(446,652),(146,661)],draw=label_draw(.55),mode='ink')])
-cut('A3',33,'S03',rate=.80,fx=[RAIN(.8,1.)],cam=lambda t,u:dict(z=1.08+.16*u*u,cy=770),under=[light.Streaks(n=34,vp=(540,800),keep=(540,800,440,600),k=.55,v=1.5)],flash=[(.10,.09,.9),(.24,.14,.6)],shake=[(.12,14)],chroma=1.,grade=dict(gam=.74,vig=.03,sat=1.03),bloom=(.30,162))
-cut('A4',75,'S04',rate=.55,fx=[RAIN(.5)],cam=lambda t,u:dict(z=1.02+.035*u,cy=1100),shake=[(.17,26)],flash=[(.17,.09,.8)],under=[Title()],grade=NIGHT,bloom=(.28,175))
+cut('A3',33,'S03',rate=.80,fx=[RAIN(.8,1.)],faces=[dict(seed=3,noblink=[(0,33)])],cam=lambda t,u:dict(z=1.08+.16*u*u,cy=770),under=[light.Streaks(n=34,vp=(540,800),keep=(540,800,440,600),k=.55,v=1.5)],flash=[(.10,.09,.9),(.24,.14,.6)],shake=[(.12,14)],chroma=1.,grade=dict(gam=.74,vig=.03,sat=1.03),bloom=(.30,162))
+cut('A4',75,'S04',rate=.55,fx=[RAIN(.5)],faces=[dict(seed=9)],cam=lambda t,u:dict(z=1.02+.035*u,cy=1100),shake=[(.17,26)],flash=[(.17,.09,.8)],under=[Title()],grade=NIGHT,bloom=(.28,175))
 vo('01a','A1',.06,'inner');cap('c01a','A1',.06,2.12,'งานส่งชิ้นสุดท้าย<br>ใน<b>ชีวิตผม</b>',kind='inner',y=1560)
 vo('01b','A2',.28,'inner');cap('c01b','A2',.28,1.85,'ชื่อผู้รับ... คือ<b>ผมเอง</b>',kind='inner',y=1620)
 # ================================================================ B. the man who cannot say no
@@ -79,7 +79,7 @@ vo('06b','C2',.25,'inner');cap('c06c','C2',.25,1.6,'แล้วก็<b>ไม�
 def sounds():
     fx('rain_heavy','A1',0,-15,fi=.01,fo=.02,dur=T('A4',.17));fx('rain_roof','A1',0,-19,fi=.01,fo=.02,ss=2,dur=T('A4',.17),hi=5000)
     fx('thunder3','A1',1.0,-9,room='roof');fx('elec1','A1',.05,-20,hi=7000,dur=1.8,fo=.5);fx('gleam','A2',.55-1.35,-19);fx('elec2','A2',.55,-26,hi=6000,dur=.9)
-    fx('slam','A3',.08,-9,lo=300,room='roof');fx('thunder1','A3',.10,-4,ss=.55,fo=1.2,dur=5.,lo=60);fx('boom','A3',.08,-9);fx('gasp','A3',.16,-8)
+    fx('slam','A3',.08,-9,lo=300,room='roof');fx('thunder1','A3',.10,-4,ss=.55,fo=1.2,dur=5.,lo=60);fx('boom','A3',.08,-9);fx('gasp','A3',.16,-8);fx('heart','A2',.15,-13,dur=2.0,fo=.2)
     fx('wh3','A4',.17-.69,-7);fx('boom','A4',.08,.2,lo=42);fx('slam','A4',.16,-7,room='soul');fx('chup','A4',.75-.35,-21,dur=2.,fo=.8)
     fx('birds1','B1',0,-25,pan=.4,fo=.5);fx('market','B1',0,-29,hi=1800,fi=.2,fo=.4,dur=T('C1')-T('B1'));fx('wh1','B1',.10,-14,pan=-.4);fx('stairs1','B1',.15,-22,room='stair',dur=2.7,fo=.3)
     fx('blip','B2',.10,-15);fx('chup','B2',.45,-19,dur=.8,fo=.3);fx('box1','B2',.65,-19,room='stair',dur=1.2)
@@ -89,8 +89,13 @@ def sounds():
     fx('vib1','B7',.02,-14,dur=.5);fx('wh4','B7',.10,-15);fx('star0','B7',.60,-6);fx('chdown','B7',.98-.05,-9,dur=2.0,fo=.6)
     fx('wh3','C1',-.62,-9);fx('scooter1','C1',-.1,-11,dur=3.4,fi=.12,fo=.5,pan=-.1);fx('splash1','C1',.05,-12,pan=.3);fx('splash2','C1',1.15,-15,pan=-.4);fx('rain_win','C1',0,-19,fi=.05,fo=.5,dur=6.4);fx('chup','C1',.42,-18,dur=1.4,fo=.3);fx('star3','C1',1.57,-12)
     fx('scooter2','C2',-.15,-15,dur=3.6,fi=.2,fo=.9,pan=.15);fx('blip','C2',.95,-15);fx('chdown','C2',2.00,-12,dur=1.2,fo=.4);fx('chup','C2',2.42,-15,dur=1.,fo=.4);fx('thunder2','C2',1.90,-19,fo=.6,dur=1.7,lo=40,hi=900)
-    mus('open_a','A1',.9,'B1',.05,-6,fo=.35);mus('stairs_a','B1',0,'C2',3.55,-8,at=.012+3*.53575,fi=.03,fo=.6)
+    mus('open_a','A1',.11,'A4',.10,-10,fi=.05,fo=.02);mus('open_a','A4',.10,'B1',.05,-5,at=5.49,fi=.004,fo=.35)      # the big hit of the music (5.56 s) falls on the title;mus('stairs_a','B1',0,'C2',3.55,-8,at=.012+3*.53575,fi=.03,fo=.6)
 sounds()
+if os.environ.get('FULL'):        # the whole episode: scenes C to H follow the opening
+    from quads import QUAD,NUMS
+    _src=compile(open(E+'e13/edl_ch13.py').read(),'edl_ch13.py','exec');_n=(_t[0],len(ORDER),len(V),len(CAP),len(SFX),len(MUS));_T=T;T=lambda c,o=0.:(D[c]['t0'] if c in D else 0.)+o
+    exec(_src);T=_T;_t[0]=_n[0];del ORDER[_n[1]:],V[_n[2]:],CAP[_n[3]:],SFX[_n[4]:],MUS[_n[5]:]     # first pass only learns where every cut lies
+    exec(_src)
 END=_t[0]/FPS
 def build():
     import capt;capt.make(CAP);print('cuts',len(ORDER),'length',round(END,2),'s','longest',max(D[c]['n'] for c in ORDER)/30,'mean',round(END/len(ORDER),2))

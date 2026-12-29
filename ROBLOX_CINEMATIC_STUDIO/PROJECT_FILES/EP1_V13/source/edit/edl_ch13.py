@@ -2,6 +2,12 @@
 # edl_ch.py : scenes C to H of EP.1. executed inside edl.py after scene B, so every cut lands in story order
 import ui
 from ui import card,plate,loop,pip,neon,stamp,holo,breath,numb
+def slide(n,x,y,t0,t1,side=-1):
+    from fxl import over
+    def g(fr,t,k,u):
+        if t<t0 or t>t1+.25:return fr
+        a=ease((t-t0)/.28);b=ease((t-t1)/.22) if t>t1 else 0;s=P(n);return over(fr,s,x+side*(1-a)*700+side*b*700,y,min(1,(t-t0)/.1+.2)*(1-b*.6))
+    return g
 NIGHT=dict(gam=.94,vig=.12);CALL=dict(gam=1.0,vig=.06);ROOF=dict(gam=.95,vig=.16);SKY=dict(sat=1.04,vig=.08)
 HELD=lambda a=.35,b=1.:(lambda t:dict(dx=b*(5*np.sin(t*2.1)+3*np.sin(t*5.3+1)),dy=b*(4*np.sin(t*2.7+2)+2*np.sin(t*6.1)),rot=a*np.sin(t*1.7)))
 def hand(z0,z1,a=.35,b=1.,**k):
@@ -29,13 +35,13 @@ mus('mom_a','M1',.25,'M6',2.45,-9,fi=.6,fo=.35)
 # ================================================================ D. the friend with the job
 KP=dict(x=800,y=300,w=230,h=330)
 cut('D1',88,'S31',rate=.60,faces=[dict(talk=[('11',.42)],seed=31,c=.9)],cam=hand(1.02,1.05),top=[plate('kanA'),pip('S32',**KP,rate=.3)],tin=('whip',-1),grade=CALL)
-cut('D2',80,'S32',rate=.72,faces=[dict(talk=[('12',.27)],seed=32,noblink=[(0,40)])],fx=[('rain',dict(k=.3,near=.3))],cam=lambda t,u:dict(z=1.02+.05*back((t-.1)/.3),cy=900),shake=[(.14,8)],top=[card('job',0,1010,.10,2.45)],grade=NIGHT)
+cut('D2',80,'S32',rate=.72,faces=[dict(talk=[('12',.27)],seed=32,noblink=[(0,40)])],fx=[('rain',dict(k=.3,near=.3))],cam=lambda t,u:dict(z=1.02+.05*back((t-.1)/.3),cy=900),shake=[(.14,8)],top=[pip('S31',**KP,start=30,rate=.35),card('job',0,1010,.10,2.45)],grade=NIGHT)
 cut('D3',94,'S33',rate=.50,faces=[dict(talk=[('13',.18)],seed=33)],cam=hand(1.02,1.06),top=[plate('kanB'),pip('S32',**KP,start=20,rate=.3)],grade=CALL)
-cut('D4',110,'S34',rate=.62,faces=[dict(talk=[('14',.08)],seed=34,c=.9)],fx=[('rain',dict(k=.4,near=.5)),('splash',dict(poly=[(0,1500),(1080,1460),(1080,1920),(0,1920)],rate=70))],cam=lambda t,u:dict(z=1.0+.10*ease(u),cy=860),shake=[(.30,9),(.95,7)],grade=NIGHT)
-cut('D5',74,'S35',rate=.55,faces=[dict(talk=[('15',.16)],seed=35)],cam=hand(1.04,1.10,.5,1.3),top=[plate('kanC')],flash=[(1.9,.05,-.35)],grade=dict(gam=.96,vig=.14))
-cut('D6a',47,'S36',rate=.70,faces=[dict(talk=[('16',.10)],seed=36,c=.9)],fx=[('rain',dict(k=.35,near=.4))],cam=lambda t,u:dict(z=1.02+.05*u),shake=[(.18,10),(.58,10),(.98,12)],grade=NIGHT)
-cut('D6b',50,'S37',rate=.45,faces=[dict(seed=37,noblink=[(0,50)])],cam=hand(1.03,1.06),top=[plate('kanD')],shake=[(.12,10),(.50,10),(.88,12)],grade=CALL)
-cut('D6c',52,'S36',start=20,rate=.40,faces=[dict(talk=[('16',.10-97/30)],seed=38,c=1.)],fx=[('rain',dict(k=.35,near=.4))],cam=lambda t,u:dict(z=1.16+.05*ease(u),cy=820),grade=NIGHT)
+cut('D4',110,'S34',rate=.62,faces=[dict(talk=[('14',.08)],seed=34,c=.9)],fx=[('rain',dict(k=.4,near=.5)),('splash',dict(poly=[(0,1500),(1080,1460),(1080,1920),(0,1920)],rate=70))],cam=lambda t,u:dict(z=1.0+.10*ease(u),cy=860),top=[pip('S31',**KP,start=10,rate=.3)],shake=[(.30,9),(.95,7)],grade=NIGHT)
+cut('D5',74,'S35',rate=.55,faces=[dict(talk=[('15',.16)],seed=35)],cam=hand(1.04,1.10,.5,1.3),top=[plate('kanC'),pip('S36',**KP,rate=.35)],flash=[(1.9,.05,-.35)],grade=dict(gam=.96,vig=.14))
+cut('D6a',47,'S36',rate=.70,faces=[dict(talk=[('16',.10)],seed=36,c=.9)],fx=[('rain',dict(k=.35,near=.4))],cam=lambda t,u:dict(z=1.02+.05*u),top=[pip('S37',**KP,rate=.5)],shake=[(.18,10),(.58,10),(.98,12)],grade=NIGHT)
+cut('D6b',50,'S37',rate=.45,faces=[dict(seed=37,noblink=[(0,50)])],cam=hand(1.03,1.06),top=[plate('kanD'),pip('S36',**KP,start=10,rate=.6)],shake=[(.12,10),(.50,10),(.88,12)],grade=CALL)
+cut('D6c',52,'S36',start=20,rate=.40,faces=[dict(talk=[('16',.10-97/30)],seed=38,c=1.)],fx=[('rain',dict(k=.35,near=.4))],cam=lambda t,u:dict(z=1.16+.05*ease(u),cy=820),top=[pip('S37',**KP,start=22,rate=.3)],grade=NIGHT)
 cut('D7',64,'S37',start=22,rate=.38,faces=[dict(seed=39,noblink=[(0,30)])],cam=lambda t,u:dict(z=1.06+.16*ease(u),cy=820),top=[plate('kanD',t1=1.45,fo=.02),plate('kanEnd',t0=1.45)],grade=ui.lgrade(CALL,1.40,.72))
 vo('11','D1',.42,'call');cap('c11','D1',.42,2.72,'เฮ้ย! มีงานด่วน<br>กล่องเดียว <b>ห้าพัน!</b>','kan')
 vo('12','D2',.27);cap('c12','D2',.27,2.25,'<b>ห้าพัน!</b><br>กล่องเดียวเนี่ยนะ','nt',y=1600)
@@ -121,7 +127,7 @@ cut('H6',100,'S86',rate=.45,faces=[dict(seed=77,c=.7)],fx=[('petals',dict(n=16,s
 cut('H7',72,'S87',rate=.45,faces=[dict(talk=[('29',.24)],seed=78,noblink=[(0,72)])],fx=[('petals',dict(n=14,seed=9))],under=NUMS.get('S87',[]),cam=lambda t,u:dict(z=1.02+.10*back(t/.3)*.6+.05*u,cy=860),shake=[(.03,9)],grade=dict(sat=.94,vig=.12))
 cut('H8',110,'S88',rate=.40,faces=[dict(talk=[('30',.16)],seed=79)],fx=[('petals',dict(n=16,seed=10))],under=NUMS.get('S88',[]),cam=lambda t,u:dict(z=1.02+.07*ease(u),cy=840),grade=dict(sat=.97,vig=.10))
 cut('H9',84,'S89',rate=.42,locks=[dict(name='tag',quad=QUAD.get('S89'),draw=lambda t,k:P('tagbo'),mode='ink')] if QUAD.get('S89') else [],fx=[('petals',dict(n=10,seed=11))],cam=lambda t,u:dict(z=1.0+.30*ease(u),cx=540,cy=900),tout=('black',.25),grade=dict(sat=.92,vig=.16))
-cut('Z',96,None,base=ui.endcard(),grade=dict(vig=.16),bloom=(.22,180))
+cut('Z',96,None,base=ui.endcard('S71'),grade=dict(vig=.16),bloom=(.22,180))
 vo('26','H1',.26,room='out',wet=.6);cap('c26a','H1',.26,1.62,'<b>เรน!</b> ยังไม่ตายนี่','mila');cap('c26b','H1',2.06,1.2,'ลุกขึ้นมา<b>แบกต่อ!</b>','mila')
 vo('27','H2',.62,room='out',wet=.6);cap('c27','H2',.62,1.2,'<b>เรน...?</b>','ren')
 vo('28','H5a',.12,room='out',wet=.6);cap('c28a','H5a',.12,2.5,'เร็วเข้า!<br>วันนี้<b>วัดเลเวล!</b>','mila',y=1560);cap('c28b','H5b',.30,2.1,'ใครเลขหมด<br><b>โลกจะลืม</b>กันนะ','mila',y=1560)
