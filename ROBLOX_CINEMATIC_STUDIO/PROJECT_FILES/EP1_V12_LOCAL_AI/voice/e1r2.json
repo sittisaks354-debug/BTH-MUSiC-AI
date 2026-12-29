@@ -1,0 +1,128 @@
+[
+{
+"id": "13c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/kan_a.wav",
+"desc": "voice lowered, hesitant, hiding something",
+"text": "ลูกค้าเขาระบุชื่อนาย... แต่ไม่รับก็ได้นะ",
+"seed": 401
+},
+{
+"id": "13d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/kan_a.wav",
+"desc": "voice lowered, hesitant, hiding something",
+"text": "ลูกค้าเขาระบุชื่อนาย... แต่ไม่รับก็ได้นะ",
+"seed": 402
+},
+{
+"id": "17c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "frozen, uneasy, quiet, slowly realising",
+"text": "สายไม่ว่าง... เดี๋ยวนะ... นี่มันเบอร์ผมเอง",
+"seed": 411
+},
+{
+"id": "17d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "frozen, uneasy, quiet, slowly realising",
+"text": "สายไม่ว่าง... เดี๋ยวนะ... นี่มันเบอร์ผมเอง",
+"seed": 412
+},
+{
+"id": "18c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/keb_b.wav",
+"desc": "very slow, very deep, cold",
+"text": "ของที่สั่ง... มาถึงแล้ว",
+"seed": 421
+},
+{
+"id": "18d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/keb_b.wav",
+"desc": "very slow, very deep, cold",
+"text": "ของที่สั่ง... มาถึงแล้ว",
+"seed": 422
+},
+{
+"id": "18e",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/keb_b.wav",
+"desc": "very slow, very deep, cold",
+"text": "ของที่สั่ง... มาถึงแล้ว",
+"seed": 423
+},
+{
+"id": "20c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/keb_b.wav",
+"desc": "cold, slow, whispering menace",
+"text": "เจ้า... ปะติเสด... ได้",
+"seed": 431
+},
+{
+"id": "20d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/keb_b.wav",
+"desc": "cold, slow, whispering menace",
+"text": "เจ้า... ปะติเสด... ได้",
+"seed": 432
+},
+{
+"id": "20e",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/keb_b.wav",
+"desc": "cold, slow, whispering menace",
+"text": "เจ้า... ปะติเสด... ได้",
+"seed": 433
+},
+{
+"id": "23c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/tueng_a.wav",
+"desc": "cheerful automatic announcement, crisp and polite",
+"text": "สวัสดีค่ะ พัดสะดุนี้ไม่มีผู้รับ กำลังหาที่อยู่ใหม่ให้นะคะ",
+"seed": 441
+},
+{
+"id": "23d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/tueng_a.wav",
+"desc": "cheerful automatic announcement, crisp and polite",
+"text": "สวัสดีค่ะ พัดสะดุนี้ไม่มีผู้รับ กำลังหาที่อยู่ใหม่ให้นะคะ",
+"seed": 442
+},
+{
+"id": "25c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/tueng_a.wav",
+"desc": "cheerful, smiling, a little absurd",
+"text": "ขออภัยในความล่าช้าค่ะ ฝากให้ห้าดาวด้วยนะคะ",
+"seed": 451
+},
+{
+"id": "25d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/tueng_a.wav",
+"desc": "cheerful, smiling, a little absurd",
+"text": "ขออภัยในความล่าช้าค่ะ ฝากให้ห้าดาวด้วยนะคะ",
+"seed": 452
+},
+{
+"id": "26c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+"desc": "shouting, annoyed but relieved",
+"text": "เรน! ยังไม่ตายนี่! ลุกขึ้นมาแบกต่อ!",
+"seed": 461
+},
+{
+"id": "26d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+"desc": "shouting, annoyed but relieved",
+"text": "เรน! ยังไม่ตายนี่! ลุกขึ้นมาแบกต่อ!",
+"seed": 462
+},
+{
+"id": "27c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "just woken up, groggy, confused",
+"text": "เรน...?",
+"seed": 471
+},
+{
+"id": "27d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "just woken up, groggy, confused",
+"text": "เรน...?",
+"seed": 472
+}
+]

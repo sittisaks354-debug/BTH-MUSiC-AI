@@ -1,0 +1,422 @@
+[
+{
+"id": "01a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "quiet inner monologue, low and close, tired, slow, a small pause in the middle",
+"text": "งานส่งชิ้นสุดท้ายในชีวิตผม... จ่าหน้าถึงตัวผมเอง",
+"seed": 107
+},
+{
+"id": "02a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/cust_a.wav",
+"desc": "annoyed and impatient, talking loudly from far away",
+"text": "ลิฟต์เสียนะ เดินขึ้นมาเอง ชั้นแปด",
+"seed": 114
+},
+{
+"id": "03a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "bright, polite, smiling",
+"text": "ได้ครับ",
+"seed": 121
+},
+{
+"id": "04a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/auntie_a.wav",
+"desc": "sweet, sugary, sly, smiling",
+"text": "ขากลับ ฝากทิ้งขยะด้วยสิจ๊ะ",
+"seed": 128
+},
+{
+"id": "05a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "out of breath, straining under weight, still polite",
+"text": "ได้... ครับ",
+"seed": 135
+},
+{
+"id": "06a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "quiet inner monologue, calm, a little ironic, reflective",
+"text": "สี่พันกว่าเที่ยว ผมไม่เคยส่งพลาด แล้วก็ไม่เคยพูดว่า ไม่",
+"seed": 142
+},
+{
+"id": "07a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/mom1.wav",
+"desc": "warm, gentle, loving, on the phone",
+"text": "นที กินข้าวหรือยังลูก",
+"seed": 149
+},
+{
+"id": "08a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "quick, pretending to be cheerful, slightly nervous",
+"text": "กินแล้วแม่ อิ่มมากเลย",
+"seed": 156
+},
+{
+"id": "09a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/mom1.wav",
+"desc": "smiling knowingly, soft and loving",
+"text": "พรุ่งนี้วันเกิดแม่ แม่จะทำแกงจืดไว้รอนะ",
+"seed": 163
+},
+{
+"id": "10a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "soft, moved, voice trembling a little, sincere",
+"text": "กลับครับแม่ ผมสัญญา",
+"seed": 170
+},
+{
+"id": "11a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/kan_a.wav",
+"desc": "overly cheerful, loud, forced fun",
+"text": "เฮ้ย มีงานด่วน กล่องเดียว ห้าพัน",
+"seed": 177
+},
+{
+"id": "12a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "amazed, excited, voice jumps up",
+"text": "ห้าพัน! กล่องเดียวเนี่ยนะ",
+"seed": 184
+},
+{
+"id": "13a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/kan_a.wav",
+"desc": "voice lowered, hesitant, hiding something",
+"text": "ลูกค้าเขาระบุชื่อนาย... แต่ ไม่รับก็ได้นะ",
+"seed": 191
+},
+{
+"id": "14a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "joyful, decided at once",
+"text": "รับสิ! ได้ค่าของขวัญแม่พอดีเลย",
+"seed": 198
+},
+{
+"id": "15a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/kan_a.wav",
+"desc": "almost whispering, worried, serious",
+"text": "จริงนะ... ไม่รับก็ได้จริง ๆ นะเว้ย",
+"seed": 205
+},
+{
+"id": "16a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "laughing, playful, happy",
+"text": "หนึ่ง สอง สาม แล้วไปเลย เหมือนตอนเด็กไง",
+"seed": 212
+},
+{
+"id": "17a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "frozen, uneasy, quiet, slowly realising",
+"text": "สายไม่ว่าง... เดี๋ยวนะ นี่มันเบอร์ผมเอง",
+"seed": 219
+},
+{
+"id": "18a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/keb_b.wav",
+"desc": "very slow, very deep, cold",
+"text": "ของที่สั่ง... มาถึงแล้ว",
+"seed": 226
+},
+{
+"id": "19a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "confused but polite",
+"text": "พี่เป็นผู้รับเหรอครับ แต่ชื่อบนกล่อง มันชื่อผม",
+"seed": 233
+},
+{
+"id": "20a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/keb_b.wav",
+"desc": "cold, slow, whispering menace",
+"text": "เจ้า... ปฏิเสธได้",
+"seed": 240
+},
+{
+"id": "21a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "hesitating, too considerate, small voice",
+"text": "ไม่เป็นไรครับ... มาถึงแล้ว ผมส่งให้",
+"seed": 247
+},
+{
+"id": "22a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "weak, pleading, in pain, almost crying",
+"text": "ขอรับสายก่อนได้ไหมครับ... แม่ผมโทรมา",
+"seed": 254
+},
+{
+"id": "23a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/tueng_a.wav",
+"desc": "cheerful automatic announcement, crisp and polite",
+"text": "สวัสดีค่ะ พัสดุนี้ไม่มีผู้รับ กำลังหาที่อยู่ใหม่ให้นะคะ",
+"seed": 261
+},
+{
+"id": "24a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "stunned, breathless whisper",
+"text": "ผม... ตายแล้วเหรอ",
+"seed": 268
+},
+{
+"id": "25a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/tueng_a.wav",
+"desc": "cheerful, smiling, a little absurd",
+"text": "ขออภัยในความล่าช้าค่ะ ฝากให้ห้าดาวด้วยนะคะ",
+"seed": 275
+},
+{
+"id": "26a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+"desc": "shouting, annoyed but relieved",
+"text": "เรน! ยังไม่ตายนี่ ลุกขึ้นมาแบกต่อ!",
+"seed": 282
+},
+{
+"id": "27a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "just woken up, groggy, confused",
+"text": "เรน...?",
+"seed": 289
+},
+{
+"id": "28a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+"desc": "hurried, lively, pulling him along",
+"text": "เร็วเข้า! วันนี้วันวัดเลเวล ใครเลขหมด โลกจะลืมกันนะ",
+"seed": 296
+},
+{
+"id": "29a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "shocked, frightened, voice jumps",
+"text": "เมื่อกี้... ตรงนั้นมีคนยืนอยู่!",
+"seed": 303
+},
+{
+"id": "30a",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+"desc": "honestly puzzled, calm",
+"text": "ไม่มีนี่ ไม่เคยมีใครยืนตรงนั้นเลย",
+"seed": 310
+},
+{
+"id": "01b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "quiet inner monologue, low and close, tired, slow, a small pause in the middle",
+"text": "งานส่งชิ้นสุดท้ายในชีวิตผม... จ่าหน้าถึงตัวผมเอง",
+"seed": 138
+},
+{
+"id": "02b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/cust_a.wav",
+"desc": "annoyed and impatient, talking loudly from far away",
+"text": "ลิฟต์เสียนะ เดินขึ้นมาเอง ชั้นแปด",
+"seed": 145
+},
+{
+"id": "03b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "bright, polite, smiling",
+"text": "ได้ครับ",
+"seed": 152
+},
+{
+"id": "04b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/auntie_a.wav",
+"desc": "sweet, sugary, sly, smiling",
+"text": "ขากลับ ฝากทิ้งขยะด้วยสิจ๊ะ",
+"seed": 159
+},
+{
+"id": "05b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "out of breath, straining under weight, still polite",
+"text": "ได้... ครับ",
+"seed": 166
+},
+{
+"id": "06b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "quiet inner monologue, calm, a little ironic, reflective",
+"text": "สี่พันกว่าเที่ยว ผมไม่เคยส่งพลาด แล้วก็ไม่เคยพูดว่า ไม่",
+"seed": 173
+},
+{
+"id": "07b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/mom1.wav",
+"desc": "warm, gentle, loving, on the phone",
+"text": "นที กินข้าวหรือยังลูก",
+"seed": 180
+},
+{
+"id": "08b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "quick, pretending to be cheerful, slightly nervous",
+"text": "กินแล้วแม่ อิ่มมากเลย",
+"seed": 187
+},
+{
+"id": "09b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/mom1.wav",
+"desc": "smiling knowingly, soft and loving",
+"text": "พรุ่งนี้วันเกิดแม่ แม่จะทำแกงจืดไว้รอนะ",
+"seed": 194
+},
+{
+"id": "10b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "soft, moved, voice trembling a little, sincere",
+"text": "กลับครับแม่ ผมสัญญา",
+"seed": 201
+},
+{
+"id": "11b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/kan_a.wav",
+"desc": "overly cheerful, loud, forced fun",
+"text": "เฮ้ย มีงานด่วน กล่องเดียว ห้าพัน",
+"seed": 208
+},
+{
+"id": "12b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "amazed, excited, voice jumps up",
+"text": "ห้าพัน! กล่องเดียวเนี่ยนะ",
+"seed": 215
+},
+{
+"id": "13b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/kan_a.wav",
+"desc": "voice lowered, hesitant, hiding something",
+"text": "ลูกค้าเขาระบุชื่อนาย... แต่ ไม่รับก็ได้นะ",
+"seed": 222
+},
+{
+"id": "14b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "joyful, decided at once",
+"text": "รับสิ! ได้ค่าของขวัญแม่พอดีเลย",
+"seed": 229
+},
+{
+"id": "15b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/kan_a.wav",
+"desc": "almost whispering, worried, serious",
+"text": "จริงนะ... ไม่รับก็ได้จริง ๆ นะเว้ย",
+"seed": 236
+},
+{
+"id": "16b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "laughing, playful, happy",
+"text": "หนึ่ง สอง สาม แล้วไปเลย เหมือนตอนเด็กไง",
+"seed": 243
+},
+{
+"id": "17b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "frozen, uneasy, quiet, slowly realising",
+"text": "สายไม่ว่าง... เดี๋ยวนะ นี่มันเบอร์ผมเอง",
+"seed": 250
+},
+{
+"id": "18b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/keb_b.wav",
+"desc": "very slow, very deep, cold",
+"text": "ของที่สั่ง... มาถึงแล้ว",
+"seed": 257
+},
+{
+"id": "19b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "confused but polite",
+"text": "พี่เป็นผู้รับเหรอครับ แต่ชื่อบนกล่อง มันชื่อผม",
+"seed": 264
+},
+{
+"id": "20b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/keb_b.wav",
+"desc": "cold, slow, whispering menace",
+"text": "เจ้า... ปฏิเสธได้",
+"seed": 271
+},
+{
+"id": "21b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "hesitating, too considerate, small voice",
+"text": "ไม่เป็นไรครับ... มาถึงแล้ว ผมส่งให้",
+"seed": 278
+},
+{
+"id": "22b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "weak, pleading, in pain, almost crying",
+"text": "ขอรับสายก่อนได้ไหมครับ... แม่ผมโทรมา",
+"seed": 285
+},
+{
+"id": "23b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/tueng_a.wav",
+"desc": "cheerful automatic announcement, crisp and polite",
+"text": "สวัสดีค่ะ พัสดุนี้ไม่มีผู้รับ กำลังหาที่อยู่ใหม่ให้นะคะ",
+"seed": 292
+},
+{
+"id": "24b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "stunned, breathless whisper",
+"text": "ผม... ตายแล้วเหรอ",
+"seed": 299
+},
+{
+"id": "25b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/tueng_a.wav",
+"desc": "cheerful, smiling, a little absurd",
+"text": "ขออภัยในความล่าช้าค่ะ ฝากให้ห้าดาวด้วยนะคะ",
+"seed": 306
+},
+{
+"id": "26b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+"desc": "shouting, annoyed but relieved",
+"text": "เรน! ยังไม่ตายนี่ ลุกขึ้นมาแบกต่อ!",
+"seed": 313
+},
+{
+"id": "27b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "just woken up, groggy, confused",
+"text": "เรน...?",
+"seed": 320
+},
+{
+"id": "28b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+"desc": "hurried, lively, pulling him along",
+"text": "เร็วเข้า! วันนี้วันวัดเลเวล ใครเลขหมด โลกจะลืมกันนะ",
+"seed": 327
+},
+{
+"id": "29b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "shocked, frightened, voice jumps",
+"text": "เมื่อกี้... ตรงนั้นมีคนยืนอยู่!",
+"seed": 334
+},
+{
+"id": "30b",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+"desc": "honestly puzzled, calm",
+"text": "ไม่มีนี่ ไม่เคยมีใครยืนตรงนั้นเลย",
+"seed": 341
+}
+]

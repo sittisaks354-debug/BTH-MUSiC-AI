@@ -1,0 +1,79 @@
+[
+{
+"id": "03c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "cheerful, polite, smiling, clear voice",
+"text": "ได้ครับ",
+"seed": 301
+},
+{
+"id": "03d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "cheerful, polite, smiling, clear voice",
+"text": "ได้ครับ",
+"seed": 302
+},
+{
+"id": "03e",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "cheerful, polite, smiling, clear voice",
+"text": "ได้ครับ",
+"seed": 303
+},
+{
+"id": "04c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/auntie_a.wav",
+"desc": "sweet sugary old lady, smiling, clear words",
+"text": "ขากลับ ฝากทิ้งขยะด้วยสิจ๊ะ",
+"seed": 311
+},
+{
+"id": "04d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/auntie_a.wav",
+"desc": "sweet sugary old lady, smiling, clear words",
+"text": "ขากลับ ฝากทิ้งขยะด้วยสิจ๊ะ",
+"seed": 312
+},
+{
+"id": "04e",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/auntie_a.wav",
+"desc": "sweet sugary old lady, smiling, clear words",
+"text": "ขากลับ ฝากทิ้งขยะด้วยสิจ๊ะ",
+"seed": 313
+},
+{
+"id": "05c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "exhausted, panting, straining, polite",
+"text": "ได้... ครับ...",
+"seed": 321
+},
+{
+"id": "05d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "exhausted, panting, straining, polite",
+"text": "ได้... ครับ...",
+"seed": 322
+},
+{
+"id": "05e",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "exhausted, panting, straining, polite",
+"text": "ได้... ครับ...",
+"seed": 323
+},
+{
+"id": "12c",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "amazed, excited, voice jumps up",
+"text": "ห้าพันเลยเหรอ! กล่องเดียวเนี่ยนะ",
+"seed": 331
+},
+{
+"id": "12d",
+"ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+"desc": "amazed, excited, voice jumps up",
+"text": "ห้าพันเลยเหรอ! กล่องเดียวเนี่ยนะ",
+"seed": 332
+}
+]

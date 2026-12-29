@@ -1,0 +1,58 @@
+[
+ {
+  "id": "13e",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/kan_a.wav",
+  "desc": "voice lowered, hesitant, hiding something",
+  "text": "ลูกค้าเขา ละบุ ชื่อนาย... แต่ไม่รับก็ได้นะ",
+  "seed": 403
+ },
+ {
+  "id": "13f",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/kan_a.wav",
+  "desc": "voice lowered, hesitant, hiding something",
+  "text": "ลูกค้าเขา ละบุ ชื่อนายเลย... แต่ไม่รับก็ได้นะ",
+  "seed": 404
+ },
+ {
+  "id": "24c",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "stunned, soft voice, clear words",
+  "text": "ผม... ตายแล้ว... เหรอ",
+  "seed": 481
+ },
+ {
+  "id": "24d",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "stunned, soft voice, clear words",
+  "text": "ผม... ผมตายแล้วเหรอ",
+  "seed": 482
+ },
+ {
+  "id": "28c",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "hurried, lively, pulling him along",
+  "text": "เร็วเข้า! วันนี้ วัดเลเวล! ใครเลขหมด... โลกจะลืมกันนะ",
+  "seed": 491
+ },
+ {
+  "id": "28d",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "hurried, lively, pulling him along",
+  "text": "เร็ว ๆ เข้า! วันนี้ต้องวัดเลเวล! ใครเลขหมด... โลกจะลืมกันนะ",
+  "seed": 492
+ },
+ {
+  "id": "29c",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "shocked, frightened, voice jumps, clear words",
+  "text": "เมื่อกี้นี้... ตรงนั้น มีคนยืนอยู่!",
+  "seed": 501
+ },
+ {
+  "id": "29d",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "shocked, frightened, voice jumps, clear words",
+  "text": "เมื่อกี้... ตรงนั้น มีคนยืนอยู่นะ!",
+  "seed": 502
+ }
+]
