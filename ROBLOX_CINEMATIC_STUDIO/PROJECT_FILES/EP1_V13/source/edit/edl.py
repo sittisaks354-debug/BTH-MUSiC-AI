@@ -49,7 +49,7 @@ RAIN=lambda k=.7,near=.7:('rain',dict(k=k,near=near));DUST=lambda s,n=80:('dust'
 SUN=dict(sat=1.03,con=1.02,vig=.08);NIGHT=dict(gam=.86,vig=.06,sat=1.04)
 # ================================================================ A. cold open on the roof
 cut('A1',66,'S01',rate=.62,fx=[RAIN(.6)],cam=lambda t,u:dict(z=1.02+.07*u,cx=430,cy=820),flash=[(1.28,.09,.55),(1.40,.16,.35)],grade=NIGHT,bloom=(.28,165))
-cut('A2',66,'S02',rate=.55,fx=[RAIN(.55)],cam=lambda t,u:dict(z=1.03+.13*ease(u),cx=540,cy=1000),grade=NIGHT,bloom=(.26,165))
+cut('A2',66,'S02',rate=.55,fx=[RAIN(.55)],cam=lambda t,u:dict(z=1.03+.13*ease(u),cx=540,cy=1000),grade=NIGHT,bloom=(.26,165),locks=[dict(name='label',quad=[(141,376),(443,366),(446,652),(146,661)],draw=label_draw(.55),mode='ink')])
 cut('A3',33,'S03',rate=.80,fx=[RAIN(.8,1.)],cam=lambda t,u:dict(z=1.02+.12*u*u,cy=860),flash=[(.10,.09,.9),(.24,.14,.6)],shake=[(.12,14)],chroma=1.,grade=NIGHT,bloom=(.30,162))
 cut('A4',75,'S04',rate=.55,fx=[RAIN(.5)],cam=lambda t,u:dict(z=1.02+.06*u,cy=1300),shake=[(.17,26)],flash=[(.17,.09,.8)],under=[Title()],grade=NIGHT,bloom=(.28,175))
 vo('01a','A1',.22,'inner');cap('c01a','A1',.22,1.9,'งานส่งชิ้นสุดท้าย<br>ใน<b>ชีวิตผม</b>',kind='inner',y=1560)
