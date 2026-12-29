@@ -32,7 +32,7 @@ def label_draw(t0):
     return f
 class Title:
     """the title on one line in the sky over the living picture. rays come out of the moon, a dark glow keeps the letters readable, name of the episode on the wet floor"""
-    def __init__(s,hit=.17,cy=455,z=.885,moon=(572,262),sub=(.55,1480)):s.h,s.cy,s.z,s.moon,s.sub=hit,cy,z,moon,sub;s.S={}
+    def __init__(s,hit=.17,cy=418,z=.885,moon=(572,262),sub=(.55,1480)):s.h,s.cy,s.z,s.moon,s.sub=hit,cy,z,moon,sub;s.S={}
     def __call__(s,fr,t,k,u):
         import fxl
         if t<s.h-.17:return fr
@@ -52,10 +52,17 @@ class Title:
 RAIN=lambda k=.7,near=.7:('rain',dict(k=k,near=near));DUST=lambda s,n=80:('dust',dict(n=n,seed=s))
 SUN=dict(sat=1.03,con=1.02,vig=.08);NIGHT=dict(gam=.86,vig=.06,sat=1.04)
 # ================================================================ A. cold open on the roof
-cut('A1',66,'S01',rate=.62,fx=[RAIN(.6)],faces=[dict(seed=5)],cam=lambda t,u:dict(z=1.02+.07*u,cx=430,cy=820),flash=[(1.28,.09,.55),(1.40,.16,.35)],grade=NIGHT,bloom=(.28,165))
+def look(*K,shake=0.):
+    """acting of the eyes: keys (time, x, y, size of the iris); the eyes jump from one point to the next in a tenth of a second, as real eyes do"""
+    def f(t):
+        g=np.float32(K[0][1:])
+        for a,b in zip(K,K[1:]):v=np.clip((t-b[0])/.10,0,1);g=g*(1-v)+np.float32(b[1:])*v
+        return dict(g=(float(g[0])+shake*float(np.sin(t*62)+.6*np.sin(t*97+1)),float(g[1])+shake*.5*float(np.sin(t*81+2)),float(g[2])))
+    return f
+cut('A1',66,'S01',rate=.62,fx=[RAIN(.6)],faces=[dict(seed=5,exp=look((0,.1,-.1,1.),(.62,0,1.,1.)))],cam=lambda t,u:dict(z=1.02+.07*u,cx=430,cy=820),flash=[(1.28,.09,.55),(1.40,.16,.35)],grade=NIGHT,bloom=(.28,165))
 cut('A2',66,'S02',rate=.55,fx=[RAIN(.55)],cam=lambda t,u:dict(z=1.03+.13*ease(u),cx=540,cy=1000),grade=NIGHT,bloom=(.26,165),locks=[dict(name='label',quad=[(141,376),(443,366),(446,652),(146,661)],draw=label_draw(.55),mode='ink')])
-cut('A3',33,'S03',rate=.80,fx=[RAIN(.8,1.)],faces=[dict(seed=3,noblink=[(0,33)])],cam=lambda t,u:dict(z=1.08+.16*u*u,cy=770),under=[light.Streaks(n=34,vp=(540,800),keep=(540,800,440,600),k=.55,v=1.5)],flash=[(.10,.09,.9),(.24,.14,.6)],shake=[(.12,14)],chroma=1.,grade=dict(gam=.74,vig=.03,sat=1.03),bloom=(.30,162))
-cut('A4',75,'S04',rate=.55,fx=[RAIN(.5)],faces=[dict(seed=9)],cam=lambda t,u:dict(z=1.02+.035*u,cy=1100),shake=[(.17,26)],flash=[(.17,.09,.8)],under=[Title()],grade=NIGHT,bloom=(.28,175))
+cut('A3',33,'S03',rate=.74,fx=[RAIN(.8,1.)],faces=[dict(seed=3,noblink=[(0,33)],sac=.3,exp=look((0,0,.2,1.),(.10,0,.15,.76),shake=.10))],cam=lambda t,u:dict(z=1.08+.16*u*u,cy=770),under=[light.Streaks(n=34,vp=(540,800),keep=(540,800,440,600),k=.55,v=1.5)],flash=[(.10,.09,.9),(.24,.14,.6)],shake=[(.12,14)],chroma=1.,grade=dict(gam=.74,vig=.03,sat=1.03),bloom=(.30,162))
+cut('A4',75,'S04',rate=.325,fx=[RAIN(.5)],faces=[dict(seed=9,noblink=[(0,30)],exp=look((0,0,.4,.95),(.42,1.,-.4,.95)))],cam=lambda t,u:dict(z=1.02+.035*u,cy=1100),shake=[(.17,26)],flash=[(.17,.09,.8)],under=[Title()],grade=NIGHT,bloom=(.28,175))
 vo('01a','A1',.06,'inner');cap('c01a','A1',.06,2.12,'งานส่งชิ้นสุดท้าย<br>ใน<b>ชีวิตผม</b>',kind='inner',y=1560)
 vo('01b','A2',.28,'inner');cap('c01b','A2',.28,1.85,'ชื่อผู้รับ... คือ<b>ผมเอง</b>',kind='inner',y=1620)
 # ================================================================ B. the man who cannot say no

@@ -74,11 +74,38 @@ class Live:
         edge=y0+h*(.80*b)+h*(.05-.13*b)*u**2;box=np.clip(hw+2.2*S-np.abs(uu)+.5,0,1)*np.clip(v-(y0-.4*S)+.5,0,1)*np.clip(y1+2.4*S-v+.5,0,1);low=np.clip((b-.70)/.2,0,1);m=np.maximum(np.clip(edge-v+.5,0,1),low)*box
         sh=1-.10*np.exp(-np.clip(v-y0,0,999)/(h*.16))-.06*np.exp(-np.clip(edge-v,0,999)/(h*.22))*(v<edge);o=im*(1-m[...,None])+e['C']*sh[...,None]*m[...,None]
         w2=hw+l*.30;q=np.abs(uu/w2);th=l*(.26+.10*b)*np.sqrt(np.clip(1-q**6,0,1))+1e-3;k=np.clip(th-np.abs(v-edge)+.5,0,1)*(q<1)*np.clip(b*4,0,1);k=cv2.GaussianBlur(np.float32(k),(0,0),.8);return o*(1-k[...,None])+e['lc']*k[...,None]
-    def plate(s,o=0.,w=1.,b=0.,te=1.,c=0.,own=None):
+    def plate(s,o=0.,w=1.,b=0.,te=1.,c=0.,own=None,g=None):
         im=(s.K if (own if own is not None else o<.03) or 'mouth' not in s.a else s.C).copy()
         if not (own if own is not None else o<.03) and 'mouth' in s.a:im=s.mouth(im,o,w,te,c)
-        for e in s.eye:im=s.lid(im,e,b)
+        for e in s.eye:
+            if g is not None:im=s.gaze(im,e,g)
+            im=s.lid(im,e,b)
         return im
+    def gaze(s,im,e,g):
+        """the painted block iris slides in the white of the eye. g=(x,y,k): x -1..1 left..right of the free room, y -1..1 up..down, k size (small when shocked)"""
+        gx,gy,k=(tuple(g)+(1.,))[:3];x0,y0,x1,y1=[int(round(v)) for v in e['e']];w,h=x1-x0,y1-y0
+        if 'ir' not in e:
+            P=s.K[y0:y1,x0:x1].copy();lu=P.mean(2);dk=lu<np.percentile(lu,93)*.62
+            def run(v):
+                b=(0,0);i=0
+                while i<len(v):
+                    if v[i]:
+                        j=i
+                        while j<len(v) and v[j]:j+=1
+                        b=(i,j) if j-i>b[1]-b[0] else b;i=j
+                    else:i+=1
+                return b
+            a,b=run(dk[int(h*.2):int(h*.8)].mean(0)>.45);rw=dk.mean(1)>.80;ls=s.a['lashrows'] if 'lashrows' in s.a else max([i+1 for i in range(int(h*.3)) if rw[i]],default=0);dr=dk[:,a:b].mean(1)>.30;dr[:ls+(1 if ls else 0)]=False;c,d=run(dr) if b-a>2 else (0,0)      # rows of the lash bar stay where they are
+            if b-a<w*.2 or d-c<h*.3:e['ir']=None;print('no iris found',(a,b,c,d),(w,h))
+            else:
+                n=max(2,int(w*.07));a-=1;b+=1;L=[i for i in range(max(a-1-n,1),a-1)];R=[i for i in range(b+1,min(b+1+n,w-1))];l=np.median(P[:,L],1) if len(L)>1 else None;r=np.median(P[:,R],1) if len(R)>1 else None;l=r if l is None else l;r=l if r is None else r
+                B=P.copy();t=((np.arange(w)-a)/max(b-a,1)).clip(0,1)[None,:,None];q=l[:,None]*(1-t)+r[:,None]*t;q=cv2.GaussianBlur(q,(1,0) if 0 else (0,0),.8);m=np.zeros((h,w),np.float32);m[:,max(a-1,0):b+2]=1;m[:max(c-2,0)]=0;m[d+2:]=0;m=cv2.GaussianBlur(m,(0,0),.6)[...,None];B=B*(1-m)+q*m
+                e['ir']=dict(P=P,B=B,a=a,b=b,c=c,d=d,ls=ls)
+        if e['ir'] is None:return im
+        I=e['ir'];a,b,c,d=I['a'],I['b'],I['c'],I['d'];mg=1.5*S*.6;top=c<=max(2,h*.06)+I.get('ls',0);dx=gx*max((w-b-mg) if gx>0 else (a-mg),0);dy=gy*((max(h-d-mg,0)+h*.06) if gy>0 else (h*.13 if top else max(c-mg,0)+h*.05))
+        M=np.zeros((h,w),np.float32);r=max(2,int((b-a)*.10));cv2.rectangle(M,(max(a,0)+r,c),(b-r,d),1.,-1);cv2.rectangle(M,(max(a,0),c+(0 if top else r)),(b,d-r),1.,-1);[cv2.circle(M,p,r,1.,-1) for p in(((a+r,d-r),(b-r,d-r)) if top else ((a+r,d-r),(b-r,d-r),(a+r,c+r),(b-r,c+r)))];M=cv2.GaussianBlur(M,(0,0),.55)
+        cx,cy=(a+b)/2,(c+d)/2;T=np.float32([[k,0,cx-k*cx+dx],[0,k,cy-k*cy+dy]]);pi=cv2.warpAffine(I['P'],T,(w,h),flags=cv2.INTER_CUBIC if k>=.95 else cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE);mi=cv2.warpAffine(M,T,(w,h),flags=cv2.INTER_LINEAR)
+        yy,xx=np.mgrid[0:h,0:w].astype(np.float32);mi=mi*np.clip(np.minimum(xx,w-1-xx)-.6,0,1)*np.clip(h-1-yy-.6,0,1)*np.clip(yy-I.get('ls',0)+(.5 if I.get('ls',0) else 9),0,1);mi=mi[...,None];im=im.copy() if im is s.K else im;im[y0:y1,x0:x1]=I['B']*(1-mi)+pi*mi;return im
     def prep(s):
         """areas used when a face is put on a moving head: tight feature area, wider search band, fully clean skin of the key picture"""
         a=s.a;H,W=s.K.shape[:2];T=np.zeros((H,W),np.uint8);B=np.zeros((H,W),np.uint8);hk=a.get('hook',9)*S;pd=a.get('pad',8)*S;C=s.C
@@ -121,17 +148,20 @@ class Live:
                 n=0
                 while n<lim and line(n+1)>.28:n+=1
                 return n+2 if n<lim else 2
-            inl=int(max(gap*.45,lim)) if len(s.eye)==2 else lim;lr,ll=(inl,lim) if e['out']<0 else (lim,inl)
+            inl=int(s.a['inpad']*sc) if 'inpad' in s.a else int(max(gap*.45,lim)) if len(s.eye)==2 else lim;lr,ll=(inl,lim) if e['out']<0 else (lim,inl)
             gr=grow(lambda n:N[r0:r1,min(xb+n,ww2-1)].mean(),lr);gl=grow(lambda n:N[r0:r1,max(xa-n,0)].mean(),ll);gd=grow(lambda n:N[min(yb+n,hh2-1),int(x0+2):int(x1-2)].mean());nu=0
             while nu<int(4*sc) and N[max(ya-nu-1,0),int(x0+2):int(x1-2)].mean()>.7:nu+=1
             nu=nu if nu<int(4*sc) else 0;Wm[max(int(y0-l-s.a.get('ramp',5.5)*sc),0):int(y0)+1,max(xa,0):xb+1]=True;Wm[int(y0-l*.55):yb+gd+1,max(xa-gl,0):xb+gr+1]=True;bx.append((xa-gl,ya-nu,xb+gr,yb+gd))
         zone=np.zeros_like(N)
         if bx:
-            if len(bx)==2:zone[max(bx[0][1],0):max(bx[0][3],bx[1][3])+1,bx[0][2]:bx[1][0]]=True
-            zone[max(q[3] for q in bx):]=True
+            if len(bx)==2 and 'inpad' not in s.a:zone[max(bx[0][1],0):max(bx[0][3],bx[1][3])+1,bx[0][2]:bx[1][0]]=True
+            if 'mouth' in s.a:zone[max(q[3] for q in bx):]=True      # without a mouth of ours the clip keeps its own nose and mouth
         else:zone[:]=True
         zone&=inn
-        for kb in s.a.get('keep',[]):x0,y0,x1,y1=(np.float32(kb)*S-np.tile(s.o,2))/z;zone[max(int(y0),0):int(y1)+1,max(int(x0),0):int(x1)+1]=False
+        for kb in s.a.get('keep',[]):
+            x0,y0,x1,y1=(np.float32(kb)*S-np.tile(s.o,2))/z;m=np.zeros_like(zone);m[max(int(y0),0):int(y1)+1,max(int(x0),0):int(x1)+1]=True
+            for e in s.eye:x0,y0,x1,y1=e['e']/z;m[max(int(y0-e['l']/z-1),0):int(y1)+2,max(int(x0)-1,0):int(x1)+2]=False
+            zone&=~m;Wm&=~m      # a nose close to an eye must not be taken for a piece of that eye
         n,lab,st,_=cv2.connectedComponentsWithStats(np.uint8(N&zone&~Wm),connectivity=8);edge=cv2.dilate(np.uint8(~zone&~Wm),np.ones((3,3))).astype(bool)
         for i in range(1,n):
             m=lab==i

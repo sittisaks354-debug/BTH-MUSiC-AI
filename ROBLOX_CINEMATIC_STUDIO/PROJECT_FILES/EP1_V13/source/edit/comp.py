@@ -8,10 +8,10 @@ import plane
 from live import Live
 from ann import A as ANN
 import edl
-CP=E+'e13/'
+CP=E+'e13/';RAW=bool(os.environ.get('RAW'))      # RAW=1: fast look at everything on the plain clip frames, before the HD step
 from geo import k2c,c2h
 def trk(clip,name,quad,feats=(),**k):
-    f=f'{CP}trk/{clip}_{name}.npy';os.makedirs(CP+'trk',exist_ok=True)
+    f=f"{CP}trk/{clip}_{name}{'_raw' if RAW else ''}.npy";os.makedirs(CP+'trk',exist_ok=True)
     if os.path.exists(f):return np.load(f)
     F=fin.load(clip);h=[(*k2c([a,b],clip),*k2c([c,d],clip)) for a,b,c,d in feats];P,cc=plane.track(F,k2c(quad,clip),h,**k);np.save(f,P);print('track',clip,name,'match min',round(float(cc.min()),3),'mean',round(float(cc.mean()),3),flush=True);return P
 def feats(a):
@@ -26,11 +26,13 @@ def pop(u,o=1.7):
     u=np.clip(u,0,1)-1;return 1+(o+1)*u**3+o*u**2
 _ku={}
 def KU(n):
-    if n not in _ku:_ku[n]=cv2.imread(f'{CP}ku/{n}.png')
+    if n not in _ku:
+        _ku[n]=cv2.imread(f'{CP}ku/{n}.png')
+        if _ku[n] is None and RAW:_ku[n]=cv2.resize(cv2.imread(f'{E}v13/o/{n}.png'),(W,H),interpolation=cv2.INTER_CUBIC)
     return _ku[n]
 class Cut:
     def __init__(s,c,quick=False):
-        s.c=c;s.n=c['n'];s.t0=c['t0'];s.quick=quick;pic=c['clip'].split('_')[0] if c.get('clip') else None;s.pic=pic
+        quick=quick or RAW;s.c=c;s.n=c['n'];s.t0=c['t0'];s.quick=quick;pic=c['clip'].split('_')[0] if c.get('clip') else None;s.pic=pic
         if c.get('clip'):
             fc=dict(clip=c['clip'],n=s.n,start=c.get('start',0),rate=c.get('rate',.8),pp=c.get('pp',1),match=c.get('match',1.),det=c.get('det',0.))
             s.P=fin.pos(fc,len([f for f in os.listdir(f"{CP}v/{c['clip']}") if f.endswith('.png')]))
@@ -60,6 +62,16 @@ class Cut:
         for i,(k,a) in enumerate(s.fx):
             b={q:v for q,v in a.items() if q not in('k','t')}
             if k in('splash','dust','petals','cubes'):s.st[i]=dict(splash=fxl.Splash,dust=fxl.Dust,petals=fxl.Petals,cubes=fxl.Cubes)[k](**b)
+    def look(s,f,k,e):
+        """where the eyes look: small quick jumps of the gaze that every living eye makes, plus the look asked for in the edit"""
+        if '_g' not in f:
+            r=np.random.default_rng(f.get('seed',1)+77);G=np.zeros((s.n,2),np.float32);k0=0;p=np.zeros(2)
+            while k0<s.n:
+                q=r.uniform(-1,1,2)*np.float32([.20,.16])*f.get('sac',1.)
+                for j in range(k0,s.n):v=min((j-k0+1)/3,1);G[j]=p*(1-v)+q*v
+                p=q;k0+=int(r.uniform(12,30))
+            f['_g']=G
+        a=e.get('g',f.get('g',(0.,0.,1.)));a=(tuple(a)+(1.,))[:3];return (float(np.clip(a[0]+f['_g'][k][0],-1,1)),float(np.clip(a[1]+f['_g'][k][1],-1,1)),float(a[2]))
     def lock(s,fr,l,T,p,k):
         """real text or a phone screen fixed to a moving flat surface"""
         q=c2h(at(T,p),s.c['clip']) if T is not None else np.float32(l['quad'])*1.875
@@ -92,6 +104,7 @@ class Cut:
     def frame(s,k):
         c=s.c;t=k/30.;T=s.t0+t;n=s.n;u=k/max(n-1,1)
         if c.get('base'):fr=c['base'](t,k,u)
+        elif RAW:p=s.P[k];fr=cv2.resize(cv2.imread(f"{CP}v/{c['clip']}/{int(round(p)):03d}.png"),(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
         elif s.quick:fr=cv2.resize(KU(s.pic),(W,H)).astype(np.float32);p=0
         else:
             p=s.P[k];fr=cv2.imread(s.files[k]).astype(np.float32);fr=s.lk(fr) if s.lk else fr;fr=s.still.put(fr,p) if s.still else fr
@@ -103,7 +116,7 @@ class Cut:
                     Q=c2h(at(Tq,p),c['clip']);c0=Q.mean(0);R=np.linalg.norm(Q[1]-Q[0])*.86
                     if not hasattr(s,'gy'):s.gy,s.gx=np.mgrid[0:H//4,0:W//4].astype(np.float32)*4
                     g=np.exp(-(((s.gx-c0[0])/R)**2+((s.gy-c0[1]-R*.05)/(R*1.05))**2)**1.5);g=cv2.resize(g,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]*f['lit'];fr=fr*(1+g*np.float32(f.get('litc',(.86,1.,1.12))))
-                e=f.get('exp',lambda t:{})(t);fr=L.put(fr,c2h(at(Tq,p),c['clip']),L.plate(o=float(o[k]),w=float(w[k]),b=float(max(b[k],e.get('b',0))),c=e.get('c',f.get('c',0.)),own=None),b=float(max(b[k],e.get('b',0))))
+                e=f.get('exp',lambda t:{})(t);fr=L.put(fr,c2h(at(Tq,p),c['clip']),L.plate(o=float(o[k]),w=float(w[k]),b=float(max(b[k],e.get('b',0))),c=e.get('c',f.get('c',0.)),own=None,g=s.look(f,k,e)),b=float(max(b[k],e.get('b',0))))
         if c.get('clip'):
             for l,Tq in s.locks:
                 if p<=l.get('until',1e9) and l.get('over'):fr=s.lock(fr,l,Tq,p,k)
@@ -140,13 +153,13 @@ class Cut:
 def main():
     a=sys.argv[1:];st=None
     if '--still' in a:i=a.index('--still');st=[float(x) for x in a[i+1].split(',')];a=a[:i]+a[i+2:]
-    quick='--quick' in a;a=[x for x in a if x!='--quick'];os.makedirs(CP+'seg',exist_ok=True)
+    quick='--quick' in a;a=[x for x in a if x!='--quick'];os.makedirs(CP+'seg',exist_ok=True);os.makedirs(CP+'prev',exist_ok=True)
     for n in a:
         t=time.time();C=Cut(edl.D[n],quick)
         if st:
-            for q in st:k=int(q*(C.n-1)) if q<=1 else int(q);cv2.imwrite(f'{CP}seg/{n}_{k:03d}.jpg',C.frame(k),[1,93])
+            for q in st:k=int(q*(C.n-1)) if q<=1 else int(q);cv2.imwrite(f"{CP}{'prev' if RAW else 'seg'}/{n}_{k:03d}.jpg",C.frame(k),[1,93])
             print(n,'stills',round(time.time()-t,1));continue
-        f=f'{CP}seg/{n}.mp4';w=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-preset','fast','-crf','13','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-x264-params','threads=2','-r','30',f+'.tmp.mp4'],stdin=subprocess.PIPE)
+        f=f"{CP}{'prev' if RAW else 'seg'}/{n}.mp4";w=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-preset','fast','-crf','13','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-x264-params','threads=2','-r','30',f+'.tmp.mp4'],stdin=subprocess.PIPE)
         for k in range(C.n):w.stdin.write(C.frame(k).tobytes())
         w.stdin.close()
         if w.wait():raise SystemExit('ffmpeg failed '+n)
