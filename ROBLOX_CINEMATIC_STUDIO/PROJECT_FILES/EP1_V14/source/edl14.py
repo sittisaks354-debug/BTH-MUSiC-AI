@@ -45,7 +45,7 @@ NIGHT=dict(gam=.90,vig=.10,sat=1.08,con=1.06);SUN=dict(sat=1.12,con=1.12,gam=.94
 for _c,_k in(('A1',.95),('A2',.8),('A3',1.),('A4',.8)):D[_c]['fx']=[('rain',dict(k=_k,near=.9))]
 ease=edl.ease
 Z=lambda a,b,cy=960,cx=540,**k:(lambda t,u:dict(z=a+(b-a)*float(u*u*(3-2*u)),cx=cx,cy=cy,**k))
-CAM=dict(B1=Z(1.0,1.07,900),B2=Z(1.0,1.06,800),B3=Z(1.02,1.07,1000),B4=Z(1.02,1.07,900),B5=Z(1.0,1.08,950),B6=lambda t,u:dict(z=1.03+.02*u,rot=.7*np.sin(t*3.9-.8),cy=1000),B7=Z(1.0,1.10,860))
+CAM=dict(B1=Z(1.0,1.03,900,330),B2=Z(1.0,1.06,800),B3=Z(1.02,1.07,1000),B4=Z(1.02,1.07,900),B5=Z(1.0,1.08,950),B6=lambda t,u:dict(z=1.03+.02*u,rot=.7*np.sin(t*3.9-.8),cy=1000),B7=Z(1.0,1.10,860))
 for c in edl.ORDER:
     d=D[c];d.update(base=base(c),clip0=d.get('clip'),clip=None,faces=[],locks=[],under=[]);d.pop('still',None);d['cam']=CAM.get(c);d['grade']=NIGHT if c[0]=='A' else SUN if c[0]=='B' else NEON
 D['A1']['under']=[Beam('A1',t0=.05,k=.75)];D['A4']['under']=[Strike([.17,1.30],x=(120,300),y=(-20,1010)),Beam('A4',k=.65),light.Sparks((610,900),n=70,R=620,seed=6,col=(255,150,230),v=.9)]+[g for g in [edl.Title()]]

@@ -53,7 +53,7 @@ def C1(S):
 def C2(S):
     """close under the helmet: the word he never says"""
     P=ride(S);S.live=1;wm=dropm();R=random.Random(5);dr=[]
-    for i in range(9):o=Obj('bag');q=R.uniform(.010,.016);o.add(bead(q,(0,0,0),2.2),wm);o.done();dr.append((o,R.uniform(-.42,.42),R.uniform(0,1),R.uniform(.22,.5)))
+    for i in range(9):o=Obj('bag');q=R.uniform(.010,.016);o.add(bead(q,(0,0,0),2.2),wm);o.done();dr.append((o,R.choice((-.43,-.39,-.05,.05,.40,.43))+R.uniform(-.015,.015),R.uniform(0,1),R.uniform(.22,.5)))
     def f(t):
         l=3*math.sin(t*1.5);g=ss(1.95,2.25,t);P(t,7.,l,0,0,hips=(-4,0,0),spine=(6,0,0),chest=(4-3*g,0,2*nz(t,2)),head=(3+4*ss(.6,1.4,t)-9*g,-.6*l,-7+9*ss(.1,1.0,t)+3*nz(t,3,.7)),face=dict(mouth=(.85-.1*g,.0,-.25-.25*g),brow=(9-17*g,9-17*g),browy=.25-.5*g,look=(key(t,(0,-.5),(.5,-.5),(.62,.3),(1.4,.3),(1.55,0),(4,0)),key(t,(0,0),(.9,0),(1.1,-.7),(1.9,-.7),(2.05,.1),(4,.1))),blink=bl(t,.55,1.98,2.95),squint=.08*g,wide=.15*g))
         H=N_(S);[o.at(H@E4((0,0,0),(x,-.462,.72-((p+t*v)%1)*.68))) for o,x,p,v in dr];u=t/3.6;S.cam((-.55+.35*u,-5.3+.75*u,2.80),(.0,0,2.98),66,-1.2*math.sin(t*1.5));vp=S.px((0,60,2.4));S.zoom=(vp[0],vp[1],.08);S.soft=9

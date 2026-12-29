@@ -31,7 +31,7 @@ def roof(S,seed=4):
     o.done()
     # sky: painted clouds with a big moon
     n='sky';m=bpy.data.materials.new(n);m.use_nodes=True;T=m.node_tree;N=T.nodes.new;L=T.links;e=N('ShaderNodeEmission');L.new(e.outputs[0],T.nodes['Material Output'].inputs[0]);i=N('ShaderNodeTexImage');i.image=bpy.data.images.load(sky());L.new(i.outputs[0],e.inputs[0]);e.inputs[1].default_value=1.15;bpy.ops.mesh.primitive_plane_add(size=1,location=(0,40,16),rotation=(math.pi/2,0,0));p=bpy.context.object;p.name='skyp';p.scale=(56,56,1);p.data.materials.append(m);S.sky=p
-    m2=mat('moon',0xfff6fa,1.,emit=3.2);mo=Obj('moon');a=np.arange(48)/48*2*math.pi;mo.add((np.r_[np.c_[3.35*np.cos(a),0*a,3.35*np.sin(a)],[[0,0,0]]],np.array([(i,(i+1)%48,48,48) for i in range(48)])),m2);mo.done().pos((0,39.5,21.6))
+    m2=mat('moon',0xfff6fa,1.,emit=1.5);mo=Obj('moon');a=np.arange(48)/48*2*math.pi;mo.add((np.r_[np.c_[3.35*np.cos(a),0*a,3.35*np.sin(a)],[[0,0,0]]],np.array([(i,(i+1)%48,48,48) for i in range(48)])),m2);mo.done().pos((0,39.5,21.6))
     S.area((3.2,3.6,7.6),(0,0,1.8),900,(.70,.62,1.),2.2);S.area((-5.0,-5.5,5.0),(0,0,1.7),330,(.82,.80,1.),3.6);S.area((5.6,-1.8,3.4),(.3,0,1.8),360,(1.,.42,.86),1.8);S.area((-6,2.0,3.4),(-.3,0,1.8),420,(.32,.78,1.),1.8)
 def sky():
     f='/tmp/claude-0/s/924393148190/scratchpad/v14/tex/sky.png'
@@ -84,14 +84,14 @@ def A2(S):
 def A3(S):
     """he understands. rain on the face, eyes run left and right, a breath he cannot finish"""
     roof(S);n=nathi();N=Actor(n,(0,-.4,0),0);g=bolt(S,(0,-1.7,1.5),46);wm=dropm();R=random.Random(5);dr=[]
-    for i in range(12):o=Obj('bag');q=R.uniform(.012,.02);o.add(bead(q*.8,(0,0,0),2.4),wm);o.done();dr.append((o,R.uniform(-.44,.44),R.uniform(0,1),R.uniform(.35,.8)))
+    for i in range(12):o=Obj('bag');q=R.uniform(.012,.02);o.add(bead(q*.8,(0,0,0),2.4),wm);o.done();dr.append((o,R.choice((-.44,-.40,-.06,-.02,.04,.07,.39,.44))+R.uniform(-.015,.015),R.uniform(0,1),R.uniform(.35,.8)))
     def f(t):
         u=t/1.1;sh=.8*math.sin(t*47)+.6*math.sin(t*71);N.go(t,sit=.03+.02*math.sin(t*9),spine=(-3-3*u,0,0),chest=(-4*ss(0,.4,t)+2*math.sin(t*9),0,.5*sh),head=(4-10*ss(.05,.35,t),-6*u+.4*sh,3*math.sin(t*5)),face=dict(mouth=(.95,.30+.35*ss(.1,.4,t)+.06*math.sin(t*17),-.75),brow=(17,17),browy=.9,look=(key(t,(0,-.6),(.16,-.6),(.24,.7),(.46,.7),(.54,0.),(1,0.)),.15),wide=.9,blink=bl(t,.20)))
         H=N.G['head'];[o.at(H@E4((0,0,0),(x,-.462,.92-((p+t*v)%1)*.86))) for o,x,p,v in dr];S.cam((-.35+.25*u,-5.9+.75*u,2.05+.1*u),(0,-.4,2.38),76,-2+3*u)
     S.live=1;return f
 def A4(S):
     """wide: the arm comes down, a ring of light cuts the rain, Nathi is thrown back"""
-    roof(S);n=nathi();k=killer();b=openbox();F=flaps();N=Actor(n,(-.95,-1.0,0),30);K=Actor(k,(1.0,1.3,0),-22,w=.34);g=bolt(S,(0,0,2),80);rg=mat('ring',0xa030ff,.4,emit=5);w2=mat('ring2',0xffa8ff,.4,emit=7);O=Obj('ring');P=[(math.cos(a),0,math.sin(a)) for a in np.linspace(.0,2*math.pi*.93,60)];O.add(loft(P,.030*np.sin(np.linspace(.05,math.pi-.05,60))**.5,.030*np.sin(np.linspace(.05,math.pi-.05,60))**.5,(0,-1,0),8),rg);O.add(loft([(x*.965,0,z*.965) for x,y,z in P],np.full(60,.011),np.full(60,.011),(0,-1,0),6),w2);O.done();gl=S.point((1,0,3.4),1,(.75,.35,1.),.3)
+    roof(S);n=nathi();k=killer();b=openbox();F=flaps();N=Actor(n,(-.95,-1.0,0),30);K=Actor(k,(1.0,1.3,0),-22,w=.34);g=bolt(S,(0,0,2),80);rg=mat('ring',0xa030ff,.4,emit=2.4);w2=mat('ring2',0xffa8ff,.4,emit=2.6);O=Obj('ring');P=[(math.cos(a),0,math.sin(a)) for a in np.linspace(.0,2*math.pi*.93,60)];O.add(loft(P,.030*np.sin(np.linspace(.05,math.pi-.05,60))**.5,.030*np.sin(np.linspace(.05,math.pi-.05,60))**.5,(0,-1,0),8),rg);O.add(loft([(x*.965,0,z*.965) for x,y,z in P],np.full(60,.011),np.full(60,.011),(0,-1,0),6),w2);O.done();gl=S.point((1,0,3.4),1,(.75,.35,1.),.3)
     K.step('L',.02,.20,(.86,1.0,0),-28,.16);N.step('L',.30,.52,(-1.18,-1.16,0),24,.22).step('R',.56,.80,(-1.22,-1.18,0),24,.18)
     def f(t):
         h=ss(-.05,.17,t);k_=pulse(t,.17,3.2);rec=ss(.6,1.6,t);N.go(t,sit=.05+.13*k_+.05*rec,lean=(-.05*k_,.10*k_),spine=(-14*k_+5*rec,6*k_,0),chest=(-10*k_+4*rec,0,4*nz(t,2)),head=(-12*k_+6*rec,5*k_+3*nz(t,3),18),hands=onbody(N,b,(.90,.80,.56),t,(0,-.90,-.46+.16*k_),(-12*k_,5*nz(t,5),0)),face=dict(mouth=(1.05,.95-.45*rec,-.5),brow=(16,16),browy=1.,look=(.6,.5),wide=1.,blink=bl(t,1.35)))
