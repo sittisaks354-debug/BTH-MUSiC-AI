@@ -168,8 +168,10 @@ class Live:
             if (m&edge).sum()<=2+.04*st[i,4]:Wm|=m
         We=cv2.dilate(np.uint8(Wm),np.ones((5,5)))
         if s.a.get('brow'):Wm|=(rs(s.Bz)>90)
-        W=cv2.dilate(np.uint8(Wm),np.ones((5,5)))&np.uint8(cv2.dilate(np.uint8(inn),np.ones((3,3))));ok=(~cv2.dilate(np.uint8(N),np.ones((3,3))).astype(bool))&inn;F=harmonic(r,W>0,ok,it=120);F=cv2.resize(F,(ww,hh),interpolation=cv2.INTER_CUBIC)
+        W=cv2.dilate(np.uint8(Wm),np.ones((5,5)))&np.uint8(cv2.dilate(np.uint8(inn),np.ones((3,3))));ml=mo.mean(2);bad=N&((r.mean(2)<ml*.80)|((r.min(2)>mo.min(2)*1.30+12)&(r.max(2)-r.min(2)<.35*r.max(2))));ok=(~cv2.dilate(np.uint8(bad),np.ones((3,3))).astype(bool))&inn;F=harmonic(r,W>0,ok,it=120);F=cv2.resize(F,(ww,hh),interpolation=cv2.INTER_CUBIC)
         # light of this moment against the light of the key picture, very soft
+        for x0,y0,x1,y1,am in s.a.get('nosetone',[]):
+            q0=(np.float32([x0,y0,x1,y1])*S-np.tile(s.o,2));yy,xx=np.mgrid[0:hh,0:ww].astype(np.float32);e_=np.exp(-(((xx-(q0[0]+q0[2])/2)/((q0[2]-q0[0])/2))**2+((yy-(q0[1]+q0[3])/2)/((q0[3]-q0[1])/2))**2)**3);X=R;l_=X.mean(2,keepdims=True)+1e-3;sk=np.median(X[(e_<.05)&(np.exp(-(((xx-(q0[0]+q0[2])/2)/((q0[2]-q0[0])*.9))**2+((yy-(q0[1]+q0[3])/2)/((q0[3]-q0[1])*.9))**2)**3)>.5)],0);sk=sk/sk.mean();ch=X/l_;w_=(np.clip((ch[...,2:]-ch[...,:1]-(sk[2]-sk[0]))/.35,0,1)*e_[...,None]*am);s._nt=(X*(1-w_)+l_*sk*w_,w_)
         M0=cv2.GaussianBlur(np.float32(s.B),(0,0),3)[...,None];f=8;D=lambda x:cv2.resize(x,(ww//f,hh//f),interpolation=cv2.INTER_AREA);sg=max(ww/f*.07,1.5);wt=D(np.float32(s.B)+1e-4)[...,None];nu=cv2.GaussianBlur(D(F)*wt,(0,0),sg);de=cv2.GaussianBlur(D(s.CA)*wt,(0,0),sg);q=cv2.resize(np.clip((nu+.02)/(de+.02),.3,3.),(ww,hh),interpolation=cv2.INTER_LINEAR)
         df=np.abs(pl-s.CA).max(2);fm=np.clip((df-5)/10,0,1)*np.float32(cv2.dilate(np.uint8(s.B),np.ones((5,5))));
         if s.eye and hasattr(s,'Rt'):fm=fm*(1-s.Rt*np.clip((pl.mean(2)-s.CA.mean(2)+9)/6,0,1))      # above the bar only dark strokes are ours, never a pale rim
@@ -178,4 +180,5 @@ class Live:
         if s.eye:
             Wa=Wa*s.Rp;Wa=np.maximum(Wa,s.Bs) if s.a.get('brow') else Wa
         A=np.maximum(Wa,fm[...,0])*k
+        if s.a.get('nosetone'):Xn,wn=s._nt;wn=cv2.GaussianBlur(wn,(0,0),1.5);o=o*A[...,None]+Xn*(1-A[...,None]);A=np.maximum(A,np.clip(wn*4,0,1));
         Tm=np.float32([[1,0,-a0],[0,1,-b0],[0,0,1]])@H;sz=(int(a1-a0),int(b1-b0));A=cv2.warpPerspective(A,Tm,sz)[...,None];o=cv2.warpPerspective(o,Tm,sz,flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE);X=fr[b0:b1,a0:a1];fr[b0:b1,a0:a1]=X*(1-A)+o*A;return fr
