@@ -16,6 +16,10 @@ def comp(x,th=-20,ra=3.,at=.004,re=.09,mk=0):
     e=np.abs(x);k=48;m=len(e)//k;p=e[:m*k].reshape(m,k).max(1);g=np.zeros(m);s=0.;aa,ar=np.exp(-k/SR/at),np.exp(-k/SR/re)
     for i,v in enumerate(p):c=aa if v>s else ar;s=c*s+(1-c)*v;g[i]=s
     db=20*np.log10(g+1e-7);gr=np.where(db>th,(th-db)*(1-1/ra),0)+mk;return x*np.interp(np.arange(len(x)),np.arange(m)*k+k/2,10**(gr/20))
+def ride(x,up=7.,dn=3.,k=.62,gate=-26.):
+    """a hand on the fader: quiet syllables come up, loud ones a little down, so every word stays above the rain. pauses are left alone"""
+    n=int(.012*SR);m=len(x)//n;e=np.sqrt(np.convolve((x[:m*n].reshape(m,n)**2).mean(1),np.hanning(11)/np.hanning(11).sum(),'same')+1e-12);db=20*np.log10(e);ref=np.percentile(db[db>db.max()-18],70);d=ref-db
+    g=np.where(db>ref+gate,np.clip(d*k,-dn,up),0);g=np.convolve(np.pad(g,4,'edge'),np.hanning(9)/np.hanning(9).sum(),'valid');return x*10**(np.interp(np.arange(len(x)),np.arange(m)*n+n/2,g[:m])/20)
 _IR={}
 def ir(kind):
     """small rooms made from noise: stair (concrete stairwell), alley, roof, soul (huge), head (inner voice), kitchen"""
@@ -42,7 +46,7 @@ def render(out,T=None,stems=False):
         x=rd(edl.vf(v['id']))
         if v['bus']=='phone':x=bp(x,250,4300,3);x=peakq(x,1700,3.5);x=comp(x*1.6,-22,3.5)
         elif v['bus']=='call':x=bp(x,170,6200,2);x=peakq(x,1500,3.);x=peakq(x,420,-2.);x=comp(x*1.3,-22,3.,mk=1.)       # friend on a video call: small speaker, still clear
-        else:x=bp(x,75);x=peakq(x,260,-2.,1.);x=peakq(x,3400,2.6,.9);x=comp(x,-21,2.6,mk=2.)
+        else:x=bp(x,75);x=peakq(x,260,-2.,1.);x=peakq(x,3400,2.6,.9);x=comp(ride(x),-21,2.6,mk=2.)
         x=x*10**(v['g']/20);room=v.get('room','head' if v['bus']=='inner' else 'room');add(V,x,v['t'],pan=v.get('pan',0.));add(V,rev(x,room,v.get('wet',1.)),v['t']);i=int(v['t']*SR);e=np.abs(x);n=min(len(e),N-i)
         if n>0:duck[i:i+n]=np.maximum(duck[i:i+n],e[:n])
     k=480;d=np.array([duck[i:i+k].max() for i in range(0,N,k)]);s=0;L=[]
@@ -58,8 +62,8 @@ def render(out,T=None,stems=False):
     for m in edl.MUS:
         x=rd(E+'mus/'+m['f']+'.mp3' if os.path.exists(E+'mus/'+m['f']+'.mp3') else E+'mus/'+m['f']+'.wav',2,m['at'],m['t1']-m['t0']);n=len(x);r=np.sqrt((x**2).mean());x=x/max(r,1e-4)*.11;ia,ib=min(int(m.get('fi',.02)*SR),n//2),min(int(m.get('fo',.4)*SR),n//2);x[:ia]*=np.linspace(0,1,ia)[:,None]**.7;x[n-ib:]*=np.linspace(1,0,ib)[:,None]**1.3;add(M,x,m['t0'],m['g'])
     # the music makes room for speech: level and presence band
-    lo=bp(M,None,900);hi=M-lo;M=lo*(1-.42*vo)[:,None]+hi*(1-.62*vo)[:,None];S=S*(1-.30*vo)[:,None]
-    mix=V+S+M;mix=bp(mix,28);b=bp(mix,None,140);mix=mix-b*.18
+    lo=bp(M,None,900);hi=M-lo;M=lo*(1-.42*vo)[:,None]+hi*(1-.62*vo)[:,None];lo=bp(S,None,260);S=lo+(S-lo)*(1-.52*vo)[:,None]
+    mix=V+S+M;mix=bp(mix,28);b=bp(mix,None,140);mix=mix-b*float(os.environ.get("BASS",".60"))
     for _ in range(3):
         y=limit(np.tanh(mix*1.02)/1.02);wavfile.write(out,SR,y.astype(np.float32));i,tp=lufs(out);g=10**((-14.2-i)/20);mix=mix*g
         if abs(-14.2-i)<.25:break

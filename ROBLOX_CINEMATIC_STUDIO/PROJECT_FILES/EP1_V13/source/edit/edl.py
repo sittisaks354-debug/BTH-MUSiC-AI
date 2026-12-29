@@ -54,10 +54,10 @@ SUN=dict(sat=1.03,con=1.02,vig=.08);NIGHT=dict(gam=.86,vig=.06,sat=1.04)
 # ================================================================ A. cold open on the roof
 cut('A1',66,'S01',rate=.62,fx=[RAIN(.6)],cam=lambda t,u:dict(z=1.02+.07*u,cx=430,cy=820),flash=[(1.28,.09,.55),(1.40,.16,.35)],grade=NIGHT,bloom=(.28,165))
 cut('A2',66,'S02',rate=.55,fx=[RAIN(.55)],cam=lambda t,u:dict(z=1.03+.13*ease(u),cx=540,cy=1000),grade=NIGHT,bloom=(.26,165),locks=[dict(name='label',quad=[(141,376),(443,366),(446,652),(146,661)],draw=label_draw(.55),mode='ink')])
-cut('A3',33,'S03',rate=.80,fx=[RAIN(.8,1.)],cam=lambda t,u:dict(z=1.08+.16*u*u,cy=770),under=[light.Streaks(n=34,vp=(540,800),keep=(540,800,440,600),k=.55,v=1.5)],flash=[(.10,.09,.9),(.24,.14,.6)],shake=[(.12,14)],chroma=1.,grade=NIGHT,bloom=(.30,162))
+cut('A3',33,'S03',rate=.80,fx=[RAIN(.8,1.)],cam=lambda t,u:dict(z=1.08+.16*u*u,cy=770),under=[light.Streaks(n=34,vp=(540,800),keep=(540,800,440,600),k=.55,v=1.5)],flash=[(.10,.09,.9),(.24,.14,.6)],shake=[(.12,14)],chroma=1.,grade=dict(gam=.74,vig=.03,sat=1.03),bloom=(.30,162))
 cut('A4',75,'S04',rate=.55,fx=[RAIN(.5)],cam=lambda t,u:dict(z=1.02+.035*u,cy=1100),shake=[(.17,26)],flash=[(.17,.09,.8)],under=[Title()],grade=NIGHT,bloom=(.28,175))
-vo('01a','A1',.22,'inner');cap('c01a','A1',.22,1.9,'งานส่งชิ้นสุดท้าย<br>ใน<b>ชีวิตผม</b>',kind='inner',y=1560)
-vo('01b','A2',.18,'inner');cap('c01b','A2',.18,1.85,'ชื่อผู้รับ... คือ<b>ผมเอง</b>',kind='inner',y=1620)
+vo('01a','A1',.06,'inner');cap('c01a','A1',.06,2.12,'งานส่งชิ้นสุดท้าย<br>ใน<b>ชีวิตผม</b>',kind='inner',y=1560)
+vo('01b','A2',.28,'inner');cap('c01b','A2',.28,1.85,'ชื่อผู้รับ... คือ<b>ผมเอง</b>',kind='inner',y=1620)
 # ================================================================ B. the man who cannot say no
 cut('B1',96,'S05',rate=.52,fx=[DUST(2)],cam=lambda t,u:dict(z=1.10-.05*ease(u),cy=700),top=[hud.slide('t_5h',0,96,.10,2.2)],tin=('white',.05),grade=SUN)
 cut('B2',39,'S06',rate=.80,fx=[DUST(3,70)],cam=lambda t,u:dict(z=1.0+.05*u,cy=880),top=[hud.mission(0.,1.,t0=.45,enter=.05,num=1)],grade=SUN)
@@ -73,14 +73,14 @@ vo('05','B6',.38);cap('c05','B6',.38,1.45,'ได้... <b>ครับ...</b>',
 # ================================================================ C. the road
 cut('C1',90,'S13',rate=.58,lock=0,match=.4,under=[light.Streaks(n=30,vp=(560,700),keep=(540,1010,360,620),k=.62,v=1.25)],fx=[RAIN(.45,.6)],cam=lambda t,u:dict(z=1.02+.05*u,dx=5*np.sin(t*9),dy=4*np.sin(t*13+1),rot=.3*np.sin(t*4)),top=[hud.pop('ct',0,80,.30,2.9),hud.Counter(3902,4213,.42,1.15,y=236),hud.pop('ct2',0,440,1.62,2.9)],tin=('whip',1),bloom=(.28,170),grade=dict(vig=.06,sat=1.04))
 cut('C2',108,'S14',rate=.445,fx=[RAIN(.40,.6)],top=[hud.choice(.95,2.02,y=1190)],cam=lambda t,u:dict(z=1.02+.08*ease(u),cy=840),bloom=(.28,170),grade=dict(vig=.06,sat=1.04))
-vo('06a','C1',.15,'inner');cap('c06a','C1',.15,1.15,'<b>สี่พันกว่า</b>เที่ยว',kind='inner',y=1640);cap('c06b','C1',1.42,1.3,'ผม<b>ไม่เคย</b>ส่งพลาด',kind='inner',y=1640)
-vo('06b','C2',.25,'inner');cap('c06c','C2',.25,1.5,'แล้วก็<b>ไม่เคย</b>พูดว่า',kind='inner',y=1560);cap('c06d','C2',1.95,1.5,'<b>“ไม่”</b>',kind='shout',y=1560)
+vo('06a','C1',.15,'inner');cap('c06a','C1',.15,.84,'<b>สี่พันกว่า</b>เที่ยว',kind='inner',y=1640);cap('c06b','C1',1.0,1.92,'ผม<b>ไม่เคย</b>ส่งพลาดเลย',kind='inner',y=1640)
+vo('06b','C2',.25,'inner');cap('c06c','C2',.25,1.6,'แล้วก็<b>ไม่เคย</b>พูดว่า',kind='inner',y=1560);cap('c06d','C2',2.02,1.45,'<b>“ไม่”</b>',kind='shout',y=1560)
 # ================================================================ sound
 def sounds():
-    fx('rain_heavy','A1',0,-13,fi=.01,fo=.02,dur=T('A4',.17));fx('rain_roof','A1',0,-19,fi=.01,fo=.02,ss=2,dur=T('A4',.17),hi=5000)
+    fx('rain_heavy','A1',0,-15,fi=.01,fo=.02,dur=T('A4',.17));fx('rain_roof','A1',0,-19,fi=.01,fo=.02,ss=2,dur=T('A4',.17),hi=5000)
     fx('thunder3','A1',1.0,-9,room='roof');fx('elec1','A1',.05,-20,hi=7000,dur=1.8,fo=.5);fx('gleam','A2',.55-1.35,-19);fx('elec2','A2',.55,-26,hi=6000,dur=.9)
-    fx('slam','A3',.08,-9,lo=300,room='roof');fx('thunder1','A3',.10,-3,ss=.55,fo=1.2,dur=5.);fx('boom','A3',.08,-9);fx('gasp','A3',.16,-8)
-    fx('wh3','A4',.17-.69,-7);fx('boom','A4',.08,1.5);fx('slam','A4',.16,-7,room='soul');fx('chup','A4',.75-.35,-21,dur=2.,fo=.8)
+    fx('slam','A3',.08,-9,lo=300,room='roof');fx('thunder1','A3',.10,-4,ss=.55,fo=1.2,dur=5.,lo=60);fx('boom','A3',.08,-9);fx('gasp','A3',.16,-8)
+    fx('wh3','A4',.17-.69,-7);fx('boom','A4',.08,.2,lo=42);fx('slam','A4',.16,-7,room='soul');fx('chup','A4',.75-.35,-21,dur=2.,fo=.8)
     fx('birds1','B1',0,-25,pan=.4,fo=.5);fx('market','B1',0,-29,hi=1800,fi=.2,fo=.4,dur=T('C1')-T('B1'));fx('wh1','B1',.10,-14,pan=-.4);fx('stairs1','B1',.15,-22,room='stair',dur=2.7,fo=.3)
     fx('blip','B2',.10,-15);fx('chup','B2',.45,-19,dur=.8,fo=.3);fx('box1','B2',.65,-19,room='stair',dur=1.2)
     for c,s in (('B3','box2'),('B4','box1')):fx('wh2',c,-.12,-14);fx(s,c,.26,-10,room='stair',dur=1.2,fo=.3);fx('blip',c,.30,-12);fx('chup',c,.05,-21,dur=.6,fo=.2)

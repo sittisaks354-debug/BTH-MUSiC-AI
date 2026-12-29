@@ -1,14 +1,14 @@
 """V13, rest of EP.1 (scenes C to H): first picture of every shot. image 1 is always the main person of the shot.
 python3 j5.py out.json [ids]   a reference may be written as path@0.5 = passed at half size (a place to keep, not a face)"""
 import json,sys
-B='/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/';N2=B+'o/N2.png';K=lambda n:B+f'o/K_{n}.png';O=lambda n,s=.5:B+f'o/{n}.png@{s}'
+B='/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/';N2=B+'o/N2.png';K=lambda n:B+(f'o/R_kil.png' if n=='kil' else f'o/K_{n}.png');O=lambda n,s=.5:B+f'o/{n}.png@{s}'
 FACE="wide square head with softly rounded edges, glossy jet-black spiky hair made of thick pointed strands, big rectangular eyes with bright white sclera, brown iris and white square highlights, thick black eyebrows and black upper lids, a tiny orange wedge nose, natural light peach skin"
 NT="the exact same blocky character from image 1: "+FACE+", burnt-orange canvas hooded jacket with cream dashed stitching, one beige fabric patch on his shoulder, white reflective bands, blue straps with steel buckles, a small yellow diamond badge, white drawstrings, dark blue jeans with black stitched knee patches, chunky white block sneakers and simple solid block hands without fingers"
 RN="the exact same blocky young man from image 1: "+FACE+", royal blue linen tunic with cream hem and stitched beige patches, brown leather belt, brown trousers, brown block shoes and simple solid block hands without fingers"
 ML="the exact same blocky girl from image %d: wide square head, glossy copper-red hair tied in a round bun, big rectangular green eyes with bright white sclera, freckles, leaf-green linen shirt with cream collar, brown leather straps, solid block hands without fingers"
 MO="the exact same blocky mother from image %d: wide square head, black hair in a bun, big rectangular brown eyes, pale yellow blouse and coral linen apron, solid block hands without fingers"
 KN="the exact same blocky young man from image %d: wide square head, brown side-parted glossy hair, big rectangular eyes, white cotton shirt with buttons and light blue collar, solid block hands without fingers"
-KL="the very tall hooded figure from image %d: heavy dark indigo wool robe with torn hanging strips, leather belts with steel buckles, completely black empty hood with only two glowing violet slit eyes, block gloves"
+KL="the very tall sinister blocky figure from image %d: heavy wet dark indigo robe with straight folds and white dashed stitching, one brown leather strap across the chest, a wide brown belt with a square steel buckle, big square-cut hood that is completely black inside with only two glowing violet slit eyes, boxy arms, solid dark block gloves"
 MAT=" Photorealistic cinematic render of real physical materials: woven canvas, worn leather, brushed steel, tiny scratches, visible fabric fibres and stitches, ray-traced global illumination, 50 mm lens, shallow depth of field, sharp focus on the faces, natural skin colour. No text, no letters, no numbers, no watermark."
 BL=" Every person is built in the same blocky style: a wide square cube head, flat face, square eyes, boxy arms and solid block hands without fingers."
 AL=" a narrow old Bangkok alley at blue dusk in light rain, in front of a tiny glowing grocery shop: red and white striped awning, warm yellow light bulbs, shelves full of colourful snack jars, blue plastic crates, wet ground with colourful reflections, cyan and pink neon glow in the background"
@@ -71,5 +71,13 @@ add('S86',[K('bo')],"Medium-wide shot on"+CI+". The kind blocky old man from ima
 add('S87',[K('ren'),K('mila')],"Medium two-shot on"+CI+". In front "+RN+", he jumps back in shock and points past the camera with a trembling block hand, eyes huge, mouth open. Behind his shoulder "+ML%2+", turns around, puzzled, one eyebrow up. Empty space above their heads."+BL+MAT)
 add('S88',[K('mila'),K('ren')],"Medium two-shot on"+CI+". In front "+ML%1+", she tilts her head and shrugs, honestly puzzled, small crooked smile, one hand on her hip. Behind her the blocky young man from image 2 in the royal blue tunic stares at the camera with frightened eyes. Empty space above their heads."+BL+MAT)
 add('S89',[K('ren')],"Close-up insert on"+CI+". Two solid peach block hands without fingers in royal blue linen sleeves hold an old wide straw hat upside down toward the camera so that the inside of the hat is visible, with one small empty white cloth tag sewn inside. One pink petal falls into the hat, thin warm steam rises."+MAT)
+PLACE={'S21':'S22 S24 S25 S28 S32 S34 S36','S23':'S26 S27','S31':'S33 S35 S37','S42':'S43 S44','S01':'S51 S52 S53 S54 S55 S56 S57 S58 S59 S60 S61','S71':'S72 S73 S74 S75','S85':'S86 S87 S88 S89','S83':'S85'}
+P_={i:p for p,l in PLACE.items() for i in l.split()}
+for j in J:
+    p=P_.get(j['id'])
+    if not p:continue
+    j['ref'].append(B+f'o/{p}.png@288');n=len(j['ref']);k=j['prompt'].index(MAT);x=" The hands are solid square blocks like in image 1." if any(q in j['ref'][0] for q in('N2','K_')) else ''
+    j['prompt']=j['prompt'][:k]+x+(f" The place, the weather, the light and the colours are the same as in image {n}." if j['id']!='S85' else f" The giant city of pale stone stairs from image {n} rises in the background.")+j['prompt'][k:]
+F1=[j['id'] for j in J if j['id'] in PLACE];J.sort(key=lambda j:0 if j['id'] in PLACE else 1)       # first pictures of the places first
 if __name__=='__main__':
     a=[j for j in J if len(sys.argv)<3 or j['id'] in sys.argv[2:]];json.dump(a,open(sys.argv[1] if len(sys.argv)>1 else 'j5.json','w'));print(len(a),'pictures',[(j['id'],len(j['prompt'].split())) for j in a])
