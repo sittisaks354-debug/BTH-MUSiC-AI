@@ -6,12 +6,13 @@ from diffusers import Flux2KleinPipeline
 E=torch.load(sys.argv[2]);out=sys.argv[3];os.makedirs(out,exist_ok=True)
 t=time.time();p=Flux2KleinPipeline.from_pretrained('/opt/models/klein',text_encoder=None,tokenizer=None,torch_dtype=torch.bfloat16);p.set_progress_bar_config(disable=True);print('load',round(time.time()-t,1),flush=True)
 def ld(x):
-    a=Image.open(x).convert('RGB')
+    x,_,w=x.partition('@');a=Image.open(x).convert('RGB')
+    if w:w=float(w);w=int(w) if w>2 else round(a.width*w/16)*16;a=a.resize((w,round(a.height*w/a.width/16)*16),Image.LANCZOS)      # 'path@288' = a small copy, for the place and its light only
     return a
 for j in json.load(open(sys.argv[1])):
     f=f"{out}/{j['id']}.png"
     if os.path.exists(f):continue
-    miss=[x for x in j.get('ref',[]) if not os.path.exists(x)]
+    miss=[x for x in j.get('ref',[]) if not os.path.exists(x.partition('@')[0])]
     if miss:print('MISSING',j['id'],miss,flush=True);continue
     t=time.time();im=[ld(x) for x in j.get('ref',[])] or None
     r=p(image=im,prompt_embeds=E[j['id']],height=j.get('h',1024),width=j.get('w',576),num_inference_steps=j.get('steps',4),guidance_scale=1.0,generator=torch.Generator().manual_seed(j.get('seed',1))).images[0]

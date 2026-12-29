@@ -31,27 +31,31 @@ def label_draw(t0):
         front=.20+.62*u;m=np.clip((front-x+r)/.05,0,1);ink=n*m;ed=np.exp(-((front-x+r)/.035)**2)*n[...,3:]*(1 if 0<u<1.25 else 0);o=a*(1-ink[...,3:])+ink;gl=np.float32([255,90,190,0])[None,None]*ed*.9;return o+gl
     return f
 class Title:
-    """the 3D title over the living picture, behind the two people (mask = their shapes in the first picture)"""
-    def __init__(s,hit=.17,y=210,mask=None,z=.92):s.h,s.y,s.m,s.z=hit,y,mask,z;s.S={}
+    """the title on one line in the sky over the living picture. rays come out of the moon, a dark glow keeps the letters readable, name of the episode on the wet floor"""
+    def __init__(s,hit=.17,cy=455,z=.885,moon=(572,262),sub=(.55,1480)):s.h,s.cy,s.z,s.moon,s.sub=hit,cy,z,moon,sub;s.S={}
     def __call__(s,fr,t,k,u):
         import fxl
         if t<s.h-.17:return fr
+        t3=P('title1');h,w=t3.shape[:2];y0=s.cy-h/2
         if 'g' not in s.S:
-            yy,xx=np.mgrid[0:1920,0:1080].astype(np.float32);a=np.arctan2(yy-s.y-420,xx-540);rr=np.hypot(xx-540,yy-s.y-420);s.S['ray']=(np.clip(np.sin(a*9)*.5+.5,0,1)**3*np.exp(-rr/760))[...,None];s.S['g']=np.exp(-(rr/470)**2)[...,None]
-        q=t-s.h;hit=float(np.clip(q/.05,0,1));ray=cv2.warpAffine(s.S['ray'],cv2.getRotationMatrix2D((540,s.y+420),t*13,1.25),(1080,1920),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)[...,None]
-        fr=fr*(1-.20*hit*s.S['g'])+ray*np.float32([200,95,160])*.42*hit+s.S['g']*np.float32([220,70,170])*.42*hit*(1+.9*float(np.exp(-max(q,0)*5)))
-        z,a=(3.2-2.2*ease((q+.17)/.17),ease((q+.17)/.12)) if q<0 else (1+.055*np.exp(-q*9)*np.cos(q*38)+.05*u,1.);t3=P('title3d')
-        v=(q-.58)/.55
+            yy,xx=np.mgrid[0:1920,0:1080].astype(np.float32);dx,dy=xx-s.moon[0],yy-s.moon[1];a=np.arctan2(dy,dx);r=np.hypot(dx,dy);s.S['ray']=(np.clip(np.sin(a*11)*.5+.5,0,1)**4*np.exp(-r/620)*np.clip((r-175)/60,0,1));s.S['g']=(np.exp(-((r-175).clip(0)/300)**2))[...,None]
+            m=np.zeros((1920,1080),np.float32);y=int(y0);m[y:y+h]=t3[...,3]/255 if t3[...,3].max()>1.5 else t3[...,3];q=cv2.resize(m,(270,480),interpolation=cv2.INTER_AREA);q=np.maximum(np.clip(cv2.GaussianBlur(q,(0,0),7)*1.5,0,1),np.clip(cv2.GaussianBlur(q,(0,0),22)*1.4,0,1)*.8);s.S['d']=cv2.resize(q,(1080,1920),interpolation=cv2.INTER_CUBIC)[...,None]
+        q=t-s.h;hit=float(np.clip(q/.05,0,1));ray=cv2.warpAffine(s.S['ray'],cv2.getRotationMatrix2D(s.moon,t*11,1.),(1080,1920),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)[...,None]
+        fr=fr+ray*np.float32([215,120,175])*.50*hit+s.S['g']*np.float32([190,70,140])*.17*hit*(1+2.4*float(np.exp(-max(q,0)*5)));fr=fr*(1-.62*hit*s.S['d'])
+        z,a=(3.4-2.4*ease((q+.17)/.17),ease((q+.17)/.12)) if q<0 else (1+.055*np.exp(-q*9)*np.cos(q*38)+.035*u,1.)
+        v=(q-.50)/.55
         if 0<v<1:
-            h,w=t3.shape[:2];X=np.arange(w,dtype=np.float32)[None]-np.arange(h,dtype=np.float32)[:,None]*.45;b=np.exp(-((X-(-300+v*(w+500)))/70)**2)[...,None];t3=t3.copy();t3[...,:3]+=b*t3[...,3:]*150
-        fr=fxl.over(fr,t3,0,s.y-100,float(a),float(z*s.z),540,s.y+420);return fr
+            X=np.arange(w,dtype=np.float32)[None]-np.arange(h,dtype=np.float32)[:,None]*.45;b=np.exp(-((X-(-250+v*(w+450)))/60)**2)[...,None];t3=t3.copy();t3[...,:3]+=b*t3[...,3:]*150
+        fr=fxl.over(fr,t3,0,y0,float(a),float(z*s.z),540,s.cy)
+        if s.sub and t>=s.sub[0]:e=(t-s.sub[0])/.22;fr=fxl.over(fr,P('sub'),0,s.sub[1],float(np.clip(e*2.4,0,1)),float(.86+.14*back(min(e,1))),540,s.sub[1]+150)
+        return fr
 RAIN=lambda k=.7,near=.7:('rain',dict(k=k,near=near));DUST=lambda s,n=80:('dust',dict(n=n,seed=s))
 SUN=dict(sat=1.03,con=1.02,vig=.08);NIGHT=dict(gam=.86,vig=.06,sat=1.04)
 # ================================================================ A. cold open on the roof
 cut('A1',66,'S01',rate=.62,fx=[RAIN(.6)],cam=lambda t,u:dict(z=1.02+.07*u,cx=430,cy=820),flash=[(1.28,.09,.55),(1.40,.16,.35)],grade=NIGHT,bloom=(.28,165))
 cut('A2',66,'S02',rate=.55,fx=[RAIN(.55)],cam=lambda t,u:dict(z=1.03+.13*ease(u),cx=540,cy=1000),grade=NIGHT,bloom=(.26,165),locks=[dict(name='label',quad=[(141,376),(443,366),(446,652),(146,661)],draw=label_draw(.55),mode='ink')])
-cut('A3',33,'S03',rate=.80,fx=[RAIN(.8,1.)],cam=lambda t,u:dict(z=1.02+.12*u*u,cy=860),flash=[(.10,.09,.9),(.24,.14,.6)],shake=[(.12,14)],chroma=1.,grade=NIGHT,bloom=(.30,162))
-cut('A4',75,'S04',rate=.55,fx=[RAIN(.5)],cam=lambda t,u:dict(z=1.02+.06*u,cy=1300),shake=[(.17,26)],flash=[(.17,.09,.8)],under=[Title()],grade=NIGHT,bloom=(.28,175))
+cut('A3',33,'S03',rate=.80,fx=[RAIN(.8,1.)],cam=lambda t,u:dict(z=1.08+.16*u*u,cy=770),under=[light.Streaks(n=34,vp=(540,800),keep=(540,800,440,600),k=.55,v=1.5)],flash=[(.10,.09,.9),(.24,.14,.6)],shake=[(.12,14)],chroma=1.,grade=NIGHT,bloom=(.30,162))
+cut('A4',75,'S04',rate=.55,fx=[RAIN(.5)],cam=lambda t,u:dict(z=1.02+.035*u,cy=1100),shake=[(.17,26)],flash=[(.17,.09,.8)],under=[Title()],grade=NIGHT,bloom=(.28,175))
 vo('01a','A1',.22,'inner');cap('c01a','A1',.22,1.9,'งานส่งชิ้นสุดท้าย<br>ใน<b>ชีวิตผม</b>',kind='inner',y=1560)
 vo('01b','A2',.18,'inner');cap('c01b','A2',.18,1.85,'ชื่อผู้รับ... คือ<b>ผมเอง</b>',kind='inner',y=1620)
 # ================================================================ B. the man who cannot say no
