@@ -27,14 +27,14 @@ def B2(S):
     S.cam((.25,-6.9,2.55),(.02,-.5,2.16),76,0);return f
 def B3(S):
     """grandpa plants a flower pot on top; the box drops under the weight and Nathi's knees give"""
-    st=stairwell(S,door=0,floor='3');n=nathi();c=grandpa();b=cardbox((.86,.78,.70));p=plant(.52,0xb5562c,5,14,'plantM');N=Actor(n,(-.66,-.35,0),50);C=Actor(c,(1.28,-.30,0),-58);C.step('L',.0,.22,(1.16,-.36,0),-60,.16)
+    st=stairwell(S,door=0,floor='3');n=nathi();c=grandpa();b=cardbox((.86,.78,.70));p=plant(.52,0xb5562c,5,14,'plantM');N=Actor(n,(-.66,-.35,0),50);C=Actor(c,(1.50,-.42,0),-58);C.step('L',.0,.22,(1.38,-.48,0),-60,.16)
     def f(t):
         h=t-.38;d=pulse(t,.38,5);u=ss(-.05,.36,t);o=.30*(math.sin(t*22)*.5+.5)*(t>.45)
-        N.go(t,sit=.03+.20*d,lean=(0,.03),spine=(5+10*d,0,-2),chest=(2+7*d,5*hit(t,.38),0),head=(-4+13*d,-4,-14-10*ss(.5,.8,t)),hands=onbody(N,b,(.86,.78,.70),t,(0,-.88,-.62-.14*d),(5*d,6*hit(t,.38,1,3),0)),face=dict(mouth=(.75,.12+.75*pulse(t,.36,3.5),-.2),brow=(14,14),browy=.9,look=(.75-.4*ss(.5,.75,t),-.55*u),blink=bl(t,.40),wide=.75*(t>.34),squint=0))
+        N.go(t,sit=.03+.20*d,lean=(0,.03),spine=(5+5*d,0,-2),chest=(2+4*d,5*hit(t,.38),0),head=(-4+9*d,-4,-14-10*ss(.5,.8,t)),hands=onbody(N,b,(.86,.78,.70),t,(0,-.88,-.62-.14*d),(5*d,6*hit(t,.38,1,3),0)),face=dict(mouth=(.75,.12+.75*pulse(t,.36,3.5),-.2),brow=(14,14),browy=.9,look=(.75-.4*ss(.5,.75,t),-.55*u),blink=bl(t,.40),wide=.75*(t>.34),squint=0))
         T=N.box@E4((0,0,0),(.0,0,.70));pp=T[:3,3]+np.float64([.34,.0,.66])*(1-u)*[1,1,1];p.pos(pp,(0,8*(1-u)+4*hit(t,.38,1,3),40),.80);q=ss(.52,.85,t)
         H=lambda s:pp+np.float64([.36+.30*q,s*(.24+.10*q),.12-.22*q])
-        C.go(t,sit=.03+.05*u,lean=(0,-.06*u),spine=(12*u-6*q,0,0),chest=(6*u,0,3*nz(t,2,2)),head=(4-6*q,5*math.sin(t*9),0),hands=(H(-1),H(1)),sw=(-15,15),face=dict(mouth=(1.25,o,1.),brow=(9,9),browy=.6,look=(-.45,-.1),blink=.0 if t<.5 else .86*ss(.5,.62,t),squint=.5,wide=0))
-    S.cam((.24,-10.4,2.10),(.30,0,2.0),64,0);return f
+        C.go(t,sit=.03+.05*u,lean=(0,-.06*u),spine=(10*u-8*q,0,0),chest=(5*u-3*q,0,3*nz(t,2,2)),head=(4-6*q,5*math.sin(t*9),0),hands=(H(-1),H(1)),sw=(-15,15),face=dict(mouth=(1.25,o,1.),brow=(9,9),browy=.6,look=(-.45,-.1),blink=.0 if t<.5 else .86*ss(.5,.62,t),squint=.5,wide=0))
+    S.cam((.30,-10.4,2.10),(.38,0,2.0),62,0);return f
 def B4(S):
     """a little girl jumps as high as she can and drops her bear on top"""
     st=stairwell(S,door=0,floor='5');n=nathi();c=girl();b=cardbox((.86,.78,.70));b2=cardbox((.74,.66,.40),0xc08d56,'b2');p=plant(.45,0xb5562c,5,14,'plantM');br=bear();N=Actor(n,(.74,-.25,0),-56);C=Actor(c,(-1.45,-.70,0),58)

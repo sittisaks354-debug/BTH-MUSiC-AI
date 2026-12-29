@@ -115,4 +115,4 @@ FN=None
 def text(t,size,c,emit=0,ext=.006,al='CENTER'):
     global FN
     import glob
-    d=bpy.data.curves.new('t','FONT');d.body=t;d.size=size;d.extrude=ext;d.align_x=al;d.align_y='CENTER';o=bpy.data.objects.new('t',d);bpy.context.scene.collection.objects.link(o);o.rotation_euler=(math.pi/2,0,0);d.materials.append(mat('tx%x%g'%(c,emit),c,.5,emit=emit));o.visible_camera=False;return o
+    d=bpy.data.curves.new('t','FONT');d.body=t;d.size=size;d.extrude=ext;d.align_x=al;d.align_y='CENTER';o=bpy.data.objects.new('t',d);bpy.context.scene.collection.objects.link(o);o.rotation_euler=(math.pi/2,0,0);d.materials.append(mat('tx%x%g'%(c,emit),c,.5,emit=emit));return o
