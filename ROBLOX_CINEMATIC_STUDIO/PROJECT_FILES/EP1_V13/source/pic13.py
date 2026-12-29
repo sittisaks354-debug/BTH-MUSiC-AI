@@ -12,6 +12,7 @@ def ld(x):
 for j in json.load(open(sys.argv[1])):
     f=f"{out}/{j['id']}.png"
     if os.path.exists(f):continue
+    if os.environ.get('STOP') and os.path.exists(os.environ['STOP']):print('STOPPED before',j['id'],flush=True);break      # more urgent work is waiting
     miss=[x for x in j.get('ref',[]) if not os.path.exists(x.partition('@')[0])]
     if miss:print('MISSING',j['id'],miss,flush=True);continue
     t=time.time();im=[ld(x) for x in j.get('ref',[])] or None

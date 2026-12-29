@@ -1,6 +1,6 @@
 #!/bin/bash
 # hook_qc.sh: all checks on the finished 8 s at once. frames at 3 per second, 100 % face crops, gate, look, side by side
-cd /tmp/claude-0/s/924393148190/scratchpad/ep60/e13; O=${1:-out/V13_hook_8s.mp4}; Q=/home/user/BTH-MUSiC-AI/ROBLOX_CINEMATIC_STUDIO/12_QC; mkdir -p qc; REF=/root/.claude/uploads/ca3b28e1-a67d-5ee4-9c24-1bb8dcd55cc3/a60928ba-1000052321.mp4
+cd /tmp/claude-0/s/924393148190/scratchpad/ep60/e13; O=${1:-out/EP1_V13_opening_8s.mp4}; Q=/home/user/BTH-MUSiC-AI/ROBLOX_CINEMATIC_STUDIO/12_QC; mkdir -p qc; REF=/root/.claude/uploads/ca3b28e1-a67d-5ee4-9c24-1bb8dcd55cc3/a60928ba-1000052321.mp4
 CU=$(python3 -c "
 import edl
 o=edl.ORDER[:4];f=[edl.D[c]['f0'] for c in o];print(','.join(f'{x/30:.3f}' for x in f[1:]))")

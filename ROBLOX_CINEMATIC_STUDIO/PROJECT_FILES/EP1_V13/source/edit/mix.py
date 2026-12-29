@@ -37,7 +37,8 @@ def add(B,x,t,g=0.,pan=0.):
     n=min(len(x),len(B)-i)
     if n>0:B[i:i+n]+=x[:n]*k
 def lufs(f):
-    o=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',f,'-af','loudnorm=print_format=json','-f','null','-'],capture_output=True,text=True).stderr;j=json.loads(o[o.rindex('{'):]);return float(j['input_i']),float(j['input_tp'])
+    """measured as the quality gate does (EBU R128); loudnorm reads short pieces about 0.8 LU too loud"""
+    import re;o=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',f,'-af','ebur128=peak=true:framelog=quiet','-f','null','-'],capture_output=True,text=True).stderr;return float(re.findall(r'I:\s+(-?[\d.]+) LUFS',o)[-1]),float(re.findall(r'Peak:\s+(-?[\d.]+)',o)[-1])
 def limit(x,ce=.80):
     a=np.abs(x).max(1);k=int(.004*SR);from scipy.ndimage import maximum_filter1d,uniform_filter1d;g=np.minimum(1,ce/np.maximum(maximum_filter1d(a,2*k+1),1e-9));return x*uniform_filter1d(g,k)[:,None]
 def render(out,T=None,stems=False):

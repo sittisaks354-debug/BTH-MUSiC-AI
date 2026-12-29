@@ -75,8 +75,12 @@ class Cubes:
 def bloom(fr,k=.22,th=168):
     q=cv2.resize(fr,(W//4,H//4),interpolation=cv2.INTER_AREA);b=np.maximum(q-th,0);b=cv2.GaussianBlur(b,(0,0),4)*.8+cv2.GaussianBlur(b,(0,0),16)*1.1;return fr+cv2.resize(b,(W,H),interpolation=cv2.INTER_LINEAR)*k*2.
 _V={}
-def grade(fr,sat=1.,con=1.,gain=(1,1,1),lift=(0,0,0),vig=.12,gam=1.,tint=None):
+def unveil(fr,k1,k2,keep=(150,235)):
+    """takes the purple veil out of a night picture: where blue and red both lie above green, green comes up and red goes down, so stone, leather and floor get their own colour back. bright magic light keeps its purple"""
+    b,g,r=fr[...,0],fr[...,1],fr[...,2];p=np.maximum(np.minimum(b,r)-g,0);mx=np.maximum(np.maximum(b,g),r);p=p*(1-np.clip((mx-keep[0])/(keep[1]-keep[0]),0,1)*np.clip(p/70,0,1));return np.stack([b-p*.10,g+p*k1,r-p*k2],-1)
+def grade(fr,sat=1.,con=1.,gain=(1,1,1),lift=(0,0,0),vig=.12,gam=1.,tint=None,veil=None):
     """filmic finish that keeps the painted colours: contrast works on brightness only, highlights roll off towards white instead of turning yellow"""
+    if veil:fr=unveil(fr,*veil)
     key=(con,gam)
     if key not in _V:
         x=np.linspace(0,2.,2048,dtype=np.float32);y=x**gam;m=np.clip(y,0,1);s=y+(con-1)*3.8*(m-.40)*m*(1-m);k=.84;s=np.where(s>k,k+(1-k)*(1-np.exp(-(s-k)/(1-k)*.92))*1.04,s);_V[key]=np.clip(s,0,1).astype(np.float32)
