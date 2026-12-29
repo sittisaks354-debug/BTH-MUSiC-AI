@@ -66,12 +66,20 @@ class Cut:
     def lock(s,fr,l,T,p,k):
         """real text or a phone screen fixed to a moving flat surface"""
         q=c2h(at(T,p)) if T is not None else np.float32(l['quad'])*1.875
+        if l.get('inner'):q=cv2.perspectiveTransform(np.float32(l['inner'])[None],cv2.getPerspectiveTransform(np.float32(l['quad']),np.float32(q)))[0]   # the glass inside the tracked body
         if l.get('tex')=='ku':
             if 'T' not in l:
                 a=np.float32(l['quad'])*1.875;w=int(max(np.linalg.norm(a[1]-a[0]),np.linalg.norm(a[2]-a[3])));h=int(max(np.linalg.norm(a[3]-a[0]),np.linalg.norm(a[2]-a[1])));X=cv2.warpPerspective(KU(s.pic),cv2.getPerspectiveTransform(a,np.float32([[0,0],[w,0],[w,h],[0,h]])),(w,h),flags=cv2.INTER_CUBIC).astype(np.float32);m=np.zeros((h,w),np.float32);i=max(int(min(w,h)*l.get('in',.04)),2);m[i:-i,i:-i]=1;m=cv2.GaussianBlur(m,(0,0),i*.45);l['T']=np.dstack([X*m[...,None],m])
             t=l['T']
         else:t=l['draw'](k/30.,k)         # premultiplied BGRA float picture of the surface, or None
         if t is None:return fr
+        if l.get('r'):      # round corners of the screen (and its camera notch) in the pixels of the drawing
+            if l.get('_rs')!=t.shape[:2]:
+                h,w=t.shape[:2];r=int(l['r']*4);m=np.zeros((h*4,w*4),np.uint8);cv2.rectangle(m,(r,0),(w*4-r,h*4),255,-1);cv2.rectangle(m,(0,r),(w*4,h*4-r),255,-1);[cv2.circle(m,(x,y),r,255,-1) for x in(r,w*4-r) for y in(r,h*4-r)];m=cv2.resize(m,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]/255;v=np.ones((h,w,1),np.float32)
+                if l.get('notch'):
+                    q0=np.zeros((h*4,w*4),np.uint8);nw,nh=[int(z*4) for z in l['notch']];x0=w*2-nw//2;c0=nh//2;cv2.rectangle(q0,(x0+c0,-nh),(x0+nw-c0,nh),255,-1);cv2.rectangle(q0,(x0,-nh),(x0+nw,nh-c0),255,-1);[cv2.circle(q0,(x,nh-c0),c0,255,-1) for x in(x0+c0,x0+nw-c0)];v=1-cv2.resize(q0,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]/255*np.float32([.97,.97,.97,0])
+                l['_rm'],l['_rv'],l['_rs']=m,v,t.shape[:2]
+            t=t*l['_rm']*l['_rv']
         h,w=t.shape[:2];M=cv2.getPerspectiveTransform(np.float32([[0,0],[w,0],[w,h],[0,h]]),q);x0,y0=np.maximum(np.floor(q.min(0)).astype(int)-2,0);x1,y1=np.minimum(np.ceil(q.max(0)).astype(int)+2,[W,H]);D=np.float32([[1,0,-x0],[0,1,-y0],[0,0,1]]);r=w/max(np.linalg.norm(q[1]-q[0]),1)
         if r>1.3:t=cv2.GaussianBlur(t,(0,0),r*.42)
         o=cv2.warpPerspective(t,D@M,(int(x1-x0),int(y1-y0)),flags=cv2.INTER_LINEAR)

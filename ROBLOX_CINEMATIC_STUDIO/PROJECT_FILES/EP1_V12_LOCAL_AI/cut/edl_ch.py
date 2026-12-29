@@ -10,7 +10,7 @@ def hand(z0,z1,a=.35,b=1.,**k):
     return f
 # ================================================================ C. mother calls
 cut('C1',75,'S12',rate=.62,faces=[dict(seed=21)],fx=[('rain',dict(k=.45,near=.6))],cam=lambda t,u:dict(z=1.02+.08*ease(u),cx=620,cy=960),bloom=(.28,170),tin=('black',.22),grade=NIGHT)
-cut('C1b',45,'S12b',rate=.5,locks=[dict(name='phone',quad=QUAD.get('S12b'),draw=loop('mom',20,.8))] if QUAD.get('S12b') else [],cam=hand(1.0,1.06,.6,1.4),shake=[(.05,5),(.75,5)],bloom=(.24,170),grade=NIGHT)
+cut('C1b',45,'S12b',rate=.5,locks=[dict(name='phone',quad=QUAD.get('S12b'),inner=[(242.7,364.8),(416.5,360),(416.5,740.8),(241,735.5)],r=46,notch=(280,42),draw=loop('mom',20,.8))] if QUAD.get('S12b') else [],cam=hand(1.0,1.06,.6,1.4),shake=[(.05,5),(.75,5)],bloom=(.24,170),grade=NIGHT)
 cut('C2',72,'S13',rate=.66,faces=[dict(talk=[('07',.22)],seed=22,c=.4)],cam=lambda t,u:dict(z=1.02+.05*u,dx=10-20*u,cy=820),bloom=(.26,172))
 cut('C3',78,'S14',rate=.62,faces=[dict(talk=[('08',.30)],seed=23)],fx=[('rain',dict(k=.35,near=.4))],cam=lambda t,u:dict(z=1.0+.06*ease(u),cy=880),bloom=(.26,170),grade=NIGHT)
 cut('C4',45,'S15',rate=.8,cam=lambda t,u:dict(z=1.03+.10*ease((t-.7)/.25),cx=600,cy=1040),shake=[(.18,10),(.42,7)],top=[card('krok',90,430,.16,1.15,z0=.4)],grade=NIGHT)

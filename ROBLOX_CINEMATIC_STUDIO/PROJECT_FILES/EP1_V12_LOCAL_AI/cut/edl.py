@@ -78,9 +78,9 @@ DOOR=dict(bg='S08_bg',poly=[[(0,0),(576,0),(576,398),(78,398),(78,528),(0,528)],
 cut('B3',40,'S08',rate=.64,still=DOOR,faces=[dict(talk=[('04',.10)],seed=5,c=.6,noblink=[(0,99)])],fx=[('dust',dict(n=60,seed=4))],cam=lambda t,u:dict(z=1.0+.05*ease(u),cy=700),grade=SUN)
 cut('B3b',41,'S08',start=8,rate=.42,still=DOOR,faces=[dict(talk=[('04',.10-40/30)],seed=6,c=.6)],fx=[('dust',dict(n=60,seed=14))],cam=lambda t,u:dict(z=1.78+.10*ease(u),cx=580,cy=560,dx=-20,dy=270),grade=SUN)
 cut('B4',64,'S09',rate=.76,faces=[dict(talk=[('05',.42)],seed=9)],fx=[('dust',dict(n=90,seed=5))],cam=lambda t,u:dict(z=1.04+.02*np.sin(t*3),rot=.9*np.sin(t*5.2)*(1-.4*u),cy=1000),shake=[(1.05,9)],grade=SUN)
-cut('B5',64,'S10',rate=.60,locks=[dict(name='phone',quad=[[166,272],[440,272],[440,830],[166,830]],draw=app_draw(.20))],cam=lambda t,u:dict(z=1.0+.07*ease(u),cy=1050),shake=[(.56,9)],grade=SUN,tout=('whip',1))
+cut('B5',64,'S10',rate=.60,still=dict(poly=[[(0,0),(576,0),(576,257),(0,257)]],soft=10),locks=[dict(name='phone',quad=[[166,272],[440,272],[440,830],[166,830]],inner=[[177,283],[428,283],[428,819],[177,819]],r=46,notch=(280,40),draw=app_draw(.20))],cam=lambda t,u:dict(z=1.0+.07*ease(u),cy=1050),shake=[(.56,9)],grade=SUN,tout=('whip',1))
 vo('02','B1',.18,'phone',g=1.8);cap('c02','B1',.62,2.2,'ลิฟต์เสียนะ<br>เดินขึ้นมาเอง <b>ชั้นแปด!</b>','cust')
-vo('03','B2',.36);cap('c03','B2',.36,1.2,'<b>ได้ครับ</b>','nt')
+vo('03','B2',.36);cap('c03','B2',.36,1.2,'<b>ได้</b>ครับ','nt')
 vo('04','B3',.10);cap('c04','B3',.10,2.55,'ขากลับ<br>ฝากทิ้ง<b>ขยะ</b>ด้วยสิจ๊ะ','auntie')
 vo('05','B4',.42);cap('c05','B4',.42,1.55,'ได้... <b>ครับ...</b>','nt')
 SIGNS=[dict(name='laundry',tex='ku',quad=[[52,42],[152,193],[149,291],[47,167]],tk=dict(grid=True,free=True,U=3,sr=4,step=11)),dict(name='noodle',tex='ku',quad=[[449,247],[550,72],[553,192],[450,337]],tk=dict(grid=True,free=True,U=3,sr=4,step=11)),dict(name='ya',tex='ku',until=30,quad=[[393,313],[430,313],[430,404],[392,404]],tk=dict(grid=True,free=True,U=3,sr=4,step=9))]
