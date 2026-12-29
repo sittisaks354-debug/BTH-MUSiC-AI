@@ -1,0 +1,1 @@
+import sys,cv2,os;sys.path.insert(0,'/tmp/claude-0/s/924393148190/scratchpad/v14');import edl14,comp;comp.CP='/tmp/claude-0/s/924393148190/scratchpad/v14/ed/';cv2.setNumThreads(int(os.environ.get('TH','2')));comp.main()

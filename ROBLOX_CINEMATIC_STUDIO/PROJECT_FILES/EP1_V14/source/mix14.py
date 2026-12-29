@@ -1,0 +1,1 @@
+import sys;sys.path.insert(0,'/tmp/claude-0/s/924393148190/scratchpad/v14');import edl14,runpy;sys.argv=['mix.py']+sys.argv[1:];runpy.run_path('/tmp/claude-0/s/924393148190/scratchpad/ep60/e13/mix.py',run_name='__main__')
