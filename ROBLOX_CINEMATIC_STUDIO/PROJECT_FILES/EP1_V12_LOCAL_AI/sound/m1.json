@@ -1,0 +1,26 @@
+[
+ {
+  "name": "theme_a",
+  "tags": "instrumental heroic fantasy series theme, Thai ranad ek wooden xylophone hook, khim dulcimer, modern hybrid orchestra, big drums, driving strings, catchy memorable melody, determined and mysterious, no vocals",
+  "dur": 40,
+  "bpm": 124,
+  "key": "E minor",
+  "seed": 101
+ },
+ {
+  "name": "bo_a",
+  "tags": "instrumental mysterious chilling film score, single high violin note, low drone, soft reversed bells, music slowly disappears, eerie quiet, sense of something forgotten, no vocals",
+  "dur": 35,
+  "bpm": 60,
+  "key": "E minor",
+  "seed": 91
+ },
+ {
+  "name": "city_a",
+  "tags": "instrumental wondrous morning adventure film score, magical fantasy city reveal, soaring french horns, sparkling harp and celesta, flute melody, light hand percussion, rising strings, big joyful swell, hopeful, no vocals",
+  "dur": 36,
+  "bpm": 104,
+  "key": "G major",
+  "seed": 131
+ }
+]

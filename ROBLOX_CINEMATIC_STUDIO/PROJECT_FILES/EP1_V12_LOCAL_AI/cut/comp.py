@@ -122,7 +122,7 @@ class Cut:
         if ex!=1.:fr=fr*ex+(ex-1)*np.float32([26,14,18])
         ch=sh*.5+c.get('chroma',0.);fr=fxl.chroma(fr,ch) if ch>.3 else fr
         b=c.get('bloom',(.20,175));fr=fxl.bloom(fr,*b) if b else fr
-        fr=fxl.grade(fr,**c.get('grade',{}))
+        gd=c.get('grade',{});gd=gd(t,u) if callable(gd) else gd;fr=fxl.grade(fr,**gd)
         tr=c.get('tin');q=c.get('tout')
         if tr and tr[0]=='whip' and k<5:fr=fxl.whip(fr,(1-k/5)**1.5,-tr[1])
         if q and q[0]=='whip' and k>=n-5:fr=fxl.whip(fr,((k-n+6)/5)**1.5,q[1])

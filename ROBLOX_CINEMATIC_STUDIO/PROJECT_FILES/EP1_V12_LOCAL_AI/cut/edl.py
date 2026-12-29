@@ -48,11 +48,11 @@ def title_base():
         if 'b' not in S:
             i=cv2.imread(E+'e1/ku/S03.png').astype(np.float32);i=cv2.GaussianBlur(i,(0,0),16);y=i.mean(2,keepdims=True);S['b']=(y+(i-y)*1.25)*np.float32([1.06,.84,.98])*.86+np.float32([30,10,18])
             yy,xx=np.mgrid[0:1920,0:1080].astype(np.float32);a=np.arctan2(yy-820,xx-540);rr=np.hypot(xx-540,yy-820);S['ray']=(np.clip(np.sin(a*9)*.5+.5,0,1)**3*np.exp(-rr/900))[...,None];S['glow']=np.exp(-(rr/520)**2)[...,None];S['t']=P('title3d')
-            S['d']=fxl.Dust(120,seed=4,size=(2,9),v=(8,-60),col=(120,200,255),k=.8)
-        fr=fxl.cam(S['b'],1.06+.05*u);hit=np.clip((t-.17)/.05,0,1);fr=fr+S['ray']*np.float32([190,90,150])*(.32+.2*np.sin(t*2.2))*hit+S['glow']*np.float32([220,70,170])*.52*hit*(1+.9*np.exp(-max(t-.17,0)*5))
+            S['d']=fxl.Dust(150,seed=4,size=(2,11),v=(14,-150),col=(120,200,255),k=.8)
+        fr=fxl.cam(S['b'],1.04+.17*u,rot=1.6*u,cy=820);hit=np.clip((t-.17)/.05,0,1);q=cv2.warpAffine(S['ray'],cv2.getRotationMatrix2D((540,820),t*13,1.25),(1080,1920),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)[...,None];li=.9*np.exp(-((t-1.45)/.05)**2)+.6*np.exp(-((t-1.62)/.10)**2);fr=fr*(1+li);fr=fr+q*np.float32([200,95,160])*(.46+.2*np.sin(t*3.2))*hit+S['glow']*np.float32([220,70,170])*.52*hit*(1+.9*np.exp(-max(t-.17,0)*5))
         fr=S['d'].draw(fr,t,hit)
         if t<.17:z=3.2-2.2*ease(t/.17);a=ease(t/.12)
-        else:v=t-.17;z=1+.055*np.exp(-v*9)*np.cos(v*38)+.030*u;a=1.
+        else:v=t-.17;z=1+.055*np.exp(-v*9)*np.cos(v*38)+.075*u;a=1.
         s=S['t'];x,y=0,300
         # light sweep over the letters
         q=(t-.75)/.55
@@ -65,7 +65,7 @@ def title_base():
 # ================================================================ A. cold open
 FLOOR=[(0,1190),(1080,1130),(1080,1920),(0,1920)]
 cut('A1',78,'S02',rate=.40,fx=[('rain',dict(k=.85)),('splash',dict(poly=FLOOR,rate=170))],cam=lambda t,u:dict(z=1.0+.075*u,cx=560,cy=960),flash=[(1.30,.09,.60),(1.42,.16,.38)])
-cut('A2',75,'S01',rate=.62,locks=[dict(name='label',quad=[[160,366],[400,355],[441,577],[150,593]],draw=label_draw(.55),mode='ink')],fx=[('rain',dict(k=.55,near=.6))],cam=lambda t,u:dict(z=1.02+.13*ease(u),cx=555,cy=930))
+cut('A2',75,'S01',rate=.62,locks=[dict(name='label',quad=[[160,366],[400,355],[441,577],[150,593]],draw=label_draw(.55),mode='ink')],fx=[('rain',dict(k=.62,near=.7))],cam=lambda t,u:dict(z=1.16+.16*ease(u),cx=560,cy=800,dy=70-30*u),grade=dict(gam=.80,vig=.06,sat=1.03),bloom=(.26,165))
 cut('A3',40,'S03',rate=.75,fx=[('rain',dict(k=1.))],cam=lambda t,u:dict(z=1.02+.15*u*u,cx=540,cy=760),flash=[(.10,.09,1.1),(.24,.14,.7)],shake=[(.12,16)],chroma=1.2,bloom=(.34,160))
 cut('A4',78,None,base=title_base(),shake=[(.17,30)],flash=[(.17,.09,.9)],grade=dict(vig=.22,sat=1.1),bloom=(.26,185))
 vo('01','A1',.42,'inner');cap('c01a','A1',.42,2.0,'งานส่งชิ้นสุดท้าย<br>ใน<b>ชีวิตผม</b>',kind='inner');cap('c01b','A2',.24,1.75,'จ่าหน้าถึง<b>ตัวผมเอง</b>',kind='inner',y=1500)
@@ -79,7 +79,7 @@ cut('B3',40,'S08',rate=.64,still=DOOR,faces=[dict(talk=[('04',.10)],seed=5,c=.6,
 cut('B3b',41,'S08',start=8,rate=.42,still=DOOR,faces=[dict(talk=[('04',.10-40/30)],seed=6,c=.6)],fx=[('dust',dict(n=60,seed=14))],cam=lambda t,u:dict(z=1.78+.10*ease(u),cx=580,cy=560,dx=-20,dy=270),grade=SUN)
 cut('B4',64,'S09',rate=.76,faces=[dict(talk=[('05',.42)],seed=9)],fx=[('dust',dict(n=90,seed=5))],cam=lambda t,u:dict(z=1.04+.02*np.sin(t*3),rot=.9*np.sin(t*5.2)*(1-.4*u),cy=1000),shake=[(1.05,9)],grade=SUN)
 cut('B5',64,'S10',rate=.60,locks=[dict(name='phone',quad=[[166,272],[440,272],[440,830],[166,830]],draw=app_draw(.20))],cam=lambda t,u:dict(z=1.0+.07*ease(u),cy=1050),shake=[(.56,9)],grade=SUN,tout=('whip',1))
-vo('02','B1',.18,'phone');cap('c02','B1',.62,2.2,'ลิฟต์เสียนะ<br>เดินขึ้นมาเอง <b>ชั้นแปด!</b>','cust')
+vo('02','B1',.18,'phone',g=1.8);cap('c02','B1',.62,2.2,'ลิฟต์เสียนะ<br>เดินขึ้นมาเอง <b>ชั้นแปด!</b>','cust')
 vo('03','B2',.36);cap('c03','B2',.36,1.2,'<b>ได้ครับ</b>','nt')
 vo('04','B3',.10);cap('c04','B3',.10,2.55,'ขากลับ<br>ฝากทิ้ง<b>ขยะ</b>ด้วยสิจ๊ะ','auntie')
 vo('05','B4',.42);cap('c05','B4',.42,1.55,'ได้... <b>ครับ...</b>','nt')
@@ -87,14 +87,15 @@ SIGNS=[dict(name='laundry',tex='ku',quad=[[52,42],[152,193],[149,291],[47,167]],
 cut('B6',96,'S11',rate=.80,lock=0,match=.4,locks=SIGNS,faces=[dict(seed=3,lit=.42)],fx=[('rain',dict(k=.55,near=.7))],cam=lambda t,u:dict(z=1.02+.05*u,dx=6*np.sin(t*9),dy=5*np.sin(t*13+1),rot=.35*np.sin(t*4)),tin=('whip',1),bloom=(.30,170),grade=dict(gam=.90,vig=.10))
 vo('06','B5',1.72,'inner');cap('c06a','B5',1.72,1.18,'<b>สี่พันกว่า</b>เที่ยว',kind='inner');cap('c06b','B6',.95,1.25,'ผม<b>ไม่เคย</b>ส่งพลาด',kind='inner')
 # ================================================================ B7 the word he never says
-cut('B7',90,'S11b',rate=.52,fx=[('rain',dict(k=.45,near=.6))],cam=lambda t,u:dict(z=1.12-.09*ease(u),cy=900),bloom=(.30,170),tout=('black',.18))
+SIGNB=[dict(name='laundry',tex='ku',quad=[[51,41],[147,195],[145,292],[47,166]],tk=dict(grid=True,free=True,U=3,sr=4,step=11)),dict(name='noodle',tex='ku',quad=[[444,253],[546,76],[550,194],[446,340]],tk=dict(grid=True,free=True,U=3,sr=4,step=11)),dict(name='ya',tex='ku',quad=[[388,318],[425,317],[426,410],[389,411]],tk=dict(grid=True,free=True,U=3,sr=4,step=9))]
+cut('B7',90,'S11b',rate=.52,locks=SIGNB,fx=[('rain',dict(k=.45,near=.6))],cam=lambda t,u:dict(z=1.12-.09*ease(u),cy=900),bloom=(.30,170),tout=('black',.18))
 cap('c06c','B6',2.72,1.30,'แล้วก็<b>ไม่เคย</b>พูดว่า',kind='inner');cap('c06d','B7',1.52,1.25,'<b>“ไม่”</b>',kind='shout')
 # ================================================================ sound of A and B
 fx('rain_heavy','A1',0,-13,fi=.01,fo=.02,dur=T('A4',.17)-T('A1'));fx('rain_roof','A1',0,-19,fi=.01,fo=.02,ss=2,dur=T('A4',.17)-T('A1'),hi=5000)
 fx('thunder3','A1',.98,-9,room='roof');fx('gleam','A2',.55-1.35,-19);fx('elec2','A2',.55,-26,hi=6000,dur=.9)
 fx('slam','A3',.08,-9,lo=300,room='roof');fx('thunder1','A3',.10,-3,ss=.55,fo=1.2,dur=5.);fx('boom','A3',.08,-9);fx('wind1','A3',0,-18,ss=11,dur=1.4)
 fx('wh3','A4',.17-.69,-7);fx('boom','A4',.08,1.5);fx('slam','A4',.16,-7,room='soul');fx('chup','A4',.75-.35,-21,dur=2.,fo=.8)
-fx('birds1','B1',0,-25,pan=.4,fo=.5);fx('market','B1',0,-29,hi=1800,fi=.2,fo=.4,dur=T('B6')-T('B1'));fx('wh1','B1',.10,-14,pan=-.4);fx('stairs1','B1',.15,-17,room='stair',dur=2.7,fo=.3)
+fx('birds1','B1',0,-25,pan=.4,fo=.5);fx('market','B1',0,-29,hi=1800,fi=.2,fo=.4,dur=T('B6')-T('B1'));fx('wh1','B1',.10,-14,pan=-.4);fx('stairs1','B1',.15,-22,room='stair',dur=2.7,fo=.3)
 fx('box1','B2',-.55,-19,room='stair',dur=1.4);fx('cloth','B2',.75,-20,ss=4.6,dur=.7,lo=200)
 fx('door1','B3',-.70,-13,room='stair',dur=1.8,fo=.4);fx('bag','B3',.45,-12,ss=4.4,dur=1.1,fo=.2)
 fx('bag','B4',.0,-17,ss=8,dur=1.6,fo=.3);fx('box2','B4',.05,-9,room='stair',dur=2.0,fo=.3);fx('stairs2','B4',.1,-17,ss=.85,dur=1.9,room='stair',fo=.3);fx('crash','B4',1.05-.37,-13,room='stair')
@@ -102,6 +103,10 @@ fx('wh4','B5',0,-14);fx('chdown','B5',.55-.60,-9,dur=2.2,fo=.6);fx('paper','B5',
 fx('wh3','B6',-.62,-9);fx('scooter1','B6',-.1,-11,dur=3.6,fi=.12,fo=.5,pan=-.1);fx('splash1','B6',.05,-12,pan=.3);fx('splash2','B6',.95,-15,pan=-.4);fx('rain_win','B6',0,-19,fi=.05,fo=.4,dur=6.2);fx('wh2','B6',1.6,-17,pan=.6)
 mus('open_a','A1',1.05,'B1',.05,-6,fo=.35);mus('stairs_a','B1',0,'B7',2.95,-8,at=.012+3*.53575,fi=.03,fo=.5)
 fx('scooter2','B7',-.15,-15,dur=3.,fi=.2,fo=.9,pan=.15);fx('thunder2','B7',1.35,-17,fo=.6,dur=1.7,lo=40,hi=900)
+from quads import QUAD,NUMS
+_src=compile(open(E+'e1/edl_ch.py').read(),'edl_ch.py','exec');_n=(_t[0],len(ORDER),len(V),len(CAP),len(SFX),len(MUS));_T=T;T=lambda c,o=0.:(D[c]['t0'] if c in D else 0.)+o
+exec(_src);T=_T;_t[0]=_n[0];del ORDER[_n[1]:],V[_n[2]:],CAP[_n[3]:],SFX[_n[4]:],MUS[_n[5]:]     # first pass only learns where every cut lies
+exec(_src)
 END=_t[0]/FPS
 def build():
     import capt;capt.make(CAP);print('cuts',len(ORDER),'length',round(END,2),'s','longest',max(D[c]['n'] for c in ORDER)/30,'mean',round(END/len(ORDER),2))

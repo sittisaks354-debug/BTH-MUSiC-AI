@@ -1,0 +1,22 @@
+[
+ {
+  "name": "song_kids_a",
+  "tags": "children choir, small kids singing in unison, playful Thai nursery rhyme, hand claps, glockenspiel, ukulele, sunny, simple catchy melody, acoustic, close and dry",
+  "lyrics": "[verse]\nสองมือจับกัน\nสามขั้นขึ้นบันได\nสี่ดาวบนฟ้าไกล\nห้าใครหายไป\nไม่มีใครจำ\n[verse]\nสองมือจับกัน\nสามขั้นขึ้นบันได\nสี่ดาวบนฟ้าไกล\nห้าใครหายไป\nไม่มีใครจำ",
+  "dur": 30,
+  "bpm": 108,
+  "key": "C major",
+  "seed": 11,
+  "lang": "th"
+ },
+ {
+  "name": "song_kids_b",
+  "tags": "two little girls singing a skipping rope song, a cappella with hand claps and foot steps, sweet childish voices, simple folk melody, slightly eerie, music box",
+  "lyrics": "[verse]\nสองมือจับกัน\nสามขั้นขึ้นบันได\nสี่ดาวบนฟ้าไกล\nห้าใครหายไป\nไม่มีใครจำ",
+  "dur": 20,
+  "bpm": 100,
+  "key": "A minor",
+  "seed": 23,
+  "lang": "th"
+ }
+]

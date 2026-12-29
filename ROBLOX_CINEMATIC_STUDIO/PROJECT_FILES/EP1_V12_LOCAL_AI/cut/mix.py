@@ -40,7 +40,8 @@ def render(out,T=None,stems=False):
     T=T or edl.END;N=int(T*SR);V,S,M=np.zeros((N,2)),np.zeros((N,2)),np.zeros((N,2));duck=np.zeros(N)
     for v in edl.V:
         x=rd(edl.vf(v['id']))
-        if v['bus']=='phone':x=bp(x,280,3600,4);x=peakq(x,1500,4);x=comp(x*1.6,-22,4)
+        if v['bus']=='phone':x=bp(x,250,4300,3);x=peakq(x,1700,3.5);x=comp(x*1.6,-22,3.5)
+        elif v['bus']=='call':x=bp(x,170,6200,2);x=peakq(x,1500,3.);x=peakq(x,420,-2.);x=comp(x*1.3,-22,3.,mk=1.)       # friend on a video call: small speaker, still clear
         else:x=bp(x,75);x=peakq(x,260,-2.,1.);x=peakq(x,3400,2.6,.9);x=comp(x,-21,2.6,mk=2.)
         x=x*10**(v['g']/20);room=v.get('room','head' if v['bus']=='inner' else 'room');add(V,x,v['t'],pan=v.get('pan',0.));add(V,rev(x,room,v.get('wet',1.)),v['t']);i=int(v['t']*SR);e=np.abs(x);n=min(len(e),N-i)
         if n>0:duck[i:i+n]=np.maximum(duck[i:i+n],e[:n])

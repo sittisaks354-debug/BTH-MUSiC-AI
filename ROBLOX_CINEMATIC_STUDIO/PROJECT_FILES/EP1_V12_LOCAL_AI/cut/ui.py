@@ -90,3 +90,95 @@ def breath(n,x,y,t0,t1,t2,seed=3,size=1.):
         else:q=(t-t1)/(t2-t1);m=np.clip((z-(q*1.3-.15))/.2,0,1);b=1.2+q*20
         dx=(S['n']-.5)*(60*(q if t>=t1 else (1-v)*.8));dy=-q*70*z if t>=t1 else (1-v)*30;o=cv2.remap(s*m[...,None],S['xx']+dx.astype(np.float32),(S['yy']+np.float32(dy)-0).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT);o=cv2.GaussianBlur(o,(0,0),float(b));a=.92 if t<t1 else .92*(1-q*.6);return over(fr,o,x,y,float(a),size*(1+.05*np.sin(t*2)*.4))
     return g
+GLOW={'2':(255,150,40),'3':(255,150,40),'5':(255,150,40),'7':(255,150,40),'8':(255,150,40),'0':(170,170,180),'-0':(60,120,255)}
+def glowcol(n):
+    if n in GLOW:return GLOW[n]
+    v=int(n);return (90,230,60) if v<70 else (30,140,255) if v<100 else (200,60,255)
+class numb:
+    """a glowing 3D number that floats above a head. at=(x,y) in key pixels = bottom centre of the number, size = its height in key pixels
+    seq: list of (time, number or None, how) with how in '' 'pop' 'glitch' 'die'. follows the tracked face `ann` (place and size)"""
+    cut=1
+    def __init__(s,at,size,seq,ann=None,blur=0.,a=1.,ph=0.,bob=5.,glow=1.,fol=1.):s.at=np.float32(at);s.size=size;s.seq=seq;s.ann=ann;s.blur=blur;s.a=a;s.ph=ph;s.bob=bob;s.gl=glow;s.fol=fol;s.C={}
+    def pos(s,C):
+        z=1.;p=s.at*1.875
+        if C.c.get('clip') and not C.quick:
+            from comp import k2c,c2h,at,trk,feats
+            p=c2h(k2c(s.at))
+            if s.ann:
+                from ann import A as ANN
+                if 'T' not in s.C:a=ANN[s.ann];s.C['T']=trk(C.c['clip'],s.ann,a['quad'],feats(a),top=a.get('top',.45));s.C['q']=k2c(a['quad']).astype(np.float32)
+                q0=s.C['q'];q=at(s.C['T'],C.p);l=lambda v:(np.linalg.norm(v[1]-v[0])+np.linalg.norm(v[2]-v[3]))/2
+                z=float(l(q)/l(q0));z=1+(z-1)*s.fol;p=c2h(q.mean(0)+(k2c(s.at)-q0.mean(0))*z)
+        return p,z
+    def art(s,n,h):
+        k=(n,int(h))
+        if k not in s.C:
+            i=P('n_'+n);ys=np.where(i[...,3].max(1)>.1)[0];xs=np.where(i[...,3].max(0)>.1)[0];i=i[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1];q=h/i.shape[0];i=cv2.resize(i,(max(int(i.shape[1]*q),2),int(h)),interpolation=cv2.INTER_AREA if q<1 else cv2.INTER_CUBIC);p=int(h*.75)+8;i=cv2.copyMakeBorder(i,p,p,p,p,cv2.BORDER_CONSTANT)
+            if s.blur:i=cv2.GaussianBlur(i,(0,0),s.blur)
+            g=cv2.GaussianBlur(i[...,3],(0,0),h*.09)*.62+cv2.GaussianBlur(i[...,3],(0,0),h*.24)*.62;s.C[k]=(i,(g[...,None]*np.float32(glowcol(n))).astype(np.float32))
+        return s.C[k]
+    def __call__(s,fr,t,k,u,C):
+        cur=None
+        for a,n,how in s.seq:
+            if t>=a:cur=(a,n,how)
+        if cur is None:return fr
+        a0,n,how=cur;q=t-a0;p,z=s.pos(C);A=s.a;m=1.;jx=0.
+        if how=='pop':m=.3+.7*back(q/.22);A*=np.clip(q/.05,0,1)
+        if how=='glitch' and q<.22:r=np.random.default_rng(int(k)*7+3);jx=float(r.uniform(-22,22));A*=float(r.uniform(.35,1.));m*=float(r.uniform(.9,1.16))
+        if how=='die':          # flickers like a dying tube, collapses to a line and is gone
+            r=np.random.default_rng(int(k)*5+1)
+            if q>.62:return fr
+            A*=float(r.uniform(.15,1.)) if q<.42 else 1-(q-.42)/.2;m*=1 if q<.42 else 1-.6*(q-.42)/.2
+        if n is None:return fr
+        h=s.size*1.875*1.0256*z;i,g=s.art(n,round(h/2)*2);H0,W0=i.shape[:2];y=p[1]-h/2-10*z+s.bob*np.sin(t*2.6+s.ph);x=p[0]+jx;br=(.86+.14*np.sin(t*3.1+s.ph))*s.gl
+        if how in('glitch','pop'):br*=1+1.6*np.exp(-q*7)
+        X,Y=int(x-W0/2),int(y-H0/2);x0,y0,x1,y1=max(X,0),max(Y,0),min(X+W0,W),min(Y+H0,H)
+        if x1<=x0 or y1<=y0:return fr
+        R=fr[y0:y1,x0:x1];fr[y0:y1,x0:x1]=R+g[y0-Y:y1-Y,x0-X:x1-X]*(1-np.minimum(R,255)/300)*float(np.clip(br*A,0,2.2));fr=over(fr,i,X,Y,float(np.clip(A,0,1)),float(m))
+        if how=='die' and .36<q<.62:    # the last flash
+            f=np.exp(-((q-.44)/.05)**2);cv2.ellipse(L:=np.zeros((H//4,W//4),np.float32),(int(x/4),int(y/4)),(int(h*.42),2),0,0,360,1.,-1);L=cv2.GaussianBlur(L,(0,0),2)+cv2.GaussianBlur(L,(0,0),9)*2;fr=fr+cv2.resize(L,(W,H))[...,None]*np.float32([255,220,190])*float(f)
+        return fr
+def many(pts,seed=5,t0=0.,spread=.5):
+    """far crowd: a small number over every distant head, each lights up on its own"""
+    r=np.random.default_rng(seed);N=['24','36','52','8','47','5','63','75','7','3','88','203'];o=[]
+    for i,(x,y,h) in enumerate(pts):o.append(numb((x,y),h,[(t0+float(r.uniform(0,spread)),N[i%len(N)],'pop')],blur=.7 if h<16 else 0.,ph=float(r.uniform(0,6)),bob=2.,glow=1.25))
+    return o
+class Shards:
+    """a sprite that breaks like glass: Voronoi pieces with a bright edge, thrown out, falling and turning"""
+    def __init__(s,spr,n=34,seed=4,c=None):
+        h,w=spr.shape[:2];r=np.random.default_rng(seed);ys,xs=np.where(spr[...,3]>.5);i=r.integers(0,len(ys),n);p=np.stack([xs[i],ys[i]],1).astype(np.float32);yy,xx=np.mgrid[0:h,0:w].astype(np.float32);d=(xx[...,None]-p[:,0])**2+(yy[...,None]-p[:,1])**2;o=np.sort(d,2)[...,:2];lab=d.argmin(2);ed=np.exp(-((np.sqrt(o[...,1])-np.sqrt(o[...,0]))/2.2)**2)*spr[...,3];s.o=[];c=np.float32(c if c is not None else (w/2,h/2));s.ed=ed[...,None]
+        for j in range(n):
+            m=(lab==j);y0=np.where(m.any(1))[0];x0=np.where(m.any(0))[0]
+            if not len(y0) or spr[...,3][m].max()<.05:continue
+            b=(x0[0],y0[0],x0[-1]+1,y0[-1]+1);q=(spr*m[...,None])[b[1]:b[3],b[0]:b[2]].copy();e=(ed*m)[b[1]:b[3],b[0]:b[2],None];q[...,:3]=q[...,:3]+e*150;ce=np.float32([(b[0]+b[2])/2,(b[1]+b[3])/2]);v=(ce-c)*r.uniform(1.4,3.2)+r.normal(0,90,2);s.o.append((q,ce,v,r.uniform(-7,7),r.uniform(.8,1.5)))
+    def draw(s,fr,x,y,t,sc=1.):
+        for q,ce,v,w,g in s.o:
+            a=t;p=np.float32([x,y])+ce+v*a*np.float32([1,1.])+np.float32([0,-140*a+1500*g*a*a]);h0,w0=q.shape[:2];R=int(np.hypot(h0,w0)/2)+3;X,Y=int(p[0]-R),int(p[1]-R)
+            if X>=W or Y>=H or X+2*R<=0 or Y+2*R<=0:continue
+            f=np.cos(w*a*1.3);M=cv2.getRotationMatrix2D((w0/2,h0/2),np.degrees(w*a*.45),1.);M[0]*=(.25+.75*abs(f));M[0,2]+=R-w0/2*(.25+.75*abs(f));M[1,2]+=R-h0/2;o=cv2.warpAffine(q,M,(2*R,2*R),flags=cv2.INTER_LINEAR);fr=over(fr,o,X,Y,1.,1.)
+        return fr
+def endcard(bg='S41',hit=1.05):
+    """closing card: 'a city without the number ONE' - and the word ONE breaks like the glass in the next episode"""
+    S={}
+    def f(t,k,u):
+        import fxl
+        if 'b' not in S:
+            i=cv2.imread(f'{E}e1/ku/{bg}.png').astype(np.float32);i=cv2.GaussianBlur(i,(0,0),13);y=i.mean(2,keepdims=True);S['b']=(y+(i-y)*1.3)*np.float32([.98,.80,.86])*.62+np.float32([34,12,20]);yy,xx=np.mgrid[0:H,0:W].astype(np.float32);S['g']=np.exp(-(((xx-540)/560)**2+((yy-980)/360)**2))[...,None];S['d']=fxl.Dust(90,seed=8,size=(2,8),v=(6,-50),col=(140,190,255),k=.7);S['s']=Shards(P('end_b'))
+        q=t-hit;fr=fxl.cam(S['b'],1.05+.05*u);fr=fr+S['g']*np.float32([20,90,190])*(.42 if q<0 else .42*np.exp(-q*3.5)+.10)
+        if q>0:fr=fr+S['g']*np.float32([255,225,190])*1.5*float(np.exp(-q*11))
+        fr=S['d'].draw(fr,t,.8);v=t/.24;fr=over(fr,P('end_a'),0,int(150+60*(1-ease(v))),float(ease(v)),.92+.08*float(back(v)))
+        if q<0:
+            v=(t-.26)/.2
+            if v>0:
+                j=0 if t<hit-.22 else np.sin(t*140)*5;fr=over(fr,P('end_b'),int(j),790,float(np.clip(v,0,1)),float((.5+.5*back(v))*(1+.03*np.sin(t*7))))
+        else:
+            fr=S['s'].draw(fr,0,790,q)
+            if q<.16:fr=fr+P('end_b').shape[0]*0
+        v=(q-.30)/.26
+        if v>0:fr=over(fr,P('end_c'),0,int(1235+40*(1-ease(v))),float(ease(v)),1.)
+        return fr
+    return f
+def lgrade(g0,t0,to):
+    """grade that sinks to `to` (brightness) with less colour after t0"""
+    def f(t,u):q=float(ease((t-t0)/.25));d=dict(g0);d['sat']=d.get('sat',1.)*(1-.45*q);d['gain']=(1-(1-to)*q*.6,1-(1-to)*q*.85,1-(1-to)*q);return d
+    return f

@@ -1,0 +1,33 @@
+[
+ {
+  "id": "pump_a",
+  "seed": 81,
+  "desc": "A 42-year-old Thai woman, flat bored government clerk voice, slow drawl, slightly nasal, dry comedy, clean studio",
+  "text": "คนต่อไป เลเวลเท่าไหร่ ตอบมา ปั๊มรออยู่ เร็ว ๆ หน่อยนะ คิวยาว"
+ },
+ {
+  "id": "pump_b",
+  "seed": 82,
+  "desc": "A middle-aged Thai woman, sharp strict office voice, sarcastic, dry comedy, clean studio",
+  "text": "คนต่อไป เลเวลเท่าไหร่ ตอบมา ปั๊มรออยู่ เร็ว ๆ หน่อยนะ คิวยาว"
+ },
+ {
+  "id": "omy_a",
+  "seed": 91,
+  "desc": "A 9-year-old Thai girl, very cute bright childish voice, cheerful, clean studio",
+  "text": "สวัสดีค่ะ หนูชื่ออมยิ้มค่ะ วันนี้หนูได้ขนมด้วยนะคะ พี่กินด้วยกันไหมคะ"
+ },
+ {
+  "id": "omy_b",
+  "seed": 92,
+  "desc": "A small Thai child, high sweet voice, giggling, innocent, clean studio",
+  "text": "สวัสดีค่ะ หนูชื่ออมยิ้มค่ะ วันนี้หนูได้ขนมด้วยนะคะ พี่กินด้วยกันไหมคะ"
+ },
+ {
+  "id": "alden_a",
+  "seed": 101,
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/kan_a.wav",
+  "desc": "the same young man, but calm, noble and charming, slower, warmer, a hero speaking to a crowd",
+  "text": "สวัสดีทุกคน ฉันอัลเดน ผู้กล้าของเมืองนี้ ไม่ต้องกลัวนะ วันนี้ฉันอยู่ตรงนี้แล้ว"
+ }
+]

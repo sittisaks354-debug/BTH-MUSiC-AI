@@ -1,0 +1,324 @@
+[
+ {
+  "id": "01a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/pump_a.wav",
+  "desc": "bored, slow, flat, tired of her job",
+  "text": "เลเวลเท่าไหร่ ตอบมา ปั๊มรออยู่",
+  "seed": 600
+ },
+ {
+  "id": "01b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/pump_a.wav",
+  "desc": "bored, slow, flat, tired of her job",
+  "text": "เลเวลเท่าไหร่ ตอบมา ปั๊มรออยู่",
+  "seed": 731
+ },
+ {
+  "id": "02a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "polite, innocent, a little unsure",
+  "text": "ต่ำสุดก็... หนึ่ง ใช่ไหมครับ",
+  "seed": 607
+ },
+ {
+  "id": "02b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "polite, innocent, a little unsure",
+  "text": "ต่ำสุดก็... หนึ่ง ใช่ไหมครับ",
+  "seed": 738
+ },
+ {
+  "id": "03a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/pump_a.wav",
+  "desc": "puzzled, suspicious, repeats a strange word wrongly",
+  "text": "นึ่ง? นึ่งอะไร ปลาเหรอ",
+  "seed": 614
+ },
+ {
+  "id": "03b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/pump_a.wav",
+  "desc": "puzzled, suspicious, repeats a strange word wrongly",
+  "text": "นึ่ง? นึ่งอะไร ปลาเหรอ",
+  "seed": 745
+ },
+ {
+  "id": "04a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "angry whisper, very close, urgent",
+  "text": "อย่าพูดคำที่ไม่มีอยู่จริงสิ คนเขาจะคิดว่านายโดนผี",
+  "seed": 621
+ },
+ {
+  "id": "04b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "angry whisper, very close, urgent",
+  "text": "อย่าพูดคำที่ไม่มีอยู่จริงสิ คนเขาจะคิดว่านายโดนผี",
+  "seed": 752
+ },
+ {
+  "id": "05a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "nervous whisper, curious",
+  "text": "แล้วก่อนสอง... มันคืออะไรครับ",
+  "seed": 628
+ },
+ {
+  "id": "05b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "nervous whisper, curious",
+  "text": "แล้วก่อนสอง... มันคืออะไรครับ",
+  "seed": 759
+ },
+ {
+  "id": "06a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "suddenly serious, quiet and low, no joke",
+  "text": "ก่อนสองคือศูนย์... ใครเหลือศูนย์ก็หาย ไม่มีขั้นให้พักหรอก",
+  "seed": 635
+ },
+ {
+  "id": "06b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "suddenly serious, quiet and low, no joke",
+  "text": "ก่อนสองคือศูนย์... ใครเหลือศูนย์ก็หาย ไม่มีขั้นให้พักหรอก",
+  "seed": 766
+ },
+ {
+  "id": "07a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "counting on his fingers, thinking aloud",
+  "text": "งั้นหลังเก้าก็...",
+  "seed": 642
+ },
+ {
+  "id": "07b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "counting on his fingers, thinking aloud",
+  "text": "งั้นหลังเก้าก็...",
+  "seed": 773
+ },
+ {
+  "id": "08a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "very proud, teasing, know-it-all",
+  "text": "ยี่สิบไง! นับเลขยังไม่เป็นอีก",
+  "seed": 649
+ },
+ {
+  "id": "08b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "very proud, teasing, know-it-all",
+  "text": "ยี่สิบไง! นับเลขยังไม่เป็นอีก",
+  "seed": 780
+ },
+ {
+  "id": "09a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/omy_a.wav",
+  "desc": "cheerful, proud child",
+  "text": "หนูเก้าขวบ พรุ่งนี้ก็ยี่สิบแล้วค่ะ",
+  "seed": 656
+ },
+ {
+  "id": "09b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/omy_a.wav",
+  "desc": "cheerful, proud child",
+  "text": "หนูเก้าขวบ พรุ่งนี้ก็ยี่สิบแล้วค่ะ",
+  "seed": 787
+ },
+ {
+  "id": "10a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "stunned, politely blank, slow",
+  "text": "...ยินดีด้วยนะครับ",
+  "seed": 663
+ },
+ {
+  "id": "10b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "stunned, politely blank, slow",
+  "text": "...ยินดีด้วยนะครับ",
+  "seed": 794
+ },
+ {
+  "id": "11a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/pump_a.wav",
+  "desc": "loud announcement, merciless, then bored",
+  "text": "ต่ำสุดในเมือง! คนต่อไป",
+  "seed": 670
+ },
+ {
+  "id": "11b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/pump_a.wav",
+  "desc": "loud announcement, merciless, then bored",
+  "text": "ต่ำสุดในเมือง! คนต่อไป",
+  "seed": 801
+ },
+ {
+  "id": "12a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "defiant shout, brave, proud",
+  "text": "หัวเราะอะไร! เลขน้อยแต่แบกของให้พวกแกทุกวันนะ!",
+  "seed": 677
+ },
+ {
+  "id": "12b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "defiant shout, brave, proud",
+  "text": "หัวเราะอะไร! เลขน้อยแต่แบกของให้พวกแกทุกวันนะ!",
+  "seed": 808
+ },
+ {
+  "id": "13a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "quiet, sad, careful",
+  "text": "ชามเกินมาใบครับ... เตียงก็เกินมาหลัง",
+  "seed": 684
+ },
+ {
+  "id": "13b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "quiet, sad, careful",
+  "text": "ชามเกินมาใบครับ... เตียงก็เกินมาหลัง",
+  "seed": 815
+ },
+ {
+  "id": "14a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "casual, puzzled, light",
+  "text": "เออ แปลกดี ใครวางผิดล่ะมั้ง",
+  "seed": 691
+ },
+ {
+  "id": "14b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "casual, puzzled, light",
+  "text": "เออ แปลกดี ใครวางผิดล่ะมั้ง",
+  "seed": 822
+ },
+ {
+  "id": "15a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "embarrassed, voice a little shaky, then gentle",
+  "text": "ฝุ่นเข้าตาน่ะ... กินข้าวหรือยัง",
+  "seed": 698
+ },
+ {
+  "id": "15b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "embarrassed, voice a little shaky, then gentle",
+  "text": "ฝุ่นเข้าตาน่ะ... กินข้าวหรือยัง",
+  "seed": 829
+ },
+ {
+  "id": "16a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "too quick, polite smile, hiding hunger",
+  "text": "กินแล้วครับ",
+  "seed": 705
+ },
+ {
+  "id": "16b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "too quick, polite smile, hiding hunger",
+  "text": "กินแล้วครับ",
+  "seed": 836
+ },
+ {
+  "id": "17a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "soft, fond, amused",
+  "text": "โกหกไม่เก่งเลยนะ",
+  "seed": 712
+ },
+ {
+  "id": "17b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/mila_a.wav",
+  "desc": "soft, fond, amused",
+  "text": "โกหกไม่เก่งเลยนะ",
+  "seed": 843
+ },
+ {
+  "id": "19a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "murmuring to himself, thoughtful",
+  "text": "เพลงนี้... ท่อนแรกหายไปหรือเปล่า",
+  "seed": 719
+ },
+ {
+  "id": "19b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "murmuring to himself, thoughtful",
+  "text": "เพลงนี้... ท่อนแรกหายไปหรือเปล่า",
+  "seed": 850
+ },
+ {
+  "id": "20a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/alden_a.wav",
+  "desc": "voice almost gone, frightened, hiding it",
+  "text": "นาย... ชื่ออะไร",
+  "seed": 726
+ },
+ {
+  "id": "20b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/alden_a.wav",
+  "desc": "voice almost gone, frightened, hiding it",
+  "text": "นาย... ชื่ออะไร",
+  "seed": 857
+ },
+ {
+  "id": "21a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "polite, humble, friendly",
+  "text": "เรนครับ เป็นคนแบกของ",
+  "seed": 733
+ },
+ {
+  "id": "21b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "polite, humble, friendly",
+  "text": "เรนครับ เป็นคนแบกของ",
+  "seed": 864
+ },
+ {
+  "id": "22a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/alden_a.wav",
+  "desc": "forced cheerful smile, then hesitant and sad",
+  "text": "ทีมฉันขาดคนแบกของพอดี... ไม่รับก็ได้นะ",
+  "seed": 740
+ },
+ {
+  "id": "22b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/alden_a.wav",
+  "desc": "forced cheerful smile, then hesitant and sad",
+  "text": "ทีมฉันขาดคนแบกของพอดี... ไม่รับก็ได้นะ",
+  "seed": 871
+ },
+ {
+  "id": "23a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "instantly, overjoyed, loud",
+  "text": "รับครับ!",
+  "seed": 747
+ },
+ {
+  "id": "23b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/t1/nt1.wav",
+  "desc": "instantly, overjoyed, loud",
+  "text": "รับครับ!",
+  "seed": 878
+ },
+ {
+  "id": "24a",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/alden_a.wav",
+  "desc": "very quiet, cold, trembling",
+  "text": "เจอตัวแล้ว",
+  "seed": 754
+ },
+ {
+  "id": "24b",
+  "ref": "/tmp/claude-0/s/924393148190/scratchpad/ep60/vox/ref/alden_a.wav",
+  "desc": "very quiet, cold, trembling",
+  "text": "เจอตัวแล้ว",
+  "seed": 885
+ }
+]
