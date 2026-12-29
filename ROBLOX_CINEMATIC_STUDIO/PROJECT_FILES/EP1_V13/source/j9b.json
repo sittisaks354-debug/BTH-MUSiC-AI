@@ -1,0 +1,85 @@
+[
+ {
+  "id": "S05",
+  "ref": [
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/fix/S05_col.png",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/N2.png@512",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/K_cust.png@400"
+  ],
+  "w": 576,
+  "h": 1024,
+  "seed": 5,
+  "prompt": "Image 1 is a rough paper collage of a film frame with visible cut-out edges. Turn it into one clean finished film frame: same camera, same place, same people, same poses, same faces, one natural late afternoon sunlight over everything, soft contact shadows, no cut-out edges. Low-angle two-shot in the bright stairwell of an old Thai apartment building: mint-green and cream painted walls, speckled terrazzo floor, green steel railing, potted plants, white breeze-block wall with strong sunbeams, floating golden dust. In the foreground on the left the exact same blocky courier as in image 2: wide square head, glossy jet-black spiky hair, big flat rectangular eyes with bright white sclera and tall brown block iris, thick black eyebrows and upper lids, a small skin-coloured wedge nose, light peach skin, burnt-orange canvas hooded jacket with cream stitching, white reflective bands, blue straps with steel buckles, yellow diamond badge, white drawstrings, dark blue jeans, white block sneakers, he hugs one cardboard box with solid square block hands and looks up with tired eyes. On the upper right the exact same grumpy blocky man as in image 3: wide square cube head, flat face, dark brown side-parted glossy hair, angry thick black eyebrows, flat rectangular eyes with white sclera and brown block iris, white cotton shirt with pale green collar and cuffs, he leans over the green railing of the upper landing, his wide open mouth shouts down, one boxy arm with a solid square block hand points down at the courier, the other block hand holds the railing. Both are toy-like block characters: a wide square cube head with a completely flat face, flat rectangular eyes, boxy straight arms and solid square block hands. No fingers, no round human head, no human ears, no wrinkles. Photorealistic cinematic render of real physical materials: woven canvas, worn leather, brushed steel, tiny scratches, visible fabric fibres and stitches, ray-traced global illumination, 50 mm lens, shallow depth of field, sharp focus on the faces, natural skin colour. No text, no letters, no numbers, no watermark."
+ },
+ {
+  "id": "S06",
+  "ref": [
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/N2.png",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/S05.png@288"
+  ],
+  "w": 576,
+  "h": 1024,
+  "seed": 5,
+  "prompt": "Close-up in the bright stairwell of an old Thai apartment building in the late afternoon: mint-green and cream painted walls, speckled terrazzo floor, green steel railing, potted plants, white concrete breeze-block wall with strong sunbeams, floating golden dust. The exact same blocky character from image 1: wide square head with softly rounded edges, glossy jet-black spiky hair made of thick pointed strands, big rectangular eyes with bright white sclera, brown iris and white square highlights, thick black eyebrows and black upper lids, a small skin-coloured wedge nose, natural light peach skin, burnt-orange canvas hooded jacket with cream dashed stitching, one beige fabric patch on his shoulder, white reflective bands, blue straps with steel buckles, a small yellow diamond badge, white drawstrings, dark blue jeans with black stitched knee patches, chunky white block sneakers and simple solid block hands without fingers, he hugs a cardboard box to his chest and smiles brightly at the camera, happy curved eyes, wide friendly smile, head tilted a little, warm sunbeam on his shoulder. Photorealistic cinematic render of real physical materials: woven canvas, worn leather, brushed steel, tiny scratches, visible fabric fibres and stitches, ray-traced global illumination, 50 mm lens, shallow depth of field, sharp focus on the faces, natural skin colour. The stairwell is the same place with the same sunlight, walls, floor and green railing as in image 2, seen from another side. His hands are solid square blocks without fingers. No text, no letters, no numbers, no watermark."
+ },
+ {
+  "id": "S10",
+  "ref": [
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/b3d/ins/gAu.jpg",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/N2.png",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/K_aunt.png",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/S05.png@288"
+  ],
+  "w": 576,
+  "h": 1024,
+  "seed": 5,
+  "prompt": "Image 1 is a rough 3D layout. Turn it into a finished film frame with the same camera and the same poses, much more beautiful and detailed. On the right the exact same blocky courier as in image 2: wide square head with softly rounded edges, glossy jet-black spiky hair made of thick pointed strands, big flat rectangular eyes with bright white sclera, tall brown block iris and white square highlights, thick black eyebrows and black upper lids, a small skin-coloured wedge nose, natural light peach skin, burnt-orange canvas hooded jacket with cream dashed stitching, white reflective bands, blue straps with steel buckles, a small yellow diamond badge, white drawstrings, he balances a leaning tower of cardboard boxes on one arm and lifts his other solid block hand in surprise, eyes wide, small open mouth. On the left the cheerful old auntie from image 3 with grey hair in a bun, pink blouse and mint green apron stands in her open wooden apartment door and holds out two big shiny black trash bags toward him with solid block hands, sweet wide smile. Both have wide square cube heads, flat faces, square eyes, boxy arms and solid square block hands without fingers. The stairwell is the same place with the same sunlight, mint-green and cream walls, speckled terrazzo floor, green railing and potted plants as in image 4. Photorealistic cinematic render of real physical materials: woven canvas, worn leather, brushed steel, tiny scratches, visible fabric fibres and stitches, ray-traced global illumination, 50 mm lens, shallow depth of field, sharp focus on the faces, natural skin colour. His hands are solid square blocks without fingers. No text, no letters, no numbers, no watermark."
+ },
+ {
+  "id": "S11",
+  "ref": [
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/b3d/ins/gTo.jpg",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/N2.png",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/S05.png@288"
+  ],
+  "w": 576,
+  "h": 1024,
+  "seed": 5,
+  "prompt": "Image 1 is a rough 3D layout. Turn it into a finished film frame with the same camera and the same pose, much more beautiful and detailed. The exact same blocky courier as in image 2: wide square head with softly rounded edges, glossy jet-black spiky hair made of thick pointed strands, big flat rectangular eyes with bright white sclera, tall brown block iris and white square highlights, thick black eyebrows and black upper lids, a small skin-coloured wedge nose, natural light peach skin, burnt-orange canvas hooded jacket with cream dashed stitching, white reflective bands, blue straps with steel buckles, a small yellow diamond badge, white drawstrings, carries an absurdly tall wobbling tower of cardboard boxes with a potted plant, a teddy bear and an electric fan on it, one solid square block hand without fingers under the lowest box, a shiny black trash bag hangs from his elbow. His face peeks out beside the boxes: a forced crooked smile, one eye half closed, eyebrows tilted up in the middle, sweat drops on his forehead. The stairwell is the same place with the same sunlight, mint-green and cream walls, speckled terrazzo floor, green railing and potted plants as in image 3. Photorealistic cinematic render of real physical materials: woven canvas, worn leather, brushed steel, tiny scratches, visible fabric fibres and stitches, ray-traced global illumination, 50 mm lens, shallow depth of field, sharp focus on the faces, natural skin colour. His hands are solid square blocks without fingers. No text, no letters, no numbers, no watermark."
+ },
+ {
+  "id": "S07",
+  "ref": [
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/fix/S07_col.png",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/N2.png@512",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/K_gran.png@400"
+  ],
+  "w": 576,
+  "h": 1024,
+  "seed": 7,
+  "prompt": "Image 1 is a rough paper collage of a film frame with visible cut-out edges. Turn it into one clean finished film frame: same camera, same place, same people, same poses, same faces, one natural late afternoon sunlight over everything, soft contact shadows, no cut-out edges. Medium two-shot in the bright stairwell of an old Thai apartment building: mint-green and cream painted walls, green steel railing, potted plants, white breeze-block wall with strong sunbeams, floating golden dust. On the left the exact same blocky courier as in image 2: wide square head, glossy jet-black spiky hair, big flat rectangular eyes with bright white sclera and tall brown block iris, thick black eyebrows and upper lids, a small skin-coloured wedge nose, light peach skin, burnt-orange canvas hooded jacket with cream stitching, white reflective bands, blue straps with steel buckles, yellow diamond badge, white drawstrings, dark blue jeans, white block sneakers, he carries two stacked cardboard boxes in front of his chest with solid square block hands, surprised eyes, high eyebrows, small open mouth. On the right the exact same kind blocky grandfather as in image 3: wide square cube head, flat face, white hair, bushy white eyebrows, big warm smile, light blue shirt with cream collar, brown trousers, he puts a big green plant in a terracotta pot on top of the boxes with both solid square block hands. Both are toy-like block characters: a wide square cube head with a completely flat face, flat rectangular eyes, boxy straight arms and solid square block hands. No fingers, no round human head, no human ears, no wrinkles. Photorealistic cinematic render of real physical materials: woven canvas, worn leather, brushed steel, tiny scratches, visible fabric fibres and stitches, ray-traced global illumination, 50 mm lens, shallow depth of field, sharp focus on the faces, natural skin colour. No text, no letters, no numbers, no watermark."
+ },
+ {
+  "id": "S08",
+  "ref": [
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/fix/S08_col.png",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/N2.png@512",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/K_girl.png@400"
+  ],
+  "w": 576,
+  "h": 1024,
+  "seed": 7,
+  "prompt": "Image 1 is a rough paper collage of a film frame with visible cut-out edges. Turn it into one clean finished film frame: same camera, same place, same people, same poses, same faces, one natural late afternoon sunlight over everything, soft contact shadows, no cut-out edges. Medium two-shot in the bright stairwell of an old Thai apartment building: mint-green and cream painted walls, green steel railing, potted plants, white breeze-block wall with strong sunbeams, floating golden dust. On the right the exact same blocky courier as in image 2: wide square head, glossy jet-black spiky hair, big flat rectangular eyes with bright white sclera and tall brown block iris, thick black eyebrows and upper lids, a small skin-coloured wedge nose, light peach skin, burnt-orange canvas hooded jacket with cream stitching, white reflective bands, blue straps with steel buckles, yellow diamond badge, white drawstrings, dark blue jeans, white block sneakers, he struggles under a high stack of cardboard boxes with a potted plant on top, squeezed eyes, gritted teeth, one drop of sweat on his cheek, solid square block hands under the lowest box. On the left the exact same cheerful blocky student girl as in image 3 jumps up with both feet off the floor and puts a big brown teddy bear on the stack with both solid square block hands, laughing with a wide open mouth. Both are toy-like block characters: a wide square cube head with a completely flat face, flat rectangular eyes, boxy straight arms and solid square block hands. No fingers, no round human head, no human ears, no wrinkles. Photorealistic cinematic render of real physical materials: woven canvas, worn leather, brushed steel, tiny scratches, visible fabric fibres and stitches, ray-traced global illumination, 50 mm lens, shallow depth of field, sharp focus on the faces, natural skin colour. No text, no letters, no numbers, no watermark."
+ },
+ {
+  "id": "S12",
+  "ref": [
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/N2.png",
+   "/tmp/claude-0/s/924393148190/scratchpad/ep60/v13/o/S05.png@288"
+  ],
+  "w": 576,
+  "h": 1024,
+  "seed": 5,
+  "prompt": "Medium shot in the bright stairwell of an old Thai apartment building in the late afternoon: mint-green and cream painted walls, speckled terrazzo floor, green steel railing, potted plants, white concrete breeze-block wall with strong sunbeams, floating golden dust. The exact same blocky character from image 1: wide square head with softly rounded edges, glossy jet-black spiky hair made of thick pointed strands, big rectangular eyes with bright white sclera, brown iris and white square highlights, thick black eyebrows and black upper lids, a small skin-coloured wedge nose, natural light peach skin, burnt-orange canvas hooded jacket with cream dashed stitching, one beige fabric patch on his shoulder, white reflective bands, blue straps with steel buckles, a small yellow diamond badge, white drawstrings, dark blue jeans with black stitched knee patches, chunky white block sneakers and simple solid block hands without fingers, he sits exhausted on the lowest stair step between empty cardboard boxes, shoulders hanging, he stares in shock at a bright glowing smartphone lying on his flat block hand, cool light from the screen on his face, eyes wide, mouth hanging open, eyebrows up. Empty wall space above his head. Photorealistic cinematic render of real physical materials: woven canvas, worn leather, brushed steel, tiny scratches, visible fabric fibres and stitches, ray-traced global illumination, 50 mm lens, shallow depth of field, sharp focus on the faces, natural skin colour. The stairwell is the same place with the same sunlight, walls, floor and green railing as in image 2, seen from another side. His hands are solid square blocks without fingers. No text, no letters, no numbers, no watermark."
+ }
+]
