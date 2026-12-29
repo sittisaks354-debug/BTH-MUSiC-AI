@@ -51,10 +51,10 @@ class Stage:
     def area(s,l,at,p,c=(1,1,1),z=1.,zy=None,spread=180):
         d=bpy.data.lights.new('a','AREA');d.energy=p;d.color=c;d.size=z;d.spread=rad(spread)
         if zy:d.shape='RECTANGLE';d.size_y=zy
-        o=bpy.data.objects.new('a',d);s.sc.collection.objects.link(o);o.location=l;o.rotation_euler=(Vector(at)-Vector(l)).to_track_quat('-Z','Y').to_euler();return o
+        o=bpy.data.objects.new('a',d);s.sc.collection.objects.link(o);o.location=l;o.rotation_euler=(Vector(at)-Vector(l)).to_track_quat('-Z','Y').to_euler();o.visible_camera=False;return o
     def sun(s,frm,p,c=(1,.9,.75),ang=1.2):
-        d=bpy.data.lights.new('s','SUN');d.energy=p;d.color=c;d.angle=rad(ang);o=bpy.data.objects.new('s',d);s.sc.collection.objects.link(o);o.rotation_euler=(-Vector(frm)).to_track_quat('-Z','Y').to_euler();return o
-    def point(s,l,p,c,r=.1):d=bpy.data.lights.new('p','POINT');d.energy=p;d.color=c;d.shadow_soft_size=r;o=bpy.data.objects.new('p',d);o.visible_glossy=False;s.sc.collection.objects.link(o);o.location=l;return o
+        d=bpy.data.lights.new('s','SUN');d.energy=p;d.color=c;d.angle=rad(ang);o=bpy.data.objects.new('s',d);s.sc.collection.objects.link(o);o.rotation_euler=(-Vector(frm)).to_track_quat('-Z','Y').to_euler();o.visible_camera=False;return o
+    def point(s,l,p,c,r=.1):d=bpy.data.lights.new('p','POINT');d.energy=p;d.color=c;d.shadow_soft_size=r;o=bpy.data.objects.new('p',d);o.visible_glossy=False;s.sc.collection.objects.link(o);o.location=l;o.visible_camera=False;return o
     def px(s,p):
         """world point -> 0..1 of the picture (x right, y down)"""
         from bpy_extras.object_utils import world_to_camera_view as f;bpy.context.view_layer.update();v=f(s.sc,s.co,Vector(p));return v.x,1-v.y,v.z
@@ -115,4 +115,4 @@ FN=None
 def text(t,size,c,emit=0,ext=.006,al='CENTER'):
     global FN
     import glob
-    d=bpy.data.curves.new('t','FONT');d.body=t;d.size=size;d.extrude=ext;d.align_x=al;d.align_y='CENTER';o=bpy.data.objects.new('t',d);bpy.context.scene.collection.objects.link(o);o.rotation_euler=(math.pi/2,0,0);d.materials.append(mat('tx%x%g'%(c,emit),c,.5,emit=emit));return o
+    d=bpy.data.curves.new('t','FONT');d.body=t;d.size=size;d.extrude=ext;d.align_x=al;d.align_y='CENTER';o=bpy.data.objects.new('t',d);bpy.context.scene.collection.objects.link(o);o.rotation_euler=(math.pi/2,0,0);d.materials.append(mat('tx%x%g'%(c,emit),c,.5,emit=emit));o.visible_camera=False;return o

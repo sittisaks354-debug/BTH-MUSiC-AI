@@ -80,7 +80,7 @@ def B6(S):
     def f(t):
         o,w=talk('05',.38,t);s=7*math.sin(t*3.9-.4);d=pulse(t,1.05,5);N.go(t,sit=.07+.05*abs(math.sin(t*7.8))+.10*d,lean=(-.004*s,.05),hips=(0,.3*s,0),spine=(-6,-.5*s,0),chest=(-4,-.7*s,0),head=(3+4*d,9-.4*s,-34+3*nz(t,3)),hands=onbody(N,L[0][0],(.86,.78,.70),t,(.02,-.92,-.84),(-3,.9*s,0)),
           face=dict(mouth=(1.0+.2*w,min(.9,o*1.1),-.45+.6*ss(1.0,1.5,t)),brow=(16,16),browy=.7,look=(.55-.6*ss(.9,1.1,t),.55*(t<.9)),blink=max(bl(t,.30,1.06),.14),squint=.30,wide=0))
-        m=stack(L,N.box,.55*s,1.);P_=m@E4((0,.5*s,0),(.04,-.17,.30));P_[:3,:3]*=.72;p.at(P_);Q_=N.G['head']@E4((-4+3*nz(t,8,2),.6*s,6),(.06,-.02,1.10));Q_[:3,:3]*=.95;br.at(Q_);h=N.G['wrR']@np.array([-.05,-.05,-.34,1]);g.pos(h[:3],(8*nz(t,2,2),1.6*s,20))
+        m=stack(L,N.box,.55*s,1.);P_=m@E4((0,.5*s,0),(.27,-.15,.30));P_[:3,:3]*=.58;p.at(P_);Q_=N.G['head']@E4((-4+3*nz(t,8,2),.6*s,6),(.06,-.02,1.10));Q_[:3,:3]*=.95;br.at(Q_);h=N.G['wrR']@np.array([-.04,-.10,-.44,1]);g.pos(h[:3],(8*nz(t,2,2),1.6*s,20))
     S.cam((.06,-10.4,2.2),(.10,0,2.32),57,0);return f
 def B7(S):
     """he sits on the first step, the light of the phone on his face; one star. he shrinks"""

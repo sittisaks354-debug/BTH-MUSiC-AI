@@ -26,10 +26,10 @@ def street(S,vis=1):
                         if r.random()<.75:o.box((.05,.85,.62),(q*4.16,y-.95+a*1.9,2.75+z*1.2),mat('wi%x'%0xffcf86 if r.random()<.7 else 'wi%x'%0x9fe8ff,0xffcf86,.5,emit=2.2),.01,k=1)
                 n=r.choice(NE);o.box((.08,3.2,.55),(q*4.12,y,1.95),mat('ne%x'%n,n,.4,emit=5),.05)
                 n=r.choice(NE);o.box((.75,.10,1.7),(q*3.75,y+1.2,3.5+r.uniform(0,1)),mat('ne%x'%n,n,.4,emit=5),.05)
-            o.tube([(q*3.3,-2,0),(q*3.3,-2,4.6),(q*2.6,-2,4.9)],.06,mat('pole',0x2a2634,.4),12);o.box((.5,.26,.12),(q*2.5,-2,4.88),mat('lampw',0xffe2b0,.4,emit=9),.03)
+            o.tube([(q*3.5,-2,0),(q*3.5,-2,3.3)],.06,mat('pole',0x2a2634,.4),12);o.box((.30,.30,.42),(q*3.5,-2,3.45),mat('lampw',0xffe2b0,.4,emit=9),.03)
         for k in range(4):o.box((.16,1.5,.012),(-1.9,-4.5+k*3,.004),mat('lane',0xd8d4c8,.4),.002,k=1)
         o.done();L.append((o,s))
-    n='dusk';m=bpy.data.materials.new(n);m.use_nodes=True;T=m.node_tree;N=T.nodes.new;K=T.links;e=N('ShaderNodeEmission');K.new(e.outputs[0],T.nodes['Material Output'].inputs[0]);tc=N('ShaderNodeTexCoord');sp=N('ShaderNodeSeparateXYZ');K.new(tc.outputs['UV'],sp.inputs[0]);cr=N('ShaderNodeValToRGB');K.new(sp.outputs[1],cr.inputs[0]);E=cr.color_ramp.elements;E[0].position=.30;E[0].color=hx(0xff9a86);E[1].position=.80;E[1].color=hx(0x2c2a66);x=E.new(.45);x.color=hx(0xb45aa6);K.new(cr.outputs[0],e.inputs[0]);e.inputs[1].default_value=.62;bpy.ops.mesh.primitive_plane_add(size=1,location=(0,72,14),rotation=(math.pi/2,0,0));p=bpy.context.object;p.name='skyp';p.scale=(90,60,1);p.data.materials.append(m)
+    n='dusk';m=bpy.data.materials.new(n);m.use_nodes=True;T=m.node_tree;N=T.nodes.new;K=T.links;e=N('ShaderNodeEmission');K.new(e.outputs[0],T.nodes['Material Output'].inputs[0]);tc=N('ShaderNodeTexCoord');sp=N('ShaderNodeSeparateXYZ');K.new(tc.outputs['UV'],sp.inputs[0]);cr=N('ShaderNodeValToRGB');K.new(sp.outputs[1],cr.inputs[0]);E=cr.color_ramp.elements;E[0].position=.15;E[0].color=hx(0xff9a86);E[1].position=.40;E[1].color=hx(0x2c2a66);x=E.new(.225);x.color=hx(0xb45aa6);K.new(cr.outputs[0],e.inputs[0]);e.inputs[1].default_value=.62;bpy.ops.mesh.primitive_plane_add(size=1,location=(0,72,44),rotation=(math.pi/2,0,0));p=bpy.context.object;p.name='skyp';p.scale=(160,120,1);p.data.materials.append(m)
     S.area((-2.6,-6.2,4.6),(0,0,2.2),270,(1,.93,.92),2.4);S.area((4.4,.6,4.0),(0,.2,2.2),620,(1,.36,.70),1.6);S.area((-4.2,1.6,3.6),(0,.2,2.2),520,(.30,.80,1.),1.6)
     def run(d):
         for o,s in L:o.pos((0,((s*P_-d+18)%(6*P_))-18,0))
@@ -41,13 +41,13 @@ def ride(S):
         for w,y in Wh:w.at(E4((0,lean,0),(0,0,0))@E4((0,0,steer if y<0 else 0),(0,y,.40))@E4((-math.degrees(d/.40),0,0)))
         w=lambda x,y,z:(M_@np.array([x,y,z,1]))[:3]
         N.foot=lambda sd,t_:(w(.27 if sd=='L' else -.27,-.42,.88),0,6);hl.location=w(0,-1.5,1.8)
-        return N.go(t,at=(M_@np.array([0,.30,.40,1]))[:3],yaw=0,sit=-.02,hands=(w(.64,-.66,1.95),w(-.64,-.66,1.95)),grab=1,sw=(30,-30),wr=((14,0,0),(14,0,0)),**k)
+        return N.go(t,at=(M_@np.array([0,.19,.40,1]))[:3],yaw=0,sit=-.02,hands=(w(.64,-.66,1.95),w(-.64,-.66,1.95)),grab=1,sw=(30,-30),wr=((14,0,0),(14,0,0)),**k)
     return pose
 def C1(S):
     """down the wet street, leaning through the bend, spray from the wheels"""
     P=ride(S);S.live=1
     def f(t):
-        l=7*math.sin(t*1.9+.3);j=pulse(t,1.55,5);P(t,8.5,l,-.5*l,.05*j,hips=(-4,0,0),spine=(6,-.3*l,2),chest=(4+5*j,-.3*l,2*nz(t,2)),head=(-4+5*j,-.45*l,-3+7*math.sin(t*1.3)),face=dict(mouth=(1.,0,.55),brow=(4,4),browy=.1,look=(.5*math.sin(t*1.3),-.05),blink=bl(t,.85,2.2),wide=0))
+        l=7*math.sin(t*1.9+.3);j=pulse(t,1.55,5);P(t,8.5,l,-.5*l,.05*j,hips=(-4,0,0),spine=(7,-.12*l,2),chest=(6+4*j,-.12*l,2*nz(t,2)),head=(-6+5*j,-.55*l,-3+7*math.sin(t*1.3)),face=dict(mouth=(1.,0,.55),brow=(4,4),browy=.1,look=(.5*math.sin(t*1.3),-.05),blink=bl(t,.85,2.2),wide=0))
         u=t/3.;S.cam((-1.25+1.1*u,-8.6+.6*u,1.10+.35*u),(.0,0,2.62),54,2.4*math.sin(t*1.9));vp=S.px((0,60,2.2));S.zoom=(vp[0],vp[1],.10);S.soft=3;S.mark=dict(wheel=(0,-1.2,.05),lamp=(0,-1.15,1.86))
     return f
 def C2(S):
@@ -55,7 +55,7 @@ def C2(S):
     P=ride(S);S.live=1;wm=dropm();R=random.Random(5);dr=[]
     for i in range(9):o=Obj('bag');q=R.uniform(.010,.016);o.add(bead(q,(0,0,0),2.2),wm);o.done();dr.append((o,R.choice((-.43,-.39,-.05,.05,.40,.43))+R.uniform(-.015,.015),R.uniform(0,1),R.uniform(.22,.5)))
     def f(t):
-        l=3*math.sin(t*1.5);g=ss(1.95,2.25,t);P(t,7.,l,0,0,hips=(-4,0,0),spine=(6,0,0),chest=(4-3*g,0,2*nz(t,2)),head=(3+4*ss(.6,1.4,t)-9*g,-.6*l,-7+9*ss(.1,1.0,t)+3*nz(t,3,.7)),face=dict(mouth=(.85-.1*g,.0,-.25-.25*g),brow=(9-17*g,9-17*g),browy=.25-.5*g,look=(key(t,(0,-.5),(.5,-.5),(.62,.3),(1.4,.3),(1.55,0),(4,0)),key(t,(0,0),(.9,0),(1.1,-.7),(1.9,-.7),(2.05,.1),(4,.1))),blink=bl(t,.55,1.98,2.95),squint=.08*g,wide=.15*g))
+        l=3*math.sin(t*1.5);g=ss(1.95,2.25,t);P(t,7.,l,0,0,hips=(-4,0,0),spine=(6,0,0),chest=(5-2*g,0,2*nz(t,2)),head=(3+4*ss(.6,1.4,t)-9*g,-.6*l,-7+9*ss(.1,1.0,t)+3*nz(t,3,.7)),face=dict(mouth=(.85-.1*g,.0,-.25-.25*g),brow=(9-17*g,9-17*g),browy=.25-.5*g,look=(key(t,(0,-.5),(.5,-.5),(.62,.3),(1.4,.3),(1.55,0),(4,0)),key(t,(0,0),(.9,0),(1.1,-.7),(1.9,-.7),(2.05,.1),(4,.1))),blink=bl(t,.55,1.98,2.95),squint=.08*g,wide=.15*g))
         H=N_(S);[o.at(H@E4((0,0,0),(x,-.462,.72-((p+t*v)%1)*.68))) for o,x,p,v in dr];u=t/3.6;S.cam((-.55+.35*u,-5.3+.75*u,2.80),(.0,0,2.98),66,-1.2*math.sin(t*1.5));vp=S.px((0,60,2.4));S.zoom=(vp[0],vp[1],.08);S.soft=9
     def N_(S):return P.__closure__ and [c.cell_contents for c in P.__closure__ if isinstance(c.cell_contents,Actor)][0].G['head']
     return f

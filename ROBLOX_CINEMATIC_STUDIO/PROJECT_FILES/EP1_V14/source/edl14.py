@@ -59,7 +59,7 @@ Z=lambda a,b,cy=960,cx=540,**k:(lambda t,u:dict(z=a+(b-a)*float(u*u*(3-2*u)),cx=
 CAM=dict(B1=Z(1.0,1.03,900,330),B2=Z(1.0,1.06,800),B3=Z(1.02,1.07,1000),B4=Z(1.02,1.07,900),B5=Z(1.0,1.08,950),B6=lambda t,u:dict(z=1.03+.02*u,rot=.7*np.sin(t*3.9-.8),cy=1000),B7=Z(1.0,1.10,860))
 for c in edl.ORDER:
     d=D[c];d.update(base=base(c),clip0=d.get('clip'),clip=None,faces=[],locks=[],under=[]);d.pop('still',None);d['cam']=CAM.get(c);d['grade']=NIGHT if c[0]=='A' else SUN if c[0]=='B' else NEON
-D['A1']['under']=[Beam('A1',t0=.05,k=.75)];D['A4']['under']=[Strike([.17,1.30],x=(90,210),y=(-20,640)),Beam('A4',k=.38,t0=.2),light.Sparks((800,860),n=45,R=620,seed=6,col=(255,150,230),v=.9)]+[g for g in [edl.Title()]]
+D['A1']['under']=[Beam('A1',t0=.05,k=.45)];D['A4']['under']=[Strike([.17,1.30],x=(90,210),y=(-20,640)),Beam('A4',k=.38,t0=.2),light.Sparks((800,860),n=45,R=620,seed=6,col=(255,150,230),v=.9)]+[g for g in [edl.Title()]]
 D['C1']['under']=[light.Streaks(n=26,vp=(560,860),keep=(540,980,330,760),k=.40,v=1.4)]
 D['C1']['fx']=[('rain',dict(k=.55,near=.7))];D['C2']['fx']=[('rain',dict(k=.42,near=.6))]
 for q in edl.SFX:
