@@ -25,14 +25,27 @@ if sid in('ride2',):
         x0,x1,y0,y1=[int(v) for v in(max(0,cx-r*1.3),min(W,cx+r*1.3),max(0,cy-r*1.5),min(H,cy+r*1.5))]
         X=(xx[y0:y1,x0:x1]-cx)/r;Y=(yy[y0:y1,x0:x1]-cy)/(r*1.15);d=X*X+Y*Y;m=np.clip((1-d)*3,0,1);dx[y0:y1,x0:x1]-=X*r*2.6*m;dy[y0:y1,x0:x1]-=Y*r*3.2*m;br[y0:y1,x0:x1]+=m*(-.10*np.clip(d-.5,0,1)*2+.10*np.exp(-((X+.35)**2+(Y+.4)**2)*14))
     LENS=(cv2.GaussianBlur(dx,(0,0),1),cv2.GaussianBlur(dy,(0,0),1),cv2.GaussianBlur(br,(0,0),1)[...,None])
-GRD=dict(ride=1.10,ride2=1.04,kil1=1.10,kil2=1.06,beg=1.08,void1=1.05,ring0=1.04).get(sid,1)
+SATU=dict(hook=1.22,fall=1.22,push=1.1).get(sid,1)
+GRD=dict(hook=.88,fall=.88,ride=1.10,ride2=1.04,kil1=1.10,kil2=1.06,beg=1.08,void1=1.05,ring0=1.04).get(sid,1)
 def src(k):
     """one real rendered frame per film frame: enlarged once and gently sharpened, nothing is interpolated in time"""
-    im=cv2.imread(B+f'fr/{sid}_{min(k,NF):03d}.webp');im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4).astype('f4')/255
-    b=cv2.GaussianBlur(im,(0,0),1.5);d=np.clip(im-b,-.07,.07);im=im+.75*d
-    return im**(1/GRD) if GRD!=1 else im
+    p_=f'{sid}_{min(k,NF):03d}.webp';im=cv2.imread(B+('fr_lab/' if os.path.exists(B+'fr_lab/'+p_) else 'fr/')+p_);im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4).astype('f4')/255
+    b=cv2.GaussianBlur(im,(0,0),1.5);d=np.clip(im-b,-.07,.07);im=np.clip(im+.75*d,0,1)
+    if SATU!=1:l=im.mean(2,keepdims=True);im=np.clip(l+(im-l)*SATU,0,1)
+    im=im**(1/GRD) if GRD!=1 else im
+    return lift(im)
+LIFT=0
+def lift(im):
+    # opens the shadows only: faces and lights keep their tone; one amount for the whole shot, so nothing pumps
+    return im+LIFT*im*(1-im.max(2,keepdims=True))**2 if LIFT else im
 import glob
 _f=sorted(glob.glob(B+f'fr/{sid}_???.webp'));NF=int(_f[-1][-8:-5]) if _f else 0
+def _auto():
+    global LIFT
+    F=[cv2.resize(src(int(k)),(270,480),interpolation=cv2.INTER_AREA) for k in np.linspace(0,NF,5)];L=lambda a:float(np.mean([(f+a*f*(1-f.max(2,keepdims=True))**2).mean() for f in F]));a=0
+    while L(a)<.385 and a<1.5:a+=.05
+    LIFT=a;print(sid,'lift',round(a,2),round(L(0),3),'->',round(L(a),3))
+if NF:_auto()
 def rays(im,cx,cy,g,tint,th=.62):
     s=cv2.resize(np.clip(im-th,0,1),(270,480),interpolation=cv2.INTER_AREA);a=s.copy();sc=1
     for k in range(5):
@@ -40,7 +53,7 @@ def rays(im,cx,cy,g,tint,th=.62):
     return cv2.resize(cv2.GaussianBlur(a,(0,0),1.5),(W,H))*g*np.array(tint,'f4')
 UIs=[]  # name,start,end,cx,cy,anim
 ui=lambda *a:UIs.append(a)
-if sid=='ride':ui('title',.15,3.2,540,225,'z')
+if sid=='ride':ui('title',.1,1.7,540,225,'z')
 if sid=='ride2':ui('back',.15,2.1,540,330,'f')
 if sid=='jump':ui('order',.9,2.8,540,235,'p')
 v0=T0-ST['void1']
@@ -55,7 +68,7 @@ if sid=='beg':ui('need2',2.7,9,540,250,'p')
 PNG={u[0]:cv2.imread(B+f'ui/{u[0]}.png',-1).astype('f4')/255 for u in UIs}
 SP=[(R.uniform(0,W),R.uniform(0,H),R.uniform(20,150),R.uniform(1.2,5),R.uniform(0,6)) for _ in range(70)]
 SPC={'wake':(.75,1,1),'dragon':(.7,.95,1),'who':(.75,1,1),'ring0':(.4,.4,1),'kil2':(1,.35,.7),'open':(1,.7,.35)}.get(sid,(1,.8,.5) if VOID else None)
-PUNCH=dict(tower=(2.05,1.28,.12,.34),hook=(1.75,1.14,.35,.45),ride=(1.7,1.10,.6,.35),kil1=(1.78,1.12,.5,.28),label=(1.2,1.10,.5,.42),fall=(1.75,1.10,.5,.42),void3=(1.55,1.12,.5,.5),void2=(1.5,1.18,.55,.42))
+PUNCH=dict(jump=(1.55,1.17,.40,.40),tower=(2.05,1.28,.12,.34),hook=(1.75,1.14,.35,.45),ride=(1.7,1.10,.6,.35),kil1=(1.78,1.12,.5,.28),label=(1.2,1.10,.5,.42),fall=(1.75,1.10,.5,.42),void3=(1.55,1.12,.5,.5),void2=(1.5,1.18,.55,.42))
 IN5=IN
 def frame(k):
     t=k/FPS;q=t/dur;g=T0+t;im=src(k)
@@ -97,7 +110,7 @@ def frame(k):
     if sid=='void3' and t>dur-.4:x=(t-dur+.4)/.4;col=(.72,.86,.92)
     if sid=='wake' and t<.5:x=1-t/.5;col=(.72,.86,.92)
     if sid=='hook' and t>dur-.3:x=(t-dur+.3)/.3*.8;col=(.10,.06,.04)
-    if sid=='push' and .28<=t<.42:im=im*(1+1.1*(1-(t-.28)/.14))
+    if sid=='push' and .28<=t<.42:im=im*(1+.25*(1-(t-.28)/.14))
     if sid=='who' and t>dur-.5:im=im*(1-((t-dur+.6)/.6)**2*.75)
     if x>0:im=zoomblur(im,x);w=.72*x*x;im=im*(1-w)+np.array(col,'f4')*w
     for nm,a_,b_,ux,uy,en in UIs:
@@ -114,6 +127,6 @@ def frame(k):
     return im
 if __name__=='__main__':
     if still is not None:cv2.imwrite(B+f'pt/{sid}_{still}.jpg',np.clip(frame(int(still*n))*255,0,255).astype('u1'),[1,93]);sys.exit()
-    o=B+f'seg/{sid}.mp4';p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','12','-pix_fmt','yuv420p',o+'.t.mp4'],stdin=subprocess.PIPE)
+    SEG='/dev/shm/v15seg/';os.makedirs(SEG,exist_ok=True);o=SEG+f'{sid}.mp4';p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','12','-pix_fmt','yuv420p',o+'.t.mp4'],stdin=subprocess.PIPE)
     for k in range(n):p.stdin.write(np.clip(frame(k)*255+.5,0,255).astype('u1').tobytes())
     p.stdin.close();p.wait();os.replace(o+'.t.mp4',o);print('seg',sid,n,flush=True)
