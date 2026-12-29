@@ -52,7 +52,7 @@ class Strike:
             if 0<=q<.42:
                 a=float(np.exp(-q*7)*(1 if int(q*30)%3!=1 else .45));m,g=s.P.setdefault(i,None) or s.make(i);s.P[i]=(m,g);sk=np.clip((760-cv2.blur(np.mgrid[0:1920,0:1080][0].astype(np.float32),(1,1)))/200,0,1);sky=(fr.max(2)>-1);fr=fr+g[...,None]*np.float32([255,120,190])*a*.55;fr=fr*(1-m[...,None]*a)+m[...,None]*a*255
         return fr
-NIGHT=dict(gam=.90,vig=.10,sat=1.08,con=1.06);SUN=dict(sat=1.12,con=1.12,gam=.94,vig=.08,gain=(.99,1.0,1.012));NEON=dict(sat=1.05,con=1.05,gam=.92,vig=.10)
+NIGHT=dict(gam=.94,vig=.10,sat=.92,con=1.06,gain=(.99,1.0,1.02));SUN=dict(sat=1.0,con=1.10,gam=1.10,vig=.10,gain=(1.03,1.0,.985));NEON=dict(sat=.92,con=1.05,gam=.96,vig=.10,gain=(.98,1.035,.985))
 for _c,_k in(('A1',.95),('A2',.8),('A3',1.),('A4',.8)):D[_c]['fx']=[('rain',dict(k=_k,near=.9))]
 ease=edl.ease
 Z=lambda a,b,cy=960,cx=540,**k:(lambda t,u:dict(z=a+(b-a)*float(u*u*(3-2*u)),cx=cx,cy=cy,**k))
@@ -69,3 +69,5 @@ for q in edl.SFX:
 
 D['A4']['shake']=[(.17,15)]
 D['B5']['top']=[g for g in D['B5']['top'][:1]]+[hud.pop('pl_bag',60,330,1.55,2.75,rise=30)]
+for _v in edl.V:
+    if _v['id']=='02':_v['bus']='dlg';_v['g']=1.5      # the customer now stands on the stairs, he is not on the phone any more

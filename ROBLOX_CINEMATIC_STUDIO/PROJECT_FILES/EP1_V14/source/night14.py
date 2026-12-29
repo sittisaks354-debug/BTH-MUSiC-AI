@@ -84,7 +84,7 @@ def A2(S):
 def A3(S):
     """he understands. rain on the face, eyes run left and right, a breath he cannot finish"""
     roof(S);n=nathi();N=Actor(n,(0,-.4,0),0);g=bolt(S,(0,-1.7,1.5),46);wm=dropm();R=random.Random(5);dr=[]
-    for i in range(12):o=Obj('bag');q=R.uniform(.012,.02);o.add(bead(q*.8,(0,0,0),2.4),wm);o.done();dr.append((o,R.choice((-.44,-.40,-.06,-.02,.04,.07,.39,.44))+R.uniform(-.015,.015),R.uniform(0,1),R.uniform(.35,.8)))
+    for i in range(12):o=Obj('bag');q=R.uniform(.012,.02);o.add(bead(q*.8,(0,0,0),2.4),wm);o.done();dr.append((o,R.choice((-.45,-.42,-.40,.40,.42,.45))+R.uniform(-.015,.015),R.uniform(0,1),R.uniform(.35,.8)))
     def f(t):
         u=t/1.1;sh=.8*math.sin(t*47)+.6*math.sin(t*71);N.go(t,sit=.03+.02*math.sin(t*9),spine=(-3-3*u,0,0),chest=(-4*ss(0,.4,t)+2*math.sin(t*9),0,.5*sh),head=(4-10*ss(.05,.35,t),-6*u+.4*sh,3*math.sin(t*5)),face=dict(mouth=(.95,.30+.35*ss(.1,.4,t)+.06*math.sin(t*17),-.75),brow=(17,17),browy=.9,look=(key(t,(0,-.6),(.16,-.6),(.24,.7),(.46,.7),(.54,0.),(1,0.)),.15),wide=.9,blink=bl(t,.20)))
         H=N.G['head'];[o.at(H@E4((0,0,0),(x,-.462,.92-((p+t*v)%1)*.86))) for o,x,p,v in dr];S.cam((-.35+.25*u,-5.9+.75*u,2.05+.1*u),(0,-.4,2.38),76,-2+3*u)
