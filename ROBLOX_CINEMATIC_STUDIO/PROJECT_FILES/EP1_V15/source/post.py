@@ -85,7 +85,7 @@ def frame(k):
         m=np.roll(nz,-int(g*38),1)[:,:W];m=np.clip((m-.42)*2.2,0,1)*ground*mist*(.05+.40*amb);im=im+m[...,None]*np.array([.42,.34,.28],'f4')
     for tx,v,al in RN:
         y=int(-g*v)%(H*2);r_=np.roll(tx,-y,0)[:H];im=im+(r_*al*RAIN*(.06+1.15*amb))[...,None]*np.array([1.05,1,.93],'f4')
-    if VOID:im=im+rays(im,W/2,H*.86,.75,(1.25,.75,.55),.5)
+    if VOID:im=im*(.90 if sid=='void3' else 1);im=im+rays(im,W/2,H*.86,.22 if sid=='void3' else .75,(1.25,.75,.55),.5)
     if sid=='kil2':im=im+rays(im,W*.32,H*.55,.35*min(1,max(0,t-.8)*2),(1.2,.4,.8))
     if sid=='open':im=im+rays(im,W*.5,H*.62,.55*min(1,max(0,t-.6)*2),(1.3,.8,.4))
     if sid in('wake','dragon','who'):im=im+rays(im,W*.8,-80,.22,(.6,.9,1.1),.72)

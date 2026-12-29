@@ -324,13 +324,13 @@ def void1():
 def void2():
     n,g=soul15();rl((-2.5,3,3.6),(0,2.7,-2),260,(.5,.8,1),.8)
     def f(t,u):
-        bpy.context.scene.camera.data.clip_start=2.6;g(t+2.83);k=ss(1.3,1.7,t);j=bump(1.3,2.0,t);n['torso'].rotation_euler[0]-=.25*j;n['head'].rotation_euler[0]=.3-.35*k;n['head'].rotation_euler[1]=0;n['head'].rotation_euler[2]=.32*sin(max(0,t-1.7)*2.4);w=ss(1.75,2.4,t);hand(n,'R',lambda:n['torso'].matrix_world@V((-.38,-.70,.62+.03*sin(t*9))),(1,-.7,-.3),k=w,wr=lambda:V((.1,-.3,1)));hand(n,'L',lambda:n['torso'].matrix_world@V((.38,-.70,.60-.03*sin(t*9))),(1,-.7,-.3),k=w,wr=lambda:V((-.1,-.3,1)));fc(n,eye=k*1.2,smile=-.5,brow=-.8,browY=.7*k,mouth=.4*j,ly=.7*w,nob=1);LK((-2.0+u*.8,1.15+u*.35,4.9-u*.8),(0,2.55,-2.6),42,-.04,focus=(0,2.9,-1.6),f=2.2)
+        g(t+2.83);k=ss(1.3,1.7,t);j=bump(1.3,2.0,t);n['torso'].rotation_euler[0]-=.25*j;n['head'].rotation_euler[0]=.3-.35*k;n['head'].rotation_euler[1]=0;n['head'].rotation_euler[2]=.32*sin(max(0,t-1.7)*2.4);w=ss(1.75,2.4,t);hand(n,'R',lambda:n['torso'].matrix_world@V((-.38,-.70,.62+.03*sin(t*9))),(1,-.7,-.3),k=w,wr=lambda:V((.1,-.3,1)));hand(n,'L',lambda:n['torso'].matrix_world@V((.38,-.70,.60-.03*sin(t*9))),(1,-.7,-.3),k=w,wr=lambda:V((-.1,-.3,1)));fc(n,eye=k*1.2,smile=-.5,brow=-.8,browY=.7*k,mouth=.4*j,ly=.7*w,nob=1);LK((-2.0+u*.8,1.15+u*.35,4.9-u*.8),(0,2.55,-2.6),42,-.04,focus=(0,2.9,-1.6),f=2.2);bpy.context.scene.camera.data.clip_start=2.6
     return f
 @shot(3.0)
 def void3():
     n,g=soul15();rl((-2.2,3.2,1.6),(0,2.9,-2),170,(.55,.82,1),.8);rl((2.6,2.4,.5),(0,2.9,-2),90,(1,.6,.35),.6)
     def f(t,u):
-        bpy.context.scene.camera.data.clip_start=2.0;g(t+6);q=ss(1.4,2.0,t);n['head'].rotation_euler[0]=.25-.30*q;n['head'].rotation_euler[2]=-.3+.3*q;w=ss(.1,.8,t);hand(n,'L',lambda:n['torso'].matrix_world@V((.10,-.42,.62)),(1,-.6,-.6),k=w,wr=lambda:V((-1,-.1,.3)));hand(n,'R',lambda:n['torso'].matrix_world@V((-.42,-.62,.50+.10*q)),(1,-.6,-.6),k=w,wr=lambda:V((.2,-.6,.8)));fc(n,'นที',brow=-1.15,smile=-.7,wet=1,lx=.5-.5*q,ly=.6-.8*q,eye=.85+.25*q,nob=0);LK((1.25-u*.5,2.75,2.7-u*.5),(0,2.80,-1.9),29,.03,focus=(0,3.0,-1.6),f=1.4)
+        g(t+6);q=ss(1.4,2.0,t);n['head'].rotation_euler[0]=.25-.30*q;n['head'].rotation_euler[2]=-.3+.3*q;w=ss(.1,.8,t);hand(n,'L',lambda:n['torso'].matrix_world@V((.10,-.42,.62)),(1,-.6,-.6),k=w,wr=lambda:V((-1,-.1,.3)));hand(n,'R',lambda:n['torso'].matrix_world@V((-.42,-.62,.50+.10*q)),(1,-.6,-.6),k=w,wr=lambda:V((.2,-.6,.8)));fc(n,'นที',brow=-1.15,smile=-.7,wet=1,lx=.5-.5*q,ly=.6-.8*q,eye=.85+.25*q,nob=0);LK((1.25-u*.5,2.75,2.7-u*.5),(0,2.80,-1.9),29,.03,focus=(0,3.0,-1.6),f=1.4);bpy.context.scene.camera.data.clip_start=2.0
     return f
 # ------------------------------------------------------------------ 7 the other world
 def field(nb):
@@ -345,16 +345,64 @@ def wake():
         sh=lambda x,y,z:(lambda:n['torso'].matrix_world@V((x,-z,y)))
         hand(m,'R',lambda:n['torso'].matrix_world@V((-.66+sx,-.30,.80)),(1,-.6,-.2),k=1-ss(1.6,2.1,t));hand(m,'L',lambda:(n['torso'].matrix_world@V((-.40+sx,-.42,.55))).lerp(m['torso'].matrix_world@V((.30,-.55,.75)),q),(1,-.6,-.2));fc(m,'มิล่า',1,smile=-.2+1.2*q,brow=-.85+.55*q,browY=.5,eye=1.12,lx=.4,ly=.4*(1-q));LK((1.1-u*.6,1.55+u*.25,7.9-u*.7),(-.30,lerp(1.0,1.42,q),0),42,.03,focus=(-.3,1.8,.3),f=2)
     return f
+def dbox(p,m,x,y,z,w,h,d,tf=(1,1),tb=(1,1),bev=.05,dy=0):
+    """bevelled box in stage coords (x, up, forward). tf / tb = width,height factor of the front / back face, dy lifts the front"""
+    me=bpy.data.meshes.new('db');vs=[]
+    for zz,(a,b),l in((-.5,tb,0),(.5,tf,dy)):
+        for xx,yy in((-.5,-.5),(.5,-.5),(.5,.5),(-.5,.5)):vs.append((x+xx*w*a,-(z+zz*d),y+yy*h*b+l))
+    me.from_pydata(vs,[],[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]);me.materials.append(m);o=bpy.data.objects.new('db',me);bpy.context.scene.collection.objects.link(o);o.parent=p
+    if bev:q=o.modifiers.new('b','BEVEL');q.width=bev;q.segments=2
+    return o
+def dragon15(D):
+    """block dragon: jaw, teeth, horns, eyes, plated belly, legs with claws, spines, jointed tail; keeps the two wing joints of the old one"""
+    old=D['d'];wings=[w for w,_ in D['w']]
+    for o in list(old.children):
+        if o not in wings:o.hide_render=True;o.scale=(0,0,0)
+    wm=bpy.data.materials['drw'] if 'drw' in bpy.data.materials else None
+    K_=film.mat('dg1',0x5b3a9c,.5,bump=.5,bs=5);K2=film.mat('dg2',0x3a2468,.5,bump=.5,bs=5);BE=film.mat('dg3',0xe0a868,.6,bump=.3,bs=6);IV=film.mat('dg4',0xf2e6cc,.4);EY=film.mat('dg5',0xffc020,.3,emit=5);FI=film.mat('dg6',0xb81c20,.4,emit=.7);TH=film.mat('dg9',0xff7a18,.4,emit=6);DK=film.mat('dg7',0x20122c,.6)
+    if wm:
+        for w in wings:
+            for o in w.children:
+                if o.type=='MESH' and o.name.startswith('wg'):o.data.materials[0]=film.mat('dg8',0xb04a78,.55,bump=.3,bs=3)
+                else:o.data.materials[0]=K2
+    G=empty(old)
+    dbox(G,K_,0,.05,.95,1.5,1.35,1.7,tf=(.72,.72),bev=.10,dy=.12);dbox(G,K_,0,0,-.75,1.45,1.25,1.8,tb=(.62,.62),bev=.10)
+    for k,(z,w) in enumerate(((1.55,.80),(1.05,.98),(.5,1.08),(-.05,1.08),(-.6,1.0),(-1.15,.80))):dbox(G,BE,0,-.62+(.10 if k in(0,5) else 0),z,w,.20,.48,bev=.05)
+    for k in range(5):dbox(G,K2,0,.78-.06*abs(k-1.5),1.3-k*.62,.16,.50,.42,tf=(1,.25),bev=.03)
+    N=empty(G,(0,-1.7,.18));dbox(N,K_,0,.18,.42,.95,.90,1.0,tf=(.85,.85),bev=.08,dy=.2);dbox(N,BE,0,-.28,.42,.55,.16,.8,bev=.04,dy=.2);dbox(N,K2,0,.78,.35,.14,.42,.38,tf=(1,.3),bev=.03)
+    H=empty(N,(0,-.95,.45));dbox(H,K_,0,.18,.42,1.12,.88,1.05,tf=(.9,.85),bev=.09);dbox(H,K_,0,.10,1.28,.80,.46,.85,tf=(.82,.75),bev=.07);dbox(H,K2,0,.40,1.58,.50,.14,.24,bev=.04)
+    for s in(-1,1):
+        dbox(H,EY,s*.50,.30,.80,.14,.17,.30,bev=.03);dbox(H,DK,s*.53,.30,.86,.12,.17,.07,bev=0);dbox(H,K2,s*.44,.50,.72,.34,.14,.60,bev=.04).rotation_euler=(0,0,0)
+        ttube([(s*.36,.55,.10),(s*.55,.95,-.35),(s*.62,1.10,-.95),(s*.52,1.30,-1.45)],[1,.8,.5,.08],IV,H,.15);dbox(H,K2,s*.66,.15,.12,.30,.36,.22,tf=(.6,.6),bev=.03)
+        for k in range(3):dbox(H,IV,s*.30,-.17,1.05+k*.24,.10,.17,.10,bev=.01)
+        dbox(H,DK,s*.20,.34,1.69,.10,.08,.05,bev=0)
+    J_=empty(H,(0,-.55,-.20));dbox(J_,K_,0,-.10,.55,.74,.20,1.15,tf=(.82,.9),bev=.05);dbox(J_,FI,0,.02,.50,.46,.06,.85,bev=0);dbox(J_,film.mat('dg10',0xe8607a,.5),0,.08,.48,.26,.07,.80,tf=(.6,1),bev=.02);dbox(H,TH,0,-.12,.42,.44,.30,.10,bev=0)
+    for s in(-1,1):
+        for k in range(2):dbox(J_,IV,s*.27,.06,.75+k*.25,.09,.16,.09,bev=.01)
+    L=[]
+    for z,q in((.85,.85),(-1.05,1.1)):
+        for s in(-1,1):
+            g=empty(G,(s*.78,-z,-.35));dbox(g,K_,0,-.25,0,.46*q,.72*q,.58*q,bev=.07);b=empty(g,(0,0,-.60*q));dbox(b,K_,0,-.02,-.30,.34*q,.34*q,.70*q,bev=.05);dbox(b,K2,0,-.10,-.72,.44*q,.26*q,.34*q,bev=.05);[dbox(b,IV,x*.14*q,-.20,-.92,.09,.10,.22,tf=(1,1),tb=(.3,.3),bev=.01) for x in(-1,0,1)];L.append((g,b,s,z))
+    T_=[];p=G;zz=-1.55
+    for k in range(7):
+        w=.86*.80**k;g=empty(p,(0,-zz,0));dbox(g,K_,0,0,-.42,w,w*.86,.95,tb=(.80,.80),bev=.05);dbox(g,K2,0,w*.55,-.42,.12,.34*.86**k,.36,tf=(1,.3),bev=.02);T_.append(g);p=g;zz=-.84
+    dbox(p,K2,0,0,-1.15,.95,.14,.80,tb=(.15,1),tf=(.35,1),bev=.03)
+    return dict(neck=N,head=H,jaw=J_,legs=L,tail=T_)
 @shot(2.75)
 def dragon():
-    D_=film.skyset();clean(['cloud','m1','m2','mo','wfall']);field(3800);castle9();n=person(OUT['ren']);m=mila();[o.data.__setattr__('energy',o.data.energy*.75) for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='SUN'];PT=blocky.Cubes(50,3.4,4,(0xfff0c0,0xffffff),3,.03,1)
+    """it comes from behind the castle, over the two of them, mouth open"""
+    D_=film.skyset();clean(['cloud','m1','m2','mo','wfall']);field(3800);castle9();n=person(OUT['ren']);m=mila();[o.data.__setattr__('energy',o.data.energy*.75) for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='SUN'];PT=blocky.Cubes(50,3.4,4,(0xfff0c0,0xffffff),3,.03,1);B_=dragon15(D_);rl((0,5.5,-7),(0,11,-9),420,(1,.85,.65),4)
     for G,y in D_['isl']:G.location.z=y-300
     def f(t,u):
-        q=ss(.35,1.1,t);PT.tick(t*.5,0,.1,1,.7);w=u;g=ss(1.6,2.1,t);d=1.0*ss(-.6,.9,t);use(n,0,0,0,PI-.2);pose(n,head=(-.55*q,.1-.5*g,0),torso=(-.14*q,-.15*g,0));walk(n,-1.15,1.1,PI-.12,d,arms=.4,head=.5) if t<.9 else (pos(n['root'],-1.15+math.sin(PI-.12),-.03,1.1+math.cos(PI-.12)),stand(n,-1.15+math.sin(PI-.12),1.1+math.cos(PI-.12),PI-.12,lead=.1))
-        hand(n,'L',lambda:n['head'].matrix_world@V((.40,-.62,.86)),(1,-.3,0),k=q*(1-g));use(m,1.2,-.03,.0,PI+.30);pose(m,head=(-.42*q,-.1+.45*g,.05*sin(t*3)),torso=(-.08*q,.1*g,0));stand(m,1.2,0,PI+.3);pt=ss(.8,1.2,t);hand(m,'L',lambda:(m['torso'].matrix_world@V((.75,-.2,.1))).lerp(m['torso'].matrix_world@V((.55,-.62,1.35)),pt),(1,-.4,-.3))
-        D=D_['d'];x=K(w,(0,3.5),(.5,1.5),(1,-3));pos(D,x,lerp(12.5,25,w)+.6*sin(t*5),lerp(15,-44,w**.85));rot(D,-.12,PI-.12,.18*sin(t*2));D.scale=(2.3,)*3
-        for W_,s in D_['w']:rot(W_,0,0,s*(sin(t*6.4)*.6+.12))
-        fc(n,eye=1.2);fc(m,'มิล่า',1);LK((.35-u*.3,2.0+u*.5,7.6),(.10,4.9-u*.3,-9),58,.03,focus=(0,6,-14),f=9)
+        q=ss(.35,1.1,t);PT.tick(t*.5,0,.1,1,.7+1.5*ss(1.9,2.6,t));w=u;g=ss(1.5,2.0,t);d=1.0*ss(-.6,.9,t);z_=1.0-.35*0
+        use(n,0,0,0,PI-.2);pose(n,head=(-.42*q-.14*g,.1-.15*g,0),torso=(-.14*q-.10*g,-.10*g,0));walk(n,-1.15,1.1,PI-.12,d,arms=.4,head=.5) if t<.9 else (pos(n['root'],-1.15+math.sin(PI-.12),-.03-.10*g,1.1+math.cos(PI-.12)),stand(n,-1.15+math.sin(PI-.12),1.1+math.cos(PI-.12),PI-.12,lead=.1))
+        hand(n,'L',lambda:n['head'].matrix_world@V((.40,-.66,.92)),(1,-.3,0),k=max(q*(1-.0*g),0));use(m,1.2,-.03,.0,PI+.30);pose(m,head=(-.36*q-.12*g,-.1+.12*g,.05*sin(t*3)),torso=(-.08*q-.08*g,.1*g,0));pos(m['root'],1.2,-.03-.10*g,0);stand(m,1.2,0,PI+.3);pt=ss(.45,.85,t);hand(m,'L',lambda:(m['torso'].matrix_world@V((.75,-.2,.1))).lerp(m['torso'].matrix_world@V((.55,-.62,1.35)),pt),(1,-.4,-.3))
+        D=D_['d'];a=max(0,min(1,t/2.75));e=a**1.25;pos(D,K(a,(0,-9),(.45,4.0),(1,.6)),K(a,(0,21),(.5,17.0),(1,8.2))+.35*sin(t*7),lerp(-62,-4.2,e));rot(D,.16+.10*sin(t*7),K(a,(0,.55),(.5,.10),(1,-.05)),K(a,(0,-.45),(.45,-.10),(.7,.30),(1,.06)));D.scale=(1.95,)*3
+        for W_,s in D_['w']:rot(W_,0,0,s*(sin(t*7.2)*.62+.16))
+        r=ss(.45,.75,t);rot(B_['jaw'],.10+.62*r+.04*sin(t*40)*r,0,0);rot(B_['neck'],.10-.16*r+.06*sin(t*7+1),.10*sin(t*2.2),0);rot(B_['head'],.12+.34*ss(.5,1.6,t)+.05*sin(t*7+2),-.10*sin(t*2.2),0)
+        for k,g_ in enumerate(B_['tail']):rot(g_,.10*sin(t*7-k*.7),.20*sin(t*3.4-k*.65),0)
+        for g_,b_,s,z in B_['legs']:rot(g_,.55+.10*sin(t*7+z),0,s*.12);rot(b_,.35+.10*sin(t*7+z+1),0,0)
+        fc(n,eye=1.2);fc(m,'มิล่า',1);LK((.35-u*.3,2.0+u*.25,7.6),(.10,4.9+1.0*ss(.55,1,u),-9),58,.03+.02*sin(t*30)*ss(1.8,2.3,t),focus=(0,6,-14),f=9)
     return f
 @shot(4.0)
 def who():

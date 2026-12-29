@@ -48,7 +48,7 @@ hit('thunder',S('tower')+.5,.95);hit('door',S('door')+.1,.55);hit('thunder',S('b
 hit('heart',S('label')+.3,.8,d=2.9);hit('heart',S('behind')+.2,.9,d=2.2);hit('hit',S('behind')+.8,.9);hit('hit',S('kil1')+.02,.6);hit('thunder',S('kil1')+1.75,.7);hit('thunder',S('hook')+1.7,.6);hit('hit',S('hook')+1.75,.7);hit('heart',S('ring0'),1.0,d=2.6);hit('riser',S('ring0')+.2,.4,d=2.2);hit('hit',S('ring0')+.02,.5)
 hit('blade',S('kil2')+.5,.55);hit('riser',Z('kil2')-1.35,.7,o=.6);hit('hit',S('push')+.26,1.15);hit('fire',S('push')+.24,.7,d=1.4);hit('riser',S('push')-.5,.4,o=1.2,d=.8);hit('fall',S('push')+.5,.45,d=1.3);hit('vib',S('fall')+.1,.4,d=1.0)
 hit('fall',Z('fall')-.35,.8);hit('ding',S('void1')+.35,.5);hit('ding',S('void1')+1.55,.4);hit('ding',S('void1')+4.45,.4);hit('glitch',S('void1')+4.95,.75,d=1.1);hit('riser',Z('void3')-1.6,.6,o=.4)
-hit('roar',S('dragon')+.45,.72,fo=.9);hit('hit',S('dragon')+.1,.6);hit('ding',S('who')+2.15,.6);hit('glitch',S('who')+2.2,.6,d=.9);hit('hit',S('who')+2.15,.9);hit('riser',S('who')+1.2,.4,o=1.0,d=1.0)
+hit('roar',S('dragon')+.45,.72,fo=.9);hit('riser',S('dragon')+1.0,.45,o=.6,d=1.5);hit('fall',S('dragon')+2.05,.6,d=1.0);hit('hit',S('dragon')+2.45,.55);hit('hit',S('dragon')+.1,.6);hit('ding',S('who')+2.15,.6);hit('glitch',S('who')+2.2,.6,d=.9);hit('hit',S('who')+2.15,.9);hit('riser',S('who')+1.2,.4,o=1.0,d=1.0)
 # birds and air for the daylight world: soft chirps
 q=lambda d:np.arange(int(d*SR))/SR
 air=flt(rg.standard_normal((int((Z('who')-S('wake'))*SR),2)),'band',[300,1800]);put(fx,fade(norm(air),.3,.6),S('wake'),.16)
