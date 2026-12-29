@@ -68,12 +68,16 @@ class Live:
             if te>0 and hh>s.ml*2:u=np.interp(tt,t,up);a=mk(T(u,u+min(hh*.26,W0*.12)*te))*N;I=I*(1-a[...,None])+np.float32([228,238,244])*L*a[...,None]
         im[Y0:Y1,X0:X1]=R*(1-A[...,None])+I*A[...,None];return im
     def lid(s,im,e,b):
-        """b 0 open .. 1 closed. the thick bar above the eye stays (it is the brow), a skin lid with a lash line comes down over the eyeball"""
+        """b 0 open .. 1 closed. the thick lash bar rides down on the edge of the lid (as a real upper lash does), clean skin follows it, closed eye = one soft dark curve"""
         if b<=.03:return im
-        x0,y0,x1,y1=e['e'];l=e['l'];h=y1-y0;H,W=im.shape[:2];c=np.float32([(x0+x1)/2,(y0+y1)/2]);hw=(x1-x0)/2;yy,xx=np.mgrid[0:H,0:W].astype(np.float32);v=(xx-c[0])*s.d[0]+(yy-c[1])*s.d[1]+c[1];uu=(xx-c[0])*s.r[0]+(yy-c[1])*s.r[1];u=uu/hw
-        edge=y0+h*(.80*b)+h*(.05-.13*b)*u**2;box=np.clip(hw+2.2*S-np.abs(uu)+.5,0,1)*np.clip(v-(y0-.4*S)+.5,0,1)*np.clip(y1+2.4*S-v+.5,0,1);low=np.clip((b-.70)/.2,0,1);m=np.maximum(np.clip(edge-v+.5,0,1),low)*box
-        sh=1-.10*np.exp(-np.clip(v-y0,0,999)/(h*.16))-.06*np.exp(-np.clip(edge-v,0,999)/(h*.22))*(v<edge);o=im*(1-m[...,None])+e['C']*sh[...,None]*m[...,None]
-        w2=hw+l*.30;q=np.abs(uu/w2);th=l*(.26+.10*b)*np.sqrt(np.clip(1-q**6,0,1))+1e-3;k=np.clip(th-np.abs(v-edge)+.5,0,1)*(q<1)*np.clip(b*4,0,1);k=cv2.GaussianBlur(np.float32(k),(0,0),.8);return o*(1-k[...,None])+e['lc']*k[...,None]
+        x0,y0,x1,y1=e['e'];l=e['l'];y0=y0+max((e.get('ir') or {}).get('ls',0)-1,0);h=y1-y0;H,W=im.shape[:2];c=np.float32([(x0+x1)/2,(y0+y1)/2]);hw=(x1-x0)/2;hk=s.a.get('hook',9)*S;ou=e['out']
+        if 'Cl' not in e:
+            M=np.uint8(cv2.dilate(np.uint8(e['M']>.5),np.ones((3,3))));lum=s.K.mean(2);yb=int(min(y1+2.5*S+2,H-9));md=np.median(s.K[yb:yb+int(5*S),int(x0):int(x1)].reshape(-1,3),0).mean();q=np.zeros((H,W),np.uint8);cv2.fillConvexPoly(q,np.int32((s.qr-s.qr.mean(0))*.96+s.qr.mean(0)),1);M=cv2.dilate(M,np.ones((1,int(5*S))));e['Cl']=harmonic(s.C,M>0,cv2.erode(np.uint8(lum>md*.80)&q,np.ones((3,3)))>0)
+        yy,xx=np.mgrid[0:H,0:W].astype(np.float32);v=(xx-c[0])*s.d[0]+(yy-c[1])*s.d[1]+c[1];uu=(xx-c[0])*s.r[0]+(yy-c[1])*s.r[1];u=uu/hw;w=uu*ou      # w grows towards the outer corner
+        edge=y0+h*(.80*b)+h*(.05-.13*b)*u**2;side=np.clip((hw+hk+1.5*S-w)/1.5+.5,0,1)*np.clip((hw+4.*S+w)/3.+.5,0,1);box=side*np.clip((v-(y0-l-1.6*S))/1.2+.5,0,1)*np.clip((y1+2.4*S-v)/1.5+.5,0,1);low=np.clip((b-.70)/.2,0,1);m=np.maximum(np.clip(edge-v+.5,0,1),low)*box;m=cv2.GaussianBlur(np.float32(m),(0,0),.7)
+        sh=1-.05*np.exp(-np.clip(edge-v,0,999)/(h*.20))*(v<edge);o=im*(1-m[...,None])+e['Cl']*sh[...,None]*m[...,None]
+        th=l*(.50-.16*b)*np.sqrt(np.clip(1-np.abs(uu/(hw+l*.35))**(8-3*b),0,1))+1e-3;ce=edge-l*.45*(1-b);k=np.clip(th-np.abs(v-ce)+.5,0,1)*(np.abs(uu)<hw+l*.35)
+        hd=h*.30*(1-b)**1.5;k2=np.clip(w-hw+l*.2+.5,0,1)*np.clip(hw+hk*.8-w+.5,0,1)*np.clip(v-(ce-l*.5)+.5,0,1)*np.clip(ce+l*.5+hd-v+.5,0,1)*np.clip((.75-b)*5,0,1);k=cv2.GaussianBlur(np.float32(np.maximum(k,k2)),(0,0),.8);return o*(1-k[...,None])+e['lc']*k[...,None]
     def plate(s,o=0.,w=1.,b=0.,te=1.,c=0.,own=None,g=None):
         im=(s.K if (own if own is not None else o<.03) or 'mouth' not in s.a else s.C).copy()
         if not (own if own is not None else o<.03) and 'mouth' in s.a:im=s.mouth(im,o,w,te,c)

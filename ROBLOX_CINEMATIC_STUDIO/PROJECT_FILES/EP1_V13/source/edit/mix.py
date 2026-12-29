@@ -52,6 +52,7 @@ def render(out,T=None,stems=False):
     k=480;d=np.array([duck[i:i+k].max() for i in range(0,N,k)]);s=0;L=[]
     for q in d:c=.35 if q>s else .985;s=c*s+(1-c)*q;L.append(s)
     vo=np.clip(np.interp(np.arange(N),np.arange(len(L))*k,np.array(L))/.10,0,1)
+    from scipy.ndimage import maximum_filter1d as mx,uniform_filter1d as uf;p=int(.16*SR);vo=uf(mx(vo,p,origin=-(p//2-1) if p%2==0 else -(p//2)),int(.05*SR))      # everything steps back a moment before the first word, not after it
     for f in edl.SFX:
         p=E+'sfx/w/'+f['f']+'.wav';x=rd(p,2,f.get('ss',0),f.get('dur'))
         if f.get('rate',1.)!=1.:x=resample_poly(x,1000,int(1000*f['rate']),axis=0)
@@ -62,7 +63,7 @@ def render(out,T=None,stems=False):
     for m in edl.MUS:
         x=rd(E+'mus/'+m['f']+'.mp3' if os.path.exists(E+'mus/'+m['f']+'.mp3') else E+'mus/'+m['f']+'.wav',2,m['at'],m['t1']-m['t0']);n=len(x);r=np.sqrt((x**2).mean());x=x/max(r,1e-4)*.11;ia,ib=min(int(m.get('fi',.02)*SR),n//2),min(int(m.get('fo',.4)*SR),n//2);x[:ia]*=np.linspace(0,1,ia)[:,None]**.7;x[n-ib:]*=np.linspace(1,0,ib)[:,None]**1.3;add(M,x,m['t0'],m['g'])
     # the music makes room for speech: level and presence band
-    lo=bp(M,None,900);hi=M-lo;M=lo*(1-.42*vo)[:,None]+hi*(1-.62*vo)[:,None];lo=bp(S,None,260);S=lo+(S-lo)*(1-.52*vo)[:,None]
+    lo=bp(M,None,900);hi=M-lo;M=lo*(1-.58*vo)[:,None]+hi*(1-.76*vo)[:,None];lo=bp(S,None,260);S=lo+(S-lo)*(1-.62*vo)[:,None]
     mix=V+S+M;mix=bp(mix,28);b=bp(mix,None,140);mix=mix-b*float(os.environ.get("BASS",".60"))
     for _ in range(3):
         y=limit(np.tanh(mix*1.02)/1.02);wavfile.write(out,SR,y.astype(np.float32));i,tp=lufs(out);g=10**((-14.2-i)/20);mix=mix*g

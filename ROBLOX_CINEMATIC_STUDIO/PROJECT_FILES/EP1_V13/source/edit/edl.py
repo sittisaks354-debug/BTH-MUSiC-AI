@@ -51,14 +51,14 @@ class Title:
         return fr
 class Bolt:
     """a painted lightning bolt that really strikes: the bolt is taken out of the sky and comes back only for the flickers of each strike. poly = area of the bolt, trunk = middle of its glow (key pixels)"""
-    def __init__(s,poly,trunk,strikes,r=62):s.p=np.float32(poly)*1.875;s.c=np.float32(trunk)*1.875;s.s=strikes;s.r=r*1.875;s.M=None
+    def __init__(s,poly,trunk,strikes,r=62,gone=()):s.p=np.float32(poly)*1.875;s.c=np.float32(trunk)*1.875;s.s=strikes;s.r=r*1.875;s.M=None;s.gone=gone      # gone: branches that never show (one ended in his hair)
     def __call__(s,fr,t,k,u):
         if s.M is None:
-            s.b=(max(int(s.p[:,0].min())-30,0),max(int(s.p[:,1].min())-30,0),min(int(s.p[:,0].max())+30,1080),min(int(s.p[:,1].max())+30,1920));x0,y0,x1,y1=s.b;m=np.zeros((y1-y0,x1-x0),np.uint8);cv2.fillPoly(m,[np.int32(s.p-np.float32([x0,y0]))],255);s.M=cv2.GaussianBlur(np.float32(m)/255,(0,0),6)[...,None];yy,xx=np.mgrid[0:1920,0:1080].astype(np.float32);s.G=np.exp(-((xx-s.c[0])**2+(yy-s.c[1])**2)/(2*s.r**2))[...,None]
+            s.b=(max(int(s.p[:,0].min())-30,0),max(int(s.p[:,1].min())-30,0),min(int(s.p[:,0].max())+30,1080),min(int(s.p[:,1].max())+30,1920));x0,y0,x1,y1=s.b;m=np.zeros((y1-y0,x1-x0),np.uint8);cv2.fillPoly(m,[np.int32(s.p-np.float32([x0,y0]))],255);s.M=cv2.GaussianBlur(np.float32(m)/255,(0,0),6)[...,None];g=np.zeros_like(m);[cv2.fillPoly(g,[np.int32(np.float32(q)*1.875-np.float32([x0,y0]))],255) for q in s.gone];s.Gn=1-cv2.GaussianBlur(np.float32(g)/255,(0,0),9)[...,None];yy,xx=np.mgrid[0:1920,0:1080].astype(np.float32);s.G=np.exp(-((xx-s.c[0])**2+(yy-s.c[1])**2)/(2*s.r**2))[...,None]
         a=0.
         for t0,v,d in s.s:a+=v*np.exp(-(t-t0)/d) if t>=t0 else 0.
         a=float(min(a,1.25));x0,y0,x1,y1=s.b;R=fr[y0:y1,x0:x1];K=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(25,25));q=cv2.GaussianBlur(R,(0,0),1.);bg=cv2.GaussianBlur(cv2.morphologyEx(q,cv2.MORPH_OPEN,K),(0,0),5.);w=np.clip((q.mean(2)-bg.mean(2)-9)/16,0,1);w=cv2.GaussianBlur(cv2.dilate(w,np.ones((7,7))),(0,0),2.)[...,None]*s.M
-        o=R*(1-w*(1-min(a,1.)))+bg*w*(1-min(a,1.));fr=fr.copy();fr[y0:y1,x0:x1]=o;return fr*(1+s.G*(-.30+.48*a))+s.G*np.float32([70,40,52])*a*.22
+        v=min(a,1.)*s.Gn;o=R*(1-w*(1-v))+bg*w*(1-v);fr=fr.copy();fr[y0:y1,x0:x1]=o;return fr*(1+s.G*(-.30+.48*a))+s.G*np.float32([70,40,52])*a*.22
 RAIN=lambda k=.7,near=.7:('rain',dict(k=k,near=near));DUST=lambda s,n=80:('dust',dict(n=n,seed=s))
 SUN=dict(sat=1.03,con=1.02,vig=.08);NIGHT=dict(gam=.86,vig=.06,sat=1.04)
 # ================================================================ A. cold open on the roof
@@ -74,20 +74,20 @@ def F(*L):return [f for f in L if f['ann'] in ANN]        # faces that are alrea
 cut('A1',66,'S01',rate=.62,fx=[RAIN(.6)],faces=[dict(seed=5,exp=look((0,.1,-.1,1.),(.62,0,1.,1.)))],cam=lambda t,u:dict(z=1.02+.07*u,cx=430,cy=820),flash=[(1.28,.09,.55),(1.40,.16,.35)],grade=NIGHT,bloom=(.28,165))
 cut('A2',66,'S02',rate=.55,fx=[RAIN(.55)],cam=lambda t,u:dict(z=1.03+.13*ease(u),cx=540,cy=1000),grade=NIGHT,bloom=(.26,165),locks=[dict(name='label',quad=[(141,376),(443,366),(446,652),(146,661)],draw=label_draw(.55),mode='ink')])
 cut('A3',33,'S03',rate=.74,fx=[RAIN(.8,1.)],faces=[dict(seed=3,noblink=[(0,33)],sac=.3,exp=look((0,0,.2,1.),(.10,0,.15,.76),shake=.10))],cam=lambda t,u:dict(z=1.08+.16*u*u,cy=770),under=[light.Streaks(n=34,vp=(540,800),keep=(540,800,440,600),k=.55,v=1.5)],flash=[(.10,.09,.9),(.24,.14,.6)],shake=[(.12,14)],chroma=1.,grade=dict(gam=.74,vig=.03,sat=1.03),bloom=(.30,162))
-cut('A4',75,'S04',rate=.325,fx=[RAIN(.5)],faces=[dict(seed=9,noblink=[(0,30)],exp=look((0,0,.4,.95),(.42,1.,-.4,.95)))],cam=lambda t,u:dict(z=1.02+.035*u,cy=1100),shake=[(.17,26)],flash=[(.17,.09,.8),(1.30,.13,.30)],under=[Bolt([(0,318),(30,322),(62,334),(100,338),(215,384),(215,428),(196,474),(164,490),(150,490),(116,506),(56,470),(0,470)],(64,372),[(.17,1.2,.14),(1.30,1.1,.06),(1.47,1.2,.15)]),Title()],grade=NIGHT,bloom=(.28,175))
+cut('A4',75,'S04',rate=.325,fx=[RAIN(.5)],faces=[dict(seed=9,noblink=[(0,30)],exp=look((0,0,.4,.95),(.42,1.,-.4,.95)))],cam=lambda t,u:dict(z=1.02+.035*u,cy=1100),shake=[(.17,26)],flash=[(.17,.09,.8),(1.30,.13,.30)],under=[Bolt([(0,318),(30,322),(62,334),(100,338),(215,384),(215,428),(196,474),(164,490),(150,490),(116,506),(56,470),(0,470)],(64,372),[(.17,1.2,.14),(1.30,1.1,.06),(1.47,1.2,.15)],gone=[[(133,425),(168,418),(205,470),(196,500),(140,500),(138,470)]]),Title()],grade=NIGHT,bloom=(.28,175))
 vo('01a','A1',.06,'inner');cap('c01a','A1',.06,2.12,'งานส่งชิ้นสุดท้าย<br>ใน<b>ชีวิตผม</b>',kind='inner',y=1560)
 vo('01b','A2',.28,'inner');cap('c01b','A2',.28,1.85,'ชื่อผู้รับ... คือ<b>ผมเอง</b>',kind='inner',y=1620)
 # ================================================================ B. the man who cannot say no
-cut('B1',96,'S05',rate=.52,faces=F(dict(ann='S05',seed=31,exp=look((0,.5,-.9,1.))),dict(ann='S05b',talk=[('02',.18)],seed=32,exp=look((0,-.4,.9,1.)))),fx=[DUST(2)],cam=lambda t,u:dict(z=1.10-.05*ease(u),cy=700),top=[hud.slide('t_5h',0,96,.10,2.2)],tin=('white',.05),grade=SUN)
+cut('B1',96,'S05',rate=.52,faces=F(dict(ann='S05',seed=31,exp=look((0,.5,-.9,1.))),dict(ann='S05b',talk=[('02',.26)],seed=32,exp=look((0,-.4,.9,1.)))),fx=[DUST(2)],cam=lambda t,u:dict(z=1.10-.05*ease(u),cy=700),top=[hud.slide('t_5h',0,96,.10,2.2)],tin=('white',.05),grade=SUN)
 cut('B2',39,'S06',rate=.80,faces=F(dict(ann='S06',talk=[('03',.28)],seed=33,c=.9,exp=look((0,.4,-.8,1.),(.75,0,0,1.)))),fx=[DUST(3,70)],cam=lambda t,u:dict(z=1.0+.05*u,cy=880),top=[hud.mission(0.,1.,t0=.45,enter=.05,num=1)],grade=SUN)
 cut('B3',32,'S07',rate=.9,faces=F(dict(ann='S07',seed=34,exp=look((0,.8,0,1.),(.35,.3,.9,.85))),dict(ann='S07b',seed=35)),fx=[DUST(4,60)],cam=lambda t,u:dict(z=1.0+.04*u,cy=900),top=[hud.mission(1.,3.,t0=.05),hud.pop('pl_plant',300,1500,.28,1.0,rise=40)],tin=('whip',1),grade=SUN)
 cut('B4',32,'S08',rate=.9,faces=F(dict(ann='S08',seed=36,exp=look((0,-.8,.3,1.),(.35,-.2,-.8,.85))),dict(ann='S08b',seed=37)),fx=[DUST(5,60)],cam=lambda t,u:dict(z=1.0+.04*u,cy=900),top=[hud.mission(3.,5.,t0=.05),hud.pop('pl_bear',240,1500,.28,1.0,rise=40)],tin=('whip',1),grade=SUN)
 cut('B5',87,'S10',rate=.55,faces=F(dict(ann='S10b',talk=[('04',.10)],seed=38,c=.8,exp=look((0,.8,0,1.),(1.5,.4,.9,1.))),dict(ann='S10',seed=39,exp=look((0,-.8,.1,1.),(1.5,-.6,1.,.82)))),fx=[DUST(6,60)],cam=lambda t,u:dict(z=1.0+.06*ease(u),cy=820),top=[hud.mission(5.,8.,t0=.05),hud.pop('pl_bag',270,1240,1.55,2.75,rise=30)],tin=('whip',1),grade=SUN)
 cut('B6',57,'S11',rate=.76,faces=F(dict(ann='S11',talk=[('05',.38)],seed=40,exp=look((0,0,-.9,.9),(1.0,.7,.2,1.)))),fx=[DUST(7,90)],cam=lambda t,u:dict(z=1.03+.02*np.sin(t*3),rot=.8*np.sin(t*5.2)*(1-.4*u),cy=1000),shake=[(1.05,8)],grade=SUN)
 cut('B7',72,'S12',rate=.60,faces=F(dict(ann='S12',seed=41,noblink=[(10,34)],exp=look((0,0,.9,1.),(.62,0,.6,.76),(1.35,0,1.,1.)))),fx=[DUST(8,50)],cam=lambda t,u:dict(z=1.0+.08*ease(u),cy=760),top=[hud.rate(.15,.62,1.05,y=1240)],shake=[(.62,12)],grade=SUN,tout=('whip',1))
-vo('02','B1',.18,'phone',g=1.8);cap('c02','B1',.55,2.35,'ลิฟต์เสียนะ<br>เดินขึ้นมาเอง <b>ชั้นแปด!</b>','cust',y=1580)
+vo('02','B1',.26,'phone',g=2.6);cap('c02','B1',.62,2.35,'ลิฟต์เสียนะ<br>เดินขึ้นมาเอง <b>ชั้นแปด!</b>','cust',y=1580)
 vo('03','B2',.28);cap('c03','B2',.28,.98,'<b>ได้</b>ครับ','nt',y=1600)
-vo('04','B5',.10);cap('c04','B5',.10,2.55,'ขากลับ<br>ฝากทิ้ง<b>ขยะ</b>ด้วยสิจ๊ะ','auntie',y=1620)
+vo('04','B5',.10,g=1.);cap('c04','B5',.12,2.6,'ขากลับ<br>ฝากทิ้ง<b>ขยะ</b>ด้วยสิจ๊ะ','auntie',y=1620)
 vo('05','B6',.38);cap('c05','B6',.38,1.45,'ได้... <b>ครับ...</b>','nt',y=1620)
 # ================================================================ C. the road
 cut('C1',90,'S13',rate=.58,lock=0,match=.4,under=[light.Streaks(n=30,vp=(560,700),keep=(540,1010,360,620),k=.62,v=1.25)],faces=F(dict(ann='S13',seed=42,exp=look((0,0,0,1.)))),fx=[RAIN(.45,.6)],cam=lambda t,u:dict(z=1.02+.05*u,dx=5*np.sin(t*9),dy=4*np.sin(t*13+1),rot=.3*np.sin(t*4)),top=[hud.pop('ct',0,80,.30,2.9),hud.Counter(3902,4213,.42,1.15,y=236),hud.pop('ct2',0,440,1.62,2.9)],tin=('whip',1),bloom=(.28,170),grade=dict(vig=.06,sat=1.04))
@@ -100,15 +100,15 @@ def sounds():
     fx('thunder3','A1',1.0,-9,room='roof');fx('elec1','A1',.05,-20,hi=7000,dur=1.8,fo=.5);fx('gleam','A2',.55-1.35,-19);fx('elec2','A2',.55,-26,hi=6000,dur=.9)
     fx('slam','A3',.08,-9,lo=300,room='roof');fx('thunder1','A3',.10,-4,ss=.55,fo=1.2,dur=5.,lo=60);fx('boom','A3',.08,-9);fx('thunder2','A4',1.30,-1,lo=60,fo=1.,dur=1.9);fx('elec1','A4',1.28,-10,hi=8000,dur=.6,fo=.3);fx('gasp','A3',.16,-8);fx('heart','A2',.15,-13,dur=2.0,fo=.2)
     fx('wh3','A4',.17-.69,-7);fx('boom','A4',.08,.2,lo=42);fx('slam','A4',.16,-7,room='soul');fx('chup','A4',.75-.35,-21,dur=2.,fo=.8)
-    fx('birds1','B1',0,-25,pan=.4,fo=.5);fx('market','B1',0,-29,hi=1800,fi=.2,fo=.4,dur=T('C1')-T('B1'));fx('wh1','B1',.10,-14,pan=-.4);fx('stairs1','B1',.15,-22,room='stair',dur=2.7,fo=.3)
+    fx('birds1','B1',0,-25,pan=.4,fo=.5);fx('market','B1',0,-29,hi=1800,fi=.2,fo=.4,dur=T('C1')-T('B1'));fx('wh1','B1',-.12,-18,pan=-.4);fx('stairs1','B1',.15,-22,room='stair',dur=2.7,fo=.3)
     fx('blip','B2',.10,-15);fx('chup','B2',.45,-19,dur=.8,fo=.3);fx('box1','B2',.65,-19,room='stair',dur=1.2)
     for c,s in (('B3','box2'),('B4','box1')):fx('wh2',c,-.12,-14);fx(s,c,.26,-10,room='stair',dur=1.2,fo=.3);fx('blip',c,.30,-12);fx('chup',c,.05,-21,dur=.6,fo=.2)
-    fx('wh2','B5',-.12,-14);fx('door1','B5',-.45,-14,room='stair',dur=1.6,fo=.4);fx('bag','B5',.75,-12,ss=4.4,dur=1.1,fo=.2);fx('blip','B5',1.57,-11);fx('chup','B5',.05,-21,dur=.6,fo=.2)
+    fx('wh2','B5',-.24,-18);fx('door1','B5',-.58,-17,room='stair',dur=1.6,fo=.4);fx('bag','B5',.75,-12,ss=4.4,dur=1.1,fo=.2);fx('blip','B5',1.57,-11);fx('chup','B5',.05,-21,dur=.6,fo=.2)
     fx('bag','B6',.0,-17,ss=8,dur=1.6,fo=.3);fx('box2','B6',.05,-9,room='stair',dur=2.0,fo=.3);fx('stairs2','B6',.1,-17,ss=.85,dur=1.8,room='stair',fo=.3);fx('crash','B6',1.05-.37,-13,room='stair')
     fx('vib1','B7',.02,-14,dur=.5);fx('wh4','B7',.10,-15);fx('star0','B7',.60,-6);fx('chdown','B7',.98-.05,-9,dur=2.0,fo=.6)
     fx('wh3','C1',-.62,-9);fx('scooter1','C1',-.1,-11,dur=3.4,fi=.12,fo=.5,pan=-.1);fx('splash1','C1',.05,-12,pan=.3);fx('splash2','C1',1.15,-15,pan=-.4);fx('rain_win','C1',0,-19,fi=.05,fo=.5,dur=6.4);fx('chup','C1',.42,-18,dur=1.4,fo=.3);fx('star3','C1',1.57,-12)
     fx('scooter2','C2',-.15,-15,dur=3.6,fi=.2,fo=.9,pan=.15);fx('blip','C2',.95,-15);fx('chdown','C2',2.00,-12,dur=1.2,fo=.4);fx('chup','C2',2.42,-15,dur=1.,fo=.4);fx('thunder2','C2',1.90,-19,fo=.6,dur=1.7,lo=40,hi=900)
-    mus('open_a','A1',.11,'A4',.10,-10,fi=.05,fo=.02);mus('open_a','A4',.10,'B1',.05,-5,at=5.49,fi=.004,fo=.35)      # the big hit of the music (5.56 s) falls on the title;mus('stairs_a','B1',0,'C2',3.55,-8,at=.012+3*.53575,fi=.03,fo=.6)
+    mus('open_a','A1',.11,'A4',.10,-10,fi=.05,fo=.02);mus('open_a','A4',.10,'B1',.05,-5,at=5.49,fi=.004,fo=.35);mus('stairs_a','B1',0,'C2',3.55,-8,at=.012+3*.53575,fi=.03,fo=.6)      # the big hit of open_a (5.56 s) falls on the title
 sounds()
 if os.environ.get('FULL'):        # the whole episode: scenes C to H follow the opening
     from quads import QUAD,NUMS
