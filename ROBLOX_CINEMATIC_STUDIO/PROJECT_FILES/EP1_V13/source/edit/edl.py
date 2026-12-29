@@ -78,7 +78,7 @@ cut('A4',75,'S04',rate=.325,fx=[RAIN(.5)],faces=[dict(seed=9,noblink=[(0,30)],ex
 vo('01a','A1',.06,'inner');cap('c01a','A1',.06,2.12,'งานส่งชิ้นสุดท้าย<br>ใน<b>ชีวิตผม</b>',kind='inner',y=1560)
 vo('01b','A2',.28,'inner');cap('c01b','A2',.28,1.85,'ชื่อผู้รับ... คือ<b>ผมเอง</b>',kind='inner',y=1620)
 # ================================================================ B. the man who cannot say no
-cut('B1',96,'S05',rate=.52,faces=F(dict(ann='S05',seed=31,exp=look((0,.5,-.9,1.))),dict(ann='S05b',talk=[('02',.26)],seed=32,exp=look((0,-.4,.9,1.)))),fx=[DUST(2)],cam=lambda t,u:dict(z=1.10-.05*ease(u),cy=700),top=[hud.slide('t_5h',0,96,.10,2.2)],tin=('white',.05),grade=SUN)
+cut('B1',96,'S05',rate=.52,faces=F(dict(ann='S05',seed=31,exp=look((0,.5,-.9,1.))),dict(ann='S05b',talk=[('02',.26)],seed=32,exp=look((0,-.4,.9,1.)))),fx=[DUST(2)],cam=lambda t,u:dict(z=1.10-.05*ease(u),cy=700),top=[hud.slide('t_5h',-88,64,.10,2.2,z=.76)],tin=('white',.05),grade=SUN)
 cut('B2',39,'S06',rate=.80,faces=F(dict(ann='S06',talk=[('03',.28)],seed=33,c=.9,exp=look((0,.4,-.8,1.),(.75,0,0,1.)))),fx=[DUST(3,70)],cam=lambda t,u:dict(z=1.0+.05*u,cy=880),top=[hud.mission(0.,1.,t0=.45,enter=.05,num=1)],grade=SUN)
 cut('B3',32,'S07',rate=.9,faces=F(dict(ann='S07',seed=34,exp=look((0,.8,0,1.),(.35,.3,.9,.85))),dict(ann='S07b',seed=35)),fx=[DUST(4,60)],cam=lambda t,u:dict(z=1.0+.04*u,cy=900),top=[hud.mission(1.,3.,t0=.05),hud.pop('pl_plant',300,1500,.28,1.0,rise=40)],tin=('whip',1),grade=SUN)
 cut('B4',32,'S08',rate=.9,faces=F(dict(ann='S08',seed=36,exp=look((0,-.8,.3,1.),(.35,-.2,-.8,.85))),dict(ann='S08b',seed=37)),fx=[DUST(5,60)],cam=lambda t,u:dict(z=1.0+.04*u,cy=900),top=[hud.mission(3.,5.,t0=.05),hud.pop('pl_bear',240,1500,.28,1.0,rise=40)],tin=('whip',1),grade=SUN)

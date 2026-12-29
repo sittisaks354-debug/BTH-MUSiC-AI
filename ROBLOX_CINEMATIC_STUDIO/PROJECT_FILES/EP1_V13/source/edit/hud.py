@@ -16,12 +16,12 @@ def pop(n,x,y,t0,t1,z0=.5,rise=0,shake=0,fo=.16):
         if t>t1:v=(t-t1)/fo;a*=1-v;z*=1-.12*v
         return over(fr,P(n),int(x+dx),int(y+dy),a,float(z))
     return g
-def slide(n,x,y,t0,t1,side=-1):
+def slide(n,x,y,t0,t1,side=-1,z=1.):
     def g(fr,t,k,u):
         if t<t0 or t>t1+.22:return fr
-        a=ease((t-t0)/.26);b=ease((t-t1)/.2) if t>t1 else 0;return over(fr,P(n),int(x+side*(1-a)*760+side*b*760),y,float(min(1,(t-t0)/.1+.2)*(1-b*.7)),1.)
+        a=ease((t-t0)/.26);b=ease((t-t1)/.2) if t>t1 else 0;return over(fr,P(n),int(x+side*(1-a)*760+side*b*760),y,float(min(1,(t-t0)/.1+.2)*(1-b*.7)),z)
     return g
-def mission(f0,f1,t0=0.,y=96,enter=-1.,leave=99.,num=None,dt=.45):
+def mission(f0,f1,t0=0.,y=40,enter=-1.,leave=99.,num=None,dt=.45):
     """mission bar: fills from floor f0 to f1 at t0; the floor number flips to num (default the new floor)"""
     N=num if num is not None else int(np.ceil(f1));N0=max(1,int(np.ceil(f0)))
     def g(fr,t,k,u):
