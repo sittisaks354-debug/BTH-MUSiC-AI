@@ -5,11 +5,10 @@ _EV={}
 def mo(k,t,a=.46):
     """mouth opening from the real recording of line k at shot time t"""
     if k not in _EV:
-        import subprocess
-        w=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',D+f'ep02/vf/{k}.wav','-ar','16000','-ac','1','-f','f32le','-'],capture_output=True).stdout,'f4');n=400;e=np.sqrt((w[:len(w)//n*n].reshape(-1,n)**2).mean(1));e=np.convolve(e,[.2,.6,.2],'same');_EV[k]=np.clip(e/(np.percentile(e,90)+1e-6),0,1)**.75
+        import mouth;_EV[k]=mouth.track(D+f'ep02/vf/{k}.wav')
     i=(t-edl2.AT[k][1]+.03)*40;e=_EV[k]
     if not 0<=i<len(e)-1:return 0
-    j=int(i);v=e[j]+(e[j+1]-e[j])*(i-j);return float(a*v) if v>.10 else 0
+    j=int(i);v=e[j]+(e[j+1]-e[j])*(i-j);return float(a*v) if v>.07 else 0
 def cam(t,cut,A,B):
     """two cameras on one performance"""
     (A if t<cut-1e-6 else B)()

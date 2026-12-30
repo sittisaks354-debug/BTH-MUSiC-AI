@@ -10,4 +10,5 @@ ST={};DUR={};t=0
 for e in E:DUR[e[0]]=round(e[1]*30)/30;ST[e[0]]=t;t+=DUR[e[0]]
 TOTAL=t
 N30=lambda s:round((ST[s]+DUR[s])*30)-round(ST[s]*30)
+CUT=lambda S:sorted([ST[s] for s in S if ST[s]>0]+[ST[a]+b for a,b in IN.items() if a in S])
 if __name__=='__main__':print('total',round(TOTAL,2),'shots',len(E),'cuts',len(E)+len(IN),'average',round(TOTAL/(len(E)+len(IN)),2),'longest',max((DUR[s] if s not in IN else max(IN[s],DUR[s]-IN[s]),s) for s in DUR),'frames',round(TOTAL*30))

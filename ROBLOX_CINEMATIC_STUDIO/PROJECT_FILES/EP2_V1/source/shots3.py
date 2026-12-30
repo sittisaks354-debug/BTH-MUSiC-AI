@@ -306,4 +306,13 @@ def sleeve():
     return f
 for k_,v_ in edl2.DUR.items():DURS[k_]=v_
 S2.KEYS.update(turn=1.3,vanish=.9,dep0=1.4,wrong=1.2,hatcu=1.5,fear=1.0,place=2.4,gui0=1.2,say1=1.3,pamcu=1.8,drag=1.6,fingers=1.2,board=1.0,clock=1.5,card=1.4,st0=1.4,look=2.2,horn=1.4,see=1.5,cupfall=1.0,name=1.3,stare=1.4,offer=1.5,dejavu=1.4,take=1.4,sleeve=1.6)
+# ---- numbers in the crowd that would cover each other or be cut by the frame edge are left out (tagcheck.py)
+TAGOFF=dict(dep0=(2,3,4),wrong=(2,3),gui0=(2,4,5,7),hush=(6,),nine=(4,),horn=(2,7),cupback=(2,3),stare=(2,),name=(2,),take=(2,))
+def _quiet(fn,ix):
+    def w():
+        f=fn();TG=[q.__self__ for q in LATE if type(getattr(q,'__self__',None)).__name__=='Tag']
+        for i in ix:TG[i].show=lambda *a:None;TG[i].k=0
+        return f
+    return w
+for _s,_ix in TAGOFF.items():SHOTS[_s]=_quiet(SHOTS[_s],_ix)
 if __name__=='__main__':S2.main()
