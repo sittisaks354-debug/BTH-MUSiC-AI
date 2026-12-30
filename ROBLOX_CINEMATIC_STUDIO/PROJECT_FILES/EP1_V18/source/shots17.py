@@ -315,7 +315,7 @@ def eye2():
         r=ss(1.55,1.95,t);use(n,0,0,0,.62);pose(n,torso=(.02-.08*r,.10*r,.02*sin(t*2)),head=(.03-.05*r,-.05+.10*sin(t*1.7)*(1-r)+.55*r,.05*sin(t*2)));fst(n,-1.06,1.0+dz,.62);[hand(n,sd,lambda w=w:T_(n,w*.54,.34+.06*r,.74)(),(1,-.7,-.4)) for sd,w in(('L',1),('R',-1))];mlook(n,eye=1.0+.36*r,brow=-.5-.4*r,browY=.3+.9*r,smile=.10-.8*r,lx=.5-1.2*r,nob=1 if t>1.4 else 0)
         h.parent=n['torso'];h.location=(0,-.80,.28);h.rotation_mode='XYZ';h.rotation_euler=(.35,0,0);h.scale=(.91,)*3
         b=1-ss(.9,1.4,t);use(m,0,0,0,-.60);pose(m,torso=(.04,0,.05*sin(t*2.4)*b),head=(.02+.05*sin(t*5)*b,-.05,.07*sin(t*2.6)*b));fst(m,1.14,.8+dz,-.60);hand(m,'L',T_(m,.52,.42+.12*sin(t*5)*b,.74),(.6,-1,-.2));hand(m,'R',T_(m,-.30,.40,.60),(.6,-1,-.2));mlook(m,smile=.5-.6*(1-b),brow=-.3-.5*(1-b),browY=.5,lx=-.3,nob=0)
-        w=ss(.95,2.5,t);g_=ss(1.55,2.15,t);pos(K9['root'],.04,.02+.04*abs(sin(t*4))*(t<2.3)-6*(t<.9),-3.0+2.1*w);rot(K9['root'],0,0,.03*sin(t*4));rot(K9['armR'],-1.15*g_-.05,0,.12*g_);rot(K9['elR'],-.3-1.0*g_,0,0);rot(K9['armL'],.1*sin(t*4),0,.12);rot(K9['elL'],-.3,0,0);rot(K9['head'],.14+.10*A_('ฆาตกร'),.0,.06*g_+.03*sin(t*1.6));C.tick(t*1.2,.05,.2 if a>.1 else -40,-1.6,1)
+        w=ss(.95,2.5,t);g_=ss(1.55,2.15,t);pos(K9['root'],.04,.02+.04*abs(sin(t*4))*(t<2.3)-4.2*(1-ss(.78,1.22,t)),-3.0+2.1*w);rot(K9['root'],0,0,.03*sin(t*4));rot(K9['armR'],-1.15*g_-.05,0,.12*g_);rot(K9['elR'],-.3-1.0*g_,0,0);rot(K9['armL'],.1*sin(t*4),0,.12);rot(K9['elL'],-.3,0,0);rot(K9['head'],.14+.10*A_('ฆาตกร'),.0,.06*g_+.03*sin(t*1.6));C.tick(t*1.2,.05,.2 if a>.1 else -40,-1.6,1)
         v=ss(1.25,1.7,t);LK((.10-.10*u,2.05,8.9+dz-u*.9),(.05,2.42+.05*u,-1+dz),38,.02-u*.04,focus=lerp3((-1.0,2.6,1.4+dz),(.05,2.6,-.9),v),f=2.2)
     return f
 if __name__=='__main__':

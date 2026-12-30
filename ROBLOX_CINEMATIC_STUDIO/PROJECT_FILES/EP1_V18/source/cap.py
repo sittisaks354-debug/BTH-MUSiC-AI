@@ -29,7 +29,7 @@ Style: t,KanitX,96,&H00FFFFFF,&H00130B0B,&H90000000,-1,7,4,2,40,40,130
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 '''
-MV=dict(kan1=150,beg=150,hook=40,sad=90,void3=90,ring0=90,kan2=60,label=60,fall=40,who=105,eye2=60,mom1=50,mom2=50,eat=1010)
+MV=dict(kan1=150,beg=150,hook=40,sad=90,void3=90,ring0=90,kan2=60,label=60,fall=40,who=105,eye2=60,why=1570,mom1=50,mom2=50,eat=1010)
 for e in E:
     for k,t0 in e[2]:
         b=segs(k,len(C[k]))
