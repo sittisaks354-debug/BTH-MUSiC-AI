@@ -12,14 +12,14 @@ def purple(*ns):
 # 0 ---- the hook: he turns, and it is right behind him
 @shot(2.7)
 def turn():
-    S,pe,CR,ey_,ee=cracks();n=ren();m=mil();h=hat17();K9=SM.killer9();sun(.45);dim(.9);pe.default_value=.8;ee.default_value=1.7;P=slip(s=.9);KEY(230,(2.6,3.4,9.4),(.2,2.4,3));rim=rl((-3.6,5.0,-3.4),(-.3,2.6,.2),950,(.62,.30,1),1.2);fr=rl((-1.0,3.0,4.2),(-.4,2.7,.2),120,(.70,.55,1),.9);[setattr(l,'visible_glossy',False) for l in(rim,fr)];C=blocky.Cubes(70,1.9,3.6,(0xa050ff,0x6a30ff,0xe0b0ff),5,.045,5)
+    S,pe,CR,ey_,ee=cracks();n=ren();m=mil();h=hat17();K9=SM.killer9();sun(.45);dim(.9);pe.default_value=.8;ee.default_value=1.7;P=slip(s=.9);KEY(210,(2.6,3.4,9.4),(.2,2.4,3));rim=rl((-3.6,5.0,-3.4),(-.3,2.6,.2),950,(.62,.30,1),1.2);fr=rl((-1.0,3.0,4.2),(-.4,2.7,.2),34,(.70,.55,1),.9);[setattr(l,'visible_glossy',False) for l in(rim,fr)];C=blocky.Cubes(70,1.9,3.6,(0xa050ff,0x6a30ff,0xe0b0ff),5,.045,5)
     def f(t,u):
-        S['glow'](.18*(.8+.2*sin(t*23)),(.45,.10,1),.1);n['tag'].show(0,1);m['tag'].show(0,1);q=ss(.12,.48,t);C.tick(t*1.2,-.5,.2,-.4,1);w=ss(0,2.6,t)
-        use(n,0,0,0,-.30+.55*q);pose(n,torso=(.06+.05*q,-.10+.16*q,0),head=(-.04,-.75*(1-q)+.20*q,.05*sin(t*2)-.05*q));fst(n,-1.05,2.75,-.30+.55*q);hand(n,'L',lambda:T_(n,.56,.30,.50)().lerp(V((.20,-3.45,1.55)),q),(.5,-1,-.1));hand(n,'R',lambda:T_(n,-.56,.24,.40)().lerp(T_(n,-.72,.62,.42)(),q),(.6,-1,-.2));mlook(n,eye=1.30,brow=-.85,browY=1.15,smile=-.45,lx=-.6+1.3*q,mouth=mo(1,t,.34),nob=1)
+        S['glow'](.18*(.8+.2*sin(t*23)),(.45,.10,1),.1);n['tag'].show(0,1);m['tag'].show(0,1);q=ss(.12,.48,t);C.tick(t*1.2,-.5,.2,-.4,1);w=ss(0,2.6,t);sk=ss(1.05,1.25,t)*(1-ss(1.9,2.2,t));ln=ss(1.35,2.35,t)
+        use(n,0,0,0,-.30+.55*q);pose(n,torso=(.06+.05*q,-.10+.16*q,0),head=(-.04+.05*sk,-.75*(1-q)+.20*q+.13*math.sin((t-1.1)*12)*sk,.05*sin(t*2)-.05*q));fst(n,-1.00,2.75,-.30+.55*q);hand(n,'L',lambda:T_(n,.56,.30,.50)().lerp(V((.20,-3.45,1.55)),q),(.5,-1,-.1));hand(n,'R',lambda:T_(n,-.56,.24,.40)().lerp(T_(n,-.72,.62,.42)(),q),(.6,-1,-.2));mlook(n,eye=1.30,brow=-.85,browY=1.15,smile=-.45,lx=-.6+1.3*q-.75*ln,mouth=mo(1,t,.36),nob=1)
         h.parent=n['torso'];h.location=(-.42,-.52,-.12);h.rotation_mode='XYZ';h.rotation_euler=(.6,.2,0);h.scale=(.8,)*3
-        b=ss(.3,.55,t);use(m,0,0,0,-.42);pose(m,torso=(-.05*b,0,0),head=(-.04*b,-.22-.10*b,.10*b));fst(m,1.32,2.35,-.42);arms(m,t);mlook(m,smile=.35-.3*b,eye=1+.15*b,browY=.4+.4*b,lx=-.4)
-        pos(K9['root'],.12,.02+.03*sin(t*1.7),-1.5+1.75*w);rot(K9['root'],.04*w,0,.03*sin(t*1.5));rot(K9['armR'],-.10,0,.05);rot(K9['elR'],-.3,0,0);rot(K9['armL'],-.45*w,0,-.10);rot(K9['elL'],-.5*w-.2,0,0);rot(K9['head'],.20,.0,.06*sin(t*1.1))
-        LK((.35-u*.30,2.35,10.3-u*.7),(.10,2.62,1.2),43,-.03+.03*u,focus=lerp3((-.6,2.6,3.5),(-.1,2.9,.4),ss(1.5,2.1,t)),f=2.4)
+        b=ss(.3,.55,t);use(m,0,0,0,-.42);pose(m,torso=(-.05*b+.02*sin(t*2.6),.10*b,-.07*b),head=(-.04*b+.02*sin(t*2.3),-.22-.10*b+.12*ss(1.5,2.0,t),.10*b+.05*sin(t*1.8)));fst(m,1.32,2.35,-.42);arms(m,t);mlook(m,smile=.35-.3*b,eye=1+.15*b,browY=.4+.4*b,lx=-.4)
+        pos(K9['root'],.12+.10*ln,.02+.03*sin(t*1.7),-1.5+1.75*w);rot(K9['root'],.04*w+.16*ln,0,.03*sin(t*1.5)-.05*ln);rot(K9['armR'],-.10,0,.05);rot(K9['elR'],-.3,0,0);rot(K9['armL'],-.45*w,0,-.10);rot(K9['elL'],-.5*w-.2,0,0);rot(K9['head'],.20,.18*ln,.06*sin(t*1.1)+.24*ln)
+        LK((.30-u*.30,2.35,10.5-u*.7),(.02,2.52,1.2),44,-.03+.03*u,focus=lerp3((-.6,2.6,3.5),(-.1,2.9,.4),ss(1.5,2.1,t)),f=2.4)
     LATE.append(lambda t:lie(P,Matrix.Translation(K9['armLH'].matrix_world.translation+V((0,-.08,.06)))@Matrix.Rotation(.1,4,'X')));return f
 # 1c ---- it comes apart; the stone goes black
 @shot(2.1)
@@ -30,9 +30,9 @@ def vanish():
         for c in o.children:al(c)
     al(K9['root'])
     def f(t,u):
-        k=ss(.25,1.55,t);dz(-.6+5.4*k);[hide(o,k>.97) for o in KA];S['glow'](.18*(1-ss(1.5,1.75,t)),(.45,.10,1),.1);pe.default_value=.8*(1-ss(1.5,1.75,t));ee.default_value=1.7*(1-ss(1.5,1.75,t));rim.data.energy=800*(1-.7*k);n['tag'].show(0,1);m['tag'].show(0,1)
+        k=ss(.25,1.55,t);dz(-.6+5.4*k);[hide(o,k>.97) for o in KA];fd=1-ss(1.40,2.05,t);S['glow'](.18*fd,(.45,.10,1),.1);pe.default_value=.8*fd;ee.default_value=1.7*fd;rim.data.energy=800*(1-.7*k);n['tag'].show(0,1);m['tag'].show(0,1)
         pos(K9['root'],.02,.02,.35);rot(K9['root'],0,.05,0);rot(K9['armR'],-.06,0,.06);rot(K9['armL'],-.06,0,-.06);rot(K9['elR'],-.2,0,0);rot(K9['elL'],-.2,0,0);rot(K9['head'],.12,.1,.10*k);C.tick(t*2.2,.02,.2+2.2*k if .15<t<1.8 else -40,.35,.9)
-        use(n,0,0,0,PI-.62);pose(n,torso=(-.10*k,0,0),head=(-.10-.12*k,.18,.03));fst(n,-1.34,1.9,PI-.62);hand(n,'L',T_(n,.62,.36,.40),(.8,-1,-.2));hand(n,'R',T_(n,-.36,.52,.72),(.8,-1,-.2));mlook(n,eye=1.3,brow=-.8,browY=1.1,smile=-.4,nob=1);h.parent=n['torso'];h.location=(-.12,-.84,.24);h.rotation_mode='XYZ';h.rotation_euler=(.35,0,0);h.scale=(.86,)*3
+        use(n,0,0,0,PI-.62);pose(n,torso=(-.10*k+.02*sin(t*5),.06*k,0),head=(-.10-.16*k,.18+.10*sin(t*1.9),.03+.05*sin(t*2.7)));fst(n,-1.34,1.9,PI-.62);hand(n,'L',T_(n,.62,.36,.40),(.8,-1,-.2));hand(n,'R',T_(n,-.36,.52,.72),(.8,-1,-.2));mlook(n,eye=1.3,brow=-.8,browY=1.1,smile=-.4,nob=1);h.parent=n['torso'];h.location=(-.12,-.84,.24);h.rotation_mode='XYZ';h.rotation_euler=(.35,0,0);h.scale=(.86,)*3
         use(m,0,0,0,PI/2+.45);pose(m,head=(.02,-.55+.25*sin(t*2.2),.10));fst(m,1.46,1.95,-PI/2-.35);arms(m,t);mlook(m,eye=1.1,browY=.8,smile=.1,lx=-.5)
         LK((.25-u*.25,2.75,9.8-u*.5),(.04,2.42,.6),44,.02-.04*u,focus=(0,2.6,.8),f=3.0)
     LATE.append(lambda t:lie(P,h.matrix_world@Matrix.Translation((.16,-.44,.28))@Matrix.Rotation(-.2,4,'X')));return f
@@ -85,13 +85,13 @@ def place():
 # 4a ---- the guild hall, next morning
 @shot(2.7)
 def gui0():
-    HN=guild();n=ren();m=mil();C_=crowd((('smith','56',-3.0,2.2,PI/2-.4),('mage','72',-1.75,4.3,-PI/2-.5),('arch','38',3.1,2.4,-PI/2-.2),('girl','29',1.7,.1,PI/2-.2),('guard','75',3.45,5.6,-PI/2-.5),('maid','34',-2.7,.2,PI-.3)));whut(C_[1][0]);p=pam();KEY(420,(-2.0,4.6,13.0),(0,2.4,6.4));DS=blocky.Cubes(40,3.5,6,(0xfff0c8,0xbfe4ff),5,.03,.6)
+    HN=guild();n=ren();m=mil();C_=crowd((('smith','56',-3.0,2.2,PI/2-.4),('mage','72',-3.25,4.6,PI/2-.3),('arch','38',3.1,2.4,-PI/2-.2),('girl','29',1.7,.1,PI/2-.2),('guard','75',3.45,5.6,-PI/2-.5),('maid','34',-2.7,.2,PI-.3)));whut(C_[1][0]);p=pam();KEY(420,(-2.0,4.6,11.4),(0,2.4,4.6));DS=blocky.Cubes(40,3.5,6,(0xfff0c8,0xbfe4ff),5,.03,.6)
     def f(t,u):
         DS.tick(t*.4,0,1,5,1);rot(HN[0],0,0,1.2);rot(HN[1],0,0,-2.4-u*.1);n['tag'].show(0,1);m['tag'].show(0,1);use(p,0,0,0,.1);pose(p,torso=(.08,0,0),head=(.22,.05,0));fst(p,.2,-3.62,.1);arms(p);mlook(p,eye=.6,smile=-.2,ly=.7);d=.95*t
-        use(m,0,0,0,.30);pose(m,torso=(-.04,.05*sin(t*3),0),head=(-.06,-.18+.15*sin(t*2),.10*sin(t*4)));walk(m,1.22,7.7,.10,-d,L=.40,arms=0);[hand(m,sd,lambda s=s:T_(m,s*.95,1.05+.08*sin(t*5+s),.42)(),(1,-.5,-.2)) for sd,s in(('L',1),('R',-1))];mlook(m,smile=1.25,eye=1.05,browY=.6,mouth=.2+.15*abs(sin(t*6)))
-        use(n,0,0,0,PI-.15);pose(n,torso=(-.02,0,0),head=(-.20,.45*sin(t*1.3),.04));walk(n,-1.28,8.2,PI-.05,d,L=.46,arms=.35);mlook(n,eye=1.2,browY=.9,smile=.4)
+        use(m,0,0,0,.30);pose(m,torso=(-.04,.05*sin(t*3),0),head=(-.06,-.18+.15*sin(t*2),.10*sin(t*4)));walk(m,1.12,5.6,.10,-d,L=.40,arms=0);[hand(m,sd,lambda s=s:T_(m,s*.95,1.05+.08*sin(t*5+s),.42)(),(1,-.5,-.2)) for sd,s in(('L',1),('R',-1))];mlook(m,smile=1.25,eye=1.05,browY=.6,mouth=.2+.15*abs(sin(t*6)))
+        use(n,0,0,0,PI-.15);pose(n,torso=(-.02,0,0),head=(-.20,.45*sin(t*1.3),.04));walk(n,-1.12,6.3,PI-.05,d,L=.46,arms=.35);mlook(n,eye=1.2,browY=.9,smile=.4)
         for i,(J,x,z,y) in enumerate(C_):use(J,0,0,0,y);pose(J,torso=(.04,.05*sin(t+i),0),head=(.03,.14*sin(t*1.4+i*2),.05*sin(t*2+i)));fst(J,x,z,y);hand(J,'R',lambda J=J,i=i:T_(J,-.42,.55+.14*sin(t*4+i),.55)(),(1,-.6,-.2));mlook(J,smile=.7,mouth=.2*abs(sin(t*5+i)))
-        LK((.55-u*.5,2.7+u*.2,13.3-u*1.3),(.0,3.15,0),50,-.02+.03*u,focus=(0,2.6,6.5),f=5.0)
+        LK((.55-u*.5,2.7+u*.2,13.3-u*1.3),(.0,3.15,0),50,-.02+.03*u,focus=(0,2.6,4.6),f=5.0)
     return f
 # 4b ---- lowest is... one, right?
 @shot(2.6)
@@ -141,12 +141,12 @@ def board():
     guild();n=ren();KEY(120,(-4.2,4.0,5.0),(-5.0,2.5,-.6))
     def f(t,u):
         n['tag'].show(0,1);q=ss(.1,1.7,t);tr=ss(1.75,2.05,t);use(n,0,0,0,PI-.35);pose(n,torso=(.02,.10-.25*tr,0),head=(-.06+.10*q*(1-tr),.12-.95*tr*0+.05*sin(t*4),.04));y=PI-.35+.0;fst(n,-4.12,.15,PI-.10);hand(n,'R',lambda:V((lerp(-4.95,-5.75,.5+.5*sin(t*4.2)),-.35,3.15-1.35*q)).lerp(T_(n,-.35,.62,.66)(),tr),(1,-.6,-.2),wr=lambda:V((0,1,.1)));hand(n,'L',T_(n,.56,.16,.30),(.8,-1,-.2));mlook(n,eye=1.2,browY=.9,brow=-.5,smile=-.3)
-        LK((-5.05-u*.1,2.85,5.3-u*.5),(-5.06,2.72,-.8),39,.02-.03*u,focus=(-5.2,2.6,-1.0),f=3.6)
+        e=ss(.0,2.3,t);LK((lerp(-5.75,-5.05,e),lerp(3.35,2.85,e),lerp(2.6,5.2,e)),(lerp(-5.62,-5.04,e),lerp(3.30,2.72,e),-.9),lerp(36,39,e),.04-.05*u,focus=(-5.3,2.8,-1.0),f=3.6)
     return f
 # 6c ---- the clock: the hand jumps the scraped place
 @shot(2.7)
 def clock():
-    HN=guild();n=ren();m=mil();KEY(260,(-2.4,3.6,6.6),(0,2.6,2.6));vl=rl((.66,6.9,-4.9),(.66,6.75,-6.1),0,(.62,.25,1),.5);vl.visible_glossy=False;Q=blocky.Cubes(46,.42,.5,(0xa050ff,0xd0a0ff,0xffffff),6,.045,5)
+    HN=guild(((-2.7,5.3,2.2),(2.7,5.3,-.6)));n=ren();m=mil();KEY(260,(-2.4,3.6,6.6),(0,2.6,2.6));vl=rl((.66,6.9,-4.9),(.66,6.75,-6.1),0,(.62,.25,1),.5);vl.visible_glossy=False;Q=blocky.Cubes(46,.42,.5,(0xa050ff,0xd0a0ff,0xffffff),6,.045,5)
     def f(t,u):
         n['tag'].show(0,1);m['tag'].show(0,1);j=ss(1.28,1.36,t);a=-.30*(1-ss(.2,1.2,t))+.02;st=PI/6;h2=(-st*1.0+a) if 0 else 0;ang=lerp(0,.62*st,ss(.15,1.25,t)) if t<1.28 else lerp(.62*st,2*st,j)+.05*sin((t-1.36)*40)*math.exp(-(t-1.36)*9)*(t>1.36);rot(HN[1],0,0,-ang);rot(HN[0],0,0,-2*PI*.80);vl.data.energy=70*math.exp(-max(0,t-1.30)*3.5)*(t>1.27);Q.tick((t-1.28)*2.0,.68,6.85 if t>1.28 else -40,-5.7,1)
         use(n,0,0,0,PI-.55);pose(n,torso=(-.06,0,0),head=(-.30,.12,.03*sin(t*2)));fst(n,-.92,1.9,PI-.55);arms(n,t);mlook(n,eye=1.3,browY=1.0,smile=-.3);use(m,0,0,0,PI+.5);pose(m,torso=(0,0,0),head=(-.05,-.2,.06));fst(m,1.10,2.0,PI+.5);arms(m,t);mlook(m,smile=.7)
@@ -202,7 +202,7 @@ def look():
 # 8a ---- the horns: everyone goes down like a wave
 @shot(2.7)
 def horn():
-    S=stairs2();Z=S['Z'];n=ren();m=mil();C_=crowd((('guard','75',-1.55,Z+2.6,PI),('maid','34',-2.5,Z+4.1,PI),('man','62',2.7,Z+4.6,PI),('girl','29',-1.0,Z+5.4,PI),('smith','56',1.5,Z+6.4,PI),('rich','88',-2.7,Z+6.9,PI)));[J['tag'].__setattr__('up',1.15) for J,*_ in C_];yonder(Z);KEY(900,(-3.6,5.2,Z-4.2),(0,1.8,Z+3.4));PT=blocky.Cubes(60,3.4,6,(0xffe08a,0xfff6d8,0xf7a8c4),4,.05,1)
+    S=stairs2();Z=S['Z'];n=ren();m=mil();C_=crowd((('guard','75',-1.55,Z+2.6,PI),('maid','34',-2.5,Z+4.1,PI),('man','62',2.7,Z+4.6,PI),('girl','29',-1.0,Z+5.4,PI),('smith','56',1.5,Z+6.4,PI),('rich','88',-2.7,Z+6.9,PI)));[J['tag'].__setattr__('up',1.15) for J,*_ in C_];C_[2][0]['tag'].k=0;yonder(Z);KEY(900,(-3.6,5.2,Z-4.2),(0,1.8,Z+3.4));PT=blocky.Cubes(60,3.4,6,(0xffe08a,0xfff6d8,0xf7a8c4),4,.05,1)
     def f(t,u):
         PT.tick(t*.9,0,.4,Z+3.4,1);n['tag'].show(0,1);m['tag'].show(0,1)
         for i,(J,x,z,y) in enumerate(C_):
@@ -252,7 +252,7 @@ def name():
         use(a,0,0,0,-PI/2+.10);pose(a,torso=(-.02,0,0),head=(.06,0,.03*sin(t*2)));fst(a,1.32,z0-.35,-PI/2+.10);hand(a,'R',T_(a,-.60,.16,.34),(1,-.6,-.2));hand(a,'L',T_(a,.34,.52,.66),(1,-.6,-.2));mlook(a,eye=1.2);rot(a['cape'],.10+.03*sin(t*2),0,0)
         use(m,0,0,0,PI/2+.2);pose(m,head=(.05,0,.05*sin(t*2)));kneel(m,-2.75,z0-1.9,PI/2-.2,1);arms(m,t);mlook(m,smile=.3,browY=.6)
         for i,(J,x,z,y) in enumerate(C_):kneeler(J,x,z,y,t,i)
-        LK((1.75-u*.35,2.62,z0+7.6-u*.5),(-.10,2.46,z0),40,.02-.03*u,focus=(-1.0,2.6,z0+.3),f=2.4)
+        LK((1.75-u*.35,2.62,z0+7.6-u*.5),(-.10,2.20,z0),40,.02-.03*u,focus=(-1.0,2.6,z0+.3),f=2.4)
     LATE.append(lambda t:lie(Cc,Matrix.Translation(a['armLH'].matrix_world.translation+V((-.04,-.04,-.04)))@Matrix.Scale(.9,4)));return f
 # 9c ---- he stares at the number far too long
 @shot(2.5)
@@ -262,7 +262,7 @@ def stare():
         n['tag'].show(0,1.15);a['tag'].show(0,0);w=ss(.2,.7,t);vl.data.energy=60*w;use(n,0,0,0,PI/2+.15);pose(n,torso=(.04,0,0),head=(.02,-.05,.03*sin(t*2)));fst(n,-.92,z0+.35,PI/2+.15);arms(n,t);mlook(n,smile=.5)
         use(a,0,0,0,-PI/2+.70);pose(a,torso=(-.05-.05*w,0,0),head=(.06-.26*w,-.10,.03));fst(a,1.16,z0-.35,-PI/2+.70);hand(a,'R',lambda:T_(a,-.58,.18+.016*sin(t*34)*w,.36)(),(1,-.6,-.2));hand(a,'L',T_(a,.62,.16,.30),(.8,-1,-.2));mlook(a,eye=1.05+.28*w,brow=-.75*w,browY=.4+.7*w,smile=.5-.95*w,ly=-.85*w,lx=-.45,mouth=.06,nob=1);rot(a['cape'],.09+.03*sin(t*2),0,0)
         for i,(J,x,z,y) in enumerate(C_):kneeler(J,x,z,y,t,i)
-        LK((-1.6+u*.35,2.75,z0+7.0-u*.8),(.14,3.02,z0-.2),44,-.03+.03*u,focus=lerp3((-.9,3.7,z0+.4),(1.1,2.9,z0),ss(.5,1.1,t)),f=2.2)
+        LK((-1.6+u*.35,2.75,z0+7.0-u*.8),(.14,2.72,z0-.2),44,-.03+.03*u,focus=lerp3((-.9,3.7,z0+.4),(1.1,2.9,z0),ss(.5,1.1,t)),f=2.2)
     return f
 # 9d ---- the offer
 @shot(4.6)
@@ -272,7 +272,7 @@ def offer():
         n['tag'].show(0,1);a['tag'].show(0,1.05);g=ss(.05,.5,t);l=ss(2.45,2.95,t);use(a,0,0,0,-.10-.35*l);pose(a,torso=(.02+.05*l,0,.03*sin(t*2.2)),head=(-.02+.04*l,.30*sin(t*1.3)*(1-l)*g-.42*l,.05*sin(t*2)-.10*l));fst(a,.98,z0-.05,-.10-.35*l);hand(a,'R',lambda:T_(a,-.60,.3,.4)().lerp(n['torso'].matrix_world@V((.46,-.06,1.10)),g),(1,-.3,-.2));hand(a,'L',lambda:T_(a,.80,.92+.07*sin(t*5),.42)().lerp(T_(a,.52,.40,.62)(),l),(1,-.5,-.2));mlook(a,smile=1.05-.45*l,eye=.98,browY=.35+.3*l,brow=-.30*l,lx=-.5*l,mouth=mo(21,t,.5));rot(a['cape'],.09+.03*sin(t*2),0,0)
         s=ss(3.0,3.35,t);use(n,0,0,0,.18);pose(n,torso=(.03,0,-.03*g),head=(.0,.22-.10*s,.04*sin(t*2)));fst(n,-.98,z0,.18);arms(n,t,a=.54);mlook(n,eye=1.05+.25*s,smile=.5-.6*s,browY=.5+.5*s,brow=-.4*s,lx=.55*(1-s),nob=1 if s>0 else 0)
         for i,(J,x,z,y) in enumerate(C_):kneeler(J,x,z,y,t,i)
-        v=(t-2.55)/2.05;cam(t,2.55,lambda:LK((-.35+t*.12,2.45,z0+8.6-t*.25),(.04,2.72,z0-.2),42,-.02,focus=(.7,2.7,z0+.4),f=2.6),lambda:LK((-.45+v*.2,2.60,z0+7.5-v*.4),(.03,2.80,z0),42,.03-.02*v,focus=(.9,2.8,z0+.4),f=2.0))
+        v=(t-2.55)/2.05;cam(t,2.55,lambda:LK((-.35+t*.12,2.45,z0+8.6-t*.25),(.04,2.36,z0-.2),42,-.02,focus=(.7,2.7,z0+.4),f=2.6),lambda:LK((-.45+v*.2,2.60,z0+7.5-v*.4),(.03,2.46,z0),42,.03-.02*v,focus=(.9,2.8,z0+.4),f=2.0))
     return f
 # 9e ---- that sentence. he has heard it before
 @shot(2.7)
@@ -281,7 +281,7 @@ def dejavu():
     def f(t,u):
         s=ss(.1,.9,t);sun(1-.45*s);vl.data.energy=420*s;Q.tick(t*.7,-.9,.4 if s>.2 else -40,z0-.6,1);n['tag'].show(0,1);a['tag'].show(0,0);use(n,0,0,0,.10);pose(n,torso=(-.02,0,0),head=(.02+.05*sin(t*1.1),.05+.08*sin(t*1.6),.04));fst(n,-.98,z0,.10);arms(n,t,a=.54);mlook(n,eye=1.28-.12*ss(1.7,2.2,t),brow=-.65,browY=.95,smile=-.25,lx=.35*sin(t*2.2),ly=.1,mouth=.05,nob=1)
         use(a,0,0,0,-.10);pose(a,torso=(.02,0,0),head=(-.02,-.2,0));fst(a,.98,z0-.05,-.10);hand(a,'R',lambda:n['torso'].matrix_world@V((.46,-.06,1.10)),(1,-.3,-.2));hand(a,'L',T_(a,.5,.4,.6),(1,-.5,-.2));mlook(a,smile=1.05,eye=.95,lx=-.4);rot(a['cape'],.09,0,0)
-        LK((-.95+u*.25,2.45,z0+7.0-u*1.5),(-.72,2.72,z0),35,.03-.05*u,focus=(-.95,2.7,z0+.5),f=1.6)
+        LK((-.95+u*.25,2.45,z0+7.0-u*1.5),(-.72,2.44,z0),35,.03-.05*u,focus=(-.95,2.7,z0+.5),f=1.6)
     return f
 # 9f ---- I'll take it
 @shot(2.6)
@@ -291,7 +291,7 @@ def take():
         c=ss(.95,1.35,t);PT.tick(t*1.1,0,.2 if t>.95 else -40,z0-.6,1);n['tag'].show(0,1);a['tag'].show(0,1.05);g=ss(.25,.65,t);sh=.07*sin((t-.8)*13)*math.exp(-max(0,t-.8)*1.6)*(t>.8);use(n,0,0,0,PI/2-.80);pose(n,torso=(.06,0,0),head=(.0-.03*sin(t*8)*c,.18,.05*sin(t*2.4)));fst(n,-1.06,z0,PI/2-.80);hand(n,'R',lambda:T_(n,-.4,.3,.6)().lerp(V((-.10,-(z0+.62),1.42+sh)),g),(1,-.6,-.3));hand(n,'L',T_(n,.54,.16,.30),(.8,-1,-.2));mlook(n,smile=.55+.55*g,eye=1,browY=.45,lx=.45,mouth=mo(22,t,.42))
         use(a,0,0,0,-PI/2+.80);pose(a,torso=(.04,0,0),head=(.04,-.08,-.03*sin(t*2)));fst(a,1.06,z0-.05,-PI/2+.80);hand(a,'R',lambda:T_(a,-.4,.3,.6)().lerp(V((.12,-(z0+.62),1.42+sh)),g),(1,-.6,-.3));hand(a,'L',T_(a,.60,.16,.30),(.8,-1,-.2));mlook(a,smile=1.05,eye=.85,browY=.3,lx=-.4);rot(a['cape'],.10+.03*sin(t*2),0,0)
         for i,(J,x,z,y) in enumerate(C_):cheer(J,x,z,y,t,i) if t>.95 else kneeler(J,x,z,y,t,i,1-ss(.6,.95,t))
-        LK((.45-u*.45,2.40+u*.12,z0+9.0-u*.6),(.0,2.62,z0-.2),43,.02-.03*u,focus=(-.2,2.6,z0+.4),f=2.8)
+        LK((.45-u*.45,2.40+u*.12,z0+9.0-u*.6),(.0,2.24,z0-.2),43,.02-.03*u,focus=(-.2,2.6,z0+.4),f=2.8)
     return f
 # 9g ---- the only one who does not smile
 @shot(3.0)
@@ -302,7 +302,7 @@ def sleeve():
         use(n,0,0,0,.34);pose(n,torso=(.0,-.10*g,.05*g),head=(-.02,.36-.90*ss(.7,1.15,t),.05*sin(t*2)));fst(n,.92,z0-.15,.34);hand(n,'R',lambda:T_(n,-.62,.22,.22)(),(1,-.6,-.2));hand(n,'L',T_(n,.54,.16,.30),(.8,-1,-.2));mlook(n,smile=.75-.55*ss(1.0,1.6,t),eye=1.02,browY=.5,lx=.4-.9*ss(.7,1.15,t))
         for i,(J,x,z,y) in enumerate(C_):cheer(J,x,z,y,t,i)
         use(a,0,0,0,PI);pos(a['root'],0,-30,0)
-        LK((-.55+u*.35,2.50,z0+8.0-u*1.0),(-.08,2.68,z0),40,-.02+.03*u,focus=(-.95,2.6,z0+.8),f=2.0)
+        LK((-.55+u*.35,2.50,z0+8.0-u*1.0),(-.08,2.36,z0),40,-.02+.03*u,focus=(-.95,2.6,z0+.8),f=2.0)
     return f
 for k_,v_ in edl2.DUR.items():DURS[k_]=v_
 S2.KEYS.update(turn=1.3,vanish=.9,dep0=1.4,wrong=1.2,hatcu=1.5,fear=1.0,place=2.4,gui0=1.2,say1=1.3,pamcu=1.8,drag=1.6,fingers=1.2,board=1.0,clock=1.5,card=1.4,st0=1.4,look=2.2,horn=1.4,see=1.5,cupfall=1.0,name=1.3,stare=1.4,offer=1.5,dejavu=1.4,take=1.4,sleeve=1.6)

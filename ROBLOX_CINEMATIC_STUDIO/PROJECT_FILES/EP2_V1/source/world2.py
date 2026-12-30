@@ -1,4 +1,5 @@
 """EP.2 sets and people: porters' depot, guild hall, the broken first stair, the guild clerk, the girl with the lollipop, the hero. No digit one anywhere in town."""
+import os
 import sys;sys.path.insert(0,'/tmp/claude-0/s/924393148190/scratchpad/v17')
 import shots17
 from shots17 import *
@@ -115,7 +116,7 @@ def crystal(x,y,z,s=1,e=3.5,c=0x74c8ff):
     for i in range(6):
         a=i*PI/3;G2=empty(G);pos(G2,.55*math.cos(a),0,.55*math.sin(a));prism(5,.02,.12,-.62,-.30,m,0,0,G2,.01);prism(5,.12,.05,-.30,.16,m,0,0,G2,.01)
     prism(6,.02,.20,-1.05,-.50,m,0,0,G,.01);prism(6,.20,.08,-.50,.30,m,0,0,G,.01);ttube([(0,.3,0),(0,3,0)],1,_rm('rpe2',0xb08a3a,.5),G,.02);return G
-def guild():
+def guild(cr=((0,5.0,2.6),(0,5.2,8.4))):
     wetness(0);env('gruntowa-meadow-after',.55,1.0,cam=1.0);wd=WD();st=pbr('gst','medieval_blocks_03',2.4,0xe8dcc8,val=1.25,world=1,mix=.35);pl=pbr('gpl','white_plaster_02',2.6,0xf0dfc0,nor=1.2,world=1);fl=pbr('gfl','monastery_stone_floor',3.2,world=1,val=1.35);g=_rm('cgold',0xffc648,.25,metal=.85,emit=.06);wp=pbr('gwp','wood_table_worn',1.6,val=1.1);tb(14.4,.2,22,fl,0,-.1,3,0);cl=pbr('gcl','rough_linen',1.2,0x5a3f96,nor=1.6);tb(2.9,.03,14,cl,0,.015,6.4,.005);[tb(.12,.035,14,_rm('gtr',0xe0a838,.6),s*1.36,.018,6.4,.003) for s in(-1,1)]
     gl=lampm('gwin',0xc4e8ff,2.6);sk=lampm('gwin2',0x8fd0ff,2.0)
     for s in(-1,1):
@@ -125,7 +126,7 @@ def guild():
     for z in(1.6,5.8,10):
         for s in(-1,1):
             x=s*3.9;prism(12,.62,.56,0,.34,st,x,z,None,.04);prism(12,.42,.38,.34,5.3,st,x,z,None,.03);prism(12,.45,.45,.55,.66,g,x,z,None,.01);prism(12,.43,.43,4.6,4.7,g,x,z,None,.01);prism(12,.40,.70,5.3,5.8,st,x,z,None,.04);[tb(.24,1.6,.24,wd,x+q*.75,6.0,z,.02,rz=-q*.75) for q in(-1,1)]
-            bn=pbr('gbn','rough_linen',.9,0x3f66b0,nor=2);tb(.70,1.9,.04,bn,x,3.55,z+.47,.01);tb(.80,.08,.10,wd,x,4.52,z+.47,.01);prism(3,.42,.42,-.02,.02,bn,0,0,None,.005).__setattr__('location',(x,-(z+.47),2.56)) if 0 else None;[tb(.10,.10+.13*i,.05,g,x-.18+i*.18,3.35+.065*i,z+.50,.01) for i in range(3)]
+            bn=pbr('gbn','rough_linen',.9,0x3f66b0,nor=2);tb(.70,1.9,.04,bn,x,3.55,z+.47,.01);tb(.80,.08,.10,wd,x,4.52,z+.47,.01);prism(3,.42,.42,-.02,.02,bn,0,0,None,.005).__setattr__('location',(x,-(z+.47),2.56)) if 0 else None;[tb(.165,.11+.11*i,.05,g,x-.16+i*.16,2.82+.055*i,z+.50,.004) for i in range(3)]
         tb(14,.5,.46,wd,0,6.45,z,.04)
     tb(14,.3,22,pbr('drf','dark_wooden_planks',2,val=.75),0,8.3,3,.02);[tb(.4,.4,22,wd,x,7.9,3,.03) for x in(-4.6,-1.5,1.5,4.6)]
     # back wall: pigeonholes full of papers, and the clock
@@ -151,11 +152,12 @@ def guild():
     # front wall with an open door
     for s in(-1,1):tb(5.4,8.6,.5,pl,s*4.6,4.3,14,.03);tb(.5,5.2,.7,wd,s*2.0,2.6,13.9,.04)
     tb(4.4,3.6,.5,pl,0,6.9,14,.03);tb(4.8,.5,.8,wd,0,5.2,13.9,.04);tb(40,.2,40,pbr('tfl','cobblestone_floor_04',2.8,world=1,val=1.25),0,-.12,34,0);house(-7,23,PI-.6,5.4,5,3.2,3.0,0xe9d9b8,0xa8482f,3);house(7,24,PI+.6,5.4,5,3.2,3.2,0xd8c4a0,0x3f6a9a,4);tree(0.6,27,1.3,5)
-    crystal(0,5.0,2.6,.9);crystal(0,5.2,8.4,.9)
+    [crystal(*q,.9) for q in cr]
     for z in(-3.6,1.4,6.4,11):l=rl((-6.6,4.6,z),(0,1.4,z+.4),240,(.80,.92,1),2.2,3.2);l.visible_glossy=False
     for z in(-2,5):l=rl((6.2,4.4,z),(0,1.4,z),150,(1,.80,.55),2.0,2.0);l.visible_glossy=False
     l=rl((0,7.4,-3.2),(0,1.5,-4.4),170,(1,.88,.68),2.0);l.visible_glossy=False
     return HN
+EV=float(os.environ.get('EV','.5'))   # how far the evening has gone: 1 = the pale afternoon of the first tests
 # ------------------------------------------------------------ central stair with its first step gone
 def stairs2(evening=1):
     town(stone=0,gar=(-9.5,));st=pbr('tst','medieval_blocks_03',2.6,world=1);s0=[o for o in bpy.data.objects if o.type=='MESH' and o.parent is None and abs(o.location.y-14.5)<.05 and abs(o.location.z-.2)<.03 and abs(o.location.x)<.01];[hide(o) for o in s0];Z=-14.0
@@ -172,10 +174,10 @@ def stairs2(evening=1):
     gl=[rl((x,.25,Z+.05),(x,2,Z+.05),16,(.62,.28,1),.9) for x in(-1.8,0,1.8)];[setattr(l,'visible_glossy',False) for l in gl]
     bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value*=1
     for n in bpy.context.scene.world.node_tree.nodes:
-        if n.type=='MIX' and n.data_type=='FLOAT':n.inputs[2].default_value*=.78;n.inputs[3].default_value*=.86
+        if n.type=='MIX' and n.data_type=='FLOAT':n.inputs[2].default_value*=.78*EV;n.inputs[3].default_value*=.86*(.35+.65*EV)
     if evening:
         for l in bpy.data.lights:
-            if l.type=='SUN':l.color=(1,.74,.44);l.energy=2.7
+            if l.type=='SUN':l.color=(1,.70,.38) if EV<.9 else (1,.74,.44);l.energy=3.5 if EV<.9 else 2.7
         for o in bpy.data.objects:
             if o.type=='LIGHT' and o.data.type=='SUN':o.rotation_euler=(1.05,.30,.75)
         for n in bpy.context.scene.world.node_tree.nodes:
