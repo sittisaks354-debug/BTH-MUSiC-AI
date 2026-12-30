@@ -82,7 +82,7 @@ def thump(t,g,f=95,noise=.5):x=q(.16);y=np.sin(2*np.pi*f*x)*np.exp(-x*34)+noise*
 def sweep(t,a,b,d,g):x=q(d);f=a*(b/a)**(x/d);y=np.sin(2*np.pi*np.cumsum(f)/SR)+.35*np.sin(4*np.pi*np.cumsum(f)/SR);put(fx,fade(norm(y[:,None]*np.ones((1,2))),.01,.12),t,g)
 def chime(t,F,g,d=1.3):
     x=q(d);y=sum(np.sin(2*np.pi*f*(x-.07*i))*np.exp(-np.maximum(0,x-.07*i)*4)*(x>.07*i) for i,f in enumerate(F));put(fx,fade(norm(y[:,None]*np.ones((1,2))),.004,.3),t,g)
-put(fx,fade(walla(S('dark')-S('gate')+.4,3),.5,.05),S('gate')-.2,.34);put(fx,fade(walla(S('bo2')-S('bread')+.9,4),.6,.5),S('bread')-.3,.20);put(fx,fade(walla(DUR['alls']+DUR['crack']*.4,5),.5,.6),S('alls')-.1,.36)
+put(fx,fade(walla(S('dark')-S('gate')+.4,3),.5,.05),S('gate')-.2,.34);put(fx,fade(walla(S('bo2')-S('bread')+.9,4),.6,.5),S('bread')-.3,.20);put(fx,fade(walla(DUR['alls']+.4,5),.5,.6),S('alls')-.1,.36)
 for i in('gate','nums'):[thump(S(i)+.12+j*.27,.20,110+20*(j%2),.8) for j in range(9)]
 hit('hit',S('gate')+.25,.45);[put(fx,(np.sin(2*np.pi*(f0*q(.12)+a*q(.12)**2))*np.sin(np.pi*q(.12)/.12)**2)[:,None]*np.ones((1,2)),S(i)+t0+j*.16,.03) for i,t0,f0,a in(('gate',1.2,3100,2000),('own',.2,3600,-2500),('bread',.5,2900,2600),('bread',2.1,3700,-1800),('rest',.6,3200,2400),('rest',2.0,2800,3000)) for j in range(3)]
 hit('glitch',S('own')+.75,.6,d=.6);sweep(S('own')+1.25,330,240,.5,.18)
@@ -91,7 +91,7 @@ hit('hit',S('boy')+.22,.5);chime(S('boy')+.42,(988,1175,1568,1976),.40);put(fx,f
 hit('heart',S('step')+.1,.95,d=2.7);[thump(S('step')+.25+j*.42,.34,90) for j in range(5)]
 hit('riser',S('touch')+.05,.6,o=.3,d=2.7,fo=.05);hit('hit',S('touch')+.68,.6);hit('thunder',S('touch')+.9,.8,d=2.1,fo=.05);hit('fire',S('touch')+1.0,.7,d=2.0,fo=.05);sweep(S('touch')+.9,90,520,2.1,.32)
 sweep(S('dark')+.20,520,38,.85,.75);hit('fall',S('dark')+.25,.6,d=.9);hit('hit',S('dark')+.24,1.0);hit('glitch',S('dark')+1.30,.55,d=.5);hit('hit',S('dark')+1.42,.55)
-La=laughs(3.2,12);put(fx,fade(La,.02,.12)[:int(3.12*SR)],S('haha')-.05,1.35);put(fx,fade(claps(2.6,13,4),.3,.3),S('haha')+.3,.12)
+La=laughs(3.2,12);La=flt(flt(La,'low',6500),'high',160);La=norm(np.tanh(norm(La)*4)/4);put(fx,fade(La,.02,.12)[:int(3.12*SR)],S('haha')-.05,1.0);put(fx,fade(claps(2.6,13,4),.3,.3),S('haha')+.3,.12)
 put(fx,fade(flt(laughs(DUR['shame']+.55,14),'low',520),.15,.06),S('shame')-.05,.80);hit('heart',S('shame')+.8,.8,d=2.0)
 hit('blade',S('shield')+.02,.35);thump(S('shield')+.42,1.0,70,.9);hit('hit',S('shield')+.40,.85);thump(S('shield')+1.05,.5,80)
 x=q(.34);put(fx,fade(norm(flt(rg.standard_normal((len(x),2)),'band',[700,5200])*(.3+rg.random(len(x))[:,None]*(np.sin(2*np.pi*38*x)>0)[:,None])),.02,.1),S('bread')+.52,.40);chime(S('bread')+1.68,(659,784,988),.22)
@@ -111,10 +111,10 @@ for i,t0,d,n_ in(('door',.05,.42,4),('kil1',.1,.8,4)):
 def cue(f,a,b,g,o,fi,fo):
     m=rd(f)[int(o*SR):][:int((b-a)*SR)];m=flt(m,'high',60);put(mus,fade(norm(m),fi,fo),a,g)
 D=B+'script/mus/dark.audio';H=B+'script/mus/home.audio'
-cue(D,0,Z('ride2')+.2,.62,24,.05,.4);cue(H,S('mom1'),S('kan2')+1.2,.55,30,.3,.5);cue(D,S('kan2')+1.1,Z('open')+.1,.50,8,.5,.1);cue(D,S('behind')+.6,Z('fall')+.1,.85,30,.05,.3);cue(H,S('void3'),S('dragon')+.2,.42,52,.8,.6);cue(D,S('dragon')-.05,Z('who')+.1,.75,34,.05,.5);cue(H,S('gate')-.1,S('step')+.5,.62,30,.25,.9);cue(D,S('step')+.2,S('dark')+.24,.70,30,.6,.03);cue(D,S('shame'),S('shield')+.1,.38,8,.5,.3);cue(H,S('shield')+.45,S('bo2')+.6,.60,44,.15,.3);cue(D,S('bo2')+.6,S('rest')+.1,.62,8,.4,.6);cue(H,S('rest')-.1,S('eye')+.9,.52,54.5,.5,.5);cue(D,S('eye')+1.0,Z('eye'),.95,30,.03,.9)
+cue(D,0,Z('ride2')+.2,.62,24,.05,.4);cue(H,S('mom1'),S('kan2')+1.2,.55,30,.3,.5);cue(D,S('kan2')+1.1,Z('open')+.1,.50,8,.5,.1);cue(D,S('behind')+.6,Z('fall')+.1,.85,30,.05,.3);cue(H,S('void3'),S('dragon')+.2,.42,52,.8,.6);cue(D,S('dragon')-.05,Z('who')+.1,.75,34,.05,.5);cue(H,S('gate')-.1,S('step')+.5,.62,30,.25,.9);cue(D,S('step')+.2,S('dark')+.24,.70,30,.6,.03);cue(D,S('shame'),S('shield')+.1,.38,8,.5,.3);cue(H,S('shield')+.45,S('bo2')+.6,.60,44,.15,.3);cue(D,S('bo2')+.6,S('rest')+.1,.62,8,.4,.6);cue(H,S('rest')-.1,S('crack')+.5,.52,54.5,.5,.5);cue(D,S('crack')+.3,S('eye')+.15,.6,34,.4,.3);cue(H,S('eye'),S('eye')+.95,.4,40,.2,.3);cue(D,S('eye')+1.0,Z('eye'),.95,30,.03,.9)
 bed('void',S('eye')+.8,Z('eye'),.5,fi=.5,fo=.7);hit('riser',S('eye')+.05,.6,o=.6,d=1.1);hit('hit',S('eye')+1.05,1.15);hit('thunder',S('eye')+1.05,.6);hit('heart',S('eye')+1.2,.9,d=2.4,fo=.6);hit('blade',S('eye')+1.75,.4);hit('ding',S('eye')+2.5,.35)
 # no voices in the town: music and effects carry it, so they come forward (gently in and out)
-tl=np.arange(N)/SR;pts=[(S('gate')-.3,1),(S('gate')+.2,2.0),(S('own'),2.8),(S('rich')+.2,1.6),(S('step'),1.7),(S('touch'),1.25),(S('dark'),1.1),(S('haha'),1.7),(S('shame')+.1,3.4),(S('shield')+.35,1.45),(S('bread'),2.7),(S('bo1'),3.6),(S('bo2')+.5,1.5),(S('hat'),3.0),(S('alls'),3.0),(S('crack'),.85),(S('rest')+.1,2.4),(S('eye')-.1,2.4),(S('eye')+.7,1)]
+tl=np.arange(N)/SR;pts=[(S('gate')-.3,1),(S('gate')+.2,2.0),(S('own'),2.8),(S('rich')+.2,1.6),(S('step'),1.7),(S('touch'),1.25),(S('dark'),1.1),(S('haha'),1.7),(S('shame')+.1,3.4),(S('shield')+.35,1.45),(S('bread'),2.7),(S('bo1'),3.6),(S('bo2')+.5,1.5),(S('hat'),3.0),(S('alls'),3.0),(S('rest')+.1,2.4),(S('crack')-.05,2.0),(S('crack')+.4,.85),(S('eye')-.05,.95),(S('eye')+.1,1.6),(S('eye')+.7,1)]
 i0,i1=int(S('step')*SR),int(S('eye')*SR)
 for b_ in(mus,fx):  # thin the lowest octave in the town so the mix is not boomy on a phone
     x=b_[i0:i1];lo=flt(x,'low',150);w_=np.minimum(1,np.minimum(np.arange(i1-i0),np.arange(i1-i0)[::-1])/2400)[:,None];b_[i0:i1]=x-lo*.55*w_

@@ -9,5 +9,5 @@ for s in S:
 if bad:sys.exit(1)
 open('/dev/shm/v17seg/l.txt','w').write(''.join(f"file '{G}{s}.mp4'\n" for s in S));D=ST[S[-1]]+DUR[S[-1]]
 o='/dev/shm/v17seg/part.mp4' if part else '/dev/shm/v17seg/EP1_V17.mp4'
-subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','/dev/shm/v17seg/l.txt','-i','mix.wav','-t',f'{D:.3f}','-vf','ass=cap.ass:fontsdir=../ai/fonts','-c:v','libx264','-preset','veryfast' if part else 'medium','-crf','22','-maxrate','5M','-bufsize','10M','-profile:v','high','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',o],check=True)
+subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','/dev/shm/v17seg/l.txt','-i','mix.wav','-t',f'{D:.3f}','-af','alimiter=limit=0.66:level=false:attack=3:release=60','-vf','ass=cap.ass:fontsdir=../ai/fonts','-c:v','libx264','-preset','veryfast' if part else 'medium','-crf','22','-maxrate','5M','-bufsize','10M','-profile:v','high','-pix_fmt','yuv420p','-c:a','aac','-aac_coder','twoloop','-b:a','256k','-movflags','+faststart',o],check=True)
 open('cuts.txt','w').write(','.join(f'{x:.3f}' for x in CUT(S)));print('BUILT',o,round(D,2),os.path.getsize(o)//1024,'KB')

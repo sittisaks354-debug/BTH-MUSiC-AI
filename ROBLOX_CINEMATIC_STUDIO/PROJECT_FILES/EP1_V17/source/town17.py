@@ -115,7 +115,7 @@ def measure():
     tb(.86,.96,.12,gd,0,2.02,face,.05,rx=-.09);tb(.70,.80,.14,pd,0,2.02,face+.012,.04,rx=-.09)
     S.update(m=b,g=g,pd=pd.node_tree.nodes['Principled BSDF'],pad=(0,2.02,face+.10),l=rl((0,2.8,SZ+2.4),(0,2.6,SZ+4),0,(.4,.75,1),1.4),up=rl((0,6.0,SZ),(0,0,SZ+.5),0,(.4,.75,1),2))
     def glow(k,c=(.10,.55,1),pad=0):
-        g.inputs[1].default_value=k;b.inputs['Emission Color'].default_value=(*c,1);S['pd'].inputs['Emission Strength'].default_value=pad;S['pd'].inputs['Emission Color'].default_value=(*[min(1,q*1.4+.15) for q in c],1);b.inputs['Base Color'].default_value=(.02,.10,.17,1) if k>.1 else (.015,.02,.03,1)
+        g.inputs[1].default_value=k;b.inputs['Emission Color'].default_value=(*c,1);S['pd'].inputs['Emission Strength'].default_value=pad;S['pd'].inputs['Emission Color'].default_value=(*[min(1,q*1.4+.15) for q in c],1);b.inputs['Base Color'].default_value=(.02,.10,.17,1) if k>.1 and not S.get('dk') else (.015,.02,.03,1)
         for o,e in((S['l'],130),(S['up'],100)):o.data.energy=e*k;o.data.color=c
     for o in(S['l'],S['up']):o.visible_glossy=False
     S['glow']=glow;glow(.6);return S

@@ -67,14 +67,14 @@ if sid=='who':ui('lv0',2.15,9,540,1430,'g')
 if sid=='eye':ui('next',2.45,9,540,300,'z')
 if sid=='gate':ui('town',.25,2.6,540,330,'z')
 if sid=='haha':ui('ha',.35,1.6,540,250,'p');ui('ha',1.75,3.0,540,330,'p')
-if sid=='hat':ui('bo',1.15,2.95,540,330,'p')
+if sid=='hat':ui('bo',1.42,2.97,540,300,'p')
 if sid=='sad':ui('need',2.75,9,540,250,'p')
 if sid=='mom1':ui('call',.1,2.3,540,215,'p')
 if sid=='beg':ui('need2',2.7,9,540,250,'p')
 PNG={u[0]:cv2.imread(B+f'ui/{u[0]}.png',-1).astype('f4')/255 for u in UIs}
 SP=[(R.uniform(0,W),R.uniform(0,H),R.uniform(20,150),R.uniform(1.2,5),R.uniform(0,6)) for _ in range(70)]
 SPC={'wake':(.75,1,1),'dragon':(.7,.95,1),'who':(.75,1,1),'ring0':(.4,.4,1),'kil2':(1,.35,.7),'open':(1,.7,.35)}.get(sid,(1,.8,.5) if VOID else None)
-PUNCH=dict(jump=(1.55,1.17,.40,.40),tower=(2.05,1.28,.12,.34),hook=(1.75,1.12,.60,.42),ride=(1.7,1.10,.6,.35),kil1=(1.78,1.12,.5,.28),label=(1.2,1.10,.5,.42),fall=(1.75,1.10,.5,.42),void3=(1.55,1.12,.5,.5),void2=(1.5,1.18,.55,.42),eye=(2.38,1.16,.50,.52))
+PUNCH=dict(jump=(1.55,1.17,.40,.40),tower=(2.05,1.28,.12,.34),hook=(1.75,1.12,.60,.42),ride=(1.7,1.10,.6,.35),kil1=(1.78,1.12,.5,.28),label=(1.2,1.10,.5,.42),fall=(1.75,1.10,.5,.42),void3=(1.55,1.12,.5,.5),void2=(1.5,1.18,.55,.42),eye=(2.38,1.16,.50,.52),shield=(1.55,1.24,.64,.44),bread=(2.12,1.16,.30,.46))
 IN5=IN
 def frame(k):
     t=k/FPS;q=t/dur;g=T0+t;im=src(k)
