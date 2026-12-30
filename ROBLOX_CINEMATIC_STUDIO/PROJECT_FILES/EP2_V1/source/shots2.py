@@ -8,7 +8,7 @@ def mo(k,t,a=.46):
         import mouth;_EV[k]=mouth.track(D+f'ep02/vf/{k}.wav')
     i=(t-edl2.AT[k][1]+.03)*40;e=_EV[k]
     if not 0<=i<len(e)-1:return 0
-    j=int(i);v=e[j]+(e[j+1]-e[j])*(i-j);return float(a*v) if v>.07 else 0
+    j=int(i);v=e[j]+(e[j+1]-e[j])*(i-j);return float(.15+(a*1.25-.15)*v) if v>.075 else 0   # the lips part above .12: quiet vowels stay a little open, only the dips close
 def cam(t,cut,A,B):
     """two cameras on one performance"""
     (A if t<cut-1e-6 else B)()
@@ -28,7 +28,7 @@ def slip1():
         S['glow'](.18*(.8+.2*sin(t*23)),(.45,.10,1),.1);n['tag'].show(0,0);m['tag'].show(0,1);q=ss(.35,1.05,t);b=ss(1.3,2.1,t);C.tick(t*1.2,-1.1,.2,z0-.2,1)
         pos(K9['root'],-1.44+.10*b,.02+.03*sin(t*1.7),z0-.10);rot(K9['root'],.02+.12*b,PI/2-1.02,0);bk=ss(2.55,3.05,t);rot(K9['armL'],-.95*b*(1-.85*bk)-.05,0,-.10+.10*bk);rot(K9['elL'],-.45*b*(1-.6*bk)-.2,0,0);rot(K9['armR'],.06,0,-.08);rot(K9['elR'],-.2,0,0);rot(K9['head'],.12+.06*b,.38,.05*sin(t*1.3))
         use(m,0,0,0,-PI/2+.62);pose(m,torso=(.06,-.08,.04*sin(t*2)),head=(-.10-.05*b,.10*sin(t*1.5),.16*q));fst(m,1.22,z0+.10,-PI/2+.62);hand(m,'L',T_(m,.62,.16,.26),(.8,-1,-.2));hand(m,'R',T_(m,-.66,.10,.10),(1,-.5,-.2));mlook(m,smile=.62,browY=.55,brow=-.1,eye=1.02,lx=-.25,mouth=mo(2,t))
-        use(n,0,0,0,.05);pose(n,torso=(-.05,0,0),head=(-.02,-.16+.06*sin(t*13),.03));fst(n,.26,z0-1.35,.05);hand(n,'L',lambda:V((.84,-(z0-.72),1.95)),(1,-.5,-.1));hand(n,'R',T_(n,-.30,.42,.74),(1,-.7,-.4));mlook(n,eye=1.36,brow=-.85,browY=1.25,smile=-.62,lx=-.55,mouth=.34,nob=1)
+        use(n,0,0,0,.05);pose(n,torso=(-.05,0,0),head=(-.02,-.16+.06*sin(t*13),.03));fst(n,.26,z0-1.35,.05);hand(n,'L',lambda:V((.84,-(z0-.72),1.95)),(1,-.5,-.1));hand(n,'R',T_(n,-.30,.42,.74),(1,-.7,-.4));mlook(n,eye=1.36,brow=-.85,browY=1.25,smile=-.62,lx=-.55,mouth=.34*(t<2.45),nob=1)   # Mila speaks over his close-up: his own lips stay shut
         v=max(0,t-2.5)/1.1;cam(t,2.5,lambda:LK((.25-u*.5,2.35,10.8+z0-u*1.0),(-.13,2.52,z0-.4),40,-.02+.03*u,focus=(.6,2.5,z0+.3),f=2.6),lambda:LK((-.35+v*.12,2.75,z0+4.2-v*.35),(-.02,1.98,z0-.6),40,.03-.02*v,focus=(.05,1.95,z0-.35),f=1.8))
     def tk(t):
         b=ss(1.3,2.1,t);M=n['torso'].matrix_world@Matrix.Translation((-.22,-.80,.30))@Matrix.Rotation(.45,4,'X')@Matrix.Scale(.91,4);h.parent=None;h.matrix_world=M;top=M@V((-.18,-.10,.62));hp=K9['armLH'].matrix_world.translation;p=hp.lerp(top,ss(2.1,2.45,t));P.parent=None;P.matrix_world=Matrix.Translation(p+V((0,-.04,.12*(t<2.1))))@Matrix.Rotation(-.12,4,'Y')@Matrix.Rotation(.12,4,'X')
