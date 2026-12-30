@@ -64,6 +64,7 @@ cueM(D,S('board')+.1,Z('clock')+.05,.72,8,.4,.05)
 for j in range(5):thump(S('clock')+.12+j*.26,.30,900,2.0)
 hit('riser',S('clock')+.05,.5,o=.9,d=1.25);hit('glitch',S('clock')+1.28,.7,d=.7);hit('hit',S('clock')+1.30,1.0);bell(S('clock')+1.32,196,.55,1.4)
 stamp(S('card')+.47,1.1);chime(S('card')+.75,(784,988,1175),.32);put(fx,fade(walla(DUR['card'],5),.2,.4),S('card'),.20);cueM(H,S('card')+.35,S('st0')+.5,.55,30,.15,.7)
+bed('void',S('tear')+.1,S('hatcu')+.3,.34,fi=.4,fo=.6);bed('void',S('hush')+1.35,S('pamcu')+.4,.34,fi=.2,fo=.5)   # soft room under the two silences
 # 4. the counting song: a small clap on the beat, then the purple line
 for j in range(12):noise(S('st0')+.25+j*.5,.06,900,3800,70,.22)
 for t0 in(.87,1.13,1.47,1.73,2.10,2.35):thump(S('gap')+t0,.34,115,1.2)
