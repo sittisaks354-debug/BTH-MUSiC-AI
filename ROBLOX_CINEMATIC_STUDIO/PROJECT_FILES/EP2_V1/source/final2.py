@@ -4,6 +4,7 @@ _a=sys.argv[1:];sys.argv=['x']
 from shots3 import *
 import eng;from dev import dev
 import edl2 as edl
+import perf;perf.KICK.clear()   # jolts left over from an old film
 W0=D+'ep02/';B=W0+'fr/';os.makedirs(B,exist_ok=True)
 EX=json.load(open(W0+'ex.json'))
 def ex(i,k):
