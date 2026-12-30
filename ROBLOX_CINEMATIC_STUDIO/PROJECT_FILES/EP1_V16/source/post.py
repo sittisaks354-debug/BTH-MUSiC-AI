@@ -19,14 +19,14 @@ vig=1-.24*np.clip((((xx/W-.5)/.62)**2+((yy/H-.48)/.62)**2)-.35,0,1)[...,None];gr
 LENS=None
 if sid in('ride2',):
     dx=np.zeros((H,W),'f4');dy=dx.copy();br=dx.copy()
-    for _ in range(46):
+    for _ in range(18):
         cx,cy,r=R.uniform(0,W),R.uniform(0,H),R.uniform(7,30)*(1 if R.random()<.8 else 1.5)
-        if abs(cx-W/2)<240 and abs(cy-H*.45)<480:continue
+        if abs(cx-W*.42)<430 and H*.22<cy<H*.93:continue
         x0,x1,y0,y1=[int(v) for v in(max(0,cx-r*1.3),min(W,cx+r*1.3),max(0,cy-r*1.5),min(H,cy+r*1.5))]
         X=(xx[y0:y1,x0:x1]-cx)/r;Y=(yy[y0:y1,x0:x1]-cy)/(r*1.15);d=X*X+Y*Y;m=np.clip((1-d)*3,0,1);dx[y0:y1,x0:x1]-=X*r*2.6*m;dy[y0:y1,x0:x1]-=Y*r*3.2*m;br[y0:y1,x0:x1]+=m*(-.10*np.clip(d-.5,0,1)*2+.10*np.exp(-((X+.35)**2+(Y+.4)**2)*14))
     LENS=(cv2.GaussianBlur(dx,(0,0),1),cv2.GaussianBlur(dy,(0,0),1),cv2.GaussianBlur(br,(0,0),1)[...,None])
 SATU=dict(hook=1.22,fall=1.22,push=1.1).get(sid,1)
-GRD=dict(hook=.88,fall=.88,ride=1.10,ride2=1.04,kil1=1.10,kil2=1.06,beg=1.08,void1=1.05,ring0=1.04).get(sid,1)
+GRD=dict(hook=.88,fall=.88,ride=1.10,ride2=1.04,kil1=1.10,kil2=1.06,beg=1.08,void1=1.05,ring0=1.04,kan2=.86,jump=.93).get(sid,1)
 def src(k):
     """one real rendered frame per film frame: enlarged once and gently sharpened, nothing is interpolated in time"""
     p_=f'{sid}_{min(k,NF):03d}.webp';im=cv2.imread(B+('fr_lab/' if os.path.exists(B+'fr_lab/'+p_) else 'fr/')+p_);im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4).astype('f4')/255
@@ -69,7 +69,7 @@ if sid=='beg':ui('need2',2.7,9,540,250,'p')
 PNG={u[0]:cv2.imread(B+f'ui/{u[0]}.png',-1).astype('f4')/255 for u in UIs}
 SP=[(R.uniform(0,W),R.uniform(0,H),R.uniform(20,150),R.uniform(1.2,5),R.uniform(0,6)) for _ in range(70)]
 SPC={'wake':(.75,1,1),'dragon':(.7,.95,1),'who':(.75,1,1),'ring0':(.4,.4,1),'kil2':(1,.35,.7),'open':(1,.7,.35)}.get(sid,(1,.8,.5) if VOID else None)
-PUNCH=dict(jump=(1.55,1.17,.40,.40),tower=(2.05,1.28,.12,.34),hook=(1.75,1.14,.35,.45),ride=(1.7,1.10,.6,.35),kil1=(1.78,1.12,.5,.28),label=(1.2,1.10,.5,.42),fall=(1.75,1.10,.5,.42),void3=(1.55,1.12,.5,.5),void2=(1.5,1.18,.55,.42))
+PUNCH=dict(jump=(1.55,1.17,.40,.40),tower=(2.05,1.28,.12,.34),hook=(1.75,1.12,.60,.42),ride=(1.7,1.10,.6,.35),kil1=(1.78,1.12,.5,.28),label=(1.2,1.10,.5,.42),fall=(1.75,1.10,.5,.42),void3=(1.55,1.12,.5,.5),void2=(1.5,1.18,.55,.42),eye=(2.38,1.16,.50,.52))
 IN5=IN
 def frame(k):
     t=k/FPS;q=t/dur;g=T0+t;im=src(k)
