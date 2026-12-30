@@ -66,7 +66,7 @@ def hatcu():
 # 3c ---- are you not afraid it runs out?  two cameras
 @shot(5.5)
 def fear():
-    depot(tz=-1.7);n=ren();m=mil();h=hat17();KEY(400,(-2.6,3.8,7.4),(0,2.4,1.6));rl((3.6,3.6,-.6),(.6,2.8,1.4),180,(1,.62,.36),1).visible_glossy=False;[bowl(*q) for q in((.5,1.045,-1.3),(-.5,1.045,-2.2),(.5,1.045,-3.0))];vl=rl((1.2,4.4,2.6),(1.1,3.0,1.6),0,(.62,.25,1),.6);vl.visible_glossy=False
+    depot(tz=-1.7,lu=.95);n=ren();m=mil();h=hat17();KEY(400,(-2.6,3.8,7.4),(0,2.4,1.6));rl((3.6,3.6,-.6),(.6,2.8,1.4),180,(1,.62,.36),1).visible_glossy=False;[bowl(*q) for q in((.5,1.045,-1.3),(-.5,1.045,-2.2),(.5,1.045,-3.0))];vl=rl((1.2,4.4,2.6),(1.1,3.0,1.6),0,(.62,.25,1),.6);vl.visible_glossy=False
     def f(t,u):
         c=t>=1.95;bl=(4.72<t<4.84) or (4.98<t<5.08);n['tag'].show(0,1);m['tag'].show(0,0 if bl else 1);vl.data.energy=130*bump(4.65,5.3,t);use(n,0,0,0,.62);s=ss(4.85,5.05,t);pose(n,torso=(.05-.08*s,0,0),head=(.02-.08*s,.10,.05*sin(t*2)));fst(n,-1.06,2.0,.62);[hand(n,sd,T_(n,w*.50,.34,.74),(1,-.7,-.4)) for sd,w in(('L',1),('R',-1))];mlook(n,eye=1.02+.32*s,brow=-.6-.3*s,browY=.7+.6*s,smile=-.05-.4*s,lx=.6,ly=-.7*s,mouth=mo(7,t),nob=1 if s>0 else 0);h.parent=n['torso'];h.location=(0,-.80,.28);h.rotation_mode='XYZ';h.rotation_euler=(.35,0,0);h.scale=(.86,)*3
         lk=ss(2.0,2.3,t)*(1-ss(2.95,3.3,t));use(m,0,0,0,-.48);pose(m,torso=(.03,0,.03*sin(t*2)),head=(.04-.34*lk,-.12,.05*sin(t*2.3)-.06*ss(3.3,3.8,t)));fst(m,1.06,1.75,-.48);hand(m,'L',lambda:T_(m,.56,.18,.30)().lerp(T_(m,.60,.78+.05*sin(t*6),.46)(),ss(3.2,3.6,t)*(1-ss(4.5,4.9,t))),(1,-.6,-.2));hand(m,'R',T_(m,-.40,.26,.56),(1,-.6,-.2));mlook(m,smile=.45+.4*ss(3.2,3.7,t),eye=1,browY=.5,brow=-.35,ly=-.9*lk,lx=-.45*(1-lk),mouth=mo(8,t),wet=t<2.6)

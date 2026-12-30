@@ -57,7 +57,7 @@ def slip(p=None,s=1):
         for i in range(14):d.rectangle([40+i*25,500,40+i*25+(6 if i%3 else 12),534],fill='#3a2a3a')
     G=empty(p);m=ptex('slip',420,560,dr,emit=.12);film.card(.42*s,.56*s,m,0,0,.006,G);tb(.42*s,.56*s,.008,_rm('slb',0xe6dcc4,.85),0,0,0,.001,G);return G
 # ------------------------------------------------------------ depot
-def depot(out=1,tz=0):
+def depot(out=1,tz=0,lu=0):
     wetness(0);env('gruntowa-meadow-after',.55,1.0,cam=.80,tint=(1.15,.66,.66));wd=WD();st=pbr('tst','medieval_blocks_03',2.6,world=1,val=1.0);pl=pbr('dpl','white_plaster_02',2.6,0xd9b98c,nor=1.4,world=1);fl=pbr('dfl','weathered_brown_planks',2.4,world=1,val=1.05);tb(60,.2,60,pbr('tfl','cobblestone_floor_04',2.8,world=1,val=1.0),0,-.14,-30,0);tb(10.4,.2,17,fl,0,-.1,.5,0)
     for s in(-1,1):
         tb(.5,1.5,17,st,s*5.1,.75,.5,.05);tb(.3,5.2,17,pl,s*5.1,4.1,.5,.02);[tb(.36,6.6,.36,wd,s*4.88,3.3,z,.03) for z in(-6.6,-3.4,-.2,3.0,6.2)];tb(.3,.32,17,wd,s*4.86,3.1,.5,.03);tb(.3,.36,17,wd,s*4.86,5.6,.5,.03)
@@ -90,7 +90,7 @@ def depot(out=1,tz=0):
         l=bpy.data.lights.new('s','SUN');l.energy=1.6;l.color=(1,.55,.36);l.angle=.05;o=link(bpy.data.objects.new('s',l));o.rotation_euler=(1.05,.25,2.5)
     tw=pbr('dtw','wood_table_worn',1.8,val=1.15);[tb(.56,.13,5.8,tw,x,.98,-.6+tz,.02) for x in(-.58,0,.58)];[tb(.16,.92,.16,wd,a*.68,.46,z+tz,.02) for a in(-1,1) for z in(-3.2,-.6,2.0)];tb(1.5,.12,.12,wd,0,.84,-3.2+tz,.02);tb(1.5,.12,.12,wd,0,.84,2.0+tz,.02)
     tb(.52,.10,5.6,tw,-1.42,.56,-.6+tz,.02);[tb(.42,.5,.12,wd,-1.42,.26,z+tz,.02) for z in(-3.0,-.6,1.8)];tb(.52,.10,3.1,tw,1.42,.56,-2.05+tz,.02);[tb(.42,.5,.12,wd,1.42,.26,z+tz,.02) for z in(-3.2,-.9)]
-    for q in((-2.3,4.35,-4.6),(2.2,4.2,-2.4),(-2.35,4.3,.7),(2.3,4.4,3.0)):lantern(*q,1.05,1.3,9,135)
+    for q in((-2.3,4.35+lu,-4.6),(2.2,4.2,-2.4),(-2.35,4.3,.7),(2.3,4.4,3.0)):lantern(*q,1.05,1.3,9,135)
     lantern(0,1.33,-.75+tz,.62,0,9,0)
     return tw
 def sit(J,x,z,yaw,seat=.61,fwd=.46,hip=None):

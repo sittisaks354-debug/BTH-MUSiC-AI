@@ -56,9 +56,16 @@ def bowls():
     for o in(B[3],):hide(o)
     h.parent=n['torso'];pos(h,.0,-.02,.56) if 0 else None;hide(h);return f
 # 3 ---- the hand remembers
+def dropshape(o,wh):
+    """a ball pulled into a tear: round below, pointed above, with one small light on it"""
+    r=max(v.co.z for v in o.data.vertices)
+    for v in o.data.vertices:
+        z=v.co.z/r
+        if z>0:q=(1-z)**.55*(1+.35*z);v.co.x*=q/max(1e-3,(1-z*z)**.5);v.co.y*=q/max(1e-3,(1-z*z)**.5);v.co.z=z*r*2.1
+    tball(r*.24,-r*.34,-r*.10,r*.86,wh,o)
 @shot(4.0)
 def tear():
-    depot(tz=-1.7);n=ren();m=mil();h=hat17();bw=bowl(0,0,0);[bowl(*q) for q in((-.5,1.045,-1.4),(.5,1.045,-3.3),(-.5,1.045,-3.2))];KEY(360,(-2.0,3.6,6.8),(.3,2.4,1.4));rl((3.6,3.6,-1.0),(.8,2.6,1.4),160,(1,.62,.36),1).visible_glossy=False;dr=_rm('drp',0xd6eeff,.06,emit=.35);D_=[tball(.040,0,0,0,dr,None,(1,1.5,1)) for _ in range(2)]
+    depot(tz=-1.7,lu=.95);n=ren();m=mil();h=hat17();bw=bowl(0,0,0);[bowl(*q) for q in((-.5,1.045,-1.4),(.5,1.045,-3.3),(-.5,1.045,-3.2))];KEY(360,(-2.0,3.6,6.8),(.3,2.4,1.4));rl((3.6,3.6,-1.0),(.8,2.6,1.4),160,(1,.62,.36),1).visible_glossy=False;dr=_rm('drp',0x8fd6f2,.05,emit=.10);wh=_rm('drw',0xffffff,.1,emit=.9);D_=[tball(.033,0,0,0,dr,None,(1,1,1)) for _ in range(2)];[dropshape(o,wh) for o in D_]
     def f(t,u):
         n['tag'].show(0,1);m['tag'].show(0,1);a=ss(.5,.8,t);b=ss(2.05,2.6,t);use(m,0,0,0,-.16);pose(m,torso=(.10-.06*a,0,0),head=(.26-.10*b,-.05-.06*sin(t*1.4),.04+.08*b));fst(m,.60,1.55,-.16);hand(m,'R',T_(m,-.17,.44+.02*a*sin(t*24),.74),(1,-.7,-.3));hand(m,'L',lambda:T_(m,.22,.42,.74)().lerp(m['head'].matrix_world@V((.36,-.60,.17)),b),(1,-.8,-.2));mlook(m,eye=.92+.2*b,brow=-.75,browY=.55+.5*b,smile=.12-.42*a,ly=.75-.85*b,wet=1,nob=1 if t>1 else 0,mouth=mo(6,t,.40))
         use(n,0,0,0,.42);pose(n,torso=(.06,0,0),head=(.06,.34,.05));fst(n,-1.02,.75,.42);[hand(n,sd,lambda w=w:T_(n,w*.50,.36,.74)(),(1,-.7,-.4)) for sd,w in(('L',1),('R',-1))];mlook(n,eye=1.0,brow=-.9,browY=.7,smile=-.45,lx=.7,wet=t>2.4);h.parent=n['torso'];h.location=(0,-.80,.28);h.rotation_mode='XYZ';h.rotation_euler=(.35,0,0);h.scale=(.88,)*3
