@@ -122,7 +122,7 @@ def nine():
 # 7 ---- they jump what is not there
 @shot(3.4)
 def gap():
-    S=stairs2();Z=S['Z'];n=ren();K=[(folk('kid','8'),-.62,0),(folk('kid2','7'),.62,.42),(folk('kid3','6'),1.82,.84)];PT=blocky.Cubes(40,3,5,(0xf7a8c4,0xfbd6e2),4,.05,.4);KEY(420,(-4.5,4.6,Z+8),(0,1.5,Z+1));Q=blocky.Cubes(40,1.9,2.4,(0xa050ff,0xd0a0ff),6,.035,3)
+    S=stairs2();Z=S['Z'];n=ren();K=[(folk('kid','8'),-.62,0),(folk('kid2','7'),.62,.42),(folk('kid3','6'),1.82,.84)];PT=blocky.Cubes(40,3,5,(0xf7a8c4,0xfbd6e2),4,.05,.4);KEY(420,(-4.5,4.6,Z+8),(0,1.5,Z+1));rl((.9,3.3,Z+8.2),(-1.56,1.9,Z+2.7),150,(1,.93,.84),1.2).visible_glossy=False;Q=blocky.Cubes(40,1.9,2.4,(0xa050ff,0xd0a0ff),6,.035,3)
     def f(t,u):
         PT.tick(t*.5,0,0,Z+2,.8);Q.tick(t*1.0,0,0,Z,.7);g=.75+.25*sin(t*4);S['gm'].default_value=5*g;[setattr(l.data,'energy',16*g) for l in S['l']]
         for i,(J,x,d) in enumerate(K):

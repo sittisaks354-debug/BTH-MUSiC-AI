@@ -129,9 +129,9 @@ def drag():
 # 5d ---- after nine comes twenty, silly
 @shot(4.8)
 def fingers():
-    X,Z=nook();n=ren();m=mil();KEY(330,(-.4,3.8,13.2),(X,2.4,Z));rl((X+2.6,4.2,Z-1.8),(X,2.8,Z),200,(.70,.86,1),1).visible_glossy=False
+    X,Z=nook();n=ren();m=mil();n['tag'].up=1.09;KEY(330,(-.4,3.8,13.2),(X,2.4,Z));rl((X+2.6,4.2,Z-1.8),(X,2.8,Z),200,(.70,.86,1),1).visible_glossy=False
     def f(t,u):
-        n['tag'].show(0,1);m['tag'].show(0,1);k=int(clamp(t/1.5)*4);use(n,0,0,0,.42);b=ss(4.0,4.4,t);pose(n,torso=(.05,0,0),head=(.16*(t<1.75)-.03,.16,.10*sin(t*3)));fst(n,X-.90,Z+.25,.42);hand(n,'R',lambda:T_(n,-.42,.70,.62)(),(1,-.7,-.2),wr=lambda:V((0,0,1)));hand(n,'L',lambda:T_(n,.06+.03*sin(t*9),.74+.05*abs(sin(t*6))*(t<1.8),.72)().lerp(T_(n,.5,.3,.5)(),ss(1.8,2.05,t)),(1,-.7,-.2));mlook(n,eye=1.05+.2*b,browY=.7,brow=-.45,smile=.05-.3*b,ly=.6*(t<1.4),lx=.5,mouth=mo(13,t),nob=0)
+        n['tag'].show(0,1 if t<2.05 else 0);m['tag'].show(0,1);k=int(clamp(t/1.5)*4);use(n,0,0,0,.42);b=ss(4.0,4.4,t);pose(n,torso=(.05,0,0),head=(.16*(t<1.75)-.03,.16,.10*sin(t*3)));fst(n,X-.90,Z+.25,.42);hand(n,'R',lambda:T_(n,-.42,.70,.62)(),(1,-.7,-.2),wr=lambda:V((0,0,1)));hand(n,'L',lambda:T_(n,.06+.03*sin(t*9),.74+.05*abs(sin(t*6))*(t<1.8),.72)().lerp(T_(n,.5,.3,.5)(),ss(1.8,2.05,t)),(1,-.7,-.2));mlook(n,eye=1.05+.2*b,browY=.7,brow=-.45,smile=.05-.3*b,ly=.6*(t<1.4),lx=.5,mouth=mo(13,t),nob=0)
         g=ss(2.1,2.4,t);use(m,0,0,0,-.52);pose(m,torso=(-.10*g,0,.03*sin(t*3)),head=(-.10*g,-.10+.06*sin(t*3),.08*sin(t*3.4)));fst(m,X+.92,Z-.05,-.52);hand(m,'R',lambda:T_(m,-.56,.24,.40)().lerp(T_(m,-.66,1.08+.06*sin(t*8),.45)(),g),(1,-.6,-.2),wr=lambda:V((0,0,1)));hand(m,'L',T_(m,.62,.32,.18),(1.2,-.1,-.6));mlook(m,smile=.3+.85*g,eye=1.02-.12*g,browY=.4+.3*g,brow=-.1,lx=-.45,mouth=mo(14,t,.5))
         v=(t-2.05)/2.75;cam(t,2.05,lambda:LK((X-.35-t*.10,2.5,13.6-t*.2),(X+.02,2.66,Z),44,.02,focus=(X-.6,2.6,Z+.9),f=2.4),lambda:LK((X-.6+v*.3,2.62,12.8-v*.5),(X+.34,2.76,Z),40,-.02+.03*v,focus=(X+.7,2.7,Z+.5),f=2.1))
     return f
@@ -178,7 +178,7 @@ def yonder(Z):
 # 7a ---- the counting song
 @shot(2.9)
 def st0():
-    S=stairs2();Z=S['Z'];n=ren();m=mil();K=[(folk('kid2','7'),-1.20),(folk('kid','8'),.0),(folk('kid3','6'),1.18)];yonder(Z);PT=blocky.Cubes(46,3.4,5,(0xf7a8c4,0xfbd6e2),4,.05,.4);KEY(700,(-3.4,4.6,Z-3.4),(0,1.6,Z+3.4));Q=blocky.Cubes(30,1.9,1.4,(0xa050ff,0xd0a0ff),6,.03,3)
+    S=stairs2();Z=S['Z'];n=ren();m=mil();K=[(folk('kid2','7'),-1.20),(folk('kid','8'),.0),(folk('kid3','6'),1.18)];[setattr(J['tag'],'up',.90) for J,_ in K];yonder(Z);PT=blocky.Cubes(46,3.4,5,(0xf7a8c4,0xfbd6e2),4,.05,.4);KEY(700,(-3.4,4.6,Z-3.4),(0,1.6,Z+3.4));Q=blocky.Cubes(30,1.9,1.4,(0xa050ff,0xd0a0ff),6,.03,3)
     def f(t,u):
         PT.tick(t*.5,0,0,Z+3,.9);Q.tick(t,0,0,Z,.6);g=.75+.25*sin(t*4);S['gm'].default_value=4*g;[setattr(l.data,'energy',14*g) for l in S['l']];d=1.0*t
         for i,(J,x) in enumerate(K):
