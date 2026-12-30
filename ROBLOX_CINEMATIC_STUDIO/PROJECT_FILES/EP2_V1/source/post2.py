@@ -12,7 +12,7 @@ def src(k):
 LIFT=0
 def _auto():
     global LIFT
-    F=[cv2.resize(src(int(k)),(270,480),interpolation=cv2.INTER_AREA) for k in np.linspace(0,NF,5)];L=lambda a:float(np.mean([(f+a*f*(1-f.max(2,keepdims=True))**2).mean() for f in F]));a=0
+    F=[cv2.resize(src(int(F_[int(i)][-8:-5])),(270,480),interpolation=cv2.INTER_AREA) for i in np.linspace(0,len(F_)-1,5)];L=lambda a:float(np.mean([(f+a*f*(1-f.max(2,keepdims=True))**2).mean() for f in F]));a=0
     while L(a)*.965<.375 and a<1.2:a+=.05
     LIFT=a;print(sid,'lift',round(a,2),round(L(0),3),'->',round(L(a),3))
 def rays(im,cx,cy,g,tint,th=.62):
@@ -67,7 +67,9 @@ def frame(k):
     return im
 if __name__=='__main__':
     if NF:_auto()
-    if still is not None:cv2.imwrite(B+f'q/{sid}_{still}.jpg',np.clip(frame(int(still*(n-1)))*255,0,255).astype('u1'),[1,93]);sys.exit()
+    if still is not None:
+        have=[int(x[-8:-5]) for x in F_];k_=min(have,key=lambda q:abs(q-still*(n-1)));still=k_/(n-1)+1e-6
+        cv2.imwrite(B+f'q/{sid}_{still}.jpg',np.clip(frame(int(still*(n-1)))*255,0,255).astype('u1'),[1,93]);sys.exit()
     SEG='/dev/shm/ep2seg/';os.makedirs(SEG,exist_ok=True);o=SEG+f'{sid}.mp4';p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','12','-pix_fmt','yuv420p',o+'.t.mp4'],stdin=subprocess.PIPE)
     for k in range(n):p.stdin.write(np.clip(frame(k)*255+.5,0,255).astype('u1').tobytes())
     p.stdin.close();p.wait();os.replace(o+'.t.mp4',o);print('seg',sid,n,flush=True)
