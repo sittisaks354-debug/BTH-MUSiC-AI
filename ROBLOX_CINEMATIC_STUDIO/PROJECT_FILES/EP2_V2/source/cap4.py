@@ -9,12 +9,12 @@ TH=dict(fade2=[(.95,2.5,'เธอไม่รู้ตัวเลย','{RD}ว
  dive=[(.10,1.12,'หลังเลขสอง',''),(1.15,2.32,'เมืองนี้คือ','{RD}ศูนย์')],one=[(.12,1.22,'แต่ผมรู้จัก','{V}อีกเลข'),(2.02,2.95,'เวลาเพิ่มมา','{O}แค่วินาทีเดียว')],
  cupfall=[(.75,2.45,'ไม่มีใครเห็นขั้นนั้น','{O}ยกเว้นเขา')],stare=[(.25,2.1,'เขามองเลขของผม','{V}นานเกินไป')],dejavu=[(.2,2.32,'ประโยคนี้...','{RD}ผมเคยได้ยิน')])
 i=src.index('def segs(');exec(src[i:src.index("MV=dict(")].replace('../v9/vf/','vf/'))
-PS=dict(slip2='{\\an5\\pos(540,372)}')   # the slip fills the lower half: caption goes on the dark hair
+PS={'slip2':'{\\an5\\pos(540,372)}',('solve',0):'{\\an5\\pos(540,196)}'}   # the slip fills the lower half: caption goes on the dark hair
 MV=dict(turn=40,found=60)
 for e in E:
     for k,t0 in e[2]:
         b=segs(k,len(C[k]))
-        for i,x in enumerate(C[k]):s+=f'Dialogue: 0,{tm(ST[e[0]]+t0+b[i])},{tm(max(ST[e[0]]+t0+b[i+1]-(.02 if i<len(C[k])-1 else 0),ST[e[0]]+t0+b[i]+(.9 if len(C[k])==1 else .3)))},a,,0,0,{MV.get(e[0],0)},,{PS.get(e[0],'')}{{\\fad(50,60)\\fscx90\\fscy90\\t(0,110,\\fscx100\\fscy100)}}{x}\n'
+        for i,x in enumerate(C[k]):s+=f'Dialogue: 0,{tm(ST[e[0]]+t0+b[i])},{tm(max(ST[e[0]]+t0+b[i+1]-(.02 if i<len(C[k])-1 else 0),ST[e[0]]+t0+b[i]+(.9 if len(C[k])==1 else .3)))},a,,0,0,{MV.get(e[0],0)},,{PS.get((e[0],i),PS.get(e[0],''))}{{\\fad(50,60)\\fscx90\\fscy90\\t(0,110,\\fscx100\\fscy100)}}{x}\n'
 TP=dict(cupfall='{\\an5\\pos(720,1120)}',one='{\\an5\\pos(540,1500)}')
 for i_,L in TH.items():
     for a,b,*x in L:s+=f'Dialogue: 0,{tm(ST[i_]+a)},{tm(ST[i_]+b)},t,,0,0,{MV.get(i_,0)},,{TP.get(i_,"")}{{\\fad(140,120)}}'+'\\N'.join(y for y in x if y).replace('{O}',O).replace('{RD}',RD).replace('{V}',V)+'\n'
