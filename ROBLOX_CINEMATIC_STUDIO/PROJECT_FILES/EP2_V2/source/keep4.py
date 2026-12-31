@@ -4,4 +4,4 @@ L=open('/dev/shm/keep.lock','w');fcntl.flock(L,fcntl.LOCK_EX)
 for s in edl5.NEW:
     n=edl5.N30(s);o=f'arc4/{s}.mp4';F=glob.glob(f'/dev/shm/fr4/{s}_???.webp')
     if len(F)<n or (os.path.exists(o) and os.path.getmtime(o)>max(map(os.path.getmtime,F))):continue
-    subprocess.run(['ffmpeg','-y','-v','error','-framerate','30','-i',f'/dev/shm/fr4/{s}_%03d.webp','-c:v','libx264','-threads','1','-preset','fast','-crf','10','-pix_fmt','yuv444p',o+'.t.mp4'],check=True);os.replace(o+'.t.mp4',o);print('KEPT',s,n,os.path.getsize(o)//1024,'KB',flush=True)
+    subprocess.run(['ffmpeg','-y','-v','error','-framerate','30','-i',f'/dev/shm/fr4/{s}_%03d.webp','-c:v','libx264','-threads','1','-preset','fast','-crf','15','-pix_fmt','yuv420p',o+'.t.mp4'],check=True);os.replace(o+'.t.mp4',o);print('KEPT',s,n,os.path.getsize(o)//1024,'KB',flush=True)

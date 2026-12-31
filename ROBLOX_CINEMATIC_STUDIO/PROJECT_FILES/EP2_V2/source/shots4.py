@@ -102,7 +102,7 @@ def slam():
 def eyes():
     S=stairs2();Z=S['Z'];n=ren();m=mil();B=pbox();SL=Slime();KEY(620,(-4.0,4.6,2.8),(0,1.8,-4.4));LAY(rl((3.6,5.0,-9),(0,2.0,-5.5),600,(1,.74,.44),1.4))
     def f(t,u):
-        w=ss(.62,.78,t);l=(lerp(.9*sin(t*5.5),.78,w),lerp(.2,-.45,w));hp=abs(sin((t-1.55)*7))*.35*(1.55<t<2.0);SL.set(-.62,hp,-5.9+.8*ss(1.55,2.0,t),.22,h=(1+.05*sin(t*6))*(1.18 if hp>.02 else 1)-.16*bump(1.38,1.6,t),look=l,lid=.42*(1-ss(.55,.70,t)),mouth=.14+.75*ss(.85,1.05,t),tongue=ss(.95,1.15,t)*(.8+.2*sin(t*14)));SL.tag.show(0,1)
+        w=ss(.62,.78,t);l=(lerp(.9*sin(t*5.5),.78,w),lerp(.2,-.45,w));hp=abs(sin((t-1.55)*7))*.35*(1.55<t<2.0);SL.set(-.62,hp,-5.9+.8*ss(1.55,2.0,t),.22,h=(1+.05*sin(t*6))*(1+.18*ss(0,.20,hp))-.16*bump(1.38,1.6,t),look=l,lid=.42*(1-ss(.55,.70,t)),mouth=.14+.75*ss(.85,1.05,t),tongue=ss(.95,1.15,t)*(.8+.2*sin(t*14)));SL.tag.show(0,1)
         n['tag'].show(0,0);m['tag'].show(0,1.25*(1+.10*sin(t*13)*w));use(m,0,0,0,PI-.10);pose(m,torso=(-.12*w,0,.02*sin(t*21)*w),head=(-.12,.06,.03*sin(t*19)*w));fst(m,1.68,-2.05,PI-.10);arms(m,t,a=.52,y=.02,z=.06);mlook(m)
         use(n,0,0,0,PI+.15);pose(n,torso=(-.06,0,0),head=(-.06,-.30*w,0));fst(n,-3.0,-1.1,PI+.15);boxon(n,B);mlook(n)
         LK((.30-u*.25,2.15,6.4-u*.9),(.42,2.22,-3.6),41,.03-.03*u,focus=(0,1.9,-4.4),f=2.4)
@@ -113,7 +113,7 @@ def guard():
     S=stairs2();Z=S['Z'];yonder(Z);n=ren();m=mil();B=pbox();SL=Slime();KEY(620,(4.8,4.8,1.6),(0,2.0,-1.0));LAY(rl((-3.4,4.8,-3.6),(0,2.2,-.9),620,(1,.72,.42),1.2));Q=DUST(60,8,c=(0x9af5c8,0x35c884),s=.10,sp=6)
     def f(t,u):
         TS=1.42;q=clamp(t/TS);hh=abs(math.sin(PI*2*q))*1.15*(q<1);z=lerp(-8.2,-2.72,q);air=hh>.05
-        lean=.20*bump(TS-.02,TS+.5,t)-.06*bump(TS+.4,TS+.9,t);SL.set(.05,hh,z,0,h=(1.16 if air else .84) if q<1 else wob(t,TS,.34,14,3.4),look=(0,0),lean=lean,mouth=.5);SL.tag.show(0,0);Q.tick(max(0,t-TS)*1.5,0,.2 if t>TS else -60,-1.5,1.2)
+        lean=.20*bump(TS-.02,TS+.5,t)-.06*bump(TS+.4,TS+.9,t);SL.set(.05,hh,z,0,h=lerp(.80,1.15,ss(0,.45,hh)) if q<1 else lerp(.80,wob(t,TS,.34,14,3.4),ss(TS,TS+.08,t)),look=(0,0),lean=lean,mouth=.5);SL.tag.show(0,0);Q.tick(max(0,t-TS)*1.5,0,.2 if t>TS else -60,-1.5,1.2)
         k=ss(.42,.86,t);b=ss(TS-.05,TS+.12,t);use(n,0,0,0,PI-.10);use(n,0,0,0,PI-.42*k);pose(n,torso=(-.10*k-.12*b*(1-ss(TS+.5,TS+1.1,t)),0,0),head=(.10*b-.04,0,.03*sin(t*30)*b*(1-ss(TS+.6,TS+1.2,t))));fst(n,lerp(-1.75,-.02,k),-.62+.22*b,PI-.42*k,lead=.12+.2*sin(t*20)*(0<k<1));[hand(n,sd,lambda s=s:T_(n,s*.48,.34,.60)().lerp(T_(n,s*1.12,.86,.14)(),k),(1,-.4,-.3)) for sd,s in(('L',1),('R',-1))];mlook(n,eye=lerp(1.2,.06,ss(TS-.10,TS+.02,t)),brow=.7,browY=-.1,smile=-.5,mouth=.22*b,nob=1)
         use(m,0,0,0,PI);pose(m,torso=(-.10-.10*k,0,0),head=(-.05,.05,.05*sin(t*25)));fst(m,-.55,.62,PI-.40);[hand(m,sd,lambda s=s:m['head'].matrix_world@V((s*.62,-.36,.10)),(1,-.6,-.2)) for sd,s in(('L',1),('R',-1))];mlook(m,eye=1.35,browY=1.3,brow=-.8,smile=-.6,mouth=.4,lx=-.2);n['tag'].show(0,1);m['tag'].show(0,1)
         pos(B,-1.75,.39,-.95);rot(B,0,.3,0)
@@ -154,7 +154,7 @@ def bounce():
             air=t<T2 or t>T3
             if t<T2:q=(t-T1)/(T2-T1);y=lerp(0,2.18*SK,q)+1.05*math.sin(PI*q);z=lerp(z1,sz+.1,q);cr=.25+.3*q
             elif t<=T3:y=top;z=sz+.1;cr=lerp(.35,1.0,ss(T2,T2+.3,t))*(1-ss(T3-.10,T3,t))
-            else:q=t-T3;y=2.18*SK*1.5+13.5*q-4.5*q*q;z=sz+.1-3.2*q;cr=.15+.5*ss(0,.4,q)
+            else:q=t-T3;h3=lerp(.40,1.55,ss(T3-.12,T3+.10,T3));y=2.18*SK*(h3+(1.5-h3)*ss(0,.16,q))+13.5*q-4.5*q*q;z=sz+.1-3.2*q;cr=.15+.5*ss(0,.4,q)
             pose(n,torso=(.24*cr+.05,0,0),head=(-.30 if t>T3 else -.05,0,0),legL=(-.95*cr,0,.10),knL=1.7*cr,legR=(-(.95 if t<=T3 and t>=T2 else .35)*cr,0,-.10),knR=1.7*cr);ys=.52*(1-math.cos(min(1.4,.95*cr)))*.9;pos(n['root'],-.10,y-.10-(.34*cr if T2<=t<=T3 else .1*cr),z)
         boxon(n,B);mlook(n);ride(m,n,t,fl=1 if t>T1 and air else 0,eye=1.45,browY=1.3,brow=-.7,smile=-.5,mouth=.75 if t>T3 else .35);n['tag'].show(0,0);m['tag'].show(0,1);Q.tick(max(0,t-T3)*1.8,0,1.6 if t>T3 else -60,sz,1.4)
         up=ss(T3-.02,T3+.55,t);LK((2.75-u*.4,1.90,7.4-u*1.1),(-.02,2.40+3.6*up,-3.8),43,-.04+.08*u,focus=(0,2.4,-4.4),f=4.0)
@@ -211,15 +211,15 @@ def lift():
         if t<T1:
             p=ss(.10,.40,t);use(s_,0,0,0,0);pose(s_,torso=(.92*p+.10*sin(t*9)*p-.06,.03*sin(t*31)*p,0),head=(-.55*p,.05*sin(t*37)*p,.06*sin(t*13)));fst(s_,sh,z0-1.02,0,lead=.05);s_['root'].location.z-=.16*p;[hand(s_,sd,lambda w=w:T_(s_,w*.6,.3,.4)().lerp(V((w*.52+sh,-(z0+.06),.46)),p),(1,-.4,-.4)) for sd,w in(('L',1),('R',-1))];mlook(s_,eye=.35 if t>.45 else 1,brow=.95,browY=-.3,smile=-.6,mouth=.35,nob=1)
         else:
-            q=ss(T1,T1+.30,t);sitg(s_,0-1.45*ss(2.3,2.301,t),lerp(z0-1.02,z0-2.0,q)+.35*ss(2.3,2.301,t),.55*ss(2.3,2.301,t),t,back=.30,k=q);s_['root'].location.z+=.30*math.sin(PI*q)+.10*bump(T1+.30,T1+.48,t);mlook(s_,eye=1.35 if t>2.9 else 1.0,browY=1.2 if t>2.9 else .2,brow=-.3,smile=-.4,mouth=.2+.35*ss(2.9,3.1,t),lx=.5*(t>2.3))
+            q=ss(T1,T1+.30,t);c2=float(t>=2.3-1e-6);sitg(s_,-1.45*c2,lerp(z0-1.02,z0-2.0,q)+.35*c2,.55*c2,t,back=.30,k=q);sl=1-ss(T1,T1+.17,t);s_['torso'].rotation_euler[0]+=1.16*sl;s_['head'].rotation_euler[0]-=.70*sl;s_['root'].location.z-=.16*sl;[hand(s_,sd,lambda w=w:V((w*.52,-(z0+.06),.46)).lerp(s_['root'].matrix_world@V((w*.72,.42,.80)),1-sl),(1,-.4,-.4)) for sd,w in(('L',1),('R',-1)) if sl>0];s_['root'].location.z+=.30*math.sin(PI*q)+.10*bump(T1+.30,T1+.48,t);mlook(s_,eye=1.35 if t>2.9 else 1.0,browY=1.2 if t>2.9 else .2,brow=-.3,smile=-.4,mouth=.2+.35*ss(2.9,3.1,t),lx=.5*(t>2.3))
         for i,o in enumerate(sw):q=(t*1.9+i*.21)%1;H=s_['head'].matrix_world.translation;hide(o,not .5<t<T1);pos(o,H.x+(-1)**i*(.35+.55*q),H.z+.55+.55*q-.8*q*q,-H.y+.1)
         Q.tick(max(0,t-T1-.25)*1.5,0,.05 if t>T1+.25 else -60,z0-1.9,1)
         g=ss(2.40,2.70,t);l=ss(2.86,3.16,t);by=lerp(.39,1.50,l)+.03*sin(t*5)*l
-        if t<2.3:use(n,0,0,0,-.2);pose(n,torso=(.05,0,0),head=(.12,.1,.04));fst(n,1.75,.9,-.5);arms(n,t);mlook(n,eye=1.05,brow=-.5,browY=.7,smile=-.2,lx=-.5,ly=.4)
+        if t<2.3-1e-6:use(n,0,0,0,-.2);pose(n,torso=(.05,0,0),head=(.12,.1,.04));fst(n,1.75,.9,-.5);arms(n,t);mlook(n,eye=1.05,brow=-.5,browY=.7,smile=-.2,lx=-.5,ly=.4)
         else:
             use(n,0,0,0,.0);bd=g*(1-l);pose(n,torso=(.95*bd-.05*l,0,0),head=(-.35*bd+.02,.10*sin(t*2)*l+.16*ss(3.5,3.8,t),.05*l*sin(t*2.6)));fst(n,.10,z0-.92,0,lead=.05);n['root'].location.z-=.16*bd;[hand(n,sd,lambda w=w:V((.10+w*.54,-(z0+.02),by+.06)),(1,-.7,-.3),k=ss(2.35,2.62,t)) for sd,w in(('L',1),('R',-1))];mlook(n,eye=1.05,brow=-.2,browY=.4+.4*l,smile=.15+.35*l,lx=-.45*ss(3.4,3.6,t),ly=.6*bd)
-        pos(B,.10*(t>=2.3)+sh*.4*(t<T1),by,z0+.02);rot(B,0,.03*sin(t*49)*(.35<t<T1),0)
-        use(m,0,0,0,.35);pose(m,torso=(.03,0,0),head=(.05*(1-l)-.03,.16,.10*sin(t*2)));fst(m,-1.62 if t<2.3 else 1.62,.75 if t<2.3 else .45,.5 if t<2.3 else -.5);arms(m,t);mlook(m,smile=.55-.5*l,eye=1+.3*l,browY=.4+.9*l,lx=.5 if t<2.3 else -.5,ly=.3*(1-l),mouth=.5*ss(3.0,3.2,t))
+        pos(B,.10*(t>=2.3-1e-6)+sh*.4*(t<T1),by,z0+.02);rot(B,0,.03*sin(t*49)*(.35<t<T1),0)
+        use(m,0,0,0,.35);pose(m,torso=(.03,0,0),head=(.05*(1-l)-.03,.16,.10*sin(t*2)));fst(m,-1.62 if t<2.29 else 1.62,.75 if t<2.29 else .45,.5 if t<2.29 else -.5);arms(m,t);mlook(m,smile=.55-.5*l,eye=1+.3*l,browY=.4+.9*l,lx=.5 if t<2.3 else -.5,ly=.3*(1-l),mouth=.5*ss(3.0,3.2,t))
         for i,(J,x,z,y) in enumerate(C_):use(J,0,0,0,y);pose(J,torso=(.03,0,.03*sin(t*2+i)),head=(.05,.1*sin(t+i),0));fst(J,x,z,y);mlook(J,eye=1+.3*l,browY=.4+.8*l,mouth=.45*l,smile=.3)
         v=max(0,t-2.3)/1.9;cam(t,2.3,lambda:LK((.45-t*.12,1.95,9.4-t*.25),(.06,1.95,1.0),42,.02,focus=(0,1.6,1.2),f=4.0),lambda:LK((-.50+v*.35,2.05,8.6-v*.7),(.04,2.12,.9),41,-.03+.04*v,focus=(0,2.4,1.2),f=3.4))
     return f
@@ -262,11 +262,11 @@ def skid():
         if t<T1:
             use(n,0,0,0,PI);pose(n,torso=(.10,0,0),head=(-.1,0,0),legL=(-.5,0,.1),knL=.8,legR=(-.2,0,-.1),knR=.6);pos(n['root'],-.45,5.2*(1-q*q)+.0,lerp(z0,Z+7.0,q));boxon(n,B);ride(m,n,t,fl=1,eye=1.4,browY=1.2,smile=-.4,mouth=.7)
         else:
-            e=t-T1;g=ss(0,.42,e);sl=1-(1-clamp(e/1.35))**2.4;zz=lerp(Z+7.0,Z+6.4,sl);m['root'].parent=None
-            prone(n,-.45,.30+.55*math.sin(PI*g)*(1-g)-.02,zz+.0,PI,t,p=lerp(.35,1.44,g));mlook(n,eye=1.30,brow=-.6,browY=1.0,smile=-.45,mouth=.5*bump(.5,1.5,t)+.2,ly=.1,nob=1)
-            bq=clamp(e/1.45);bz=lerp(Z+5.9,Z+1.32,1-(1-bq)**2.1);by=.39+abs(math.sin(PI*bq*3.2))*1.05*(1-bq)**1.6;pp=B.parent;B.parent=None;B.scale=(1,1,1);tw=(1-bq)**1.5;pos(B,-.12+.15*bq,by,bz);rot(B,-5.2*tw,.5-.5*bq,.8*tw)
+            e=t-T1;g=ss(0,.42,e);sl=1-(1-clamp(e/1.35))**2.4;zz=lerp(Z+7.0,Z+6.4,sl);m['root'].parent=None;ld=ss(0,.26,e)
+            prone(n,-.45,.28*g+.55*math.sin(PI*g)*(1-g),zz+.0,PI,t,p=lerp(.12,1.44,g));mlook(n,eye=1.30,brow=-.6,browY=1.0,smile=-.45,mouth=.5*bump(.5,1.5,t)+.2,ly=.1,nob=1)
+            bq=clamp(e/1.45);bz=lerp(Z+5.9,Z+1.32,1-(1-bq)**2.1);by=.39+abs(math.sin(PI*bq*3.2))*1.05*(1-bq)**1.6;pp=B.parent;B.parent=None;B.scale=(1,1,1);tw=(1-bq)**1.5;pos(B,lerp(-.45,-.12+.15*bq,ld),lerp(1.45,by,ld),lerp(Z+6.2,bz,ld));rot(B,-2*PI*(1-(1-bq)**1.5),(.5-.5*bq)*ld,.8*math.sin(PI*bq)*tw)
             [hand(n,sd,lambda w=w:V((-.45-w*.78,-(zz-2.75-.25*g),.24+.10*abs(sin(t*9)))),(1,.1,.6),k=ss(.05,.35,e)) for sd,w in(('L',1),('R',-1))]
-            sitg(m,1.25+.35*sl,lerp(Z+7.2,Z+6.2,sl),PI-.35+1.0*(1-sl),t,back=.18,k=1);m['root'].location.z+=.55*math.sin(PI*g)*(1-g);mlook(m,eye=1.25,browY=1.0,brow=-.4,smile=-.2,mouth=.35,lx=.2)
+            sitg(m,lerp(-.45,1.25+.35*sl,ld),lerp(Z+7.7,lerp(Z+7.2,Z+6.2,sl),ld),PI-.35*ld+1.0*(1-sl)*ld,t,back=.18,k=1);m['root'].location.z+=1.0*(1-ld)+.55*math.sin(PI*g)*(1-g);mlook(m,eye=1.25,browY=1.0,brow=-.4,smile=-.2,mouth=.35,lx=.2)
         n['tag'].show(0,1 if t>1.0 else 0);m['tag'].show(0,1 if t>1.0 else 0)
         LK((.55-u*.35,2.45,Z-3.9-u*.2),(.10,1.05+1.9*(1-ss(.12,.55,t)),Z+4.6),38,.04-.06*u,focus=(0,1.0,Z+3.4),f=4.0)
     return f
@@ -285,7 +285,7 @@ def fadem():
 # 11 ---- two
 def leap(n,B,Z,e,t):
     """e 0..1: from the last step to a flat dive that pushes the box over the edge"""
-    zz=lerp(Z+5.35,Z+3.75,e);y=.30+.62*math.sin(PI*(.10+.55*e));prone(n,-.02,y,zz,PI,t*(1 if e<1 else 0),p=lerp(.95,1.36,ss(0,.6,e)),kick=.6*(1-e));bz=lerp(Z+1.32,Z+.20,ss(.42,1,e));by=.39+.16*math.sin(PI*.5*ss(.62,1,e));B.parent=None;B.scale=(1,1,1);pos(B,.0,by,bz);rot(B,-.10*ss(.6,1,e),0,.03);[hand(n,sd,lambda w=w:V((-w*.52,-(bz+.50),by-.02)),(1,.2,.5),k=ss(.10,.45,e)) for sd,w in(('L',1),('R',-1))]
+    zz=lerp(Z+5.35,Z+3.75,e);y=.30*ss(0,.25,e)+.62*math.sin(PI*.65*e);prone(n,-.02,y,zz,PI,t*(1 if e<1 else 0),p=lerp(.30,1.36,ss(0,.42,e)),kick=.6*(1-e));bz=lerp(Z+1.32,Z+.20,ss(.42,1,e));by=.39+.16*math.sin(PI*.5*ss(.62,1,e));B.parent=None;B.scale=(1,1,1);pos(B,.0,by,bz);rot(B,-.10*ss(.6,1,e),0,.03);[hand(n,sd,lambda w=w:V((-w*.52,-(bz+.50),by-.02)),(1,.2,.5),k=ss(.10,.45,e)) for sd,w in(('L',1),('R',-1))]
 @shot(2.4)
 def dive():
     S=stairs2();Z=S['Z'];n=ren();m=mil2();B=pbox();yonder(Z);KEY(620,(-4.2,4.4,Z-2.0),(0,1.2,Z+2.4));LAY(rl((3.6,4.4,Z+7),(0,1.4,Z+2.5),520,(1,.72,.42),1.4));dz=dissolver(m);purple();bpy.context.scene.cycles.transparent_max_bounces=40;Q=DUST(50,4,s=.06,sp=5);C=blocky.Cubes(80,1.0,2.4,(0xa050ff,0x6a30ff,0xe0b0ff),7,.06,5)

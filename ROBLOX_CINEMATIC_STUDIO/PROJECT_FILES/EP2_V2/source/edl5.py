@@ -5,7 +5,7 @@ E=[('turn',2.7,[(1,.55)]),('slip1',3.6,[(2,1.25)]),('vanish',2.0,[]),('slip2',3.
 ('horn',2.7,[(18,.75)]),('hero',3.4,[]),('see',2.6,[]),('cupfall',2.5,[]),('cupback',3.6,[(19,1.6)]),('name',2.7,[(20,.75)]),('stare',2.2,[]),('offer',4.6,[(21,.45)]),('dejavu',2.4,[]),('take',2.4,[(22,.45)]),('found',6.0,[(23,2.35)])]
 OFF=dict(desk=.9,clock=.9)
 NEW='flip fade2 lift gui1 solve burst slam eyes guard blind tick bounce fly skid fadem dive one deliver saved'.split()
-IN=dict(slip1=2.5,lift=2.3,fingers=2.05,solve=1.75,blind=2.0,deliver=1.9,hero=2.0,cupback=1.45,offer=2.55,found=3.45)
+IN=dict(slip1=2.5,lift=2.3,fingers=2.05,solve=53/30,blind=2.0,deliver=1.9,hero=2.0,cupback=1.45,offer=2.55,found=3.45)
 AT={k:(e[0],t) for e in E for k,t in e[2]}
 ST={};DUR={};t=0
 for e in E:DUR[e[0]]=round(e[1]*30)/30;ST[e[0]]=t;t+=DUR[e[0]]
