@@ -218,7 +218,12 @@ def moon():
         v=max(0,t-1.4);use(l,0,0,0,.30);pose(l,torso=(.06+.02*sin(t*9),0,0),head=(.12-.10*bump(.1,1.9,v),.30+.05*sin(t*2),-.05+.03*sin(t*3)));fst(l,-.92,8.3,.30);[hand(l,sd,lambda s=s:T_(l,s*.10,.62+.02*sin(t*5),.56)(),(1,-.6,-.2)) for sd,s in(('L',1),('R',-1))];mlook(l,eye=1.0,brow=-1.0,browY=.9,smile=-.5,mouth=mv(43,t),lx=.45,wet=1.0);skirtk(l,t);tags(0,l)
         use(a,0,0,0,PI-.5);pose(a,torso=(.05,0,0),head=(.16+.04*sin(t*1.5),.05,.03));fst(a,.98,7.4,.62);[hand(a,sd,lambda s=s:T_(a,s*.60,.0,.25)(),(1,-.5,-.2)) for sd,s in(('L',1),('R',-1))];mlook(a,eye=.55,brow=-.5,browY=.2,smile=-.35,ly=.7,lx=.3);tags(0,a)
         cam(t,1.4,lambda:LK((-2.75-t*.12,3.45,11.6-t*.35),(-3.78,1.75,5.9),33,.05,focus=(-3.8,1.9,6.2),f=2.4),lambda:LK((-.10+v*.07,2.42,14.9-v*.24),(.06,2.34,8),42,-.02+.02*v,focus=(-.8,2.4,8.6),f=2.2))
-    return f
+    def clear(t):   # no firefly may drift in front of the number
+        if t>=1.4:return
+        T=n['tag'].T[n['tag'].i].location;C_=film7.rig.CAM.matrix_world.translation if hasattr(film7,'rig') else shots17.rig.CAM.matrix_world.translation;D_=T-C_;L_=D_.length
+        for o in FF:
+            q=(o.location-C_).dot(D_)/L_;d_=(o.location-C_-D_*(q/L_)).length*(L_/max(q,.5));k=ss(.55,.95,d_) if q<L_+.4 else 1;o.scale=tuple(x*max(k,.001) for x in o.scale);hide(o,k<.02)
+    LATE.append(clear);return f
 # 37 --- the knife that carved the names
 def bucket(y=.92):
     G=empty();w=pbr('chw','dark_wooden_planks',1.0,val=1.5);prism(14,.56,.70,0,y,w,0,0,G,.02);[prism(14,.60+.09*q,.60+.09*q+.01,yy,yy+.07,_rm('gir',0x565c6a,.34,metal=.75),0,0,G,.01) for q,yy in((.15,.12),(1.15,.66))];wt=_rm('wtr',0x2f74c0,.02,emit=.28);wt.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value=1;prism(14,.60,.60,y+.00,y+.02,wt,0,0,G,.0);[tb(.17,.09,.10,_rm('gir',0,0),.67*math.cos(i*PI/8+PI/16),y+.03,.67*math.sin(i*PI/8+PI/16),.01,G,0,PI/2-(i*PI/8+PI/16)) for i in range(16)];return G,wt
