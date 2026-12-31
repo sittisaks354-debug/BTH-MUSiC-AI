@@ -54,6 +54,7 @@ HX={**{k:(975,250) for k in 'ser demo whack think gate1 stroll ice spill catch d
 HB={q:rd_(q).astype('f4')/255 for q in('hb','hc','hf')} if HX.get(sid) else None
 def hud(im,g):
     f=min(1,(g-CD[0][0])/.25)
+    if sid=='bring' and g-T0>=1.99:f=min(f,(g-T0-2.15)/.2)   # out of the way of the number until the camera has moved
     if f<=0 or g>CD[-1][0]:return
     p=float(np.interp(g,*zip(*CD)));cx,cy=HX[sid];blit(im,HB['hb'],cx,cy,1,f);h=int(14+140*p);c=HB['hc'];b=np.vstack([c[:max(8,h//2)],c[-(h-max(8,h//2)):]]) if h<c.shape[0] else c;yb=cy+98
     X=cx-30;Y=yb-b.shape[0];A=b[...,3:]*f;im[Y:Y+b.shape[0],X:X+60]=im[Y:Y+b.shape[0],X:X+60]*(1-A)+b[...,:3]*A;k=.78+.10*np.sin(g*17)+.05*np.sin(g*29)-.18*(p<.10)*(.5+.5*np.sin(g*11));blit(im,HB['hf'],cx+2*np.sin(g*9),Y-30*k,k,f,5*np.sin(g*13))

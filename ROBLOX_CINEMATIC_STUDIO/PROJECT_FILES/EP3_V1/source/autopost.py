@@ -1,6 +1,6 @@
 """every archived shot whose graded clip is missing or older than its frames or than post3's settings for it gets graded, one at a time, low priority"""
 import os,subprocess,time,glob,edl3
-FORCE={'lace','boss'}
+FORCE=set()
 def old(s):
     a=f'arc3/{s}.mp4';g=f'/dev/shm/ep3seg/{s}.mp4'
     return os.path.exists(a) and (not os.path.exists(g) or os.path.getmtime(g)<os.path.getmtime(a) or s in FORCE)

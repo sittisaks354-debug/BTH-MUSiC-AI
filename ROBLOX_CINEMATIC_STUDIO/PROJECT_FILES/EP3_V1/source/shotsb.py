@@ -137,9 +137,20 @@ def charge():
         LK((.55-u*.6,1.45+.06*sin(t*26),z-8.2+u*1.7),(-.05,2.75,z),43,.06-.10*u,focus=(-.1,2.9,z),f=3)
     return f
 # 22 --- the key is delivered
+def hallback(B=-22.80):
+    """what the open door shows: the far wall of the dining hall, as in the hall set"""
+    ws,g=WS(),GD();wp=pbr('hws2','medieval_blocks_03',3.6,0xf6e6c8,val=1.30,world=1,mix=.42);wn=pbr('hwn','dark_wooden_planks',1.6,0x9a6238,val=1.35,world=1,mix=.35);lp=lampm('hsc',0xffb860,7.0);em=_rm('emb',0xff7a20,.4,emit=7)
+    tb(11,8.2,.1,wp,0,4.1,B,0);tb(11,.012,8.6,pbr('hfl','monastery_stone_floor',3.2,0xd9c29a,world=1,val=.95,mix=.15),0,.012,B+4.6,0)
+    tb(4.6,.45,.9,ws,0,3.45,B+.3,.05);tb(4.8,.12,1.0,g,0,3.72,B+.3,.02);[tb(.8,3.3,.8,ws,q*1.9,1.65,B+.3,.05) for q in(-1,1)];tb(3.0,3.2,.06,pbr('hrb','medieval_blocks_03',1.5,0x7a4a30,val=.7,world=1),0,1.6,B+.09,0)
+    [prism(6,.24,.02,.2,1.3+.35*((i*7)%5)/4,em,-1.05+i*.35,B+.40) for i in range(7)]
+    prism(24,1.25,1.25,-.10,.10,g,0,0,None,.03).__setattr__('rotation_euler',(PI/2,0,0));pos(bpy.context.scene.collection.objects[-1],0,5.55,B+.16);prism(24,1.06,1.06,-.12,.12,_rm('dbl',0x2f55b8,.45),0,0,None,.02).__setattr__('rotation_euler',(PI/2,0,0));pos(bpy.context.scene.collection.objects[-1],0,5.55,B+.20);tb(.78,.78,.26,g,0,5.55,B+.30,.05,rz=PI/4);tb(.50,.50,.30,_rm('ycr',0x2f7ae8,.1,emit=.8),0,5.55,B+.32,.05,rz=PI/4)
+    for q in(-1,1):tb(2.6,2.4,.14,wn,q*3.75,1.2,B+.12,.02);tb(2.7,.13,.2,g,q*3.75,2.44,B+.14,.02);[tb(.09,2.2,.2,g,q*3.75+x,1.2,B+.15,.01) for x in(-.85,0,.85)];tb(.16,.6,.36,g,q*2.75,3.75,B+.26,.02);tb(.36,.5,.36,lp,q*2.75,4.25,B+.42,.05);prism(4,.34,.04,4.52,4.78,g,q*2.75,B+.42,None,.02,PI/4)
+    fc=[_rm('fl%d'%i,k,.8) for i,k in enumerate((0x2f62c8,0xf6efe0,0xe8b040))];f_=lambda x:7.2-.55*(1-(x/5)**2);ttube([(x*.7,f_(x*.7),B+1.2) for x in range(-7,8)],1,WD(),None,.018)
+    for i in range(13):x=-4.5+i*.75;y=f_(x);msh([(x-.24,y,B+1.2),(x+.24,y,B+1.2),(x,y-.56,B+1.25),(x,y-.05,B+1.18)],[(0,2,1),(0,1,2)],fc[i%3],None,.0)
+    LAY(rl((0,6.6,B+5.2),(0,3.4,B),420,(1,.90,.76),2.2));LAY(rl((0,5.4,B+9.2),(0,1.4,B+5.6),260,(1,.88,.72),1.6))
 @shot(3.4)
 def launch():
-    H1,H2,Dr=yard(front=1);g=gork(shield=0);n=ren();P,L,S=pot();I=icelane();KEY(1700,(-2.4,4.6,-13.6),(0,2.4,-8));KEY(620,(3.4,5.0,-6.0),(0,3,-13));LAY(rl((3.4,4.8,-5.0),(0,2.4,-9),460,(1,.84,.70),1.3));Q=DUST(90,4,s=.12,sp=10);W=blocky.Cubes(60,2.4,3.0,(0xffe08a,0xffffff,0x8ad4ff),6,.10,8);eb=LAY(rl((0,6.4,-12.6),(0,2.4,-11.2),0,(.4,.8,1),.7))
+    H1,H2,Dr=yard(front=1);hallback();g=gork(shield=0);n=ren();P,L,S=pot();I=icelane();KEY(1700,(-2.4,4.6,-13.6),(0,2.4,-8));KEY(620,(3.4,5.0,-6.0),(0,3,-13));LAY(rl((3.4,4.8,-5.0),(0,2.4,-9),460,(1,.84,.70),1.3));Q=DUST(90,4,s=.12,sp=10);W=blocky.Cubes(60,2.4,3.0,(0xffe08a,0xffffff,0x8ad4ff),6,.10,8);eb=LAY(rl((0,6.4,-12.6),(0,2.4,-11.2),0,(.4,.8,1),.7))
     def f(t,u):
         A=t<1.45;T0=.98;I.set(1);H1.set(0);lock=ss(.35,.5,t);a=lerp(1.35,1.62,lock) if t<.72 else lerp(1.62,-1.30,((t-.72)/.40)**1.6) if t<1.12 else lerp(-1.30,1.35,ss(1.16,2.2,t)) if A else 1.35;H2.set(a,(0,-1),beam=(0,3.0,-6.6-1.6*clamp(t/.9)) if .2<t<.80 else None)
         z=-4.5-4.1*min(t,T0);sd=ss(.58,.90,t);use(g,0,0,0,PI)

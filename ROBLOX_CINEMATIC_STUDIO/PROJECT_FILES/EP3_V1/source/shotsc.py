@@ -15,7 +15,7 @@ def bread(s=1):
 # 23 --- the express delivery
 @shot(3.0)
 def slide():
-    S=hall(dish=0,ch=((-1,1.6),(1,1.6),(-1,-1.2),(1,-1.2)));nearwall();a=alden3();g=gork(shield=0);cup=empty();prism(12,.10,.13,0,.24,GD(),0,0,cup,.02);KEY(520,(1.6,5.0,-5.6),(0,1.6,1.5));LAY(rl((3.2,4.2,1.6),(0,2.0,-4.4),420,(1,.93,.82),1.4));LAY(rl((3.2,4.4,-5.5),(0,1.6,-2),240,(1,.84,.62),1.4))
+    S=hall(dish=0,ch=((-1,1.6),(1,1.6),(-1,-1.2),(1,-1.2)));tb(3.36,3.16,.06,pbr('hrb','medieval_blocks_03',1.5,0x7a4a30,val=.7,world=1),0,1.6,-8.48,0);LAY(rl((0,.5,-7.75),(0,1.9,-8.6),46,(1,.56,.26),1.2));nearwall();a=alden3();g=gork(shield=0);cup=empty();prism(12,.10,.13,0,.24,GD(),0,0,cup,.02);KEY(520,(1.6,5.0,-5.6),(0,1.6,1.5));LAY(rl((3.2,4.2,1.6),(0,2.0,-4.4),420,(1,.93,.82),1.4));LAY(rl((3.2,4.4,-5.5),(0,1.6,-2),240,(1,.84,.62),1.4))
     PL=[(plate(0,0,1+i%2,None,0),q,z) for i,(q,z) in enumerate(((-.62,2.7),(.62,2.2),(-.60,.8),(.62,.3),(-.62,-1.0),(.60,-1.5)))];HQ=blocky.Cubes(44,1.6,2.0,(0xe8bc50,0xf4d47c,0xfaf0d0),6,.08,7)
     def f(t,u):
         S['tick'](t);[setattr(G,'scale',(1,1,.5)) for G,_ in S['FL'] if t>=1.85];T1=1.75;q=clamp(t/T1);hz=lerp(8.2,-2.05,1-(1-q)**2.0);st=ss(T1-.05,T1+.1,t);use(g,0,0,0,PI);pose(g,torso=(0,0,.05*sin(t*16)*(1-q)),head=(-1.05-.12*bump(T1+.2,T1+.7,t),.10*sin(t*11)*(1-q)+.10*sin(t*3)*st,.12*sin(t*13)*(1-q)),legL=(.15+.35*sin(t*14)*(1-q),0,.28),legR=(.15-.35*sin(t*14)*(1-q),0,-.28),knL=.3+.5*(1-q),knR=.3+.4*(1-q))
@@ -81,7 +81,7 @@ def chair_():
     S=hall(ch=((-1,1.6),(-1,-1.4)));n=ren();a=alden3();C=chair(1.55,-1.6,-P2);nearwall();KA=KEY(520,(-.6,4.4,1.6),(2.4,2,-2));KB=LAY(rl((3.8,4.0,-1.6),(1.6,2.1,2.6),0,(1,.93,.82),1.3));LAY(rl((4.4,3.6,1.0),(2,1.8,-1.6),240,(.8,.88,1),1.3));DU=DUST(26,4,s=.05,sp=2);plate(-.62,1.6);plate(-.62,-1.4)
     def f(t,u):
         S['tick'](t);pl=ss(.25,.85,t);x=lerp(1.45,2.02,pl);pos(C,x,0,-1.6);rot(C,0,-P2+.45*pl,0);pt=ss(1.05,1.25,t);tp=abs(sin((t-1.25)*8))*(1.25<t<2.05);KA.data.energy=520 if t<1.55 else 90;KB.data.energy=0 if t<1.55 else 420;use(a,0,0,0,-.35);pose(a,torso=(.10+.12*(1-pl)+.06*pt,-.10,0),head=(-.04-.05*pt,.30-.10*pt,.06+.04*sin(t*3)));fst(a,2.72+.22*pl,-2.35,-.35,lead=.16);hand(a,'L',lambda:V((x+.62,2.15,1.45)),(1,-.6,-.2));hand(a,'R',lambda:V((x-.32,1.95,1.95)).lerp(V((x-.12,1.55,.98+.22*tp)),pt),(1,-.6,-.2));mlook(a,smile=1.0,browY=.45,lx=-.35);DU.tick(t*1.2,x,.05,-1.4,.7)
-        ap=ss(1.2,1.7,t);use(n,0,0,0,PI-.10);pose(n,torso=(-.05*ap,0,.02*sin(t*3)),head=(-.05,-.10-.08*ap,.06*sin(t*3)));fst(n,1.72,2.7,PI-.10,y=.05*abs(sin(t*9))*(1.4<t<2.0));[hand(n,sd,lambda s=s:T_(n,s*.5,.1,.35)().lerp(T_(n,s*.20,.62,.55)(),ap),(1,-.5,-.2)) for sd,s in(('L',1),('R',-1))];mlook(n,eye=1.45-.35*ss(2.1,2.4,t),browY=1.3-.5*ss(2.1,2.4,t),smile=.05+1.0*ss(2.1,2.4,t),mouth=.30*(1-ss(2.1,2.4,t)));tags(1,a);tags(1 if t>1.55 else 0,n)
+        ap=ss(1.2,1.7,t);use(n,0,0,0,PI-.10);pose(n,torso=(-.05*ap,0,.02*sin(t*3)),head=(-.05,-.10-.08*ap,.06*sin(t*3)));fst(n,1.72,2.7,PI-.10,y=.05*abs(sin(t*9))*(1.3963<t<2.0944));[hand(n,sd,lambda s=s:T_(n,s*.5,.1,.35)().lerp(T_(n,s*.20,.62,.55)(),ap),(1,-.5,-.2)) for sd,s in(('L',1),('R',-1))];mlook(n,eye=1.45-.35*ss(2.1,2.4,t),browY=1.3-.5*ss(2.1,2.4,t),smile=.05+1.0*ss(2.1,2.4,t),mouth=.30*(1-ss(2.1,2.4,t)));tags(1,a);tags(1 if t>1.55 else 0,n)
         cam(t,1.55,lambda:LK((.75+t*.08,2.75,3.0-t*.30),(2.22,1.72,-2.0),44,-.03+.03*t,focus=(2.5,2.2,-2.2),f=4.4),lambda:LK((2.45-(t-1.55)*.12,2.25,-1.15+(t-1.55)*.22),(1.70,2.30,2.7),39,.03,focus=(1.7,2.4,2.4),f=3))
     return f
 # 29 --- his mother's soup
@@ -118,7 +118,7 @@ def bread_():
 UH=float(__import__('os').environ.get('UH','.9'))
 @shot(2.2)
 def under():
-    S=hall(ch=());C=chair(1.72,-1.6,-P2);n=ren();sp=spoon(1.5);KEY(420,(3.6,2.6,3.4),(1.4,.8,-1.4));LAY(rl((3.6,2.4,.4),(1.4,.6,-1.5),160,(1,.84,.62),1.0))
+    S=hall(ch=());C=chair(1.72,-1.6,-P2);n=ren();sp=spoon(1.5);KEY(250,(3.6,2.6,3.4),(1.4,.8,-1.4));LAY(rl((3.6,2.4,.4),(1.4,.6,-1.5),160,(1,.84,.62),1.0))
     def f(t,u):
         S['tick'](t);T0=.42;q=t-T0;y=max(.07,1.10-6.2*max(0,t-.0)**2) if q<0 else .07+abs(math.sin(q*9.5))*.42*math.exp(-q*3.6);pos(sp,.92+.30*clamp(t/1.1),y,-.72);rot(sp,.25+3.2*min(1.0,t)*(1-ss(.9,1.15,t)),1.0+2.4*ss(0,1.1,t),0);b=ss(.85,1.45,t);yw=-P2+.62
         use(n,0,0,0,yw);sit(n,1.72,-1.6,yw,.66);pose(n,torso=(.10+.95*b,-.10*b,-.10*b),head=(-.55*b,UH*b,.12*b+.05*sin(t*4)*b));hand(n,'R',lambda:T_(n,-.40,.30,.60)().lerp(V((1.14,.62,.34)),b),(1,-.6,-.2));hand(n,'L',lambda:V((1.05,1.62,TY+.10)),(1,-.4,-.2));mlook(n,eye=1.2,browY=1.0,brow=-.1,smile=.2,mouth=.18*ss(1.5,1.7,t),lx=.2);tags(0,n)
@@ -129,25 +129,38 @@ def ltext(d,x,y,s,size,fill,maxw):   # looped letters: easier to read as a carve
     from PIL import ImageFont
     p='/usr/share/fonts/opentype/tlwg/Loma-Bold.otf';F=ImageFont.truetype(p,size);b=d.textbbox((0,0),s,font=F)
     while b[2]-b[0]>maxw:size-=3;F=ImageFont.truetype(p,size);b=d.textbbox((0,0),s,font=F)
-    d.text((x-(b[0]+b[2])/2,y-(b[1]+b[3])/2),s,font=F,fill=fill,stroke_width=max(1,size//45),stroke_fill=fill)
+    d.text((x-(b[0]+b[2])/2,y-(b[1]+b[3])/2),s,font=F,fill=fill,stroke_width=max(1,size//(45 if size<200 else 120)),stroke_fill=fill)
 def board():
-    def dr(d):
-        R=random.Random(4);d.rectangle([0,0,640,1200],fill='#5a3a22')
-        for i in range(0,1200,150):d.rectangle([0,i,640,i+146],fill=R.choice(('#5e3d24','#54351e','#664428')));[d.line([R.randint(0,400),i+R.randint(8,138),R.randint(420,640),i+R.randint(8,138)],fill=R.choice(('#4a2d18','#6e4a2c')),width=R.choice((1,2,3))) for _ in range(12)]
+    """photographed planks with the names really cut in: pale fresh wood, a dark upper edge, and a height map so that the lamp rakes across them"""
+    import cv2,numpy as np
+    from PIL import Image,ImageDraw
+    W_,H_=1280,2400;p=D+'ep02/tex_names3.png';ph=D+'ep02/tex_names3h.png'
+    if not(os.path.exists(p) and os.path.exists(ph)):
+        w=cv2.imread(D+'v8/tx/dark_wooden_planks_diff.jpg').astype('f4')/255;w=cv2.resize(w,(W_,W_),interpolation=cv2.INTER_CUBIC);w=np.vstack([w,w[::-1]])[:H_];g=w.mean(2,keepdims=True);w=np.clip((g*.75+w*.25)*np.array((.60,.95,1.42),'f4')*.86,0,1)
+        old=Image.new('L',(W_,H_));new_=Image.new('L',(W_,H_));cut=Image.new('L',(W_,H_));do,dn,dc=map(ImageDraw.Draw,(old,new_,cut));R=random.Random(4)
         for i,s in enumerate(NM):
-            x,y=(170 if i%2==0 else 455),110+i//2*175+(40 if i%2 else 0);ltext(d,x+3,y+4,s,118,'#8a6038',260);ltext(d,x,y,s,118,'#e0b888',260)
-            q=R.choice((-1,1));d.line([x-128,y+14-q*20,x+128,y+14+q*20],fill='#1c0c04',width=11);d.line([x-128,y+20-q*20,x+128,y+20+q*20],fill='#a02818',width=4)
-        ltext(d,324,1036,'เรน',250,'#3a2010',470);ltext(d,320,1030,'เรน',250,'#ffe2ac',470)
-    return ptex('names',640,1200,dr,emit=.10)
+            x,y=(340 if i%2==0 else 910),220+i//2*350+(80 if i%2 else 0);ltext(do,x,y,s,236,255,520);q=R.choice((-1,1));n_=9
+            P=[(x-262+524*k/n_,y+28+q*40*(2*k/n_-1)+R.uniform(-4,4)) for k in range(n_+1)];dc.polygon([(a,b-(11 if 0<k<n_ else 1)-R.uniform(0,4)) for k,(a,b) in enumerate(P)]+[(a,b+(11 if 0<k<n_ else 1)+R.uniform(0,4)) for k,(a,b) in list(enumerate(P))[::-1]],fill=255)
+        ltext(dn,640,2060,'เรน',500,255,940);O,N_,C=[np.asarray(m).astype('f4')[...,None]/255 for m in(old,new_,cut)];M=np.maximum(O,N_)
+        gr=.80+.75*(g[np.arange(H_)[::-1]] if 0 else np.vstack([cv2.resize(g,(W_,W_))[...,None],cv2.resize(g,(W_,W_))[::-1,:,None]])[:H_]);B=lambda m,s:cv2.GaussianBlur(m,(0,0),s)[...,None];S_=lambda m,dx,dy:np.roll(m,(dy,dx),(0,1))
+        halo=B(M,9)*(1-M);w*=1-.45*halo
+        fr=np.array((.50,.74,.92),'f4')*gr;fo=np.array((.42,.62,.78),'f4')*gr;im=w*(1-O)+fo*O;im=im*(1-N_)+fr*N_
+        edge=np.clip(M-B(S_(M,7,11),3),0,1)*M;im*=1-.62*edge;lit=np.clip(M-B(S_(M,-6,-9),3),0,1)*M;im=im+lit*.16
+        im=im*(1-B(C,7)*.35);im=im*(1-C)+np.array((.02,.05,.13),'f4')*C;ce=np.clip(C-S_(C,0,-5),0,1);im=im*(1-ce*.8)+np.array((.10,.22,.62),'f4')*ce*.8
+        h=1-.75*B(M,2.2)-.9*B(C,2.0)+.25*(g-.3);q=p+'.%d.png'%os.getpid();cv2.imwrite(q,(np.clip(im,0,1)*255).astype('u1'));os.replace(q,p);q=ph+'.%d.png'%os.getpid();cv2.imwrite(q,(np.clip(h,0,1)*255).astype('u1'));os.replace(q,ph)
+    m=bpy.data.materials.get('pxnames3')
+    if m:return m
+    m=bpy.data.materials.new('pxnames3');m.use_nodes=True;t=m.node_tree;b=t.nodes['Principled BSDF'];i=t.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(p);k=t.nodes.new('ShaderNodeTexImage');k.image=bpy.data.images.load(ph);k.image.colorspace_settings.name='Non-Color';u=t.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=.75;u.inputs['Distance'].default_value=.035
+    t.links.new(k.outputs[0],u.inputs['Height']);t.links.new(u.outputs[0],b.inputs['Normal']);t.links.new(i.outputs[0],b.inputs['Base Color']);t.links.new(i.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=.05;b.inputs['Roughness'].default_value=.62;return m
 # 32 --- nine names, crossed out
 @shot(4.2)
 def names():
-    S=hall(ch=(),top=0,dish=0);G=empty();pos(G,0,1.5,-1.5);rot(G,-.12,0,0);w=pbr('chw','dark_wooden_planks',1.0,val=1.5);film.card(1.6,3.0,board(),0,0,.06,G);[tb(.16,3.3,.30,w,q*.88,0,0,.03,G) for q in(-1,1)];[tb(1.9,.16,.30,w,0,q*1.58,0,.03,G) for q in(-1,1)];KEY(150,(-3.0,2.6,1.2),(0,1.4,-1.4));gl=LAY(rl((.5,.9,.6),(0,.5,-1.4),0,(1,.80,.42),.4));n=ren();SH=[tb(.10,.02,.05,_rm('shv',0xf4d49a,.7),0,0,0,.008,None) for _ in range(9)];R=random.Random(3);sp=[(R.uniform(-.55,.55),R.uniform(0,1),R.uniform(1.5,4),R.uniform(0,6)) for _ in SH]
+    S=hall(ch=(),top=0,dish=0);G=empty();pos(G,0,1.5,-1.5);rot(G,-.12,0,0);w=pbr('chw','dark_wooden_planks',1.0,val=1.5);film.card(1.6,3.0,board(),0,0,.06,G);[tb(.16,3.3,.30,w,q*.88,0,0,.03,G) for q in(-1,1)];[tb(1.9,.16,.30,w,0,q*1.58,0,.03,G) for q in(-1,1)];KEY(120,(-3.0,3.4,.2),(0,1.4,-1.4));cl=LAY(rl((-1.25,2.6,-.75),(.1,2.1,-1.5),17,(1,.74,.42),.35));gl=LAY(rl((.5,.9,.6),(0,.5,-1.4),0,(1,.80,.42),.4));n=ren();SH=[tb(.10,.02,.05,_rm('shv',0xf4d49a,.7),0,0,0,.008,None) for _ in range(9)];R=random.Random(3);sp=[(R.uniform(-.55,.55),R.uniform(0,1),R.uniform(1.5,4),R.uniform(0,6)) for _ in SH]
     def f(t,u):
-        S['tick'](t);A=t<2.3;v=max(0,t-2.3);k=ss(1.25,2.25,t);gl.data.energy=10*ss(1.5,2.4,t)+14*(not A);use(n,0,0,0,PI);use(n,0,0,0,PI-.2);pose(n);fst(n,30,0,0);tags(0,n)
+        S['tick'](t);A=t<2.3;v=max(0,t-2.3);k=ss(1.25,2.25,t);cl.location=V((-1.15+.35*sin(t*1.1),.62,lerp(2.75,1.05,ss(.1,2.2,t)))) if A else V((-1.0+.25*sin(t*1.5),.55,.95));cl.data.energy=17*(1+.10*sin(t*13)+.07*sin(t*21));d_=ss(-.3,1.7,t);gl.data.energy=10*ss(1.5,2.4,t)+14*(not A);use(n,0,0,0,PI);use(n,0,0,0,PI-.2);pose(n);fst(n,30,0,0);tags(0,n)
         [hand(n,'R',lambda:V((0,0,0)),(1,-.6,-.2)) for _ in()]
         for o,(x,p,w_,a) in zip(SH,sp):q=(p+t*.42)%1;pos(o,x*.8+.08*sin(t*w_+a),lerp(1.05,.02,q),-1.15+.12*sin(a));rot(o,t*w_,a,t*w_*.7);hide(o,A and t<1.5)
-        cam(t,2.3,lambda:LK((.12-t*.03,lerp(2.55,1.25,k),lerp(2.65,2.45,k)),(0,lerp(2.18,.92,k),-1.5),33,.05-.02*t,focus=(0,lerp(2.1,.9,k),-1.4),f=3),lambda:LK((-.42+v*.16,1.0,2.05-v*.30),(.0,.62,-1.4),28,-.05+.03*v,focus=(0,.5,-1.35),f=2))
+        cam(t,2.3,lambda:LK((lerp(-.62,.10,d_),lerp(2.72,1.25,k)-.14*d_*(1-k),lerp(2.05+.55*d_,2.45,k)),(lerp(-.10,0,d_),lerp(2.36-.20*d_,.92,k),-1.5),33,lerp(-.05,.03,d_),focus=(0,lerp(2.1,.9,k),-1.4),f=3),lambda:LK((-.42+v*.16,1.0,2.05-v*.30),(.0,.62,-1.4),28,-.05+.03*v,focus=(0,.5,-1.35),f=2))
     return f
 # 33 --- he thinks it is a welcome
 @shot(2.6)
