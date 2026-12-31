@@ -232,7 +232,7 @@ def cupfall():
     S=stairs2();Z=S['Z'];n=ren();a=alden();Cc=cup2();KEY(420,(-3.6,4.8,Z+7.6),(0,1.4,Z+1.2));[hide(o) for o in bpy.data.objects if o.type=='MESH' and any(q.material and q.material.name.startswith('hdoor') for q in o.material_slots)]
     B=[(0,.05,1.62,Z-1.95),(.38,.22,1.26,Z-1.05-.35),(.76,.05,.86,Z-.75),(1.14,-.12,.24,Z+.55),(1.42,-.20,.24,Z+1.15),(1.66,-.26,.24,Z+1.45)]
     def f(t,u):
-        n['tag'].show(0,1);a['tag'].show(0,1.1);use(a,0,0,0,0);pose(a,torso=(-.06,0,0),head=(.22,-.05,0));ay=1.62;pos(a['root'],.62,ay-.03,Z-3.2);foot(a,'R',(.34,ay,Z-3.15),0);foot(a,'L',(.90,ay,Z-3.10),0);hand(a,'L',T_(a,.55,.55,.70),(1,-.6,-.2));hand(a,'R',T_(a,-.58,.4,.5),(1,-.6,-.2));mlook(a,eye=1.3,browY=1.1,brow=-.6,smile=-.4,ly=.5,mouth=.15);rot(a['cape'],.1,0,0)
+        n['tag'].show(0,1);a['tag'].show(0,0);use(a,0,0,0,0);pose(a,torso=(-.06,0,0),head=(.22,-.05,0));ay=1.62;pos(a['root'],.62,ay-.03,Z-3.2);foot(a,'R',(.34,ay,Z-3.15),0);foot(a,'L',(.90,ay,Z-3.10),0);hand(a,'L',T_(a,.55,.55,.70),(1,-.6,-.2));hand(a,'R',T_(a,-.58,.4,.5),(1,-.6,-.2));mlook(a,eye=1.3,browY=1.1,brow=-.6,smile=-.4,ly=.5,mouth=.15);rot(a['cape'],.1,0,0)
         g=ss(1.55,2.05,t);use(n,0,0,0,PI-.35);pose(n,torso=(.14+.16*g,0,0),head=(.20,.16,.03));kneel(n,-1.22,Z+2.55,PI-.35,1);hand(n,'R',lambda:T_(n,-.40,.20,.62)().lerp(V((-.24,-(Z+1.72),.46)),g),(1,-.6,-.3));hand(n,'L',T_(n,.42,.16,.56),(1,-.6,-.3));mlook(n,eye=1.15,browY=.8,smile=0,ly=.8)
         LK((1.15-u*.45,1.75-u*.15,Z+7.3-u*.9),(-.12,1.62-.32*u,Z-.2),42,-.03+.04*u,focus=lerp3((0,1.6,Z-1.4),(-.3,.8,Z+1.6),ss(.7,1.5,t)),f=2.8)
     def tk(t):

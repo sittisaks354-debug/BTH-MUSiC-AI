@@ -34,10 +34,12 @@ PNG={q[0]:cv2.imread(B+f'ui/{q[0]}.png',-1).astype('f4')/255 for q in UIs}
 SPC=(1,.78,.48) if sid in DEPOT else (.75,.95,1) if sid in HALL and sid not in('card','clock','board') else (1,.86,.6) if sid in('st0','gap','hero','see','take','sleeve') else None
 SP=[(R.uniform(0,W),R.uniform(0,H),R.uniform(14,60),R.uniform(1.2,3.6),R.uniform(0,6)) for _ in range(34)]
 HITS=dict(turn=[(.08,8)],desk=[(.32,9),(1.02,9),(1.72,9)],card=[(.47,13)],hush=[(1.34,8)],clock=[(1.30,14)],found=[(3.58,13)],dejavu=[(.05,6)],vanish=[(1.62,7)],see=[(1.0,6)],cupfall=[(1.14,5)]).get(sid,[])
+PUSH=dict(turn=(.012,.55),dep0=(.02,.5),bowls=(.024,.22),wrong=(.024,.5),tear=(.024,.42),hatcu=(.024,.45),fear=(.024,.5),place=(.022,.3),desk=(.022,.45),say1=(.022,.6),drag=(.024,.35),fingers=(.022,.15),nine=(.016,.5),cupback=(.022,.5),name=(.022,.4),stare=(.020,.4),offer=(.020,.55),dejavu=(.022,.5))
 def frame(k):
-    t=k/FPS;g=T0+t;im=src(k);sh=sum(a*np.exp(-(t-t0)*8) for t0,a in HITS if t>=t0);z=1.022
+    t=k/FPS;g=T0+t;im=src(k);sh=sum(a*np.exp(-(t-t0)*8) for t0,a in HITS if t>=t0);z=1.022;cx_=W*.5
+    if sid in PUSH:i_=IN.get(sid,1e9);cx_=W*PUSH[sid][1];z+=PUSH[sid][0]*(t if t<i_ else t-i_)   # slow camera push, starts again at a cut inside the take
     hx=.6*(4*np.sin(g*1.7)+2.2*np.sin(g*3.9+1))+sh*np.sin(g*47)*.6;hy=.6*(3.5*np.sin(g*1.3+2)+2*np.sin(g*4.3))+sh*np.sin(g*53+1)*.6
-    im=cv2.warpAffine(im,np.array([[z,0,W*.5*(1-z)+hx],[0,z,H*.5*(1-z)+hy]],'f4'),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    im=cv2.warpAffine(im,np.array([[z,0,cx_*(1-z)+hx],[0,z,H*.5*(1-z)+hy]],'f4'),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
     if sid in('st0','gap','hero','see','cupback','offer','take'):im=im+rays(im,W*.15,-60,.16,(.6,.85,1.1),.72)
     if sid in('gui0','say1','drag','fingers','nine'):im=im+rays(im,-80,H*.2,.14,(1.1,.95,.8),.74)
     l_=im.mean(2,keepdims=True);im=l_+(im-l_)*1.06
