@@ -12,6 +12,7 @@ for e in E:
     for k,t0 in e[2]:
         b=segs(k,len(C[k]))
         for i,x in enumerate(C[k]):s+=f'Dialogue: 0,{tm(ST[e[0]]+t0+b[i])},{tm(max(ST[e[0]]+t0+b[i+1]-(.02 if i<len(C[k])-1 else 0),ST[e[0]]+t0+b[i]+(.9 if len(C[k])==1 else .3)))},a,,0,0,{MV.get(e[0],0)},,{PS.get(e[0],'')}{{\\fad(50,60)\\fscx90\\fscy90\\t(0,110,\\fscx100\\fscy100)}}{x}\n'
+TP=dict(hatcu='{\\an5\\pos(540,262)}',board='{\\an5\\pos(540,238)}')   # the lower part is the hat / the notices: these thoughts go on the empty wall above
 for i_,L in TH.items():
-    for a,b,*x in L:s+=f'Dialogue: 0,{tm(ST[i_]+a)},{tm(ST[i_]+b)},t,,0,0,{MV.get(i_,0)},,{{\\fad(140,120)}}'+'\\N'.join(x).replace('{O}',O).replace('{RD}',RD).replace('{V}',V)+'\n'
+    for a,b,*x in L:s+=f'Dialogue: 0,{tm(ST[i_]+a)},{tm(ST[i_]+b)},t,,0,0,{MV.get(i_,0)},,{TP.get(i_,"")}{{\\fad(140,120)}}'+'\\N'.join(x).replace('{O}',O).replace('{RD}',RD).replace('{V}',V)+'\n'
 open('cap.ass','w').write(s);print(s.count('Dialogue'),'caption lines')
