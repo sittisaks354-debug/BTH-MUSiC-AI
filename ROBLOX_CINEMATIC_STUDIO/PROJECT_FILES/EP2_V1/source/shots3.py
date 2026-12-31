@@ -178,15 +178,15 @@ def yonder(Z):
 # 7a ---- the counting song
 @shot(2.9)
 def st0():
-    S=stairs2();Z=S['Z'];n=ren();m=mil();K=[(folk('kid2','7'),-1.20),(folk('kid','8'),.0),(folk('kid3','6'),1.18)];[setattr(J['tag'],'up',.90) for J,_ in K];yonder(Z);PT=blocky.Cubes(46,3.4,5,(0xf7a8c4,0xfbd6e2),4,.05,.4);KEY(700,(-3.4,4.6,Z-3.4),(0,1.6,Z+3.4));Q=blocky.Cubes(30,1.9,1.4,(0xa050ff,0xd0a0ff),6,.03,3)
+    S=stairs2();Z=S['Z'];n=ren();m=mil();K=[(folk('kid2','7'),-1.27),(folk('kid','8'),.0),(folk('kid3','6'),1.25)];[setattr(J['tag'],'up',.90) for J,_ in K];yonder(Z);PT=blocky.Cubes(46,3.4,5,(0xf7a8c4,0xfbd6e2),4,.05,.4);KEY(700,(-3.4,4.6,Z-3.4),(0,1.6,Z+3.4));Q=blocky.Cubes(30,1.9,1.4,(0xa050ff,0xd0a0ff),6,.03,3)
     def f(t,u):
         PT.tick(t*.5,0,0,Z+3,.9);Q.tick(t,0,0,Z,.6);g=.75+.25*sin(t*4);S['gm'].default_value=4*g;[setattr(l.data,'energy',14*g) for l in S['l']];d=1.0*t
         for i,(J,x) in enumerate(K):
             h=abs(sin(t*6.8));z=Z+5.6-d;use(J,0,0,0,PI);pose(J,torso=(.02,0,.09*sin(t*6.8)),head=(-.08,.16*sin(t*2.2+i),.12*sin(t*6.8+.4)));fst(J,x,z,PI,lead=.10+.12*sin(t*6.8*1),y=.17*h);mlook(J,smile=1.2,browY=.6,mouth=mo(16,t-.03*i,.42))
         for i,(J,x) in enumerate(K):
-            q=K[i+1][0] if i<2 else None;hand(J,'R',(lambda J=J,q=q:J['root'].matrix_world@V((-.94,.0,.86))) if q else T_(J,-.85,.75+.3*sin(t*6.8),.2),(.8,-.6,-.2));hand(J,'L',(lambda J=J:J['root'].matrix_world@V((.94,.0,.86))) if i>0 else T_(J,.85,.75+.3*sin(t*6.8),.2),(.8,-.6,-.2))
+            q=K[i+1][0] if i<2 else None;hand(J,'R',(lambda J=J,q=q:J['root'].matrix_world@V((-1.02,-.10,.74))) if q else T_(J,-.85,.75+.3*sin(t*6.8),.2),(.05,-1,-.35) if q else (.8,-.6,-.2));hand(J,'L',(lambda J=J:J['root'].matrix_world@V((1.02,-.10,.74))) if i>0 else T_(J,.85,.75+.3*sin(t*6.8),.2),(.05,-1,-.35) if i>0 else (.8,-.6,-.2))
         use(n,0,0,0,PI-.05);pose(n,torso=(.03,0,0),head=(.10,.05*sin(t*2),.03));walk(n,2.05,Z+8.4,PI,d*.9,L=.44,arms=.35);mlook(n,eye=1.05,browY=.5,smile=.2,ly=.5);n['tag'].show(0,1);use(m,0,0,0,PI+.05);pose(m,torso=(.02,0,.04*sin(t*4)),head=(.06,.12,.08*sin(t*4)));walk(m,-2.05,Z+8.3,PI,d*.9,L=.44,arms=.35);mlook(m,smile=1.1,browY=.3,ly=.5);m['tag'].show(0,1)
-        LK((.5-u*.5,3.5+u*.15,Z-3.9-u*.35),(.02,1.80,Z+4.6),45,-.02+.03*u,focus=(0,1.7,Z+4.8-d),f=3.2)
+        LK((.5-u*.5,3.5+u*.15,Z-3.9-u*.35),(.02,1.80,Z+4.6),46.5,-.02+.03*u,focus=(0,1.7,Z+4.8-d),f=3.2)
     return f
 # 7c ---- someone took it out
 @shot(3.2)

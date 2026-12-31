@@ -167,12 +167,23 @@ def cupback():
         A,B_=n['armLH'].matrix_world.translation,n['armRH'].matrix_world.translation;lie(Cc,Matrix.Translation(A*.5+B_*.5+V((.10,-.02,-.24)))@Matrix.Scale(.95,4))
     LATE.append(tk);return f
 # 10 ---- the smile goes out, and his shadow opens its eyes
+def settle(J,k,A,B):
+    """the last step of a walk: from the walking pose A to the standing pose B, the lifted foot is put down, nothing snaps"""
+    if k>=1:return B()
+    P=[J[n].rotation_euler for n in('torso','head')];p0=[tuple(q) for q in P];A();p1=[tuple(q) for q in P]
+    fa={q[1]:q for q in J['_ik'] if q[0]=='l'};J['_ik']=[q for q in J['_ik'] if q[0]!='l'];r=J['root'];l0=r.location.copy();y0=tuple(r.rotation_euler)
+    B();fb={q[1]:q for q in J['_ik'] if q[0]=='l'};J['_ik']=[q for q in J['_ik'] if q[0]!='l']
+    r.location=l0.lerp(r.location.copy(),k);r.rotation_euler=[u+(v-u)*k for u,v in zip(y0,tuple(r.rotation_euler))]
+    for q,u,v in zip(P,p0,p1):
+        for i in range(3):q[i]=u[i]+(v[i]-u[i])*(1-k)
+    for sd in'LR':
+        a,b=fa[sd],fb[sd];p=[u+(v-u)*k for u,v in zip(a[2],b[2])];p[1]+=.05*math.sin(PI*k)*(sd=='R');foot(J,sd,tuple(p),a[3]+(b[3]-a[3])*k,a[4]*(1-k)+b[4]*k)
 @shot(3.8)
 def found():
     S=stairs2();Z=S['Z'];a=alden();sun(.55);dim(.7);C_=crowd((('rich','88',-2.2,Z+1.0,PI/2-.4),('maid','34',2.3,Z+1.2,-PI/2+.4)));[J['tag'].__setattr__('k',0) for J,*_ in C_];z0=Z+4.4;KEY(240,(-2.8,3.4,z0+5.6),(0,2.6,z0));rl((2.8,4.4,z0-2.6),(0,2.8,z0),380,(1,.72,.40),1).visible_glossy=False;vl=rl((.5,3.2,z0-2.2),(0,2.8,z0),0,(.6,.25,1),1);vl.visible_glossy=False
     sh=_rm('shw',0x120a1c,1);SH=empty();pos(SH,.92,.12,z0-1.65);[tb(w,h_,.10,sh,x,y,0,.10,SH) for w,h_,x,y in((1.5,2.2,0,1.1),(1.0,1.15,0,3.30),(.8,.7,0,2.95),(.55,1.6,-1.05,2.2),(.55,1.6,1.05,2.2),(1.9,1.2,0,2.5))];em=_rm('she',0x9a40ff,.4,emit=9);ey=[tb(.30,.075,.06,em,s*.24,3.42,.09,.01,SH,rz=s*.28) for s in(-1,1)];Q=blocky.Cubes(70,1.5,3.6,(0x3a1a5a,0x7a30ff,0x1a1024),6,.07,4)
     def f(t,u):
-        w=ss(1.45,2.0,t);e=ss(3.55,3.75,t);g=ss(2.7,3.5,t);q0=ss(0,1.35,t);use(a,0,0,0,.10);pose(a,torso=(.06*w,.04,0),head=(.10+.12*w-.06*e,.06,.04*w));walk(a,-.16,z0-1.75,.03,1.75*(1-(1-min(t,1.4)/1.4)**1.6),L=.50,arms=0) if t<1.4 else fst(a,-.10,z0,.10,lead=.12);hand(a,'R',lambda:(T_(a,-.78,1.55,.25)()+V((.12*sin(t*9),0,0))).lerp(T_(a,-.24,.50+.02*sin(t*33),.74)(),ss(1.2,1.8,t)),(1,-.7,-.3),wr=(.3,1,.2));hand(a,'L',T_(a,.62,.14,.28),(.8,-1,-.2));mlook(a,smile=lerp(1.1,-.55,w),eye=lerp(1,.80,w),brow=lerp(0,.75,w),browY=lerp(.3,-.1,w),ly=.55*w*(1-e),lx=-.1,mouth=mo(23,t,.36),nob=1);a['tag'].show(0,1.05*(1-.25*(sin(t*50)>.3)*(3.5<t<4.2)));rot(a['cape'],.08+.03*sin(t*2),0,0)
+        w=ss(1.45,2.0,t);e=ss(3.55,3.75,t);g=ss(2.7,3.5,t);q0=ss(0,1.35,t);use(a,0,0,0,.10);pose(a,torso=(.06*w,.04,0),head=(.10+.12*w-.06*e,.06,.04*w));walk(a,-.16,z0-1.75,.03,1.75*(1-(1-min(t,1.4)/1.4)**1.6),L=.50,arms=0) if t<1.4 else settle(a,ss(1.4,1.74,t),lambda:walk(a,-.16,z0-1.75,.03,1.75,L=.50,arms=0),lambda:fst(a,-.10,z0,.10,lead=.12));hand(a,'R',lambda:(T_(a,-.78,1.55,.25)()+V((.12*sin(t*9),0,0))).lerp(T_(a,-.24,.50+.02*sin(t*33),.74)(),ss(1.2,1.8,t)),(1,-.7,-.3),wr=(.3,1,.2));hand(a,'L',T_(a,.62,.14,.28),(.8,-1,-.2));mlook(a,smile=lerp(1.1,-.55,w),eye=lerp(1,.80,w),brow=lerp(0,.75,w),browY=lerp(.3,-.1,w),ly=.55*w*(1-e),lx=-.1,mouth=mo(23,t,.36),nob=1);a['tag'].show(0,1.05*(1-.25*(sin(t*50)>.3)*(3.5<t<4.2)));rot(a['cape'],.08+.03*sin(t*2),0,0)
         SH.scale=(1,max(.01,1),max(.01,g));SH.rotation_mode='XYZ';hide(SH,g<.02);[hide(i,e<.05) for i in ey];vl.data.energy=210*e;Q.tick(t*.9,.45,.3 if g>.1 else -40,z0-1.4,1)
         for i,(J,x,z,y) in enumerate(C_):use(J,0,0,0,y);pose(J,head=(-.1,0,0),torso=(0,0,.05*sin(t*7+i)));fst(J,x,z,y);[hand(J,sd,T_(J,s*(.55),1.45+.1*sin(t*11+i),.3),(1,-.4,0)) for sd,s in(('L',1),('R',-1))];mlook(J,smile=1.1)
         v=(t-3.45)/2.55;cam(t,3.45,lambda:LK((.35-t*.05,2.40,z0+8.6-t*.42),(.10,2.46,z0-.5),39,.03-t*.012,focus=(-.1,2.75,z0+.4-1.4*(1-ss(0,1.35,t))),f=2.2),lambda:LK((.10+v*.12,2.05+v*.06,z0+7.9-v*.8),(.42,2.72,z0-.6),43,-.04+v*.04,focus=lerp3((-.1,2.75,z0+.4),(.55,3.3,z0-1.4),ss(3.6,4.0,t)*(1-ss(4.8,5.3,t))),f=2.0))
