@@ -65,7 +65,7 @@ def mark(im,t):
     if q>0:
         a=np.array(MK[0][:2],'f4');b=np.array(MK[1][:2],'f4');d=(b-a)/np.linalg.norm(b-a);a=a+d*MK[0][2]*1.1;b=b-d*MK[1][2]*1.1;e=a+(b-a)*q;cv2.line(L,tuple(int(v) for v in a),tuple(int(v) for v in e),1,7,cv2.LINE_AA)
     K=cv2.dilate(L,np.ones((9,9)))[...,None];G_=cv2.GaussianBlur(L,(0,0),14)[...,None];im=im*(1-.75*K);return im*(1-L[...,None])+L[...,None]*np.array((1,.50,.86),'f4')+G_*.5*np.array((1,.35,.7),'f4')
-MK=((620,1240,62),(640,420,46))
+MK=((440,1230,66),(618,532,50))
 def frame(k):
     t=k/FPS;g=T0+t;im=src(k);sh=sum(a*np.exp(-(t-t0)*8) for t0,a in HITS if t>=t0);z=1.022;cx_=W*.5
     if sid in PUSH:i_=IN.get(sid,1e9);cx_=W*PUSH[sid][1];z+=PUSH[sid][0]*(t if t<i_ else t-i_)   # slow camera push, starts again at a cut inside the take
