@@ -31,7 +31,7 @@ def rays(im,cx,cy,g,tint,th=.62):
         z=1+.045*2**k;M=np.array([[z,0,cx/4*(1-z)],[0,z,cy/4*(1-z)]],'f4');a=.5*a+.5*cv2.warpAffine(a,M,(270,480),borderMode=cv2.BORDER_CONSTANT)
     return cv2.resize(cv2.GaussianBlur(a,(0,0),1.5),(W,H))*g*np.array(tint,'f4')
 UIs=[];ui=lambda *a:UIs.append(a);rd_=lambda q:cv2.imread(B+U+q+'.png',-1);LT=lambda q,a,b,y=110:ui(q,a,b,40+rd_(q).shape[1]/2,y,'f')
-SIGN=dict(lace=[('title',-9,1.58,540,1640,'z')],gork=[('L','c2',.12,2.3)],boss=[('L','c1',.10,1.9)],pot=[('m1',4.12,9,540,1500,'p')],stake=[('m2',.30,9,540,1560,'p'),('L','c4',.10,2.4)],ser=[('L','c3',.10,2.3)],
+SIGN=dict(lace=[('title',-9,1.58,540,1640,'z'),('L','c1',1.62,2.96)],gork=[('L','c2',.12,2.3)],boss=[('L','c9',.10,1.9)],pot=[('m1',4.12,9,540,1500,'p')],stake=[('m2',.30,9,540,1560,'p'),('L','c4',.10,2.4)],ser=[('L','c3',.10,2.3)],
  whack=[('w1',1.19,1.95,560,1180,'x')],gate1=[('w2',3.44,4.0,860,985,'x')],launch=[('w3',1.67,2.45,540,1700,'x')],bring=[('L','c6',.12,1.9)],out=[('m3',1.90,9,540,1725,'p')],thanks=[('m3',-9,.95,540,1725,'o')],
  shove=[('L','c5',.12,2.0)],again=[('w4',.42,.95,300,560,'x'),('w4',1.50,2.05,780,560,'x'),('L','c7',2.25,9)],moon=[('L','c8',1.45,3.3)],crack=[('next',3.70,9,540,600,'z')])
 for s_ in SIGN.get(sid,[]):

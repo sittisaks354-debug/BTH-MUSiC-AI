@@ -148,6 +148,7 @@ def stroll():
     def f(t,u):
         z0=-.4;d=1.75*(t+.1);H1.set(.35*sin(t*3.2),(sin(t*8),.3*sin(t*5)),open_=.8);H2.set(1.35,(0,-.2));Dr.set();use(n,0,0,0,PI);pose(n,torso=(-.06,0,0),head=(-.08,.12*sin(t*2.4),.08*sin(t*3.6)));walk(n,0,z0,PI,d,arms=0);tray(n,P);lidon(P,L,rz=.03*sin(t*8));mlook(n,eye=1.0,browY=.6,brow=-.1,smile=.95,lx=.4*sin(t*2.4));tags(1,n)
         v=max(0,t-1.35);use(s,0,0,0,PI+.1 if t<1.35 else .12);YS=PI+.1 if t<1.35 else .12;pose(s,torso=(-.10*bump(1.35,2.2,t)+.04*sin(t*20)*(t>1.5),0,0),head=(-.04,.05*sin(t*15)*(t>1.5),.06));fst(s,1.5 if t<1.35 else 0,6.4 if t<1.35 else 8.2,YS);hand(s,'R',T_(s,-.62,.40,.42),(-1,-.6,-.2));hand(s,'L',lambda:T_(s,.42,.95+.02*sin(t*22),.52)(),(1,-.6,-.2));mlook(s,eye=1.4,brow=.55,browY=1.0,smile=-.7,mouth=1.15*mv(36,t,.6));skirtk(s,t);tags(1,s)
+        if t<1.35:s['tag'].show(0,1-ss(.93,1.10,t))
         use(l,0,0,0,PI-.1);pose(l,head=(-.05,0,0));fst(l,-1.55,6.8,PI-.1);arms(l,t);mlook(l,eye=1.1,browY=.8,smile=.2);skirtk(l,t);tags(0,l)
         cam(t,1.35,lambda:LK((.75-t*.2,1.9,-7.9-d*.55),(.02,2.45,-.8-d*.5),41,.03,focus=(0,2.4,z0-d),f=3.4),lambda:LK((.10,2.35,13.3-v*.8),(.0,2.45,8),35,.05-.06*v,focus=(0,2.6,8.5),f=2.2))
     return f
