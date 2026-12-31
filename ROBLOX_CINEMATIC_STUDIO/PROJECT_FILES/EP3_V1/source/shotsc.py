@@ -217,7 +217,7 @@ def moon():
         for i,o in enumerate(FF):a_=i*2.4;pos(o,-3.4+2.4*math.cos(a_+t*.35),1.6+.9*sin(a_*1.7+t*.9)+.8,6.4+1.4*sin(a_+t*.4));o.scale=(.6+.6*abs(sin(t*2.4+a_)),)*3
         v=max(0,t-1.4);use(l,0,0,0,.30);pose(l,torso=(.06+.02*sin(t*9),0,0),head=(.12-.10*bump(.1,1.9,v),.30+.05*sin(t*2),-.05+.03*sin(t*3)));fst(l,-.92,8.3,.30);[hand(l,sd,lambda s=s:T_(l,s*.10,.62+.02*sin(t*5),.56)(),(1,-.6,-.2)) for sd,s in(('L',1),('R',-1))];mlook(l,eye=1.0,brow=-1.0,browY=.9,smile=-.5,mouth=mv(43,t),lx=.45,wet=1.0);skirtk(l,t);tags(0,l)
         use(a,0,0,0,PI-.5);pose(a,torso=(.05,0,0),head=(.16+.04*sin(t*1.5),.05,.03));fst(a,.98,7.4,.62);[hand(a,sd,lambda s=s:T_(a,s*.60,.0,.25)(),(1,-.5,-.2)) for sd,s in(('L',1),('R',-1))];mlook(a,eye=.55,brow=-.5,browY=.2,smile=-.35,ly=.7,lx=.3);tags(0,a)
-        cam(t,1.4,lambda:LK((-2.75-t*.12,3.45,11.6-t*.35),(-3.78,1.75,5.9),33,.05,focus=(-3.8,1.9,6.2),f=2.4),lambda:LK((-.22+v*.09,2.40,14.6-v*.28),(-.14,2.36,8),35,-.02+.02*v,focus=(-.8,2.4,8.6),f=2.2))
+        cam(t,1.4,lambda:LK((-2.75-t*.12,3.45,11.6-t*.35),(-3.78,1.75,5.9),33,.05,focus=(-3.8,1.9,6.2),f=2.4),lambda:LK((-.10+v*.07,2.42,14.9-v*.24),(.06,2.34,8),42,-.02+.02*v,focus=(-.8,2.4,8.6),f=2.2))
     return f
 # 37 --- the knife that carved the names
 def bucket(y=.92):
@@ -234,11 +234,19 @@ def knife_():
         LK((.55-u*.25,2.55+jt,12.9-u*.55),(.0,1.78-.12*ss(TD,TW+.2,t),8.5),35,-.04+.05*u,focus=(0,1.3,8.9),f=2)
     return f
 # 38 --- the face in the water
+def hgold(n,c,ro):
+    """beaten gold: real metal with hammer marks, no glow of its own"""
+    m=bpy.data.materials.get(n)
+    if m:return m
+    m=bpy.data.materials.new(n);m.use_nodes=True;t=m.node_tree;b=t.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*c,1);b.inputs['Metallic'].default_value=1;b.inputs['Roughness'].default_value=ro
+    co=t.nodes.new('ShaderNodeTexCoord');v=t.nodes.new('ShaderNodeTexVoronoi');v.feature='SMOOTH_F1';v.inputs['Scale'].default_value=9;z=t.nodes.new('ShaderNodeTexNoise');z.inputs['Scale'].default_value=26;a=t.nodes.new('ShaderNodeMath');a.operation='MULTIPLY_ADD';a.inputs[1].default_value=.18;u=t.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=.55;u.inputs['Distance'].default_value=.05
+    L=t.links.new;L(co.outputs['Object'],v.inputs['Vector']);L(co.outputs['Object'],z.inputs['Vector']);L(z.outputs[0],a.inputs[0]);L(v.outputs['Distance'],a.inputs[2]);L(a.outputs[0],u.inputs['Height']);L(u.outputs[0],b.inputs['Normal']);return m
 @shot(3.0)
 def mask():
-    wetness(0);env('gruntowa-meadow-after',.10,1.0,cam=.1);w=pbr('chw','dark_wooden_planks',1.0,val=1.5);tb(12,.2,12,pbr('yfl','stone_pavers',3.0,0x8088a0,world=1,val=.8,mix=.1),0,-1.6,0,0);W=_rm('wtr2',0x0c1c3a,.03);W.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value=1;prism(40,1.95,1.95,-.30,-.28,W,0,0,None,0);[multi([((2.06*math.cos(i*PI/12),2.06*math.sin(i*PI/12),-.15),(.30,.30,.55)) for i in range(24) if i%2==k],w if k else pbr('chw2','weathered_brown_planks',1.0,val=1.0),None,.04) for k in(0,1)]
-    M=empty();g=_rm('mgd',0xffbe3a,.18,metal=.9,emit=.10);dk=_rm('mdk',0x05060c,.5);ee=_rm('mey',0xa050ff,.3,emit=7);prism(8,.80,.80,-.05,.05,g,0,0,M,.04,PI/8).scale=(1,1.22,1);[tb(.36,.10,.15,dk,q*.32,.05,-.16,.03,M,-q*.25) for q in(-1,1)];E_=[tb(.17,.05,.06,ee,q*.32,.11,-.16,.02,M,-q*.25) for q in(-1,1)];tb(.10,.12,.62,g,0,.07,.08,.03,M);tb(1.24,.12,.16,g,0,.0,-.90,.03,M);[tb(.05,.03,.46,_rm('mdg',0x9a6a18,.3,metal=.8),q*.20,.065,.52,.01,M) for q in(-2,-1,0,1,2)];[tb(.09,.10,.40,g,q*.24,.0,-1.08+.09*abs(q),.03,M,-q*.18) for q in(-2,-1,0,1,2)];tb(.26,.10,.26,_rm('mgm',0x7a30ff,.1,emit=2.5),0,.09,-.52,.04,M,PI/4)
-    RR=[ttube([(r*math.cos(i*PI/18),0,r*math.sin(i*PI/18)) for i in range(37)],.016,_rm('rip',0x9ab8ff,.2,emit=.5)) for r in(1,1,1)];L1=LAY(rl((-1.8,4.4,1.6),(0,-.2,0),90,(.55,.70,1),1.4));L2=LAY(rl((1.6,3.0,-1.8),(0,-.2,0),60,(1,.74,.40),1.0));vl=LAY(rl((0,1.6,.2),(0,-.3,0),0,(.62,.32,1),.6));Q=blocky.Cubes(40,1.4,1.8,(0xa050ff,0xffc648),5,.035,2)
+    wetness(0);env('gruntowa-meadow-after',.42,1.0,cam=.1);w=pbr('chw','dark_wooden_planks',1.0,val=1.5);tb(12,.2,12,pbr('yfl','stone_pavers',3.0,0x8088a0,world=1,val=.8,mix=.1),0,-1.6,0,0);W=_rm('wtr2',0x0c1c3a,.03);W.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value=1;prism(40,1.95,1.95,-.30,-.28,W,0,0,None,0);[multi([((2.06*math.cos(i*PI/12),2.06*math.sin(i*PI/12),-.15),(.30,.30,.55)) for i in range(24) if i%2==k],w if k else pbr('chw2','weathered_brown_planks',1.0,val=1.0),None,.04) for k in(0,1)]
+    M=empty();g=hgold('mgd',(1.0,.56,.13),.30);g2=hgold('mgd2',(.62,.27,.045),.36);dk=_rm('mdk',0x05060c,.5);ee=_rm('mey',0xa050ff,.3,emit=3.2);prism(8,.80,.80,-.05,.05,g,0,0,M,.04,PI/8).scale=(1,1.22,1);[tb(.36,.10,.15,dk,q*.32,.05,-.16,.03,M,-q*.25) for q in(-1,1)];E_=[tb(.17,.05,.06,ee,q*.32,.11,-.16,.02,M,-q*.25) for q in(-1,1)];tb(.10,.12,.62,g,0,.07,.08,.03,M);tb(1.24,.12,.16,g,0,.0,-.90,.03,M);[tb(.05,.03,.46,_rm('mdg',0x0a0604,.6),q*.20,.065,.52,.01,M) for q in(-2,-1,0,1,2)];[tb(.09,.10,.40,g,q*.24,.0,-1.08+.09*abs(q),.03,M,-q*.18) for q in(-2,-1,0,1,2)];tb(.26,.10,.26,_rm('mgm',0x7a30ff,.1,emit=1.1),0,.09,-.52,.04,M,PI/4)
+    prism(8,.93,.88,-.10,.0,g2,0,0,M,.03,PI/8).scale=(1,1.20,1);[tb(.50,.13,.10,g2,q*.33,.10,-.32,.03,M,-q*.25) for q in(-1,1)];[tb(.24,.09,.50,g,q*.52,.06,.12,.05,M,q*.30) for q in(-1,1)];tb(.52,.07,.50,g2,0,.05,-.52,.05,M,PI/4);tb(1.02,.09,.09,g2,0,.06,.24,.03,M);tb(.86,.09,.09,g2,0,.06,.80,.03,M)
+    RR=[ttube([(r*math.cos(i*PI/18),0,r*math.sin(i*PI/18)) for i in range(37)],.016,_rm('rip',0x9ab8ff,.2,emit=.5)) for r in(1,1,1)];L1=LAY(rl((-2.9,1.5,.9),(0,-.2,0),150,(.45,.62,1),.9));L2=LAY(rl((1.9,2.6,-2.0),(0,-.2,0),230,(1,.80,.52),1.1));vl=LAY(rl((0,1.6,.2),(0,-.3,0),0,(.62,.32,1),.6));Q=blocky.Cubes(40,1.4,1.8,(0xa050ff,0xffc648),5,.035,2)
     def f(t,u):
         k=ss(.20,.95,t);sp=mv(44,t,.6);wv=math.exp(-t*1.3);pos(M,.05*sin(t*7)*wv,-.27+.02*sin(t*2),.05*sin(t*5)*wv+.10);rot(M,.05*sin(t*8)*wv,.06*sin(t*2)+.10*wv*sin(t*6),.05*sin(t*7)*wv);z=(.35+.65*k)*(1+.02*sin(t*9)*wv);M.scale=(z*(1+.10*sin(t*11)*wv),z*(1-.10*sin(t*11)*wv),max(.05,k));vl.data.energy=8+26*sp+10*k
         for o in E_:o.scale=(1,1+.5*sp,1+1.4*sp)
@@ -249,30 +257,44 @@ def mask():
 @shot(5.2)
 def crack():
     night(0);a=alden3();a['tag'].k=0;KEY(120,(-2.4,3.8,12.6),(0,1.9,8));LAY(rl((2.4,3.0,7.0),(0,1.8,8.4),190,(.45,.6,1),1.0))
-    def dr(d):
-        R=random.Random(2);d.rectangle([0,0,400,300],fill='#c98a62');[ctext(d,200+a,146+b,'999',210,'#5a1c04',384) for a in(-7,0,7) for b in(-7,0,7)];ctext(d,200,146,'999',210,'#ffd23c',384);pts=[(40,20),(110,90),(150,120),(215,150),(250,205),(330,282)]
-        for w_,c_ in((13,'#1a0c04'),(5,'#c86aff')):d.line(pts,fill=c_,width=w_);[d.line([pts[i],(pts[i][0]+q*70,pts[i][1]+R.randint(-60,60))],fill=c_,width=max(3,w_*2//3)) for i,q in((1,1),(2,-1),(3,1),(4,-1))]
-    mk=empty();film.card(.46,.345,ptex('mk999',400,300,dr,emit=1.6),0,0,0,mk);gl=LAY(rl((.1,2.2,9.7),(.1,1.9,9),0,(1,.72,.36),.4));sk=_rm('bskn',0xf2b88c,.55);hb=tb(.50,.50,.44,sk,0,0,0,.08);cf=empty();wh=_rm('cuf',0xf4f0e4,.7);tb(.56,.58,.52,wh,0,0,0,.10,cf);tb(.62,.12,.58,GD(),0,-.26,0,.03,cf)
+    def skinmark(n,broken,emit):
+        """the number as a mark ON the skin: everything but the ink is see-through, so no pasted square"""
+        from PIL import Image,ImageDraw
+        im=Image.new('RGBA',(800,600),(255,180,30,0));d=ImageDraw.Draw(im);[ctext(d,400+a,292+b,'999',420,(84,20,4,255),768) for a in(-14,-7,0,7,14) for b in(-14,-7,0,7,14)];ctext(d,400,292,'999',420,(255,176,22,255),768)
+        if broken:
+            pts=[(70,30),(196,150),(250,262),(372,250),(430,356),(560,372),(716,570)];br=[((196,150),(330,70)),((250,262),(120,372)),((372,250),(470,120)),((430,356),(360,500)),((560,372),(690,250))]
+            for w_,cc in((34,(20,6,8,255)),(13,(214,120,255,255))):
+                for q in range(len(pts)-1):
+                    d.line([pts[q],pts[q+1]],fill=cc,width=w_);d.ellipse([pts[q+1][0]-w_/2,pts[q+1][1]-w_/2,pts[q+1][0]+w_/2,pts[q+1][1]+w_/2],fill=cc)
+                for a,b in br:d.line([a,b],fill=cc,width=max(5,int(w_*.55)))
+        p=D+'ep02/tex_%s.png'%n;q=p+'.%d.png'%os.getpid();im.save(q);os.replace(q,p);mt=bpy.data.materials.new('sk'+n);mt.use_nodes=True;t=mt.node_tree;b=t.nodes['Principled BSDF'];g=t.nodes.new('ShaderNodeTexImage');g.image=bpy.data.images.load(p);L=t.links.new;L(g.outputs[0],b.inputs['Base Color']);L(g.outputs[1],b.inputs['Alpha']);L(g.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=emit;b.inputs['Roughness'].default_value=.45;return mt
+    mk=empty();mk2=empty();film.card(.42,.315,skinmark('mk999a',0,.75),0,0,0,mk);film.card(.42,.315,skinmark('mk999b',1,1.0),0,0,0,mk2);gl=LAY(rl((.1,2.2,9.7),(.1,1.9,9),0,(1,.72,.36),.4));sk=_rm('bskn',0xf2b88c,.55);hb=tb(.50,.50,.44,sk,0,0,0,.08);cf=empty();wh=_rm('cuf',0xf4f0e4,.7);tb(.56,.58,.52,wh,0,0,0,.10,cf);tb(.62,.12,.58,GD(),0,-.26,0,.03,cf)
     # the wall: nine packs and one free hook
-    WZ=-60;wl=pbr('hws','medieval_blocks_03',2.6,0xe6d8bf,val=1.12,world=1,mix=.35);tb(12,8,.4,wl,0,3.4,WZ,.02);tb(12,.2,9,pbr('hfl','monastery_stone_floor',3.2,0xd9c29a,world=1,val=.95,mix=.15),0,-.1,WZ+4,0);bm=pbr('chw','dark_wooden_planks',1.0,val=1.5);PK=[];cl=(0x7a4a40,0x4a6478,0x66704a,0x7a6240,0x5c5678,0x466a62,0x744858,0x505c68,0x6e563e)
-    for r in range(2):tb(5.6,.26,.22,bm,0,4.15-1.85*r,WZ+.30,.03)
-    P_=[(-1.96+.98*i,4.0) for i in range(5)]+[(-1.96+.98*i,2.15) for i in range(5)]
+    WZ=-60;wl=pbr('hws','medieval_blocks_03',2.6,0xe6d8bf,val=1.12,world=1,mix=.35);tb(12,14,.4,wl,0,6.4,WZ,.02);tb(12,.2,9,pbr('hfl','monastery_stone_floor',3.2,0xd9c29a,world=1,val=.95,mix=.15),0,-.1,WZ+4,0);bm=pbr('chw','dark_wooden_planks',1.0,val=1.5);PK=[];cl=(0x7a4a40,0x4a6478,0x66704a,0x7a6240,0x5c5678,0x466a62,0x744858,0x505c68,0x6e563e)
+    YR=(5.30,3.86,2.42);[tb(4.6,.24,.24,bm,0,y+.13,WZ+.30,.03) for y in YR];tb(1.5,.22,.24,bm,0,1.13,WZ+.30,.03);st=pbr('hpl','stone_brick_wall_001',2.0,0xd8c8b0,world=1,mix=.3) if 0 else wl;[tb(.62,14,.5,st,q*2.15,6.4,WZ+.25,.05) for q in(-1,1)];[tb(.70,.10,.60,GD(),q*2.15,y,WZ+.25,.02) for q in(-1,1) for y in(.45,6.35)];SB=empty();pos(SB,0,6.28,WZ+.34);tb(2.3,.74,.14,bm,0,0,0,.05,SB);[tb(.10,.80,.18,GD(),q*1.10,0,0,.02,SB) for q in(-1,1)]
+    def ds(d):d.rectangle([0,0,900,280],fill='#4a2a14');[d.line([0,y,900,y+6],fill='#5c3719',width=4) for y in range(20,280,34)];ltext(d,454,146,'ผู้แบก',210,'#1c0c04',820);ltext(d,450,140,'ผู้แบก',210,'#ffd98a',820)
+    film.card(1.96,.61,ptex('sgbk',900,280,ds,emit=.22),0,0,.075,SB)
+    P_=[(-1.18+1.18*i,y-.02) for y in YR for i in range(3)]+[(0,.98)]
     for i,(x,y) in enumerate(P_):
         tb(.07,.09,.26,GD(),x,y+.06,WZ+.50,.015)
         if i<9:
-            G=empty();pos(G,x,y,WZ+.62);m=_rm('pk%d'%i,cl[i],.85);dk=_rm('pks',0x4a3020,.7);tb(.62,.78,.34,m,0,-.62,0,.08,G);tb(.64,.30,.38,m,0,-.30,.02,.07,G);tb(.34,.26,.10,m,0,-.80,.20,.03,G);tb(.10,.12,.06,GD(),0,-.44,.22,.01,G);ttube([(-.12,-.18,0),(0,.05,-.02),(.12,-.18,0)],.03,dk,G);PK.append(G)
+            G=empty();pos(G,x,y,WZ+.62);G.scale=(1.18,)*3;m=_rm('pk%d'%i,cl[i],.85);dk=_rm('pks',0x4a3020,.7);tb(.62,.78,.34,m,0,-.62,0,.08,G);tb(.64,.30,.38,m,0,-.30,.02,.07,G);tb(.34,.26,.10,m,0,-.80,.20,.03,G);tb(.10,.10,.06,GD(),0,-.36,.22,.01,G);[tb(.07,.70,.03,dk,q*.22,-.50,.185,.01,G) for q in(-1,1)];ttube([(-.12,-.18,0),(0,.05,-.02),(.12,-.18,0)],.03,dk,G);PK.append(G)
             def dq(d,s_=NM[i]):d.rectangle([0,0,300,150],fill='#d8c49a');d.rectangle([6,6,294,144],outline='#8a5a2a',width=5);ltext(d,150,72,s_,104,'#4a3420',250);d.line([20,96,280,52],fill='#8a2418',width=8)
-            film.card(.42,.21,ptex('pkn%d'%i,300,150,dq,emit=.12),0,-.52,.235,G)
+            film.card(.46,.23,ptex('pkn%d'%i,300,150,dq,emit=.12),0,-.555,.262,G)
     def dn(d):d.rectangle([0,0,360,200],fill='#e8d4a8');d.rectangle([8,8,352,192],outline='#8a5a2a',width=7);ltext(d,180,94,'เรน',150,'#5a2a10',300)
-    TAG=empty();pos(TAG,1.96,1.86,WZ+.68);film.card(.66,.37,ptex('hkren',360,200,dn,emit=.25),0,-.18,0,TAG);ttube([(-.16,0,0),(0,.30,-.05),(.16,0,0)],.012,_rm('str',0xc8a878,.8),TAG);wk=KEY(0,(-1.6,5.0,WZ+7),(0,2.9,WZ));lt=LAY(rl((2.6,3.6,WZ+3.0),(1.4,2.0,WZ),0,(1,.70,.34),.7));FM=candle(2.72,WZ+.75,.40,y=.9);tb(.8,.9,.8,bm,2.72,.45,WZ+.75,.03)
+    TAG=empty();pos(TAG,0,.70,WZ+.68);film.card(.66,.37,ptex('hkren',360,200,dn,emit=.25),0,-.18,0,TAG);ttube([(-.16,0,0),(0,.30,-.05),(.16,0,0)],.018,_rm('str2',0x6a4420,.8),TAG);wk=KEY(0,(-1.2,5.2,WZ+7),(0,2.9,WZ));lt=LAY(rl((1.7,1.7,WZ+2.2),(.1,.9,WZ),0,(1,.66,.30),.6));FM=candle(.70,WZ+.80,.30,y=.36);tb(.56,.36,.56,bm,.74,.18,WZ+.80,.03)
+    # moonlight through a barred window: the bars fall across the wall
+    LP=V((-4.6,-(WZ+6.2),8.4));LT=V((.05,-WZ,3.15));sp=bpy.data.lights.new('moonsp','SPOT');sp.energy=0;sp.color=(.62,.76,1);sp.spot_size=.60;sp.spot_blend=.08;sp.shadow_soft_size=.035;so=bpy.data.objects.new('moonsp',sp);bpy.context.collection.objects.link(so);qd=(LT-LP);so.matrix_world=Matrix.Translation(LP)@qd.to_track_quat('-Z','Y').to_matrix().to_4x4()
+    GB=empty();blk=_rm('gob',0x050505,.9);[tb(.07,.04,3.0,blk,x,0,0,0,GB) for x in(-.24,.24)];[tb(3.0,.04,.07,blk,0,0,z,0,GB) for z in(-.30,.30)];[tb(1.4,.04,3.4,blk,q*1.36,0,0,0,GB) for q in(-1,1)];[tb(3.4,.04,1.2,blk,0,0,q*1.52,0,GB) for q in(-1,1)];lie(GB,Matrix.Translation(LP+qd*.34)@qd.to_track_quat('-Z','Y').to_matrix().to_4x4());DU=[tball(.007,0,0,0,_rm('dus',0xdfe8ff,.5,emit=1.4)) for _ in range(26)]
     def f(t,u):
         A=t<2.3;k=ss(.35,1.0,t);fl=.8+.2*sin(t*17)*sin(t*5);use(a,0,0,0,.12);tr=sin(t*24)*.012*k;pose(a,torso=(.10,.03*sin(t*2),0),head=(.26-.05*ss(1.3,1.9,t),.10,-.05));fst(a,-.10,7.6,.12);W_=V((.02+tr,-8.72,1.62+tr));hand(a,'R',lambda:W_,(1,-.75,-.2));hand(a,'L',lambda:W_+V((.52+.16*k,-.05,-.10-.20*k)),(1,-.6,-.2));mlook(a,eye=.70,brow=-.85,browY=.4,smile=-.55,ly=.5,lx=-.1);gl.data.energy=22*k*fl
-        v=max(0,t-2.3);wk.data.energy=(190 if not A else 0);wk.data.color=(.62,.74,1);lt.data.energy=(330*fl if not A else 0);FM(.40,1,t)
+        v=max(0,t-2.3);wk.data.energy=(175 if not A else 0);wk.data.color=(.62,.74,1);lt.data.energy=(120*fl if not A else 0);sp.energy=(11500 if not A else 0);hide(GB,A)
+        for i,o in enumerate(DU):hide(o,A);pos(o,-1.5+3.0*((i*.618)%1)+.12*sin(t*.8+i),.4+5.6*((i*.382+t*.03)%1),WZ+1.0+2.4*((i*.271)%1));FM(.40,1,t)
         for i,G in enumerate(PK):rot(G,0,0,.035*sin(t*1.7+i*1.3))
         rot(TAG,.05*sin(t*1.6),.30*sin(t*1.9),.10*sin(t*2.3))
-        cam(t,2.3,lambda:LK((.26-t*.05,2.15,11.9-t*.22),(.03,2.02,8.2),35,.03,focus=(.02,lerp(2.6,1.7,ss(.35,.7,t)),8.75),f=2.6),lambda:LK((lerp(-.25,1.15,ss(.35,1.7,v)),lerp(3.05,2.30,ss(.35,1.7,v)),WZ+lerp(12.4,5.6,ss(.35,2.0,v))-.12*v),(lerp(.0,1.72,ss(.35,1.7,v)),lerp(2.95,1.92,ss(.35,1.7,v)),WZ),37,-.02+.02*v,focus=(1.4,2.0,WZ+.6),f=3.4))
+        cam(t,2.3,lambda:LK((.26-t*.05,2.15,11.9-t*.22),(.03,2.02,8.2),35,.03,focus=(.02,lerp(2.6,1.7,ss(.35,.7,t)),8.75),f=2.6),lambda:LK((.10+.05*v,lerp(3.30-.20*v,1.00,ss(.62,1.80,v)),WZ+lerp(10.4-.5*v,4.75,ss(.62,1.95,v))-.12*v),(0,lerp(3.22-.20*v,.62,ss(.62,1.80,v)),WZ),37,-.02+.015*v,focus=(0,lerp(4,.8,ss(.62,1.6,v)),WZ+.6),f=3.4))
     def tk(t):
-        p=a['armRH'].matrix_world.translation;g=ss(.30,1.0,t);R_=Matrix.Rotation(.06*sin(t*3),4,'Y');lie(hb,Matrix.Translation(p)@R_);lie(cf,Matrix.Translation(p+V((.62*g,-.06-.10*sin(PI*g),-.16*g)))@Matrix.Rotation(-.5*g,4,'Y'));lie(mk,Matrix.Translation(p+V((0,-.232,.0)))@R_)
+        p=a['armRH'].matrix_world.translation;g=ss(.30,1.0,t);R_=Matrix.Rotation(.06*sin(t*3),4,'Y');lie(hb,Matrix.Translation(p)@R_);lie(cf,Matrix.Translation(p+V((.62*g,-.06-.10*sin(PI*g),-.16*g)))@Matrix.Rotation(-.5*g,4,'Y'));B_=t>=1.30;hide(mk,B_);hide(mk2,not B_);[lie(q,Matrix.Translation(p+V((0,-.226,.0)))@R_) for q in(mk,mk2)]
     LATE.append(tk);return f
 for k in list(SHOTS):
     if k in edl.DUR:DURS[k]=edl.DUR[k]
