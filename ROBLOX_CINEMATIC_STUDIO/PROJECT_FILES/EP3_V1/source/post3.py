@@ -19,7 +19,7 @@ def learn():
     for c in range(len(cs)):
         K=[k for k in KS if seg(k)==c]
         if not K:continue
-        S=[cv2.resize(cv2.imread(FR+f'{sid}_{k:03d}.webp'),(270,480),interpolation=cv2.INTER_AREA).astype('f4')/255 for k in [K[int(i)] for i in np.linspace(0,len(K)-1,6)]];A=np.stack(S);L=A.mean(3);a,b=np.percentile(L,5),np.percentile(L,95);ta,tb=(.085,.90) if sid not in NIGHT else (.08,.76)
+        S=[cv2.resize(cv2.imread(FR+f'{sid}_{k:03d}.webp'),(270,480),interpolation=cv2.INTER_AREA).astype('f4')/255 for k in [K[int(i)] for i in np.linspace(0,len(K)-1,6)]];A=np.stack(S);L=A.mean(3);a,b=np.percentile(L,5),np.percentile(L,95);ta,tb=(.085,WT.get(sid,.90)) if sid not in NIGHT else (.08,WT.get(sid,.76))
         a2=a+(ta-a)*.6 if a>ta else a;b2=b+np.clip((tb-b)*.75,-.03,.10);s=(b-a)/(b2-a2);lo=a-a2*s;hi=lo+s;p=[lo,hi,1,1,1]
         best=min(np.arange(.80,1.22,.02),key=lambda g:abs(float((tone(A,[lo,hi,g,1,1])*.965).mean())-TB));p[2]=best;X=tone(A,p);rb=float((X[...,2]-X[...,0]).mean());m=float(X.mean());w=np.clip((rb-.060)*.60/(2*m+1e-3),-.02,.085) if sid!='mask' else 0;p[3]=1+w;p[4]=1-w*.8;G[c]=p
         X=tone(A,p);print(sid,c,'black %.2f white %.2f'%(a,b),'gamma %.2f'%best,'balance %.3f'%w,'-> mean %.3f R-B %.3f'%(X.mean()*.965,(X[...,2]-X[...,0]).mean()))
@@ -41,7 +41,7 @@ PNG={q[0]:rd_(q[0]).astype('f4')/255 for q in UIs}
 SPC=(1,.90,.70) if sid in HALL else (.75,.90,1) if sid in NIGHT else (1,.95,.82)
 SP=[(R.uniform(0,W),R.uniform(0,H),R.uniform(14,60),R.uniform(1.2,3.4),R.uniform(0,6)) for _ in range(26)]
 HITS=dict(gork=[(.45,8)],demo=[(1.72,9)],whack=[(1.19,34),(1.75,12)],gate1=[(1.0,5),(3.44,3)],spill=[(.62,14)],catch=[(1.30,8),(2.62,7)],launch=[(.98,24),(1.67,36)],slide=[(1.75,14)],bring=[(2.42,12)],drop=[(1.55,4)],under=[(.42,6)],names=[(2.32,7)],shove=[(1.66,10),(2.35,16)],again=[(.40,16),(1.50,16),(2.55,12)],mask=[(.85,8)],crack=[(1.0,6),(3.70,9)])
-PUSH={}
+PUSH={};WT={}   # WT: a lower white for shots with a face close to the key light
 FL=dict(whack=[(1.19,.30)],launch=[(1.67,.35)],crack=[(1.30,.18)]).get(sid,[])
 exec(open(B+'tune3.py').read()) if os.path.exists(B+'tune3.py') else None
 def blit(im,P,cx,cy,sc=1,al=1,an=0):
