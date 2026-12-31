@@ -18,7 +18,7 @@ W0='{\\c&HFFFFFF&}'
 for e in E:
     for k,t0 in e[2]:
         b=segs(k,len(C[k]))
-        for i,x in enumerate(C[k]):s+=f'Dialogue: 0,{tm(ST[e[0]]+t0+b[i])},{tm(max(ST[e[0]]+t0+b[i+1]-(.02 if i<len(C[k])-1 else 0),ST[e[0]]+t0+b[i]+(.9 if i==len(C[k])-1 else .3)))},a,,0,0,{MV.get(e[0],0)},,{PS.get((e[0],i),PS.get(e[0],""))}{{\\fad(50,60)\\fscx90\\fscy90\\t(0,110,\\fscx100\\fscy100)}}{x}\n'
+        for i,x in enumerate(C[k]):s+=f'Dialogue: 0,{tm(ST[e[0]]+t0+b[i])},{tm(max(ST[e[0]]+t0+b[i+1]-(.02 if i<len(C[k])-1 else 0),ST[e[0]]+t0+b[i]+((.8 if k==32 else .9) if i==len(C[k])-1 else .3)))},a,,0,0,{MV.get(e[0],0)},,{PS.get((e[0],i),PS.get(e[0],""))}{{\\fad(50,60)\\fscx90\\fscy90\\t(0,110,\\fscx100\\fscy100)}}{x}\n'
 for i_,L in TH.items():
     for q_,(a,b,*x) in enumerate(L):s+=f'Dialogue: 0,{tm(ST[i_]+a)},{tm(ST[i_]+b)},t,,0,0,{MV.get(i_,0)},,{TP.get((i_,q_),TP.get(i_,""))}{{\\fad(120,100)}}'+'\\N'.join(y for y in x if y).replace('{O}',O).replace('{RD}',RD).replace('{V}',V)+'\n'
 _h,_d=[x for x in s.split('\n') if not x.startswith('Dialogue')],sorted([x.split(',',3) for x in s.split('\n') if x.startswith('Dialogue')],key=lambda p:p[1])
