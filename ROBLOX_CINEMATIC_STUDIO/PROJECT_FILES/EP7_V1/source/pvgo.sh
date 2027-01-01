@@ -1,0 +1,2 @@
+cd /tmp/claude-0/s/924393148190/scratchpad/ep07
+bash pvall.sh ${1:-.3} s6a:parcel s6a:who s6a:howl s6a:lamp s6a:names s6a:music s6a:lick s6a:eat s6a:blind s6a:pack s6a:all s6b:flee s6b:shoe s6b:mine s6b:sweep s6b:near s6b:nope s6b:wolf s6c:case s6c:slide s6c:lean s6c:lost s6c:end s6c:glide s6c:rain s6c:wheel s6c:decoy s6c:turn s6c:dead s6d:here s6d:sniff s6d:choose s6d:hug s6d:claw s6d:still s6d:ask s6d:can s6d:always s6d:press
