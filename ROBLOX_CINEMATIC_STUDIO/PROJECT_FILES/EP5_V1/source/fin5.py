@@ -9,5 +9,5 @@ for s in S:
 if bad:sys.exit(1)
 open('/dev/shm/ep5seg/l.txt','w').write(''.join(f"file '{G}{s}.mp4'\n" for s in S));D=ST[S[-1]]+DUR[S[-1]]
 o='/dev/shm/ep5seg/part.mp4' if part else '/dev/shm/ep5seg/EP5_V1.mp4'
-subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','/dev/shm/ep5seg/l.txt','-i','mix5.wav','-t',f'{D:.3f}','-af',('volume=1.3dB,' if part else '')+'alimiter=limit=0.66:level=false:attack=3:release=60','-vf','ass=cap5.ass:fontsdir=../ai/fonts','-c:v','libx264','-preset','veryfast' if part else 'medium','-crf','22','-maxrate','5M','-bufsize','10M','-profile:v','high','-pix_fmt','yuv420p','-c:a','aac','-aac_coder','twoloop','-b:a','256k','-movflags','+faststart',o],check=True)
+subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','/dev/shm/ep5seg/l.txt','-i','mix5.wav','-t',f'{D:.3f}','-af',('volume=1.3dB,' if part else '')+'alimiter=limit=0.60:level=false:attack=3:release=60','-vf','ass=cap5.ass:fontsdir=../ai/fonts','-c:v','libx264','-preset','veryfast' if part else 'medium','-crf','22','-maxrate','5M','-bufsize','10M','-profile:v','high','-pix_fmt','yuv420p','-c:a','aac','-aac_coder','twoloop','-b:a','256k','-movflags','+faststart',o],check=True)
 open('cuts3.txt','w').write(','.join(f'{x:.3f}' for x in CUT(S)));print('BUILT',o,round(D,2),os.path.getsize(o)//1024,'KB')
