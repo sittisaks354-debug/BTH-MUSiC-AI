@@ -243,8 +243,8 @@ class Sweeper:
     """a street sweeper as tall as a building, with the face of somebody who only does his job. front at z=0, faces +z"""
     def __init__(s,sc=1.0):
         s.sc=sc;G=s.G=empty();B=s.B=empty(G);og=lift(pbr('sw8','rough_linen' if 0 else 'fabric_leather_02',1.6,0xe8762a,val=1.45,mix=.25,nor=.5),0xc04a10,.14);gy=pbr('sw8g','medieval_blocks_03',2.4,0x8a86a8,val=1.1,mix=.3,nor=.7);ir=_rm('sw8i',0x4a4c62,.38,metal=.7,emit=.04);dk=_rm('sw8d',0x1a1226,.8);st=_rm('sw8t',0xc8ccd8,.30,metal=.75,emit=.05);hz=ptx8('haz',1024,128,hazard,emit=.20);R=random.Random(3)
-        tb(8.6,4.3,9.0,og,0,7.0,-4.9,.35,B);tb(8.6,4.0,8.6,og,0,3.1,-5.3,.3,B);tb(8.9,.5,9.2,ir,0,4.85,-4.9,.1,B);tb(8.6,1.15,1.6,og,0,5.35,-.75,.25,B);[tb(1.15,3.3,1.9,og,q*3.78,3.15,-.9,.22,B) for q in(-1,1)];tb(8.9,1.1,2.3,ir,0,1.05,-.7,.2,B);film.card(8.2,.85,hz,0,1.05,.47,B);film.card(8.0,.62,hz,0,5.40,.07,B)
-        tb(6.5,3.6,.3,dk,0,3.0,-3.4,.0,B);s.gl=_rm('sw8m',0xff5a20,.6,emit=.5);tb(6.2,3.3,.1,s.gl,0,3.0,-3.2,0,B);[tb(.3,3.6,2.4,dk,q*3.1,3.0,-2.2,0,B) for q in(-1,1)]
+        tb(8.6,4.3,9.0,og,0,7.0,-4.9,.35,B);tb(8.6,4.0,6.0,og,0,3.1,-6.6,.3,B);[tb(1.02,3.9,2.7,og,q*3.76,3.05,-2.45,.10,B) for q in(-1,1)];tb(8.9,.5,9.2,ir,0,4.85,-4.9,.1,B);tb(8.6,1.15,1.6,og,0,5.35,-.75,.25,B);[tb(1.15,3.3,1.9,og,q*3.78,3.15,-.9,.22,B) for q in(-1,1)];tb(8.9,1.1,2.3,ir,0,1.05,-.7,.2,B);film.card(8.2,.85,hz,0,1.05,.47,B);film.card(8.0,.62,hz,0,5.40,.07,B)
+        tb(6.5,3.6,.3,dk,0,3.0,-3.4,.0,B);s.gl=_rm('sw8m',0xff5a20,.6,emit=.5);tb(6.2,3.3,.1,s.gl,0,3.0,-3.2,0,B);[tb(.3,3.6,2.4,dk,q*3.1,3.0,-2.2,0,B) for q in(-1,1)];tb(6.3,.2,2.3,dk,0,1.12,-2.15,0,B)
         s.R=[]
         for j,(y,z) in enumerate(((4.15,-1.05),(1.85,-.95))):
             e=empty(B);pos(e,0,y,z);o=prism(10,.66,.66,-3.1,3.1,ir,0,0,e,.05);o.rotation_euler=(0,PI/2,0)
@@ -259,7 +259,7 @@ class Sweeper:
             E=empty(B);pos(E,q*2.25,7.25,-.38);disc(1.12,.30,ir,0,0,0,E,24,.05);disc(.92,.20,_rm('sw8e',0xff4a30,.3,emit=2.6),0,0,.12,E,24,.04);p=empty(E);disc(.40,.16,dk,0,0,.22,p,18,.03);disc(.13,.14,_rm('jew',0xffffff,.2,emit=1.2),-.15,.16,.28,p,10,.01);ld=empty(E);tb(2.2,1.25,.36,og,0,.0,.14,.12,ld);s.E.append((p,ld,q))
         def sg(txt,bg):return ptx8('swz%d'%(sum(ord(c)*(i+3) for i,c in enumerate(txt))%99991),1200,240,signpic(txt,bg,'#fff2d8',1200,240,150,bg),emit=.55)
         s.S=[]
-        for k,(tx,bg) in enumerate((('เก็บของหมดอายุ','#8a1e14'),('ไม่พบสิ่งกีดขวาง','#1e7a4a'),('กำลังนำส่ง ห้ามแตะ','#b06a10'),('ขออภัยครับ','#2a5ab0'))):e=empty(B);pos(e,0,9.95,-.60);tb(5.9,1.30,.16,ir,0,0,-.10,.05,e);film.card(5.7,1.14,sg(tx,bg),0,0,.0,e);s.S.append(e)
+        for k,(tx,bg) in enumerate((('เก็บของหมดอายุ','#8a1e14'),('ไม่พบสิ่งกีดขวาง','#1e7a4a'),('กำลังนำส่ง ห้ามแตะ','#b06a10'),('ขออภัยครับ','#2a5ab0'))):e=empty(B);pos(e,0,10.25,-.60);tb(5.9,1.30,.16,ir,0,0,-.10,.05,e);film.card(5.7,1.14,sg(tx,bg),0,0,.0,e);s.S.append(e)
         s.sign(0);s.bc=empty(B);pos(s.bc,0,9.25,-4.2);prism(14,.75,.55,0,.9,_rm('sw8b',0xffa020,.25,emit=3.5),0,0,s.bc,.1);tb(.2,1.0,1.25,ir,0,.45,.45,.05,s.bc)
         [tb(.5,2.4,.5,ir,q*3.2,10.2,-6.5,.1,B) for q in(-1,1)]
         s.W=[]

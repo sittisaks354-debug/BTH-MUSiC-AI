@@ -1,12 +1,13 @@
 """wordtag.py ep [shots] : sound words, titles and panels (2D) that lie on a head number (3D). no rendering"""
 import sys,os
-e=sys.argv[1];_a=sys.argv[2:];sys.argv=['x'];os.chdir(f'/tmp/claude-0/s/924393148190/scratchpad/ep0{e}');sys.path.insert(0,'.')
-exec(f'from s{e}all import *')
+_ep=sys.argv[1];_a=sys.argv[2:];sys.argv=['x'];os.chdir(f'/tmp/claude-0/s/924393148190/scratchpad/ep0{_ep}');sys.path.insert(0,'.')
+exec(f'from s{_ep}all import *')
 import eng,cv2,numpy as np
+os.chdir(f'/tmp/claude-0/s/924393148190/scratchpad/ep0{_ep}')
 from bpy_extras.object_utils import world_to_camera_view as wc
-src=open(f'post{e}.py').read();i=src.index('SIGN=dict(');j=src.index('for s_ in SIGN.get');SIGN=eval(src[i+5:j].strip())
+src=open(f'post{_ep}.py').read();i=src.index('SIGN=dict(');j=src.index('for s_ in SIGN.get');SIGN=eval(src[i+5:j].strip())
 def box(g):
-    P=cv2.imread(f'ui{e}/{g[1 if g[0]=="L" else 0]}.png',-1);h,w=P.shape[:2];al=P[...,3]>60;ys,xs=al.any(1).nonzero()[0],al.any(0).nonzero()[0]
+    P=cv2.imread(f'ui{_ep}/{g[1 if g[0]=="L" else 0]}.png',-1);h,w=P.shape[:2];al=P[...,3]>60;ys,xs=al.any(1).nonzero()[0],al.any(0).nonzero()[0]
     if g[0]=='L':nm,a,b=g[1:4];cx,cy=40+w/2,110
     else:nm,a,b,cx,cy=g[:5]
     return nm,a,b,(cx-w/2+xs[0],cy-h/2+ys[0],cx-w/2+xs[-1],cy-h/2+ys[-1])
@@ -32,4 +33,4 @@ for sid in _a or [s for s in DURS if SIGN.get(s)]:
         for k,v in seen.items():tot+=1;w=max(v,key=lambda q:q[1]*q[2]);print('WT',sid,k,len(v),'samples, worst',w,flush=True)
         if not seen:print('WT',sid,'clean',flush=True)
     except Exception:import traceback;print('ERR',sid,traceback.format_exc()[-400:],flush=True)
-print('WTDONE',e,tot,flush=True)
+print('WTDONE',_ep,tot,flush=True)
