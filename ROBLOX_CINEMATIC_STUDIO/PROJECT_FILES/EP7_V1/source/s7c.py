@@ -87,7 +87,7 @@ def stand():
 @shot(2.8)
 def crack():
     S=plaza(back=1);L=LR(tz=.3);g=Giant(0);n,P=ren6();NB=Num(['999','-0'],1.7);CR=crater();SH=Shards(60);FW=LT_(520,(-3,6,-6),(0,4.5,.2),(.86,.90,1),2);FL=LT_(0,(0,4.2,-3.4),(0,4,.2),(1,.86,.6),.7);R=Ring7(2,0xfff2c0,2.4,.025);KL=_rm('ck7',0x2a1408,.6);KR=empty();T0,T1=.95,1.95
-    for P_ in([(-.95,.42),(-.62,.10),(-.70,-.08),(-.30,-.20),(-.42,-.46)],[(.18,.50),(.02,.22),(.20,.06),(.05,-.18),(.22,-.48)],[(.98,.30),(.66,.14),(.72,-.06),(.40,-.10),(.52,-.44)],[(-.62,.10),(-.30,.18),(.02,.22)],[(.20,.06),(.42,.10),(.66,.14)]):ttube([(x,y,.0) for x,y in P_],1,KL,KR,.022)
+    for P_ in([(-.95,.42),(-.62,.10),(-.70,-.08),(-.30,-.20),(-.42,-.46)],[(.18,.50),(.02,.22),(.20,.06),(.05,-.18),(.22,-.48)],[(.98,.30),(.66,.14),(.72,-.06),(.40,-.10),(.52,-.44)],[(-.62,.10),(-.30,.18),(.02,.22)],[(.20,.06),(.42,.10),(.66,.14)]):ttube([(x,y,.0) for x,y in P_],1,KL,KR,.013)
     def f(t,u):
         L.on(0,.95);S['tick'](t);P.sway(t,.04,9);tags(0,n);kb=.34;fy=3.10-.50*kb;g.set(0,-60,0);g.arm('R',(.02*sin(t*41),fy+1.98,.25),0,sh=(-1.0,13,-4),to=(0,-9,.55));g.arm('L',(4,-60,0),0);underfist(n,t,kb,1.2);CR(0,.3,2.0);k=ss(.10,.9,t);q=max(0,t-T0);bk=ss(T0+.45,T1,t);ny=fy+1.10;jt=.035*sin(t*57)*k*(t<T0)
         mlook(n,eye=1.15+.25*ss(T0,T0+.1,t)-.1*bk,brow=-.1,browY=.9+.3*ss(T0,T0+.1,t),smile=.05,mouth=.10+.22*bump(T0,T0+.9,t),ly=.85)
@@ -97,7 +97,7 @@ def crack():
         f.q=q;f.bk=bk;f.ny=ny;f.jt=jt;f.k=k;FL.data.energy=900*math.exp(-7*q)*(q>0)+500*math.exp(-7*max(0,t-T1))*(t>T1);R.set(0,ny,-2.4,t,T0,.45,2.4)
         LK((.28-.30*u,2.35+.25*u+shk(t,T0,.08),-6.4+.55*u),(.0,3.45,.0),42,.04-.05*u,focus=(0,3.6,-1.4),f=6)
     def tk(t):
-        c=W(0,f.ny,-2.55);c_=rig.CAM.matrix_world.translation;SH.set(c,f.q if t<T1 else 0,f.bk);on=.12<t<T0;hide(KR,not on);KR.location=W(f.jt,f.ny+f.jt*.5,-2.50-.17);KR.rotation_mode='XYZ';KR.rotation_euler=(0,.05*sin(t*43)*f.k,math.atan2(c_.x,-(c_.y-2.50)));KR.scale=(.96*ss(.1,.5,t)+.04,1,.96*ss(.1,.5,t)+.04)
+        c=W(0,f.ny,-2.55);c_=rig.CAM.matrix_world.translation;SH.set(c,f.q if t<T1 else 0,f.bk);on=.12<t<T0;hide(KR,not on);KR.location=W(f.jt,f.ny+f.jt*.5-.02,-2.50-.125);KR.rotation_mode='XYZ';KR.rotation_euler=(0,.05*sin(t*43)*f.k,math.atan2(c_.x,-(c_.y-2.50)));KR.scale=(.60*(.96*ss(.1,.5,t)+.04),.7,.47*(.96*ss(.1,.5,t)+.04))
     LATE.append(tk);return f
 # 29 --- delivery for you
 @shot(3.0)

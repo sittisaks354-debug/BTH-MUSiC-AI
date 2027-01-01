@@ -10,7 +10,7 @@ def cute():
         A=t<1.75;v=max(0,t-1.75);S['tick'](t);tags(0,n);mo=1.3*mv(149,t,.60);big=ss(.35,.75,t)*(1-ss(1.45,1.8,t));pt=ss(0,.25,v);sits(n,t,-.62 if A else -.80,1.0,.18 if A else .62)
         hand(n,'L',lambda:T_(n,.62,.25,.60)().lerp(T_(n,1.02,2.02+.05*sin(t*13),.30)(),big).lerp(T_(n,.58,.62,1.05)(),pt*(1-ss(.75,1.1,v))),(1,-.2,-.3));hand(n,'R',lambda:T_(n,-.62,.25,.60)().lerp(T_(n,-1.02,2.02-.05*sin(t*13),.30)(),big),(1,-.2,-.3));heads(n,-.04,.10+.12*sin(t*2),.06*sin(t*3.1));mlook(n,eye=1.1-.9*bump(.9,1.02,t)-.35*ss(.5,.9,v),brow=-.05,browY=.7,smile=.75,mouth=max(mo,.04),lx=.30+.3*(not A),ly=.0)
         bl=ss(.25,.6,v);m.set(.92,0,-.25,-.42,op=.34+.06*sin(t*19)*bl,eye=1.0+.15*bl,brow=lerp(.45,-.35,bl),browY=.6*bl,lx=lerp(-.7,.6*sin(t*6),bl),ly=-.3*bl,blush=bl,arm=(.3+.2*bl,.3+.2*bl),arx=(1.9*bl,1.9*bl),t=t,tong=-.2,sq=1+.03*sin(t*21)*bl,roll=.03*sin(t*9)*bl);ST(t,.92,1.28,-.35,.72,bl,1.1);SP.tick(v*1.1,.92,1.5 if bl>.5 else -60,-.1,1)
-        cam(t,1.75,lambda:LK((.42-t*.12,1.30,6.0-t*.32),(.04,1.42,.5),45,-.04+.03*t,focus=(-.5,1.3,1.1),f=4.5),lambda:LK((.40-v*.16,1.42,5.9-v*.40),(.14,1.20,.3),46,.04-.03*v,focus=(.1,1.2,.9),f=5.5))
+        cam(t,1.75,lambda:LK((.42-t*.12,1.30,6.0-t*.32),(.04,1.42,.5),45,-.04+.03*t,focus=(-.5,1.3,1.1),f=4.5),lambda:LK((.34-v*.16,1.42,6.5-v*.40),(.06,1.24,.3),46,.04-.03*v,focus=(.1,1.2,.9),f=5.5))
     return f
 # 12 --- the whole kingdom heard it
 @shot(2.4)
@@ -34,7 +34,7 @@ def bread():
         else:hand(n,'L',lambda:T_(n,.50,.62,.92)().lerp(T_(n,.62,.60,1.15)(),of),(1,-.3,-.3));hand(n,'R',lambda:T_(n,-.50,.60,.80)(),(1,-.4,-.3))
         heads(n,.14*(1-of)*(t>.2),.14*of,.05*sin(t*2.5));mlook(n,eye=1.0-.35*ps*A-.9*bump(.85,.97,v),brow=-.15,browY=.4,smile=.65,mouth=max(mo,.04),lx=.1+.5*of,ly=-.55*(1-of))
         dr=ss(.3,.8,t);m.set(.98,0,-.25,-.45,op=.36+.10*dr,eye=1.15,brow=-.25,browY=.9*dr,lx=-.75,ly=lerp(.2,.05,of),arm=(.3,.3),arx=(.7*dr+.1*sin(t*13),.7*dr-.1*sin(t*13)),tong=.5*dr,hang=.7,t=t,sq=1+.015*sin(t*11));CR.tick(max(0,t-BRK)*1.6,-.45,1.05 if t>BRK else -60,2.0,1)
-        cam(t,1.60,lambda:LK((.05-t*.06,1.62,5.0-t*.30),(-.46,1.30,1.0),42,-.03+.025*t,focus=(-.45,1.2,1.8),f=4),lambda:LK((.48-v*.18,1.45,5.9-v*.36),(.18,1.24,.4),46,.04-.03*v,focus=(0,1.2,1.1),f=5.5))
+        cam(t,1.60,lambda:LK((.05-t*.06,1.62,5.0-t*.30),(-.46,1.30,1.0),42,-.03+.025*t,focus=(-.45,1.2,1.8),f=4),lambda:LK((.42-v*.18,1.45,6.6-v*.36),(.12,1.28,.4),46,.04-.03*v,focus=(0,1.2,1.1),f=5.5))
     def tk(t):
         for g,sd,q in((H1,'L',1),(H2,'R',-1)):
             p=n['arm%sH'%sd].matrix_world.translation;ps=f.ps
@@ -58,7 +58,7 @@ def eat():
             p=m.front(x,m.y0+MH-.02,MD/2+.07);on=(t>.22+.14*i) and (A or q<=0);ph=(max(0,t-.22-.14*i)*1.55)%1;h=p.z*lerp(.10,.52,ss(0,.66,ph))*(1-ss(.68,.80,ph));y_=p.z-p.z*lerp(.10,.52,ss(0,.66,ph))-(max(0,ph-.68)/1.55)**2*16
             lie(e,Matrix.Translation(p)@Matrix.Diagonal(V((1,1,max(.01,h),1)))) if on and h>.03 else pos(e,0,-60,0);pos(b_,p.x,max(y_,.06) if on and y_>-.2 else -60,-p.y);b_.scale=(2.1,2.1,2.1+.5*(ph<.66))
         c=m.front(0,0,MD/2+.25);pos(PD,c.x,.005,-c.y);PD.scale=(1.0*d,.75*d,1) if A or q<.5 else (1,.75,1);CR.tick(q*1.7,.50,1.0 if q>0 else -60,.7,1);SP.tick(max(0,q-.35)*1.1,.90,1.6 if q>.35 else -60,0,1);HK.set(.55,1.05,.85,t,HT,.4,1.7);sh=shk(t,HT,.07)
-        cam(t,1.45,lambda:LK((.05+t*.06,1.05,4.1-t*.22),(.10,.92,.1),40,.03-.03*t,focus=(.1,.9,.6),f=4.5),lambda:LK((.50-v*.18+sh,1.45+sh,6.0-v*.38),(.18,1.22,.4),46,-.04+.035*v,focus=(.1,1.2,.9),f=5.5))
+        cam(t,1.45,lambda:LK((.05+t*.06,1.05,4.1-t*.22),(.10,.92,.1),40,.03-.03*t,focus=(.1,.9,.6),f=4.5),lambda:LK((.44-v*.18+sh,1.45+sh,6.7-v*.38),(.12,1.26,.4),46,-.04+.035*v,focus=(.1,1.2,.9),f=5.5))
     def tk(t):
         if f.A or f.q>0:pos(BR,0,-60,0);return
         p=n['armLH'].matrix_world.translation;pos(BR,p.x,p.z+.22,-p.y+.10);rot(BR,.05,.5,0);BR.scale=(.92,)*3
@@ -102,7 +102,7 @@ def label():
         else:
             use(n,0,0,0,.55);kneel(n,-.78,1.0,.55,.95);pose(n,torso=(.10,0,0),head=(-.0,.12,.05*sin(t*2)));kneel(n,-.78,1.0,.55,.95);hand(n,'L',lambda:T_(n,.66,.85,.72)(),(1,-.3,-.3));hand(n,'R',lambda:T_(n,-.50,.25,.55)(),(1,-.3,-.3));mlook(n,eye=1.2-1.0*bump(1.0,1.12,v),brow=-.2,browY=1.0,smile=.15,mouth=max(mo,.04),lx=.55,ly=-.35);m.set(.95,0,-.35,-.40,op=.34,eye=1.0,brow=-.45,browY=.5,lx=-.5*(1-ss(.9,1.3,v))+.7*ss(.9,1.3,v),ly=-.3,arm=(.25,.25),t=t,tong=-.2)
         DS.tick(max(0,t-.3)*1.1,-.1,.75 if A and t>.3 else -60,.9,1)
-        cam(t,1.15,lambda:LK((.28-t*.14,.95,3.0-t*.20),(-.02,.72,.2),37,-.03+.025*t,focus=(0,.62,.65),f=5),lambda:LK((.52-v*.14,1.72,5.7-v*.36),(.24,1.32,.3),43,.04-.025*v,focus=(-.5,1.6,1.2),f=5))
+        cam(t,1.15,lambda:LK((.28-t*.14,.95,3.0-t*.20),(-.02,.72,.2),37,-.03+.025*t,focus=(0,.62,.65),f=5),lambda:LK((.44-v*.14,1.72,6.5-v*.36),(.12,1.36,.3),43,.04-.025*v,focus=(-.5,1.6,1.2),f=5))
     def tk(t):
         if f.A:pos(LN,.95,-60,1);p=(.75,1.25,1.5);WL.data.energy=34;put(WL,(.5,1.0,1.9),(0,.62,.6));return
         q=n['armLH'].matrix_world.translation;pos(LN,q.x+.02,q.z-.36,-q.y+.10);rot(LN,0,.3,.07*sin(t*3));WL.data.energy=52;put(WL,(q.x+.05,q.z-.25,-q.y+.55),(-.5,1.5,.9))

@@ -11,7 +11,7 @@ def stuck():
         A=t<1.25;v=max(0,t-1.25);S['tick'](t);tags(0,n);P.sway(t,.02,9);pu=.5+.5*sin(t*5.2);jt=.012*sin(t*43)*pu;use(n,0,0,0,PI);mo=mv(141,t,.62)
         pose(n,torso=(.52+.05*pu if A else .26,0,jt),head=(-.30 if A else -.12,(.20*sin(t*3)) if A else -.45-.15*ss(0,.3,v),.06*sin(t*3)));y=.58;sl=(t*1.15)%1
         
-        if A:pos(n['root'],0,y-.16,-15.95);rot(n['root'],0,PI,0);foot(n,'L',(-.27,y+.02,-15.45+.34*sl),PI,.35);foot(n,'R',(.27,y+.02,-15.45+.34*((sl+.5)%1)),PI,.35);hand(n,'L',(-.50,y+1.62,-16.92),(1,-.2,0));hand(n,'R',(.50,y+1.50,-16.92),(1,-.2,0))
+        if A:pos(n['root'],0,y-.16,-15.95);rot(n['root'],0,PI,0);FS=lambda q:q/.72 if q<.72 else 1-ss(.72,1,q);foot(n,'L',(-.27,y+.02+.10*bump(.72,1,sl),-15.45+.34*FS(sl)),PI,.35);foot(n,'R',(.27,y+.02+.10*bump(.72,1,(sl+.5)%1),-15.45+.34*FS((sl+.5)%1)),PI,.35);hand(n,'L',(-.50,y+1.62,-16.92),(1,-.2,0));hand(n,'R',(.50,y+1.50,-16.92),(1,-.2,0))
         else:fst(n,-.10,-16.0,PI-1.25,lead=.12,y=y);hand(n,'L',(.15,y+1.45+.02*sin(t*9),-16.95),(1,-.2,0));hand(n,'R',lambda:T_(n,-.60,.22,.45)(),(1,-.3,-.3))
         mlook(n,eye=(.35 if pu>.5 else .8) if A else 1.15,brow=-.1 if A else .0,browY=.2+.8*ss(0,.3,v),smile=-.3 if A else -.1,mouth=.22+.1*pu if A else .10,lx=.5*ss(0,.3,v),ly=.1,wet=.0)
         PC[4].set(-2.5,0,-13.6,.35,0,0,1,.82);DS.tick(t*2%1.2,0,.45,-15.2,1.1);T.set(1.02,3.30+.05*sin(t*3)+1.2*(1-ss(-.1,.25,v)) if not A else -60,-16.45,.95,.95,mo,1-.9*bump(1.3,1.42,v),.25*sin(t*6),.05*sin(t*3),0,(.5,1.5+.2*sin(t*8)),1+.05*sin(t*9)*(mo>0))
@@ -142,7 +142,7 @@ def tooth():
         else:
             sits(n,t,-.66,1.0,.62);up=ss(.05,.32,v);hand(n,'L',lambda:n['root'].matrix_world@V((.72,-.42+0*up,.80)) if 0 else T_(n,.62,.25,.62)().lerp(T_(n,.50,.50,1.02)(),up),(1,-.3,-.3));hand(n,'R',lambda:T_(n,-.55,.15,.55)(),(1,-.3,-.3));rot(n['head'],-.02,.12,.08*sin(t*3));mlook(n,eye=1.1-.9*bump(.9,1.02,v),brow=-.15,browY=.6,smile=.35,mouth=max(mo,.03),lx=.45,ly=-.10);m.set(.95,0,-.15,-.50,op=.36,eye=1.15,brow=-.45,browY=.7,lx=-.75,ly=.05,arm=(.5,.5),arx=(.5+.3*sin(t*14),.5-.3*sin(t*14)),blush=.9,t=t,tong=-.2,sq=1+.02*sin(t*9))
         f.A=A;DS.tick(max(0,q-.58)*2,.25,.05 if q>.58 and A else -60,1.35,1);R_.set(.3,.06,1.35,t,P0+.58,.5,.7,flat=1)
-        cam(t,1.35,lambda:LK((.30-t*.10,1.20-.10*ss(.6,1.1,t),3.9-t*.20),(.10,1.0-.34*ss(P0,1.15,t),.3),38,-.03+.02*t,focus=(.15,.9,.6),f=4),lambda:LK((.52-v*.20,1.50,5.6-v*.32),(.20,1.20,.3),45,.04-.03*v,focus=(-.2,1.2,1.1),f=5))
+        cam(t,1.35,lambda:LK((.30-t*.10,1.20-.10*ss(.6,1.1,t),3.9-t*.20),(.10,1.0-.34*ss(P0,1.15,t),.3),38,-.03+.02*t,focus=(.15,.9,.6),f=4),lambda:LK((.46-v*.20,1.50,6.2-v*.32),(.12,1.24,.3),45,.04-.03*v,focus=(-.2,1.2,1.1),f=5))
     def tk(t):
         if f.A:return
         h=n['armLH'].matrix_world;bpy.context.view_layer.update();p=n['armLH'].matrix_world.translation;pos(TT,p.x,p.z+.30,-p.y+.04);rot(TT,0,t*1.2,.10*sin(t*5))

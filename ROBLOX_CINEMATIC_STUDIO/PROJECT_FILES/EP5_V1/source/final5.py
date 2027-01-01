@@ -23,7 +23,7 @@ def go(i,part,of,spp,th):
         q=B+'t%d.webp'%os.getpid();ok=cv2.imwrite(q,(dev(p,ex(i,k))*255+.5).astype('u1'),[cv2.IMWRITE_WEBP_QUALITY,93])
         if not ok or os.path.getsize(q)<8000:raise RuntimeError('picture not written, disk full?')
         os.replace(q,B+'%s_%03d.webp'%(i,k))
-    eng.SINK=sink;render(i,fr,o+'/'+tmp+'_%s.exr',900,spp,th,0);print('OK',i,part,len(fr),round((time.time()-t0)/len(fr),1),flush=True)
+    eng.CUTF={int(-(-(c*30-1e-6)//1)) for c in edl.INS.get(i,[])};eng.SINK=sink;render(i,fr,o+'/'+tmp+'_%s.exr',900,spp,th,0);print('OK',i,part,len(fr),round((time.time()-t0)/len(fr),1),flush=True)
 if __name__=='__main__':
     i,part,of,spp,th=_a[0],*map(int,_a[1:6])
     try:go(i,part,of,spp,th)
