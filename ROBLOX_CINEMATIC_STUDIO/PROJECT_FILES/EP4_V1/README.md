@@ -7,7 +7,7 @@
 - `source/world4.py` ฉากป่าเห็ดและหน้าประตูหิน `source/s4a.py s4b.py s4c.py` ช็อต `source/edl4.py` ลำดับ
 - `source/final4.py` + `run4.sh` + `queue4.txt` เรนเดอร์จริง (ข้ามเฟรมที่เสร็จแล้ว) `source/keep4.py` เก็บช็อตที่เสร็จลงดิสก์ `source/post4.py` เกรดภาพ ป้าย นาฬิกาเห็ด
 - `source/mix4.py` เสียง `source/cap4.py` คำบรรยาย `source/fin4.py` ประกอบ
-- ตัวตรวจ: `jumps.py` จุดกระตุก `clash.py` ของทะลุกัน `tagcheck.py` เลขบนหัว `capclash.py` คำบรรยาย `lay.py` ตำแหน่งป้าย (ลองกับภาพเล็กได้ก่อนเรนเดอร์จริงด้วย `frlow.py`) `glitch4.py` เฟรมเพี้ยน `mot4.py` ภาพนิ่ง
+- ตัวตรวจ: `jumps.py` จุดกระตุก `clash.py` ของทะลุกัน `tagcheck.py` เลขบนหัวชนกันหรือตกขอบ `tagvis.py` เลขถูกบัง `capclash.py` คำบรรยาย `lay.py` ตำแหน่งป้าย (ลองกับภาพเล็กได้ก่อนเรนเดอร์จริงด้วย `frlow.py`) `glitch4.py` เฟรมเพี้ยน `mot4.py` ภาพนิ่ง
 - ต้องใช้คู่กับ `PROJECT_FILES/EP3_V1/source`, `EP2_V2/source`, `EP2_V1/source` และ `EP1_V18/source`
 - เรนเดอร์จริงที่ 900x1600 แล้วขยายเป็น 1080x1920 ไม่ใช่ native 1080p
 - เสียงเดิมจาก ElevenLabs แผนฟรี: ห้ามใช้หารายได้ และชื่อโพสต์ต้องมี elevenlabs.io เสียงตัวละครใหม่ใช้ edge-tts (ฟรีแต่ไม่เป็นทางการ)

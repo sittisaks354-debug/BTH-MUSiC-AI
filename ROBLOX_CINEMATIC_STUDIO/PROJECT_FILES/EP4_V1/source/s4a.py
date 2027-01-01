@@ -43,6 +43,9 @@ def fardoor(z=-37):
 @shot(4.0)
 def goal():
     S=forest();fardoor();n=ren();T=Tower(n);a=alden3();s=serena();l=livia();kk(430,-3.2,4.4,6.5,fill=110);staffs(s);KEY(150,(3.2,4.4,14.5),(0,2.4,8))
+    def front(t):   # seen from behind the cargo covers the number: slide it along the view line until it is in front
+        if t>=2.0:G=n['tag'].T[n['tag'].i];c=rig.CAM.matrix_world.translation;G.location=G.location.lerp(c,1.9/(c-G.location).length)
+    LATE.append(front)
     def f(t,u):
         S['tick'](t);A=t<2.0;v=max(0,t-2.0);T.sway(t,.05,4.6)
         if A:

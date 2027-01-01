@@ -134,8 +134,8 @@ def swap():
         an=ss(1.15,1.35,t);use(s,0,0,0,-.16 if A else -.42);pose(s,torso=(.14*hs+.05*an,-.10*an,.04*sin(t*17)*an),head=(.22*hs-.22*bump(.8,1.25,t),(-.30*an) if A else -.06+.05*sin(t*13),.06*sin(t*9)));fst(s,sx,sz,-.16 if A else -.42);hand(s,'R',lambda:T_(s,-.72,.14 if A else .44,.36)(),(-1,-.6,-.2));hand(s,'L',lambda:T_(s,.66,.42,.40)().lerp(T_(s,.05,.52+.09*abs(sin(t*11)),1.0)(),an),(.4,-1,-.2));mlook(s,eye=lerp(.3,1.35,ss(.72,.85,t)),brow=-.5*(1-an)+1.0*an,browY=.9-.5*an,smile=-.5,mouth=.22*(1-an)+1.35*mv(57,t,.62)+.05,ly=.9*bump(.75,1.2,t),lx=-.6*an);skirtk(s,t,.1*hs)
         def at(C,i,J,t0,k0=1):
             q=clamp((t-t0+.30)/.30);h=J['head'].matrix_world.translation;b=max(0,t-t0);yy=h.z+J['tag'].up+4.6*(1-q*q)+.34*abs(math.sin(b*9))*math.exp(-b*5)+.03*sin(t*2.1);return h.x,yy,-h.y
-        LT.update(t=t,at=at);use(n,0,0,0,-.2);pose(n,head=(-.06,-.12,.05*sin(t*5)),torso=(0,0,0));fst(n,2.05 if A else .05,4.4 if A else 3.0,-.2);arms(n,t);mlook(n,eye=1.2,smile=.9,browY=.8,lx=-.5);tags(1,n);tags(0,s,g)
-        cam(t,1.45,lambda:LK((.20-t*.10,2.35,15.0-t*.35),(.06,2.95,7),40,.03-.03*t,focus=(0,2.4,7.6),f=3.2),lambda:LK((.16-v*.12,2.35,14.1-v*.45),(-.06,2.90,6.6),39,-.04+.04*v,focus=(.5,2.4,7.9),f=3.2))
+        LT.update(t=t,at=at);use(n,0,0,0,-.2);pose(n,head=(-.06,-.12,.05*sin(t*5)),torso=(0,0,0));fst(n,2.05 if A else .05,4.4 if A else 3.0,-.2);arms(n,t);mlook(n,eye=1.2,smile=.9,browY=.8,lx=-.5);tags(0,n,s,g)
+        cam(t,1.45,lambda:LK((.20-t*.10,2.35,15.0-t*.35),(.06,2.95,7),40,.03-.03*t,focus=(0,2.4,7.6),f=3.2),lambda:LK((.25-v*.10,2.35,14.3-v*.40),(.05,2.90,6.6),39,-.04+.04*v,focus=(.5,2.4,7.9),f=3.2))
     LT={}
     def nu(t):
         a=LT['at'](CG,0,g,T1);b=LT['at'](CS,0,s,T2);k=ss(TX,TX+.34,t);kk_=1+.25*bump(TX,TX+.34,t)
