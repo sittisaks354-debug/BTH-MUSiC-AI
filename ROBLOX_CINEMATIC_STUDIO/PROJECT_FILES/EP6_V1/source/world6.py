@@ -175,7 +175,7 @@ class Wolf:
         for P in(B,N,H,J,*[q for l in s.Lg for q in l],*s.T,*[a[0] for a in s.Er]):
             d=baked(P,'wf',0)
             if len(d.vertices):inst(d,p=P)
-        s.sm=blocky.Cubes(46,2.4,4.5,(0x6a58c8,0x3a2f88,0x9a88f0),7,.13,.6)
+        s.sm=blocky.Cubes(46,2.4,4.5,(0x6a58c8,0x3a2f88,0x9a88f0),7,.13,.6);s.sm.tick(0,0,-90,0)
     def set(s,x,y,z,yaw=0,sc=1.9,bob=0,pitch=0,roll=0,neck=(0,0),hd=(0,0,0),jaw=0,eye=1,lx=0,ly=0,brow=.2,legs=((0,0,0),)*4,tail=(.3,0),ear=0,t=0,smoke=1,gp=0):
         pos(s.G,x,y,z);rot(s.G,gp,yaw,0,'XYZ');s.G.scale=(sc,)*3;pos(s.B,0,s.H0+bob,0);rot(s.B,pitch,0,roll);rot(s.N,neck[0],neck[1],0);rot(s.H,*hd);rot(s.J,jaw,0,0)
         for e,p,q in s.eye:e.scale=(1,1,max(.04,eye));p.scale=(1,1,max(.04,min(1,eye)));pos(p,lx*.10,ly*.04,0)

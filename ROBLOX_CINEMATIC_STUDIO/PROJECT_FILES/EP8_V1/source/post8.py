@@ -51,7 +51,7 @@ KT=[ST['stuck']+1.3,ST['light']+1.5];KV=[.10,1.0]
 SHOW='place spit tooth cute growl bread army bow label hold candy vow cry gulp'.split();HX={k:(540,172) for k in SHOW}
 HB={q:rd_(q).astype('f4')/255 for q in('hb','hg')} if HX.get(sid) else None
 def hud(im,g):
-    f=min(1,max(0,(g-ST['place']-.10)/.25))
+    f=min(1,max(0,(g-ST['place']-1.27)/.20))
     if f<=0:return
     q=float(np.interp(g,KT,KV));cx,cy=HX[sid];hot=q>=.72;blit(im,HB['hb'],cx,cy,1,f);pu=.5+.5*np.sin(g*(7 if hot else 3));x0,x1=cx-284,int(cx-284+494*q);y0,y1=cy+10,cy+44
     im[y0:y1,x0:x1]=im[y0:y1,x0:x1]*(1-f)+np.array((.36,.78,1.0) if not hot else (.45,.88,1.0),'f4')*(.84+.16*pu)*f;im[y0:y0+9,x0:x1]=np.clip(im[y0:y0+9,x0:x1]+.18*f,0,1)

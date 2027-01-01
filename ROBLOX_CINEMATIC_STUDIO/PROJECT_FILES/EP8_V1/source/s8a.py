@@ -6,7 +6,7 @@ def sparkle(seed,n=18,c=(0xffe9a0,0xffffff)):return blocky.Cubes(n,.7,.9,c,seed,
 # 1 --- shut, and he still carries all of it
 @shot(3.2)
 def stuck():
-    S=plaza(gz=-17);L=LR(rev=0,warm=300,tz=-14);n,P=ren6();PC=[Parcel7(i) for i in range(5)];S['gate'].op(0);T=Tueng();DS=DUST(40,1.6,(0xd8d0f0,0xffffff),.06,4);GW=LT_(420,(2.8,4.6,-12.6),(0,2.4,-16.4),(.86,.90,1),1.6);WM=LT_(160,(-1.8,1.9,-13.6),(0,2.0,-16),(1,.66,.34),.7);SW=[tball(.05,0,0,0,_rm('swt8',0xbfe8ff,.1,emit=.8)) for _ in range(5)]
+    S=plaza(gz=-17);L=LR(rev=0,warm=300,tz=-14);n,P=ren6();PC=[Parcel7(i) for i in range(5)];S['gate'].op(0);T=Tueng();DS=DUST(40,1.6,(0xd8d0f0,0xffffff),.06,4);GW=LT_(420,(2.8,4.6,-12.6),(0,2.4,-16.4),(.86,.90,1),1.6);WM=LT_(160,(-1.8,1.9,-13.6),(0,2.0,-16),(1,.66,.34),.7);SW=[droplet() for _ in range(5)]
     def f(t,u):
         A=t<1.25;v=max(0,t-1.25);S['tick'](t);tags(0,n);P.sway(t,.02,9);pu=.5+.5*sin(t*5.2);jt=.012*sin(t*43)*pu;use(n,0,0,0,PI);mo=mv(141,t,.62)
         pose(n,torso=(.52+.05*pu if A else .26,0,jt),head=(-.30 if A else -.12,(.20*sin(t*3)) if A else -.45-.15*ss(0,.3,v),.06*sin(t*3)));y=.58;sl=(t*1.15)%1
@@ -15,10 +15,12 @@ def stuck():
         else:fst(n,-.10,-16.0,PI-1.25,lead=.12,y=y);hand(n,'L',(.15,y+1.45+.02*sin(t*9),-16.95),(1,-.2,0));hand(n,'R',lambda:T_(n,-.60,.22,.45)(),(1,-.3,-.3))
         mlook(n,eye=(.35 if pu>.5 else .8) if A else 1.15,brow=-.1 if A else .0,browY=.2+.8*ss(0,.3,v),smile=-.3 if A else -.1,mouth=.22+.1*pu if A else .10,lx=.5*ss(0,.3,v),ly=.1,wet=.0)
         PC[4].set(-2.5,0,-13.6,.35,0,0,1,.82);DS.tick(t*2%1.2,0,.45,-15.2,1.1);T.set(1.02,3.30+.05*sin(t*3)+1.2*(1-ss(-.1,.25,v)) if not A else -60,-16.45,.95,.95,mo,1-.9*bump(1.3,1.42,v),.25*sin(t*6),.05*sin(t*3),0,(.5,1.5+.2*sin(t*8)),1+.05*sin(t*9)*(mo>0))
-        for i,o in enumerate(SW):q=(t*1.3+i*.37)%1;pos(o,(.25+.5*q)*(1 if i%2 else -1),3.0+.7*q-1.6*q*q,-16.1+.35*q)
         sh=.02*pu*sin(t*50)
         cam(t,1.25,lambda:LK((1.75-t*.25+sh,1.55+.10*t,-9.0-t*.30),(-.35+sh,3.15,-16.4),55,-.05+.04*t,focus=(0,2.2,-15.6),f=9),lambda:LK((3.35-v*.18,2.62,-13.15-v*.10),(.34,2.80,-16.05),48,.04-.025*v,focus=(.4,2.5,-15.6),f=6))
-    LATE.append(lambda t:stack(PC[:4],t,n,(-9,)*4));return f
+    def sweat(t):   # beads fly off both sides of his head, never across the face
+        bpy.context.view_layer.update();M=n['head'].matrix_world
+        for i,o in enumerate(SW):q=(t*1.3+i*.37)%1;c=-1 if i%2 else 1;o.location=M@V((c*(.66+.55*q),.05,.72+.55*q-1.25*q*q));o.scale=(1.5*min(1,q*6)*min(1,(1-q)*5),)*3
+    LATE.append(lambda t:stack(PC[:4],t,n,(-9,)*4));LATE.append(sweat);return f
 # 2 --- somebody will keep your things
 @shot(2.8)
 def place():

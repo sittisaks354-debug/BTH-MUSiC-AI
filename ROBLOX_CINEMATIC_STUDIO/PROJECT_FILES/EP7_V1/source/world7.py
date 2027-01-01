@@ -25,12 +25,12 @@ class GateL:
         G=s.G=empty();pos(G,x,y,z);G.scale=(sc,)*3;st=lift(pbr('gt7','medieval_blocks_03',1.5,0xb8b0d0,val=1.15,nor=1.7),0x6a60b0,.10);st2=lift(pbr('gt7b','rock_wall_10',1.8,0xa79fd0,val=1.25,mix=.4),0x6a60b0,.12);g=GD();w=pbr('gt7w','weathered_brown_planks',1.1,0xa88858,val=1.25);ru=_rm('ru7',0x58d8ff,.3,emit=2.2)
         for q in(-1,1):
             tb(1.5,7.6,1.9,st,q*3.15,3.8,0,.12,G);tb(1.9,.7,2.3,st2,q*3.15,.35,0,.12,G);tb(1.8,.55,2.2,st2,q*3.15,7.3,0,.1,G);[tb(.16,.55,.05,ru,q*3.15+(-.18 if i%2 else .18),1.7+i*1.15,.97,.02,G,0,0,(.5 if i%2 else -.5)) for i in range(5)];tb(.10,6.0,.06,g,q*2.45,3.8,.97,.02,G)
-        for i in range(7):a=PI*(i+.5)/7;tb(1.55,1.35,1.9,st if i%2 else st2,3.05*math.cos(a),7.5+1.9*math.sin(a),0,.12,G,0,0,a-PI/2)
+        for i in range(7):a=PI*(i+.5)/7;tb(1.55,1.35,1.9,st if i%2 else st2,3.05*math.cos(a),7.5+1.9*math.sin(a),.05*(i%2),.12,G,0,0,a-PI/2)   # every second stone stands proud: two faces in one plane render black
         o=prism(6,.62,.62,-.12,.12,g,0,0,G,.04);o.rotation_euler=(PI/2,0,0);o.location=(0,-1.0,9.45);o=prism(6,.40,.40,-.16,.16,ru,0,0,G,.04);o.rotation_euler=(PI/2,0,0);o.location=(0,-1.04,9.45)
         s.card=film.card(4.9,8.6,ptx7('glow',320,512,glowpic(),emit=e,rough=1),0,4.3,-.75,G);s.D=[]
         for q in(-1,1):
             L=empty(G);s.D.append((L,q));tb(2.42,8.2,.42,w,0,4.1,-.28,.05,L);[tb(2.46,.34,.50,st2,0,yy,-.28,.05,L) for yy in(.9,3.4,5.9)];tb(.16,8.2,.52,g,-q*1.14,4.1,-.28,.03,L);[tb(.10,.10,.10,g,x_,yy,.0,.02,L) for x_ in(-.8,0,.8) for yy in(.9,3.4,5.9)];o=ttube([(.26*math.cos(a),.26*math.sin(a),0) for a in[i*PI/8 for i in range(17)]],1,g,L,.06);pos(o,-q*.72,3.4,.06)
-        for i in range(3):tb(6.4+1.2*(2-i),.26,1.5-.3*i,st2,0,.13+.26*i-.26,1.7-.55*i,.05,G)
+        for i in range(3):tb(6.4+1.2*(2-i),.26,1.5-.3*i,st2,0,.16+.26*i-.26,1.7-.55*i,.05,G)
         s.R=[rayc(x+x_,z+1.3,1.5,13,r_,'rg7%d'%i,0xffd89a,.34) for i,(x_,r_) in enumerate(((-.9,.05),(.2,-.04),(1.1,-.10)))]
         s.L=LT_(lit,(x,y+4.2*sc,z+1.6),(x,y+1.4,z+12),(1,.76,.44),2.4);s.e=lit;s.op(1)
     def op(s,k):
@@ -110,7 +110,7 @@ class Giant:
         for i in range(12):tb(R.uniform(.5,.9),R.uniform(.22,.44),R.uniform(.7,1.5),ms,-1.35+i*.245,2.56,R.uniform(-.6,.6),.09,H)
         for i in range(4):x=(-.9,-.2,.5,1.1)[i];tb(.05,.42,.05,ms,x,2.9,.5-.3*i,.01,H);tb(.24,.08,.24,fl[i%3],x,3.13,.5-.3*i,.05,H,0,.4*i)
         s.E=[];ey=s.ey=_rm('gie7',0xffd070,.3,emit=3.2)
-        for q in(-1,1):E_=empty(H);pos(E_,q*.72,1.32,1.30);tb(.74,.52,.10,dk,0,0,0,.10,E_);e=empty(E_);tb(.50,.38,.10,ey,0,0,.03,.08,e);p=empty(E_);tb(.17,.28,.10,dk,0,0,.065,.04,p);tb(.08,.08,.10,_rm('jew',0xffffff,.2,emit=1.2),-.10,.09,.080,.01,p);ld=empty(E_);tb(.80,.36,.20,st,0,0,.06,.06,ld);s.E.append((e,p,ld,q))
+        for q in(-1,1):E_=empty(H);pos(E_,q*.72,1.32,1.30);tb(.74,.52,.10,dk,0,0,0,.10,E_);e=empty(E_);tb(.50,.38,.10,ey,0,0,.03,.08,e);p=empty(E_);tb(.27,.29,.10,dk,0,0,.065,.06,p);tb(.095,.095,.10,_rm('jew',0xffffff,.2,emit=1.2),.055,.065,.080,.03,p);ld=empty(E_);tb(.80,.36,.20,st,0,0,.06,.06,ld);s.E.append((e,p,ld,q))
         s.br=[empty(H) for _ in(0,1)];[tb(.98,.24,.42,s2,0,0,0,.08,b) for b in s.br];M=s.M=empty(H);pos(M,0,.44,1.49);tb(1.15,.13,.06,dk,0,0,0,.03,M);s.sm=[tb(.20,.13,.06,dk,q*.62,.06,0,.03,M,0,0,q*.55) for q in(-1,1)]
         for q in(-1,1):   # folded legs
             K=empty(G);pos(K,q*2.35,.75,1.35);rot(K,0,q*.55,0);tb(1.7,1.5,3.9,st,0,.15,0,.30,K);S_=empty(G);pos(S_,q*1.35,.55,3.05);rot(S_,0,-q*1.05,0);tb(1.45,1.15,2.9,s2,0,.05,0,.26,S_);tb(1.5,1.3,1.1,st,0,.1,1.5,.25,S_);[tb(.34,.32,.3,s2,x,-.25,2.05,.08,S_) for x in(-.5,-.16,.18,.52)]

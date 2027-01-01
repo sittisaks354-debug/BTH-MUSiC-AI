@@ -120,7 +120,7 @@ def light():
         A=t<1.50;v=max(0,t-1.50);L.on(0 if A else 1,1.0);S['tick'](t);P.sway(t,.05,7);tags(0,n);f.A=A;pos(S['gate'].G,0,-60 if A else 0,-17);op=ss(.10,1.05,v);S['gate'].op(0 if A else op)
         if A:
             sq=bump(.02,.34,t);q=clamp((t-.30)/.62,0,1);y=1.35*4*q*(1-q);ld=bump(.92,1.16,t);use(n,0,0,0,PI);pose(n,torso=(.16*sq+.12*ld-.10*math.sin(PI*q),0,.05*sin(t*5)),head=(.05*sq-.14*math.sin(PI*q),.10*sin(t*4),0));fst(n,0,-10.6,PI,lead=.10);n['root'].location.z+=y-.16*sq-.14*ld
-            if 0<q<1:foot(n,'L',(.27,y-.05+.10,-10.5+.25*math.sin(PI*q)),PI,.5);foot(n,'R',(-.27,y-.05+.22*math.sin(PI*q),-10.5+.35*math.sin(PI*q)),PI,.7)
+            if 0<q<1:foot(n,'L',(-.27,y-.05+.10,-10.5+.25*math.sin(PI*q)),PI,.5);foot(n,'R',(.27,y-.05+.22*math.sin(PI*q),-10.5+.35*math.sin(PI*q)),PI,.7)
             w_=math.sin(PI*q);[hand(n,sd,lambda q_=q_:T_(n,q_*lerp(.62,1.35,w_),lerp(.15,1.10,w_),.25)(),(1,-.3,-.3)) for sd,q_ in(('L',1),('R',-1))];mlook(n,eye=1.2+.15*w_-.95*bump(1.25,1.37,t),brow=-.05,browY=.9,smile=.9,mouth=.14+.34*w_,ly=.1);GL.data.energy=300;GL.location=W(0,4.2,-17.5);DS.tick(max(0,t-.92)*2,0,.1 if t>.92 else -60,-11,1.2);R_.set(0,.1,-10.8,t,.94,.5,3.0,flat=1);FL.data.energy=0;SP.tick(.1+t*.8,0,3.0,-10.5,1)
         else:
             use(n,0,0,0,PI);d=max(0,v-.35)*1.5;walk(n,-.05,-9.4,PI,d,.85,0,.6);rot(n['head'],-.14,.0,0);both(n,.60,.22,.36);mlook(n);GL.data.energy=0;FL.data.energy=200;DS.tick(0,0,-60,0,1);R_.set(0,-60,0,0,9);SP.tick(.2+v*.8,0,4.0,-14,1)

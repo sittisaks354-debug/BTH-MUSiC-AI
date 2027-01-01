@@ -186,6 +186,6 @@ class Ribbons:
 class Cubes:
     def __init__(s,n=70,R0=3,h=6,col=(0xffe08a,0x8fe8ff,0xd09aff),seed=1,size=.07,emit=4):
         r=random.Random(seed);s.L=[];s.h=h
-        for i in range(n):c=col[i%len(col)];q=size*r.uniform(.5,1.6);o=multi([((0,0,0),(q*1.25,q*.12,q*.85))],mat('cb%x'%c,c,.5,emit=min(emit,1.1)));a=r.uniform(0,2*PI);s.L.append((o,r.uniform(.7,1)**.5*R0*r.uniform(.35,1),a,r.uniform(0,h),r.uniform(.5,1.6),r.uniform(-3,3)))
+        for i in range(n):c=col[i%len(col)];q=size*r.uniform(.5,1.6);o=multi([((0,0,0),(q*1.25,q*.12,q*.85))],mat('cb%x'%c,c,.5,emit=min(emit,1.1)));a=r.uniform(0,2*PI);o.location=(0,0,-90);s.L.append((o,r.uniform(.7,1)**.5*R0*r.uniform(.35,1),a,r.uniform(0,h),r.uniform(.5,1.6),r.uniform(-3,3)))
     def tick(s,t,x=0,y=0,z=0,sp=1):
         for o,R0,a,h0,v,w in s.L:o.location=(x+R0*math.cos(a+t*.35),-z+R0*math.sin(a+t*.35),y+(h0+t*v*sp)%s.h);o.rotation_euler=(t*w,t*w*.7,t*w*.4)
