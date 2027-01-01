@@ -30,7 +30,7 @@ def rays(im,cx,cy,g,tint,th=.62):
         z=1+.045*2**k;M=np.array([[z,0,cx/4*(1-z)],[0,z,cy/4*(1-z)]],'f4');a=.5*a+.5*cv2.warpAffine(a,M,(270,480),borderMode=cv2.BORDER_CONSTANT)
     return cv2.resize(cv2.GaussianBlur(a,(0,0),1.5),(W,H))*g*np.array(tint,'f4')
 UIs=[];ui=lambda *a:UIs.append(a);rd_=lambda q:cv2.imread(B+U+q+'.png',-1);LT=lambda q,a,b,y=110:ui(q,a,b,40+rd_(q).shape[1]/2,y,'f')
-SIGN=dict(load=[('title',-9,1.50,540,1640,'z'),('w1',1.02,1.62,300,560,'x'),('L','c1',1.62,9)],goal=[('L','c3',.10,1.9),('m1',2.55,9,540,1560,'p')],want=[('m1',-9,.10,540,1560,'o')],fork=[('L','c2',.10,1.5),('w4',2.04,2.62,330,620,'x')],swarm=[('L','c4',.10,1.7)],
+SIGN=dict(load=[('title',-9,1.50,540,265,'z'),('w1',1.02,1.62,300,560,'x'),('L','c1',1.62,9)],goal=[('L','c3',.10,1.9),('m1',2.55,9,540,1515,'p')],want=[('m1',-9,.10,540,1515,'o')],fork=[('L','c2',.10,1.5),('w4',2.04,2.62,330,620,'x')],swarm=[('L','c4',.10,1.7)],
  bash=[('w2',.64,1.20,300,620,'x')],king=[('L','c8',1.78,9)],gulp=[('w5',1.14,1.75,780,560,'x')],sniff=[('L','c9',.10,1.7)],pop=[('w3',.50,1.22,540,520,'x')],proud=[('m3',2.05,9,415,212,'q')],gate=[('L','c5',.15,2.3)],nine=[('L','c6',.20,2.4)],hand=[('next',3.95,9,540,300,'z')])
 for s_ in SIGN.get(sid,[]):
     if s_[0]=='L':LT(*s_[1:])
@@ -39,7 +39,7 @@ PNG={q[0]:rd_(q[0]).astype('f4')/255 for q in UIs}
 SPC=(1,.90,.74) if sid in HALL else (.72,1,.94)
 SP=[(R.uniform(0,W),R.uniform(0,H),R.uniform(14,60),R.uniform(1.2,3.4),R.uniform(0,6)) for _ in range(26)]
 HITS=dict(load=[(1.0,30)],fork=[(2.02,30)],cute=[(.55,5),(1.22,8)],swarm=[(1.0,5)],bash=[(.62,18),(1.72,26)],spell=[(2.22,26)],king=[(.74,34),(1.75,8),(2.17,8),(2.59,8)],gulp=[(1.12,26)],sniff=[(1.45,6)],pull=[(1.45,14)],idea=[(1.62,26)],deliver=[(2.08,10)],taste=[(2.24,16)],pop=[(.46,44)],swap=[(.34,6),(2.80,8)],proud=[(3.1,8)],shard=[(2.02,10)],lastrun=[(2.72,22)],hook=[(.92,8)],note=[(1.52,7)],door=[(3.1,6)],open=[(.15,10),(1.2,6)],step=[(.45,4),(.75,4),(1.05,4)],hand=[(3.95,10)])
-PUSH={};WT={}   # WT: a lower white for shots with a face close to the key light
+PUSH=dict(ask=(.016,.50));WT={}   # WT: a lower white for shots with a face close to the key light
 FL=dict(spell=[(2.22,.30)],pop=[(.46,.45)],hand=[(3.95,.14)]).get(sid,[])
 exec(open(B+'tune4.py').read()) if os.path.exists(B+'tune4.py') else None
 def blit(im,P,cx,cy,sc=1,al=1,an=0):

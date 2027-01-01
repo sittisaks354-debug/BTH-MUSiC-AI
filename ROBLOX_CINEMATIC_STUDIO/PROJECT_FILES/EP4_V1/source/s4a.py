@@ -102,12 +102,12 @@ def fork():
         mlook(g,eye=1.1 if t<TB else .55,brow=.5 if t<TB else -.4,browY=.5,smile=.9 if t<TB else -.3,mouth=1.35*mv(63,t,.62) if t<TB else .25);H_=None
         w=ss(.50,.85,t);pt=ss(2.35,2.62,t);use(n,0,0,0,-.35 if not A else -.25);pose(n,torso=(.04,0,0),head=(-.08-.10*w*(1-pt),.20*(1-w)-.25*w+.55*bump(TB,TB+.6,t),.05*sin(t*3)));fst(n,1.18 if A else .30,7.0 if A else 6.2,-.3);hand(n,'R',lambda:T_(n,-.50,.62,.42)().lerp(T_(n,-.46,1.66+.03*sin(t*6),.52)(),w*(1-ss(TB,TB+.3,t))),(1,-.4,-.3));hand(n,'L',lambda:T_(n,.50,.62,.42)().lerp(T_(n,1.10,.98,.35)(),pt),(1,-.5,-.2));mlook(n,eye=1.0+.35*bump(TB,TB+.7,t),brow=-.2,browY=.6+.5*bump(TB,TB+.7,t),smile=.3+.7*pt,mouth=.22*bump(TB,TB+.6,t)+.10*pt,ly=-.5*w*(1-pt),lx=.3*w*(1-pt)-.5*bump(TB,TB+.7,t))
         for i,o in enumerate(WD):q=(i*.618+t*(1.1+.3*(i%3)))%1;y=1.0+2.9*((i*.382)%1);pos(o,lerp(2.1,.6+1.6*((i*.77)%1),q)+.2*sin(q*5+i),y,lerp(-2.5,8.5,q));rot(o,0,P2+.15,0);hide(o,q<.04 or q>.95)
-        DB.tick(max(0,t-TB)*1.7,-2.1,.3 if t>TB else -60,.9,1.2);tags(1,n);tags(1 if t<1.3 or t>TB+.5 else 0,g);v=max(0,t-1.55);jt=.06*math.exp(-b*7)*sin(t*60)*(t>TB)
+        DB.tick(max(0,t-TB)*1.7,-2.1,.3 if t>TB else -60,.9,1.2);tags(1,n);tags(1 if t<1.3 else 0,g);v=max(0,t-1.55);jt=.06*math.exp(-b*7)*sin(t*60)*(t>TB)
         cam(t,1.55,lambda:LK((.10+t*.08,2.25,15.9-t*.25),(-.02,2.85,5.5),42,-.02+.02*t,focus=(-.6,2.6,7.4),f=3.6),lambda:LK((.22-v*.10,2.6+jt,14.4-v*.45),(.0,2.75+jt,2),43,.03-.02*v,focus=(.4,2.4,6.4) if t<TB+.3 else (-1.6,2.4,3.0),f=5.0))
     def hat(t):
         on=t>=TB+.05;hide(CP,not on);M=g['head'].matrix_world
-        if on:lie(CP,M@Matrix.Translation((.04,0,.52))@Matrix.Rotation(.18,4,'Y'))
-        for i,o in enumerate(ST):a=t*5+i*2*PI/5;hide(o,not on);p=M.translation+V((.72*math.cos(a),.72*math.sin(a),1.20+.05*sin(t*7+i)));o.location=p;o.rotation_euler=(t*3,t*2,0)
+        if on:lie(CP,M@Matrix.Translation((.02,0,.87))@Matrix.Rotation(.10,4,'Y')@Matrix.Scale(1.38,4))
+        for i,o in enumerate(ST):a=t*5+i*2*PI/5;hide(o,not on);p=M.translation+V((.92*math.cos(a),.92*math.sin(a),1.06+.05*sin(t*7+i)));o.location=p;o.rotation_euler=(t*3,t*2,0)
     LATE.append(hat);return f
 # 6 ---- how sweet
 @shot(3.0)
