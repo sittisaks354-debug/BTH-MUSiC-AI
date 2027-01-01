@@ -11,4 +11,4 @@
 - ต้องใช้คู่กับ `PROJECT_FILES/EP2_V2/source`, `EP2_V1/source` และ `EP1_V18/source`
 - เรนเดอร์จริงที่ 900x1600 แล้วขยายเป็น 1080x1920 ไม่ใช่ native 1080p
 - เสียงเดิมจาก ElevenLabs แผนฟรี: ห้ามใช้หารายได้ และชื่อโพสต์ต้องมี elevenlabs.io เสียงตัวละครใหม่ใช้ edge-tts (ฟรีแต่ไม่เป็นทางการ)
-- คิว: TikTok/Facebook 1 ม.ค. 19:00, YouTube 2 ม.ค. 09:00
+- คิว: TikTok/Facebook 1 ม.ค. 19:00, YouTube 2 ม.ค. 14:00
