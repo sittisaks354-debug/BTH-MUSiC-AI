@@ -12,3 +12,5 @@ for _k in C:C[_k]=[c.replace('อีกนิดเดียวนะ\\N','อ�
 PS[('dead',0)]=_p(1700)
 TP[('choose',0)]=_p(1796)
 PS[('ask',0)]=_p(1688)
+PS['always']=_p(1652)
+TP[('press',1)]=_p(1752,655)
