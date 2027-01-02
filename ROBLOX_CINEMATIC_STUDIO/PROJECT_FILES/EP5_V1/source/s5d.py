@@ -34,13 +34,14 @@ def reach(a,t,y=0,**k):
 class Grip5:
     """glove fingers that close over the front of the smaller hand. ks: 1 closed .. 0 open, one number per finger"""
     def __init__(s,a,n):
-        m=_rm('glv5',0xe8ecf6,.6);g=GD();s.a,s.n=a,n;s.ks=[1]*4;s.F=[]
+        m=_rm('glv5',0xe8ecf6,.6);g=GD();s.a,s.n=a,n;s.ks=[1]*4;s.F=[];s.opn=1.55;s.fan=0;s.B=None
         for i in range(4):p=tb(.112,.27,.13,m,0,-.125,0,.045,empty());q=tb(.105,.22,.12,m,0,-.10,0,.045,empty());s.F.append((p.parent,q.parent))
         s.T=tb(.13,.34,.14,m,0,-.14,0,.05,empty()).parent;LATE.append(s.tk)
     def tk(s,t):
         H=s.a['armRH'].matrix_world.translation;R_=s.n['armLH'].matrix_world.translation;sc=s.a['armRH'].scale[0]
         for i,((p,q),k) in enumerate(zip(s.F,s.ks)):
-            M=Matrix.Translation(H+V((-.172+.115*i,-.265,-.07)))@Matrix.Rotation(-.10+1.55*(1-k),4,'X')@Matrix.Scale(sc,4);lie(p,M);lie(q,M@Matrix.Translation(V((0,0,-.245)))@Matrix.Rotation(.34*k+.25*(1-k),4,'X'))
+            M=Matrix.Translation(H+V((-.172+.115*i,-.265,-.07)))@Matrix.Rotation(s.fan*(i-1.1)*(1-k),4,'Y')@Matrix.Rotation(-.10+s.opn*(1-k),4,'X')@Matrix.Scale(sc,4);lie(p,M);lie(q,M@Matrix.Translation(V((0,0,-.245)))@Matrix.Rotation(.34*k+.25*(1-k),4,'X'))
+        if s.B:lie(s.B,Matrix.Translation(H+V((.0,-.16,-.06)))@Matrix.Rotation(-.10,4,'X')@Matrix.Scale(sc,4))
         k=s.ks[0];lie(s.T,Matrix.Translation(H+V((-.25,-.09,-.05)))@Matrix.Rotation(-.10+.9*(1-k),4,'Y'))
 # 29 --- one hand
 @shot(2.8)
@@ -102,7 +103,7 @@ def squeeze():
 # 33 --- one finger after another
 @shot(2.6)
 def letgo():
-    S,n,P,a,F=handset();kk(390,-3.0,4.4,6.5,ty=0,fill=330,rc=(1,.80,.46));KH=KEY(170,(-1.6,.9,4.2),(GX,GY,GZ));K3=KEY(300,(-2.5,5,5),(0,-5,1.5));TF=1.14
+    S,n,P,a,F=handset();F.opn=.86;F.fan=-.16;F.B=tb(.49,.17,.30,_rm('glv5',0xe8ecf6,.6),0,0,0,.06,empty()).parent;kk(390,-3.0,4.4,6.5,ty=0,fill=330,rc=(1,.80,.46));KH=KEY(170,(-1.6,.9,4.2),(GX,GY,GZ));K3=KEY(300,(-2.5,5,5),(0,-5,1.5));TF=1.14
     def f(t,u):
         S['tick'](t,1,4);S['W']['set'](t,1);A=t<1.20;v=max(0,t-1.20);q=max(0,t-TF);y=-.20*ss(.25,TF,t)*.55-.5*9*q*q;ks=[.95*(1-ss(.16+.22*i,.38+.22*i,t)) for i in range(4)][::-1];curl(F,ks);P.sway(t,.12,6)
         reach(a,t,eye=.55,brow=-1.0,browY=.8,smile=-.6,mouth=.06,ly=-.9,lx=-.35,wet=1);hand(a,'R',lambda:V(W(GX,GY,GZ))+V((.02,0,.20)),(1,-.2,.3))
