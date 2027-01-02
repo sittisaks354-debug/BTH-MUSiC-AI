@@ -51,7 +51,7 @@ def blit(im,P,cx,cy,sc=1,al=1,an=0):
 CD=[('gate',1.0),('star',.85),('me',.84),('terms',.80),('short',.76),('law',.72),('punch',.68),('sorry',.65),('slap',.62),('queue',.58),('next',.55),('num',.52),('pile',.48),('boom',.45),('old',.42),('small',.40),('quake',.36),('giant',.34),('hide',.32),('wrist',.31),('fist',.305),('warn',.30),('arms',.298),('hit',.295),('ret',.29),('free',.285),('sign',.28),('tap',.27),('lift',.26),('step',.235),('drop',.21),('shut',.20)];KT=[ST[a] for a,_ in CD];KV=[b for _,b in CD]
 SHOW='gate star short punch slap queue next num pile quake fist lift step'.split();HX={k:(540,172) for k in SHOW}
 HB={q:rd_(q).astype('f4')/255 for q in('hb','hg','hd','hp')} if HX.get(sid) else None
-HOFF=dict(pile=1.45,short=1.00)   # the head number comes close to the bar here
+HOFF=dict(pile=1.45,short=1.00,punch=1.55)   # the head number comes close to the bar here
 def hud(im,g):
     if sid in HOFF and g-T0>=HOFF[sid]-.01:return
     f=min(1,(g-ST['gate']-1.95)/.25)
