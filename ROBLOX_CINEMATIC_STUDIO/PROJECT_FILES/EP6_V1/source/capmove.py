@@ -4,3 +4,7 @@ PS[('mine',1)]='{\\an5\\pos(540,1760)}';TP[('lick',1)]='{\\an5\\pos(540,1560)}';
 _p=lambda y,x=540:'{\\an5\\pos(%d,%d)}'%(x,y)
 PS.update({'lean':_p(1740),'decoy':_p(1760),('hug',0):_p(1600),('hug',1):_p(1800)})
 TP.update({('lost',0):_p(1560)})
+TP[('sweep',1)]=_p(1800)
+import sys;sys.path.insert(0,'..')
+from redmix import redmix
+redmix(TH,['ผู้ส่ง|ตัวใหญ่มาก','ตัวหนังสือ|หายไป!','ผู้ส่ง... |มาเอง','มันหายใจ|รดหัวผม','รองเท้า|ของอิน!','ตัวใหญ่|ข้ามได้'])

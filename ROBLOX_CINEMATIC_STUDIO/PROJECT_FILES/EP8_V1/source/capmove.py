@@ -15,3 +15,7 @@ at('ขอบคุณจริง ๆค่ะ',540,1510,lambda c:c.replace('�
 at('สามร้อยปีเอง',540,1800)
 at('โมจิ!',470,1810);at('เขาบอกว่า...',420,1560)
 TP[('stamp',0)]=TP['stamp']='{\\an5\\pos(540,560)}'
+import sys;sys.path.insert(0,'..')
+from redmix import redmix
+redmix(TH,['มัน|ไม่ใช่กล่อง!','รถเก็บ|ของหมดอายุ','มันจะ|บดเขาทิ้ง!','มันดูดไป|ทั้งอาณาจักร'])
+for _k in TH:TH[_k]=[tuple('{W}'+x if x=='ประตูเลยไม่ยอมเปิด' else x for x in q) for q in TH[_k]]
