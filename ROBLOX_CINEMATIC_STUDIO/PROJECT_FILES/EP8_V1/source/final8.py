@@ -17,6 +17,10 @@ def lensclear():
     NEAR.clear();bpy.context.view_layer.update();c=rig.CAM.matrix_world.translation
     for o in bpy.data.objects:
         if o.type=='MESH' and not o.hide_render and (o.matrix_world.translation-c).length<.6 and o.data.materials and o.data.materials[0] and o.data.materials[0].name[:2]=='cb':o.hide_render=True;NEAR.append(o)
+def nolamps():
+    """glowing things glow, but are never counted as lamps: when an eye closes the kept scene recounts its lamps, half the light samples go to them and faces get a worm pattern (rule 189)"""
+    for m in bpy.data.materials:
+        if m.cycles.emission_sampling!='NONE':m.cycles.emission_sampling='NONE'
 def mattface():
     """eyes and mouths do not mirror the front lamp: the pupil stays black and the iris keeps its colour"""
     if os.environ.get('EYE','1')!='1':return
@@ -27,7 +31,7 @@ def mattface():
             m['mf']=1
 if GI:   # bounced light is approximated: about a quarter faster
     def pf(f,t,d,s,_p=eng.perform):
-        c=bpy.context.scene.cycles;c.use_fast_gi=True;c.fast_gi_method='REPLACE';c.ao_bounces_render=1;bpy.context.scene.world.light_settings.distance=3;OQ and setattr(c,'denoising_quality',OQ);OP and setattr(c,'denoising_prefilter',OP);_p(f,t,d,s);lensclear();mattface()
+        c=bpy.context.scene.cycles;c.use_fast_gi=True;c.fast_gi_method='REPLACE';c.ao_bounces_render=1;bpy.context.scene.world.light_settings.distance=3;OQ and setattr(c,'denoising_quality',OQ);OP and setattr(c,'denoising_prefilter',OP);_p(f,t,d,s);lensclear();mattface();nolamps()
     OQ=os.environ.get('OQ');OP=os.environ.get('OP')
     eng.render.__globals__['perform']=pf
 def go(i,part,of,spp,th):
