@@ -52,7 +52,7 @@ CD=[(ST['flee'],800),(ST['shoe'],600),(ST['mine'],500),(ST['sweep'],400),(ST['ne
 SHOW='flee shoe mine sweep near nope wolf case slide lean lost end glide rain wheel decoy turn dead here'.split();HX={k:(540,172) for k in SHOW}
 HB={q:rd_(q).astype('f4')/255 for q in ['hb','hi','hg']+['s%d'%v for v in sorted({v for _,v in CD})]} if HX.get(sid) else None
 P_=lambda d:1-(d/900)**.5
-HOFF=dict(shoe=1.70,mine=1.75,dead=1.50)   # the head number comes close to the bar here
+HOFF=dict(shoe=1.70,mine=1.75,dead=1.50,end=2.17)   # the head number comes close to the bar here
 def hud(im,g):
     f=min(1,(g-CD[0][0])/.25);f=min(f,(ST['here']+1.75-g)/.25)
     if sid in HOFF and g-T0>=HOFF[sid]-.01:return
