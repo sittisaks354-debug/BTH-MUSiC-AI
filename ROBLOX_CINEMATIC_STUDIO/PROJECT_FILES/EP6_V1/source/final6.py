@@ -10,9 +10,16 @@ EX=json.load(open(W0+'ex6.json'))
 def ex(i,k):
     e=EX[i];return e if not isinstance(e,list) else e[sum(k/30>=c-1e-9 for c in edl.INS.get(i,[]))]
 GI=os.environ.get('GI','1')=='1'
+NEAR=[]
+def lensclear():
+    """a floating chip closer than .6 m to the lens fills the picture with a blurred patch for a frame or two: leave it out"""
+    for o in NEAR:o.hide_render=False
+    NEAR.clear();bpy.context.view_layer.update();c=rig.CAM.matrix_world.translation
+    for o in bpy.data.objects:
+        if o.type=='MESH' and not o.hide_render and (o.matrix_world.translation-c).length<.6 and o.data.materials and o.data.materials[0] and o.data.materials[0].name[:2]=='cb':o.hide_render=True;NEAR.append(o)
 if GI:   # bounced light is approximated: about a quarter faster
     def pf(f,t,d,s,_p=eng.perform):
-        c=bpy.context.scene.cycles;c.use_fast_gi=True;c.fast_gi_method='REPLACE';c.ao_bounces_render=1;bpy.context.scene.world.light_settings.distance=3;OQ and setattr(c,'denoising_quality',OQ);OP and setattr(c,'denoising_prefilter',OP);_p(f,t,d,s)
+        c=bpy.context.scene.cycles;c.use_fast_gi=True;c.fast_gi_method='REPLACE';c.ao_bounces_render=1;bpy.context.scene.world.light_settings.distance=3;OQ and setattr(c,'denoising_quality',OQ);OP and setattr(c,'denoising_prefilter',OP);_p(f,t,d,s);lensclear()
     OQ=os.environ.get('OQ');OP=os.environ.get('OP')
     eng.render.__globals__['perform']=pf
 def go(i,part,of,spp,th):
