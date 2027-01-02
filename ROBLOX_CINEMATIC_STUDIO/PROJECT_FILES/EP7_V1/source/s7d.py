@@ -23,7 +23,7 @@ def free7():
     def f(t,u):
         A=t<1.60;v=max(0,t-1.60);S['tick'](t);S['gate'].op(.285);P.sway(t,.04,5);use(n,0,0,0,PI);tags(A,n);d=ss(0,.34,t)**1.5;sh=shk(t,.34,.14,6);bb=.25*math.exp(-6*max(0,t-.34))*sin(max(0,t-.34)*16);lk=ss(.55,.95,t);sm=ss(.45,1.0,v)
         g.set(0,1.1*(1-d),-8.6,0,bob=-.25*max(0,bb),lean=lerp(-.20,.12,d)+.05*sm,hd=(lerp(-.15,.26,lk)-.14*sm,.05*sin(t*1.9)*lk*(1-sm)-.03*sm,.08*sm),eye=1.1-.95*bump(.95,1.12,v)-.25*sm,lx=.5*sin(t*1.9)*(1-sm),ly=-.75*lk+.5*sm,brow=-.35,smile=-.2+1.15*sm,cuffs=0)
-        r_=.20*sin(t*2.2);g.arm('L',(lerp(4.9,2.35,lk),lerp(8.5,4.6+r_,lk)+bb,lerp(-6.4,-4.1,lk)),1,pole=(1,-.5,.2),to=(lerp(5.5,1.9,lk),lerp(12,8.5,lk),lerp(-5.5,-3.5,lk)),roll=.35*sin(t*2.2)*lk,hs=1.2);g.arm('R',(lerp(-4.9,-2.35,lk),lerp(8.5,4.6-r_,lk)+bb,lerp(-6.4,-4.1,lk)),1,pole=(-1,-.5,.2),to=(lerp(-5.5,-1.9,lk),lerp(12,8.5,lk),lerp(-5.5,-3.5,lk)),roll=-.35*sin(t*2.2)*lk,hs=1.2)
+        r_=.20*sin(t*2.2);g.arm('L',(lerp(4.9,3.0,lk),lerp(8.5,4.0+r_,lk)+bb,lerp(-6.4,-4.4,lk)),1,pole=(1,-.5,.2),to=(lerp(5.5,3.5,lk),lerp(12,7.4,lk),lerp(-5.5,-2.4,lk)),roll=.35*sin(t*2.2)*lk,hs=1.2);g.arm('R',(lerp(-4.9,-3.0,lk),lerp(8.5,4.0-r_,lk)+bb,lerp(-6.4,-4.4,lk)),1,pole=(-1,-.5,.2),to=(lerp(-5.5,-3.5,lk),lerp(12,7.4,lk),lerp(-5.5,-2.4,lk)),roll=-.35*sin(t*2.2)*lk,hs=1.2)
         if A:pose(n,torso=(-.04,0,0),head=(-.28,0,0));fst(n,-1.1,2.6,PI,lead=.2);both(n,.62,.15,.25);mlook(n)
         else:use(n,0,-60,0,0);pos(n['root'],0,-60,0)
         for i,o in enumerate(BT):a=i*2*PI/10;r=4.6+1.2*(i%3);q=max(0,t+.25);y=max(-.05,4.5-6.5*q*q+(.5*(i%4)));pos(o,r*math.cos(a),y,-3+r*.6*math.sin(a));rot(o,1.5*min(q,.8)*(-1)**i,i*2,1.2*min(q,.8))
@@ -76,10 +76,10 @@ def lift7():
     S=plaza();L=LR(rev=0,warm=420,tz=-6);g=Giant();K=glights();n,P=ren6();FW=LT_(700,(-2.5,7.5,-1.0),(-5.0,6.6,-9),(1,.90,.74),1.8);GW=gwarm(700);I=[Imp() for _ in range(3)];DS=DUST(20,1.6,(0xffe2b0,0xffffff),.06,3)
     def f(t,u):
         A=t<1.60;v=max(0,t-1.60);S['tick'](t);S['gate'].op(.26-.008*t);P.sway(t,.06,7);use(n,0,0,0,PI);tags(1,n);q=ss(.20,1.55,t);x=lerp(-1.6,0,q);z=lerp(-3.4,-9.2,q);y=.35+2.6*math.sin(PI*min(1,q*1.02))*(q<.98)+.0;y=max(0,y-.35*q)
-        g.set(-6.6,0,-10.2,.62,lean=.24,hd=(.20,.18+.25*(q-.5),.05*sin(t*2)),eye=.95,lx=.6*(q-.3),ly=-.5,brow=-.25,smile=.8,cuffs=0);py=y-.28;g.arm('L',(x-1.75,py-.05,z-.1),1,pole=(-.3,-1,.5),to=(x+3.0,py-.05,z-.1),roll=PI/2,hs=1.15);g.arm('R',(-8.9,1.3,-5.2),0)
+        g.set(-6.6,0,-10.2,.62,lean=.24,hd=(.20,.18+.25*(q-.5),.05*sin(t*2)),eye=.95,lx=.6*(q-.3),ly=-.5,brow=-.25,smile=.8,cuffs=0);py=y-.46;g.arm('L',(x-1.75,py-.05,z-.1),1,pole=(-.3,-1,.5),to=(x+3.0,py-.05,z-.1),roll=0,hs=1.15);g.arm('R',(-8.9,1.3,-5.2),0)
         gatecrew(t,I,-8.2)
         if A:pose(n,torso=(-.04,0,.05*sin(t*6)),head=(-.05,.25*sin(t*2.5),0));fst(n,x,z,PI,lead=.14,y=y);hand(n,'L',lambda:T_(n,.98,.75+.08*sin(t*7),.2)(),(1,-.2,-.3));hand(n,'R',lambda:T_(n,-.98,.75-.08*sin(t*7),.2)(),(1,-.2,-.3));mlook(n)
-        else:g.arm('L',(lerp(-1.75,-4.2,ss(0,.6,v)),lerp(py-.05,2.4+.5*sin(v*9)*ss(.5,.7,v),ss(0,.6,v)),-9.0),1,pole=(-.3,-1,.5),to=(lerp(3,-3.4,ss(0,.6,v)),lerp(py,7.0,ss(0,.6,v)),-8.6),roll=PI/2*(1-ss(0,.6,v)),hs=1.15);pose(n,torso=(.0,.30*ss(.35,.7,v),0),head=(-.04,.55*ss(.35,.7,v),.06));fst(n,0,-9.2,PI,lead=.14);hand(n,'R',lambda:T_(n,-.60,.15,.3)(),(1,-.3,-.3));hand(n,'L',lambda:T_(n,.60,.15,.3)().lerp(T_(n,.92,1.55+.14*sin(v*15),.15)(),ss(.4,.7,v)),(1,-.1,-.3));mlook(n,eye=1.1,smile=.6)
+        else:g.arm('L',(lerp(-1.75,-4.2,ss(0,.6,v)),lerp(py-.05,2.4+.5*sin(v*9)*ss(.5,.7,v),ss(0,.6,v)),-9.0),1,pole=(-.3,-1,.5),to=(lerp(3,-3.4,ss(0,.6,v)),lerp(py,7.0,ss(0,.6,v)),-8.6),roll=0,hs=1.15);pose(n,torso=(.0,.30*ss(.35,.7,v),0),head=(-.04,.55*ss(.35,.7,v),.06));fst(n,0,-9.2,PI,lead=.14);hand(n,'R',lambda:T_(n,-.60,.15,.3)(),(1,-.3,-.3));hand(n,'L',lambda:T_(n,.60,.15,.3)().lerp(T_(n,.92,1.55+.14*sin(v*15),.15)(),ss(.4,.7,v)),(1,-.1,-.3));mlook(n,eye=1.1,smile=.6)
         DS.tick(t*1.5,0,.0,-9.2 if t>1.5 else 60,1)
         cam(t,1.60,lambda:LK((1.9-t*.3,2.5+.3*t,5.0-t*1.3),(-1.3+t*.35,3.2,-9),52,-.04+.03*t,focus=(-1,2.5,-5),f=14),lambda:LK((1.35-v*.35,2.1,-.6-v*.35),(-.35,3.1,-10.5),49,.04-.03*v,focus=(0,2.2,-9),f=11))
     return f

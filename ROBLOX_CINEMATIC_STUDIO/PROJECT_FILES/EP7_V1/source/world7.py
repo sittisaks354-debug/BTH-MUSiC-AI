@@ -123,7 +123,7 @@ class Giant:
             H1,H2,H3=(empty() for _ in range(3))                       # fist, palm, pointing
             o=tb(2.15,2.05,2.0,st,0,0,0,.34,H1);o.location=(0,0,-.95);o.rotation_euler=(PI/2,0,0);[(lambda o:(setattr(o,'location',(-.78+.52*i,-.55,-1.95)),))(tb(.48,.80,1.1,s2,0,0,0,.14,H1)) for i in range(4)];o=tb(.62,1.5,.62,s2,0,0,0,.16,H1);o.location=(-q*1.05,-.62,-1.0);o.rotation_euler=(0,0,.25*q)
             o=tb(2.2,.85,2.0,st,0,0,0,.26,H2);o.location=(0,0,-.95);[(lambda o:setattr(o,'location',(-.80+.53*i,-.05,-2.55+.14*abs(i-1.5))))(tb(.47,.55,1.5,s2,0,0,0,.14,H2)) for i in range(4)];o=tb(.55,.55,1.35,s2,0,0,0,.14,H2);o.location=(-q*1.35,0,-1.15);o.rotation_euler=(0,0,0)
-            for o in list(H2.children):o.rotation_euler=(PI/2,0,0) if o is H2.children[0] and 0 else o.rotation_euler
+            for o in list(H2.children):o.rotation_euler=(PI/2,0,0)   # palm and fingers run on from the arm
             o=tb(2.0,1.9,1.9,st,0,0,0,.34,H3);o.location=(0,0,-.9);[(lambda o:setattr(o,'location',(-.25+.52*i,-.55,-1.75)))(tb(.46,.75,1.0,s2,0,0,0,.14,H3)) for i in range(3)];o=tb(.52,.52,2.3,s2,0,0,0,.14,H3);o.location=(-.76,-.30,-2.75);o.rotation_euler=(0,0,0)
             s.A[k]=dict(U=U,F=F,C=C,sh=sh,h=(H1,H2,H3),q=q)
         for P in(B,T,H,*[c for c in G.children if c is not B]):
