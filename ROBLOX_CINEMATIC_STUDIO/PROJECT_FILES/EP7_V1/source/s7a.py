@@ -88,7 +88,7 @@ def me():
 # 6 --- nine hundred pages
 @shot(3.2)
 def terms():
-    S=lane();S['clear']();n,P=ren6();L=LR(rev=0);T=Tueng();SC=Scroll7(1.9);I=[Imp() for _ in range(3)];hd=film.card(1.5,1.9,ptx7('th',600,760,lambda dr:(termpic(dr)),emit=.34),0,-60,0);DS=DUST(30,3,(0xffe2b0,0xffffff),.08,4);Hh=.0
+    S=lane();S['clear']();n,P=ren6();L=LR(rev=0);T=Tueng();SC=Scroll7(1.9);I=[Imp() for _ in range(3)];hd=film.card(1.5,1.9,ptx7('th2',512,648,lambda dr:(termpic(dr)),emit=.34),0,-60,0);DS=DUST(30,3,(0xffe2b0,0xffffff),.08,4);Hh=.0
     def f(t,u):
         A=t<1.60;v=max(0,t-1.60);S['tick'](t,0);S['gate'].op(.80-.02*t);P.sway(t,.03,4);m1=mv(123,t,.58);use(n,0,0,0,0);tags(1,n)
         if A:
